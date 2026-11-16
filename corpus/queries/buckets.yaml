@@ -1,0 +1,141 @@
+# Source of truth for topic buckets (corpus/CONTRACT.md). Driver/outcome terms are matched locally
+# (case-insensitive, word-boundary prefix) in title+abstract by scripts/10_harvest_openalex.py and 12_score.py.
+# openalex_queries use title_and_abstract.search syntax (<=5 boolean operators each).
+outcome_terms_common: &outcome
+  - "PM2.5"
+  - "PM10"
+  - "PM 2.5"
+  - "fine particulate"
+  - "particulate matter"
+  - "particulate pollution"
+  - "particulate"
+  - "polluted"
+  - "pollution"
+  - "PM"
+  - "smog"
+  - "haze"
+  - "air pollution"
+  - "air quality"
+  - "air pollutant"
+  - "aerosol"
+  - "AQI"
+  - "air quality index"
+  - "PM1"
+  - "ozone"
+  - "pollution episode"
+  - "pollution event"
+  - "visibility"
+  - "fog"
+buckets:
+  B01:
+    name: "Meteorology -> PM"
+    driver_terms: ["boundary layer height", "boundary layer", "planetary boundary layer", "mixing height", "mixing layer", "temperature inversion", "inversion", "wind speed", "wind direction", "relative humidity", "humidity", "temperature", "meteorological", "meteorology", "weather", "stagnation", "stagnant", "ventilation", "atmospheric stability", "synoptic"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("boundary layer height" OR "mixing layer height" OR "temperature inversion") AND ("PM2.5" OR "particulate matter" OR haze)'
+      - '("meteorological conditions" OR "meteorological factors" OR "atmospheric stagnation") AND ("PM2.5" OR "PM10" OR smog)'
+      - '("ventilation coefficient" OR "wind speed" OR "relative humidity") AND ("PM2.5" OR "haze episode")'
+  B02:
+    name: "Precipitation, wet deposition, washout"
+    driver_terms: ["precipitation", "rainfall", "rain", "wet deposition", "washout", "wet scavenging", "scavenging", "wet removal", "snowfall"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("wet deposition" OR "wet scavenging" OR "washout" OR "rainfall") AND ("PM2.5" OR "particulate matter" OR aerosol)'
+      - '("precipitation scavenging" OR "rain removal" OR "precipitation") AND ("PM2.5" OR "PM10")'
+  B03:
+    name: "Winter fog-haze / smog episodes, visibility"
+    driver_terms: ["fog", "haze", "fog-haze", "smog", "pollution episode", "haze episode", "heavy pollution", "visibility", "winter haze", "severe haze", "fog and haze", "foggy"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("fog-haze" OR "winter haze" OR "severe haze" OR "haze episode") AND ("PM2.5" OR meteorological OR formation)'
+      - '("smog episode" OR "heavy pollution episode" OR "fog and haze") AND ("PM2.5" OR "air quality")'
+      - '("visibility" OR "low visibility") AND ("PM2.5" OR "haze") AND (humidity OR aerosol)'
+  B04:
+    name: "Biomass, crop-residue and forest/wild fires, smoke"
+    driver_terms: ["biomass burning", "crop residue", "crop-residue", "stubble burning", "straw burning", "agricultural burning", "residue burning", "forest fire", "wildfire", "wildland fire", "open burning", "fire emissions", "smoke", "fire count", "fire hotspots", "paddy"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("crop residue burning" OR "stubble burning" OR "straw burning" OR "agricultural burning") AND ("PM2.5" OR haze OR "air quality")'
+      - '("biomass burning" OR wildfire OR "forest fire") AND ("PM2.5" OR "smoke") AND (haze OR "air quality")'
+  B05:
+    name: "Anthropogenic emissions"
+    driver_terms: ["brick kiln", "brick kilns", "traffic emissions", "vehicular emissions", "vehicle emissions", "industrial emissions", "coal combustion", "coal-fired", "power plant", "residential heating", "residential coal", "household solid fuel", "fireworks", "firework", "festival", "emission inventory", "emission control", "emission reduction", "emissions", "source apportionment", "lockdown", "clean air action"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("emission inventory" OR "source apportionment" OR "emission reduction") AND ("PM2.5" OR haze OR smog)'
+      - '("brick kiln" OR "vehicular emissions" OR "coal combustion" OR "residential heating") AND ("PM2.5" OR "air quality")'
+      - '(fireworks OR "Diwali" OR "Spring Festival" OR lockdown) AND ("PM2.5" OR "air quality")'
+  B06:
+    name: "Long-range / transboundary transport"
+    driver_terms: ["long-range transport", "transboundary", "trans-boundary", "regional transport", "back trajectory", "back-trajectory", "backward trajectory", "HYSPLIT", "trajectory", "potential source contribution", "PSCF", "CWT", "source region", "air mass", "transport pathway", "inflow"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("back trajectory" OR "backward trajectory" OR HYSPLIT OR "potential source contribution") AND ("PM2.5" OR haze OR aerosol)'
+      - '("long-range transport" OR "transboundary" OR "regional transport") AND ("PM2.5" OR haze OR smog)'
+  B07:
+    name: "Secondary aerosol and photochemical smog"
+    driver_terms: ["secondary aerosol", "secondary inorganic", "secondary organic aerosol", "SOA", "nitrate", "sulfate", "ammonium", "photochemical", "photochemistry", "NOx", "nitrogen oxides", "VOC", "volatile organic", "oxidant", "oxidation", "heterogeneous", "aqueous-phase", "ozone formation", "ozone pollution", "O3"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("secondary inorganic aerosol" OR "secondary organic aerosol" OR "nitrate formation" OR "sulfate formation") AND ("haze" OR "PM2.5")'
+      - '("photochemical smog" OR "ozone formation" OR "VOC" OR NOx) AND ("PM2.5" OR "ozone pollution") AND (meteorolog OR temperature)'
+  B08:
+    name: "Climate change and large-scale circulation"
+    driver_terms: ["climate change", "ENSO", "El Nino", "El Niño", "La Nina", "western disturbance", "western disturbances", "monsoon", "East Asian winter monsoon", "Arctic", "sea ice", "circulation", "teleconnection", "atmospheric circulation", "jet stream", "blocking", "stagnation trend", "future climate", "climate variability", "NAO", "Siberian High", "Arctic Oscillation", "Madden-Julian"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("climate change" OR "climate variability" OR "future climate") AND ("PM2.5" OR "haze" OR "air pollution")'
+      - '("El Nino" OR ENSO OR "monsoon" OR "Arctic sea ice" OR "western disturbance") AND ("PM2.5" OR haze OR "air quality")'
+      - '("atmospheric circulation" OR teleconnection OR "synoptic weather pattern") AND ("PM2.5" OR haze OR "air stagnation")'
+  B09:
+    name: "Forecasting PM/AQI"
+    driver_terms: ["forecast", "forecasting", "prediction", "predict", "machine learning", "deep learning", "neural network", "LSTM", "random forest", "gradient boosting", "XGBoost", "statistical model", "regression", "chemical transport model", "WRF-Chem", "CMAQ", "GEOS-Chem", "CAMS", "model evaluation", "data assimilation", "ensemble", "nowcast"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("PM2.5 forecasting" OR "PM2.5 prediction" OR "AQI prediction" OR "air quality forecasting") AND ("machine learning" OR "deep learning" OR LSTM)'
+      - '("WRF-Chem" OR "CMAQ" OR "GEOS-Chem" OR "chemical transport model") AND ("PM2.5" OR haze) AND (evaluation OR forecast)'
+      - '("air quality forecast" OR "haze forecast" OR "smog forecast") AND (ensemble OR "data assimilation" OR skill)'
+  B10:
+    name: "Causal discovery / inference for air quality"
+    driver_terms: ["causal", "causality", "causal inference", "causal discovery", "PCMCI", "convergent cross mapping", "CCM", "Granger", "directed acyclic graph", "DAG", "structural equation", "transfer entropy", "instrumental variable", "difference-in-differences", "regression discontinuity", "counterfactual", "causal effect"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("causal inference" OR "causal discovery" OR PCMCI OR "convergent cross mapping" OR "Granger causality") AND ("PM2.5" OR "air pollution" OR haze)'
+      - '("causal effect" OR counterfactual OR "difference-in-differences" OR "regression discontinuity") AND ("PM2.5" OR "air quality" OR smog)'
+      - '("transfer entropy" OR "structural equation" OR "directed acyclic graph") AND ("PM2.5" OR "air pollution")'
+  B11:
+    name: "Satellite remote sensing of aerosols / air quality"
+    driver_terms: ["satellite", "remote sensing", "AOD", "aerosol optical depth", "aerosol optical thickness", "MODIS", "VIIRS", "TROPOMI", "OMI", "MAIAC", "CALIPSO", "Himawari", "Sentinel", "fire detection", "active fire", "retrieval", "reanalysis", "MERRA-2"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("aerosol optical depth" OR AOD OR MAIAC OR MODIS OR VIIRS) AND ("PM2.5" OR "surface PM") AND (estimation OR retrieval OR satellite)'
+      - '(TROPOMI OR "satellite remote sensing" OR CALIPSO) AND ("air quality" OR haze OR "PM2.5")'
+  B12:
+    name: "Pakistan / Lahore / IGP-specific"
+    driver_terms: ["Pakistan", "Lahore", "Karachi", "Islamabad", "Peshawar", "Faisalabad", "Punjab", "Indo-Gangetic", "Indo Gangetic", "IGP", "South Asia", "Delhi", "Kathmandu", "Dhaka", "Gangetic"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '(Pakistan OR Lahore OR Karachi OR Islamabad OR Peshawar) AND ("PM2.5" OR smog OR haze OR "air quality")'
+      - '("Indo-Gangetic Plain" OR "Indo-Gangetic" OR "Delhi" OR "Dhaka" OR "Kathmandu") AND ("PM2.5" OR smog OR haze)'
+      - '("South Asia" OR Punjab OR Faisalabad) AND ("PM2.5" OR smog OR haze OR "air pollution")'
+  B13:
+    name: "News / social media / text as AQ or fire signals"
+    driver_terms: ["social media", "Twitter", "Weibo", "news", "newspaper", "text mining", "web search", "Baidu", "Google Trends", "crowdsourc", "citizen science", "sentiment", "tweets", "online search", "media coverage", "natural language"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("social media" OR Twitter OR Weibo OR "news articles" OR "Google Trends") AND ("air pollution" OR smog OR haze OR "PM2.5")'
+      - '("text mining" OR "web search" OR "Baidu" OR "media coverage") AND ("air quality" OR smog OR haze)'
+  B14:
+    name: "Dust storms and mineral dust"
+    driver_terms: ["dust storm", "dust", "mineral dust", "desert dust", "Saharan", "Asian dust", "windblown", "sand and dust", "dust event", "dust emission", "dust aerosol", "Thar", "Taklimakan", "Gobi"]
+    outcome_terms: *outcome
+    openalex_queries:
+      - '("dust storm" OR "mineral dust" OR "dust event" OR "dust aerosol") AND ("PM10" OR "PM2.5" OR "air quality")'
+      - '("dust storm" OR "Asian dust" OR "Middle East dust") AND (haze OR smog OR "air pollution")'
+
+# Region tags for s_region (matched in title+abstract). Tag -> terms.
+regions:
+  pakistan:  ["Pakistan", "Lahore", "Karachi", "Islamabad", "Peshawar", "Faisalabad", "Rawalpindi", "Multan", "Punjab, Pakistan", "Khyber"]
+  igp_south_asia: ["Indo-Gangetic", "Indo Gangetic", "IGP", "Gangetic", "South Asia", "India", "Indian", "Delhi", "Kolkata", "Mumbai", "Bangladesh", "Dhaka", "Nepal", "Kathmandu", "Sri Lanka", "Bhutan", "Himalaya"]
+  other_high_smog: ["China", "Chinese", "Beijing", "Shanghai", "North China Plain", "Yangtze River Delta", "Pearl River Delta", "Sichuan", "Fenwei", "Mexico City", "Tehran", "Iran", "Bangkok", "Thailand", "Jakarta", "Indonesia", "Southeast Asia", "Vietnam", "Hanoi", "Middle East", "Saudi", "Kuwait", "Mongolia", "Ulaanbaatar", "Cairo", "Lagos"]
+  other_region: ["United States", "U.S.", "California", "Los Angeles", "Europe", "European", "Korea", "Seoul", "Japan", "Tokyo", "Australia", "Brazil", "Sao Paulo", "São Paulo", "Africa", "Canada", "Italy", "Po Valley", "Germany", "Spain", "France", "Turkey", "Taiwan", "Hong Kong", "Singapore", "Malaysia", "Chile", "Santiago", "Colombia", "Arctic", "Antarctic"]

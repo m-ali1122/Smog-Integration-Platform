@@ -1,0 +1,84 @@
+rule_id,kind,regex,concept,term_local_label,confidence,compound_ok,note
+R001,rule,^(?!.*(cases|deaths)).*(covid|lockdown|quarantine),covid-19 lockdown,COVID-19 lockdown,0.8,1,label names the COVID-19 pandemic or a lockdown; excludes case-count shock variables handled below
+R002,rule,^mobility restrictions$|people's mobility reductions|^travel limits|holiday-related reduced mobility,mobility restriction,mobility restriction,0.7,1,"mobility cut, not necessarily COVID"
+R003,rule,diwali|firework|firecracker|lohri bonfire,festival fireworks and bonfires,festival fireworks,0.85,1,"Diwali, firecrackers, fireworks; Lohri bonfire festival is also open burning"
+R004,rule,long-range|transboundary|trans-pacific|trans-atlantic|transport of (continental|regional)|regional transport|regional (aerosol|so)|transport of (air pollution|crop|punjab|smoke|biomass|aerosol|dust|south asian|fine aerosol|air pollutants)|south asian (smoke|pollution)|advection|north-?westerly transport|external advection|non-local|extra-regional|out-of-city|aerosols transported|transported aerosol|outflow|pollutant transport|convective and long-range,long-range / regional pollutant transport,long-range pollutant transport,0.7,0,transport of pollutants between regions
+R005,rule,stubble|crop[- ]residue|rice (straw|residue)|residue (burning|fodder)|agricultural fires|sugarcane,crop residue burning,crop residue burning,0.8,0,label concerns burning of crop residue (incl. its timing or policy drivers only when the burning itself is the variable)
+R006,rule,biomass[- ]burning|fire plume|smoke from|wood-burning|dung burning|garbage burning|solid waste|waste burning|biofuel (burning|combustion)|three-stone,biomass burning,biomass burning,0.75,0,open or domestic biomass burning
+R007,rule,fire (counts|activity|detection)|number of fires|fire counts,active fire count,active fire count,0.85,0,satellite or inventory fire counts
+R008,rule,wildfire|forest fire|fire emissions across borneo|fire activity and smoke,wildfire,wildfire,0.8,1,
+R009,rule,nh3 (emission|volatili)|ammonia emission|agricultural nh3|cropland nh3|nh3-only|nh3 emission|reduced nh3,ammonia emissions,NH3 emission,0.85,0,agricultural/total NH3 emission amount or reduction scenario
+R010,rule,nox emission|emissions? of nox|nitrogen oxide emission|reduction of (anthropogenic )?nox|transport.*nox|nox.*emission|lightning nox,NOx emissions,NOx emission,0.85,0,
+R011,rule,sox emission|so2 emission|sulfur emission|sulphur emission,SO2 emissions,SO2 emission,0.85,0,
+R012,rule,^(black carbon|bc) emission|bc emission,black carbon emissions,black carbon emission,0.8,0,
+R013,rule,voc emission|vocs? \(|reduction of nox and voc|biogenic voc|avoc|evaporative anthropogenic voc|reactivity of specific anthropogenic voc,VOC emissions,VOC emission,0.7,0,NMVOC emission amount or VOC reactivity
+R014,rule,hcl emission|chlorine emission|anthropogenic chlorine,chlorine emissions,hydrochloric acid emission,0.7,0,HCl/chlorine emission
+R015,rule,ammonium nitrate|nh4no3,ammonium nitrate,ammonium nitrate,0.9,0,
+R016,rule,ammonium chloride|nh4cl,ammonium chloride,ammonium chloride,0.9,0,
+R017,rule,levoglucosan,levoglucosan,levoglucosan,0.9,0,
+R018,rule,polycyclic|\bpahs?\b,PAH,polycyclic aromatic hydrocarbon,0.85,0,
+R019,rule,phenol,phenolic compounds,phenols,0.8,0,phenolic/nitrophenol compounds in PM
+R020,rule,"^(nss-)?sulfate( concentration)?s?$|^regional so4|^sulfate in regional model|^global average sulfate|^sulfate, bc and oc",sulfate,sulfate aerosol mass concentration,0.8,0,
+R021,rule,sulfate production|particulate sulfur production|sulfate formation|heterogeneous formation of nitrate and sulfate,sulfate formation,secondary aerosol formation,0.6,0,formation of secondary inorganic aerosol
+R022,rule,^nitrate( \(no3-\))?( concentrations?)?$|^nitrate formation|aerosol nitrate,nitrate,nitrate aerosol mass concentration,0.8,0,
+R023,rule,^(total )?nhx|nh3 concentration|^ammonia \(nh3\),ammonia concentration,ammonia mass concentration,0.75,0,
+R024,rule,^ammonium,ammonium,ammonium aerosol mass concentration,0.7,0,
+R025,rule,chloride|^cl-rich,chloride,chloride,0.75,0,chloride in PM
+R026,rule,^pm1(\.0)?( mass)?( concentrations?)?$|^pm1 (concentration|mass)|^nr-pm1 mass|^surface pm1|pm1 mass increment|^pm1\.0,PM1,PM1 mass concentration,0.85,0,
+R027,rule,aerosol liquid water|alwc|pm1 and aerosol liquid,aerosol liquid water,aerosol liquid water content,0.85,0,
+R028,rule,hygroscopic|hygroscopicity|aerosol ph|aerosol acidity,aerosol hygroscopic growth / acidity,aerosol hygroscopic growth,0.7,0,
+R029,rule,secondary organic|soa\b|asoa|svbboa|oxygenated organic|lvooa|svooa,secondary organic aerosol,secondary organic aerosol mass concentration,0.7,0,SOA and oxygenated OA factors
+R030,rule,secondary (inorganic )?(aerosol|pm)|\bsia\b|gas-particle conversion|secondary aerosol,secondary aerosol formation,secondary aerosol formation,0.8,0,
+R031,rule,organic (carbon|aerosol)|^oc concentration|carbonaceous aerosol|cooking organic|hoa,organic aerosol,organic carbon aerosol mass concentration,0.65,0,organic carbon / OA concentration
+R032,rule,volatile organic|\bvoc,VOC,volatile organic compound,0.7,0,
+R033,rule,^(black carbon|bc|ebc)\b|^bc and|^high bc|^elevated bc|^rbc,black carbon,black carbon,0.7,0,
+R034,rule,^ozone|^o3\b|ozone formation|o3 titration|surface ozone|photochemical oxidation,ozone,ozone,0.65,0,
+R035,rule,^so2|sulfur dioxide,SO2,sulfur dioxide,0.7,0,
+R036,rule,^nox concentration|^nox\b|accumulated nox,NOx,nitrogen oxides,0.7,0,
+R037,rule,^no2\b|nitrogen dioxide,NO2,nitrogen dioxide,0.7,0,
+R038,rule,single scattering albedo|\bssa\b,single scattering albedo,single scattering albedo,0.9,0,
+R039,rule,angstrom,angstrom exponent,angstrom exponent,0.9,0,
+R040,rule,aerosol (light )?scattering|scattering coefficient,aerosol scattering,aerosol scattering coefficient,0.8,0,
+R041,rule,light absorption|absorption cross|aerosol (light )?absorption,aerosol absorption,aerosol absorption coefficient,0.7,0,
+R042,rule,aerosol (radiative|radiation)|radiative effect|aerosol-radiation|aerosol-meteorology|aerosol-boundary|aerosol indirect|aerosol-induced heating|radiative forcing,aerosol-radiation feedback,aerosol-radiation feedback,0.75,0,
+R043,rule,aerosol (concentration|loading)|surface aerosol|airborne pollutants|atmospheric pollutants|^aerosol(s)?\b$,aerosol,aerosol,0.55,0,"generic aerosol/pollutant, low confidence"
+R044,rule,^pm2\.5 (concentration|mass)|^pm2\.5$|^pm2\.5 in |fine particulate|pm2\.5 concentrat,PM2.5,PM2.5,0.8,0,
+R045,rule,^pm10( |$),PM10,PM10,0.8,0,
+R046,rule,coarse|dust-related,coarse particles / dust,dust,0.55,0,
+R047,rule,\bdust,dust,dust,0.65,0,mineral dust transport/sources; storms are separate
+R048,rule,ventilation (coefficient|index)|ventilation over|\bvc\b,ventilation coefficient,ventilation coefficient,0.9,1,"PBLH x mean PBL wind speed, usually"
+R049,rule,stagnan|stagnat|air pollution potential,atmospheric stagnation,atmospheric stagnation,0.9,0,
+R050,rule,^(?!.*(marine boundary|accumulation|uplift|nss-)).*(boundary layer|pbl|mixing layer|mixing height|collapse of the boundary),boundary layer height,planetary boundary layer height,0.65,0,boundary layer depth / vertical mixing
+R051,rule,inversion|lower-tropospheric stability|lower tropospheric stability|atmospheric stability|cold air trapped,temperature inversion,temperature inversion,0.75,0,inversion / static stability
+R052,rule,wind speed,wind speed,wind speed,0.65,0,"label contains wind speed among other variables, treated as the wind-speed driver only when it is the named variable"
+R053,rule,wind direction,wind direction,wind direction,0.6,0,
+R054,rule,relative humidity|\brh\b|^humidity,relative humidity,relative humidity,0.7,0,
+R055,rule,land surface temperature|surface urban heat island|urban heat island,surface temperature,land surface temperature,0.8,0,
+R056,rule,^(air |ambient |surface )?temperature$,air temperature,air temperature,0.7,0,temperature variable among others
+R057,rule,precipitable water|total column water|tpw,precipitable water,precipitable water,0.9,0,
+R058,rule,atmospheric river|moisture transport|water vapou?r flux|moisture availability,moisture transport,atmospheric river,0.75,0,
+R059,rule,wet (deposition|scavenging)|washout|below-cloud|scavenging|removal of pm and ions|wet-deposited,wet deposition,wet deposition,0.85,0,
+R060,rule,rainfall,precipitation,precipitation amount,0.6,0,
+R061,rule,(?<!post-)monsoon,monsoon,monsoon season,0.7,0,
+R062,rule,el nino|enso\b|indian ocean dipole|\biod\b,El Nino Southern Oscillation,El Nino Southern Oscillation,0.85,0,
+R063,rule,climate change|climate warming|climate-change,climate change,climate change,0.8,1,
+R064,rule,solar radiation|shortwave|sunshine|sunlight,solar radiation,surface solar radiation,0.75,0,
+R065,rule,cloud,cloud cover,cloud cover,0.7,0,
+R066,rule,geopotential,geopotential height,geopotential height,0.9,0,
+R067,rule,(500 mb|850 hpa) wind,wind speed,wind speed,0.5,0,
+R068,rule,residential|household(?! smoking)|domestic|cooking (with|fuel|fires|and)|heating fuel|heating-related|home heating|solid fuel,residential combustion,residential combustion emissions,0.7,0,residential/household combustion and heating fuels
+R069,rule,vehicular|vehicle|traffic|transport sector|transport-sector|motor|cng|diesel|road transport|trucks|transportation emissions,vehicular emissions,vehicular emissions,0.7,0,road-transport emissions
+R070,rule,coal|fossil fuel|power (sector|plant|generation)|energy-related|oil consumption,fossil fuel combustion,fossil fuel combustion emissions,0.7,0,
+R071,rule,industrial|industry,industrial emissions,industrial emissions,0.65,0,
+R072,rule,agricultur,agricultural emissions,agricultural emissions,0.6,0,
+R073,rule,anthropogenic (emission|source|pollutant)|emissions? (change|increase|reduction)|all-source|human activity|emission-related|emission increases|growth in aerosol and precursor|slcf|ntcf|air quality (control|mitigation)|clean air actions|control measures|prevention and control|pollution control|source strength|local (emission|source)|local and regional sources|^local emissions|combustion sources,anthropogenic emissions,anthropogenic emissions,0.6,0,generic anthropogenic emissions or emission scenarios
+R074,rule,^aqi|air quality index|severe aqi,air quality index,air quality index,0.85,0,
+R075,rule,\bsmog\b,smog,smog,0.8,0,
+R076,rule,haze,haze,haze,0.7,0,
+R077,rule,\bfog\b,fog,fog,0.75,0,
+R078,rule,smoke,smoke,smoke,0.7,0,
+M001,manual,^(aerosol sulfate|formation of aerosol sulfate|aerosol sulfate loadings|particulate inorganic sulfate|sulfate aerosol \(nss-so4\) at mcoh)$,sulfate,sulfate aerosol mass concentration,0.8,1,manual review 2026-11-05
+M002,manual,^(indian air quality \(aqi\)|pollutant levels and aqi in delhi)$,air quality index,air quality index,0.8,1,manual review 2026-11-05
+M003,manual,^(east asian emissions|european and chinese emissions|changes in emissions alone|ncr districts surrounding delhi \(emissions\)|primary emissions|ground transportation emissions)$,anthropogenic emissions,anthropogenic emissions,0.8,1,manual review 2026-11-05
+M004,manual,^(pollution transport from eastern south asia to southeastern tp|aerosol transport from south asia to southeastern tibetan plateau|south asian exports of pm2\.5 \(westerly winds\))$,long-range / regional pollutant transport,long-range pollutant transport,0.8,1,manual review 2026-11-05
+M005,manual,^(severe haze \(pm2\.5 > 200 ug m-3\))$,haze,haze,0.8,1,manual review 2026-11-05

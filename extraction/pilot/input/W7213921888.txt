@@ -1,0 +1,1801 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+https://doi.org/10.5194/acp-26-13189-2026
+© Author(s) 2026. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Improving aerosol–radiation interactions in the
+operational forecasting system – AIRWISE
+Sumit Kumar1,2, Gaurav Govardhan1,3, Sreyashi Debnath1,4, Avinash N. Parde1, Sandeep Wagh1,
+Jimy Dudhia5, and Sachin D. Ghude1
+1Indian Institute of Tropical Meteorology, Pune, India
+2Dept. of Atmospheric and Space Sciences, Savitribai Phule Pune University, Pune, India
+3National Centre for Medium Range Weather Forecasting, Uttar Pradesh, India
+4Dept. of Atmospheric and Oceanic Sciences, University of California, Los Angeles, United States
+5National Center for Atmospheric Research, Boulder, United States
+Correspondence: Sumit Kumar (sr.sumit50@gmail.com) and Gaurav Govardhan
+(gaurav.govardhan@tropmet.res.in)
+Received: 26 February 2026 – Discussion started: 24 March 2026
+Revised: 9 July 2026 – Accepted: 3 September 2026 – Published: 21 September 2026
+Abstract. Accurate representation of aerosol optical properties remains a key uncertainty in aerosol–radiation
+interactions (ARIs) in numerical weather prediction models. Operational air pollution forecasting systems use
+globally prescribed complex refractive indices (RIs) that inadequately represent regional aerosol composition,
+inducing biases in ARIs and boundary layer evolution. In this study, updated and more realistic RIs of aerosols
+over Delhi are implemented within the Air Quality Warning and Integrated Decision Support System for Emis-
+sions (AIRWISE) to quantify their radiative and meteorological impacts during the October 2023–January 2024
+season. Sensitivity experiments with RIs of different aerosol species indicate reduction in downwelling short-
+wave radiation at the surface (SWDOWN) by up to ∼80 Wm−2 (diurnally ∼43 Wm−2) during a severe post-
+monsoon episode. This radiative perturbation decreases surface temperature (∼0.2 °C), near-surface wind speed
+(∼0.4 ms−1), and boundary layer height (∼200 m), while increasing daytime humidity (3 %–4 %). Comparable
+sensitivity is observed during an extreme winter episode under stagnant, humid conditions favorable for haze
+persistence. Seasonally, monthly mean SWDOWN decreases by 25–37 Wm−2 relative to the control simula-
+tion, accounting for ∼1/4 to 1/3 of the total ARIs in clear sky conditions. Evaluation against surface radiation
+measurements from Winter Fog Experiment (WiFEX 2023–2024) at Indira Gandhi International Airport, Delhi
+shows substantial bias reduction in December 2023 (62 %) and January 2024 (35 %). The revised radiative forc-
+ing systematically modiﬁes near-surface thermodynamics and increases PM2.5 concentrations, thereby altering
+pollution–meteorology feedback in highly polluted urban environments.
+1
+Introduction
+Atmospheric aerosols play a crucial role in modulating the
+Earth’s radiation budget (Haywood and Shine, 1995; Kim
+and Ramanathan, 2008; Armour et al., 2021), inﬂuencing the
+hydrological cycle (rainfall, glacier and snow melt) and shap-
+ing regional weather and climate dynamics (Seinfeld and
+Pandis, 2016; Bellouin et al., 2020). Beyond their impact
+on weather, aerosols also affect daily life by deteriorating
+air quality (Tomasi et al., 2016) and reducing visibility dur-
+ing foggy conditions, leading to socioeconomic and health-
+related consequences (Ghude et al., 2017, 2023). In regions
+with severe air pollution, such as those affected by post-
+monsoon stubble burning in India (Govardhan et al., 2023)
+or the wintertime calmer atmospheric conditions in north-
+ern India (Ghude et al., 2023), the aerosol-induced changes
+in radiation ﬂuxes can substantially modify local meteoro-
+logical variables and air quality (Sharma et al., 2023; Hod-
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+13190
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+nebrog et al., 2025). These aerosol–radiation–meteorology
+feedback are also critical for operational air quality forecast-
+ing over polluted megacities (Ghude et al., 2024). The op-
+erational systems such as the Air Quality Warning and Inte-
+grated Decision Support System for Emissions (AIRWISE)
+demonstrate that deﬁciencies in aerosol representation and
+aerosol–radiation coupling can directly limit the prediction
+of extreme wintertime pollution episodes.
+Aerosol–radiation interactions (ARI) are represented in
+numerical weather prediction (NWP) and climate models
+through various radiation parameterization schemes. Among
+the widely used schemes, the Rapid Radiative Transfer
+Model for Global Models (RRTMG) (Iacono et al., 2008),
+Community Radiative Transfer Model (CRTM) (Han, 2006),
+Goddard (Chou and Suarez, 1999), and the Community At-
+mosphere Model (CAM) (Collins et al., 2004) provide robust
+frameworks for simulating aerosol-induced modiﬁcations in
+radiation ﬂuxes. Within these models, Mie scattering plays a
+fundamental role in deriving aerosol optical properties incor-
+porating an assumed size distribution and complex refractive
+index (RI), which directly inﬂuence radiative transfer pro-
+cesses. The shortwave radiation reaching the Earth’s surface
+serves as a primary heating agent for the atmosphere (Lettau
+and Lettau, 1969). This radiative heating perturbs the near-
+surface air mass, affecting key meteorological variables such
+as temperature, wind speed, relative humidity and, thereby
+inﬂuencing atmospheric physical processes such as convec-
+tion and turbulence (Li et al., 2017; Bender, 2020). The dis-
+persion of pollutants within the planetary boundary layer
+height (PBLH) is strongly modulated by wind and turbulence
+(Govardhan et al., 2015).
+Examining aerosol–radiation feedback is crucial for im-
+proving predictions of extreme pollution events. Aerosols
+signiﬁcantly inﬂuence radiative forcing (Ramanathan et al.,
+2001), boundary layer dynamics, and pollutant dispersion
+(Yu et al., 2002), making their accurate representation in
+NWP models essential for better air quality forecasts and
+climate assessments. The role of aerosols in cloud mi-
+crophysics and radiative interactions has long been recog-
+nized (Twomey, 1977), highlighting their impact on cli-
+mate forcing and regional weather patterns. For instance,
+a mean bias of 34 Wm−2 in downwelling shortwave radi-
+ation and a warm bias of 3 °C in surface temperature in
+the Weather Research and Forecasting model coupled with
+Chemistry (WRF-Chem) were documented while simulating
+high-aerosol events over Delhi during the winter season of
+2020–2021 by Sengupta et al. (2022). Such biases in short-
+wave radiation in the NWP models have also been reported
+over multiple regions globally (Wild, 2008; Ruiz-Arias et al.,
+2016). The discrepancies in the simulated shortwave radia-
+tion directly affect the ARI in the WRF-Chem, thereby intro-
+ducing uncertainties in the estimation of surface energy bal-
+ance. Moreover, disturbances in the surface energy budget
+can lead to unrealistic radiative forcing (Stier et al., 2013),
+with the magnitude and sign of the forcing depending on
+whether the bias in radiation is positive or negative. Address-
+ing these uncertainties is essential for improving the ﬁdelity
+of aerosol-cloud interactions in addition to ARIs in NWP
+models.
+Key aerosol optical properties such as aerosol extinction
+coefﬁcient, single scattering albedo (SSA), and asymme-
+try factor (AF), determine the extent of solar radiation ab-
+sorption and scattering by aerosols, directly affecting local
+surface radiation ﬂuxes, particularly during daytime when
+shortwave radiation dominates. These properties are formu-
+lated in the model as a function of aerosol mass, size of
+the particles and wavelength of the electromagnetic radiation
+(Ghan et al., 2001). In the WRF-Chem model, these proper-
+ties are parameterized within the chemistry section, with cal-
+culations performed across four shortwave radiation bands
+(centered at 300, 400, 600, and 999 nm) and sixteen long-
+wave radiation bands (Fast et al., 2006; Barnard et al., 2010).
+The Ångström exponent is derived from the aerosol optical
+depth (AOD) values at speciﬁc wavelengths, such as 400 and
+600 nm, then used to calculate the AOD values over the 4
+shortwave bands and then subsequently interpolated to other
+wavelengths within the shortwave spectrum (232 to 3462 nm)
+of the WRF-Chem (Zhao et al., 2013). Similarly, SSA and
+AF values are computed and subsequently interpolated for
+different spectral bands for their inclusion in radiative calcu-
+lations. The RI values of aerosol particles play a fundamental
+role in determining their optical properties, inﬂuencing both
+absorption and scattering processes. The scattering and ab-
+sorption cross-sections of aerosols are primarily dictated by
+their complex RIs and morphological characteristics, includ-
+ing shape and size (Bond and Bergstrom, 2006).
+The RI values of the aerosol species, such as contribut-
+ing to particulate matter with an aerodynamic diameter ≤
+2.5 µm (PM2.5), affect the surface radiation ﬂuxes and ARIs.
+Among mineral dust components, hematite (Fe2O3) is a
+key absorber (Sokolik and Toon, 1999; Lafon et al., 2006;
+Koven and Fung, 2006), constituting approximately 6.85 %
+of the total global mineral dust mass on average (Goudie,
+1978), although its abundance varies considerably across
+source regions. For example, hematite concentrations range
+from 0 %–4 % in the Thar Desert (Negi et al., 1996, 2002)
+while exceptionally high values of iron (Fe) mass fraction
+of 42.82 % have been reported near Kukas Hill, Jaipur (Ag-
+nihotri et al., 2015). Such regional variations in dust com-
+position contribute substantially to uncertainties in dust op-
+tical properties, radiative forcing, and climate impacts. Re-
+cent multi-model assessments have demonstrated large inter-
+model differences in dust emissions, atmospheric burden, op-
+tical depth, and radiative forcing, highlighting mineral dust
+as one of the largest sources of uncertainty in aerosol-climate
+interactions (Wu et al., 2020; Haugvaldstad et al., 2025).
+Morphological studies using Scanning Electron Mi-
+croscopy
+identiﬁed
+mineral
+dust
+shapes
+as
+spheres,
+spheroids, chebyshev, and cylinders (Mishra and Tripathi,
+2008), with sensitivity experiments showing RI values of
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+https://doi.org/10.5194/acp-26-13189-2026
+
+=== PAGE 3 ===
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+13191
+dust decreasing with increasing wavelength. Furthermore,
+balloon-based observations over Delhi (Mishra et al., 2018)
+revealed enhanced near surface hematite concentrations
+(∼4 %), indicating stronger absorption characteristics than
+those represented by default model assumptions. These ﬁnd-
+ings reinforce the need to revise dust RI values in NWP mod-
+els and atmospheric chemistry models, where they are fre-
+quently treated as ﬁxed or globally representative values de-
+spite substantial regional variability in dust composition and
+optical characteristics.
+Furthermore, the complex RI of Black Carbon (BC) in
+NWP models has been a subject of ongoing debate. The
+wavelength-dependent RI values were derived by Chang
+and Charalampopoulos (1990) based on experimental mea-
+surements of propane-air ﬂame soot particles. However, an
+alternative approach by Bond and Bergstrom (2006) sug-
+gested a constant RI value of 1.95 + 0.79i at 0.55 µm for
+light-absorbing carbon (LAC), a specialized term for BC
+across the entire shortwave spectrum. This value was ob-
+tained through an extrapolation process that intersected an
+imaginary upper void-fraction line for experimentally de-
+rived RI values of non-graphite LAC with a graphitization
+line. However, this prescribed RI was not directly supported
+by experimental data and was found to underpredict the mea-
+sured mass absorption cross-section for uncoated BC aggre-
+gates at 0.55 µm by approximately 30 % (Liu et al., 2020).
+A more recent study by Moteki (2023) incorporated aggre-
+gate shape and size effects of BC and employed the complex
+scattering amplitude sensing technique to individually char-
+acterize water-insoluble BC particles. Using Bayesian data
+analysis, the study derived the distributed complex scatter-
+ing amplitude of waterborne BC particles and recommended
+an updated RI value of 1.95 + 0.96i. This value reﬂects an in-
+crease of 0.17 in the imaginary component compared to those
+used in current aerosol-climate models, leading to improved
+agreement with observed BC absorption characteristics.
+Regarding organic carbon (OC), it has generally been as-
+sumed to function purely as a scattering aerosol (Kanakidou
+et al., 2005), with a zero imaginary component of RI pre-
+scribed in NWP models. However, Kirchstetter et al. (2004)
+provided evidence that a subset of OC exhibits wavelength-
+dependent absorption, particularly in the ultraviolet and vis-
+ible spectral regions, based on ﬁlter-based measurements
+of biomass combustion and motor vehicle emissions. Other
+studies (Graber and Rudich, 2006; Adler et al., 2010; Chen
+and Bond, 2010; Kim et al., 2012) have also mentioned that
+OC containing aerosol shows the light absorption near low
+wavelength spectral range.
+Sulfate aerosols, primarily composed of ammonium sul-
+fate, are considered scattering aerosols in the atmosphere.
+The imaginary part of the RI for uncoated sulfate aerosols
+is approximately 10−7 at 0.55 µm (Toon et al., 1976; Hess et
+al., 1998), and this value has been accurately implemented
+in NWP models irrespective of the region. In addition to sul-
+fate, sea-salt aerosols, predominantly composed of sodium
+chloride, play a signiﬁcant role in coastal regions, especially
+when mixed with organic aerosols. The imaginary compo-
+nent of RI for sea-salt is approximately 10−9 in the visible
+spectral range (Shettle and Fenn, 1979), indicating negligi-
+ble absorption. Its concentration, however, is minimal over
+continental surfaces, where other aerosol species dominate.
+Therefore, default RI values implemented in current NWP
+models may not be suitable for region-speciﬁc studies, po-
+tentially limiting the accuracy of ARI in regional or urban-
+scale pollution and associated climate assessments. In this
+study, we incorporate updated and more realistic aerosol op-
+tical properties, including mineral dust, black carbon, pri-
+mary organic carbons, over urban regions of Delhi, using
+observed or literature-constrained RI values within the AIR-
+WISE model framework. Furthermore, we assess the impact
+of aerosol optical properties on surface meteorology and re-
+gional pollution, quantifying associated biases from October
+2023 to January 2024 using the WRF-Chem model. The data
+and methodology are detailed in Sect. 2, results are presented
+in Sect. 3, key ﬁndings are discussed in Sect. 4, and overall
+conclusions are provided in the ﬁnal section.
+2
+Data and methodology
+2.1
+Model description and conﬁguration
+WRF-Chem is a fully coupled, online chemistry transport
+model that integrates atmospheric chemistry and aerosol pro-
+cesses within the Advanced Research WRF framework (Ska-
+marock et al., 2019), allowing for direct interactions be-
+tween meteorology and atmospheric composition. Unlike
+ofﬂine chemical transport models, WRF-Chem simultane-
+ously simulates the evolution of weather and chemical con-
+stituents, enabling a more accurate representation of feed-
+back mechanisms between aerosols, radiation, and clouds
+(Grell et al., 2005). This capability makes it a powerful tool
+for studying air quality, regional and urban-scale pollution,
+and the climatic impacts of anthropogenic and natural emis-
+sions. The model supports multiple chemical mechanisms
+and includes various aerosol schemes to simulate secondary
+organic aerosols, BC, dust, and sea salt (Emmons et al.,
+2010; Zaveri et al., 2008). The model offers a wide range
+of dynamical and chemical parameterizations, with multi-
+ple physics options, including microphysics, radiation, and
+planetary boundary layer schemes, tailored to different ge-
+ographical regions and atmospheric conditions (Powers et
+al., 2017; Zhang, 2008). Additionally, its fully coupled on-
+line feedback mechanisms allow for detailed simulations of
+aerosol-cloud-radiation interactions, capturing the direct and
+indirect effects of aerosols on weather and climate (Saide et
+al., 2012; Baklanov et al., 2014; Glotfelty et al., 2019). These
+capabilities make WRF-Chem a crucial tool for assessing the
+impacts of emissions on atmospheric processes.
+We adopt the same core WRF-Chem (v.3.9.1) (Skamarock
+et al., 2008) model setup and conﬁguration as used in the
+https://doi.org/10.5194/acp-26-13189-2026
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+
+=== PAGE 4 ===
+13192
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+operational AIRWISE system (Ghude et al., 2020; Kumar et
+al., 2020; Jena et al., 2021). The study region, depicted in
+Fig. S1 in the Supplement, is centered over Delhi (28.7° N,
+77.5° E) and consists of two nested domains (d01 and d02).
+The outer domain (d01) encompasses North India, extending
+from 62 to 93° E and 21 to 36° N, with a horizontal resolution
+of 10km×10km and a grid size of 300×170 points. The in-
+ner domain (d02) focuses on Delhi and the National Capital
+Region (NCR), covering an area from 75 to 78° E and 26 to
+30° N, with a higher resolution of 2km×2km and a grid size
+of 161×201 points. Each domain consists of 50 vertical lev-
+els, with 8 levels within the lowest one km from the surface
+to better resolve boundary-layer processes, and the model top
+is set at 50 hPa. To focus on urbanized regions, such as Delhi,
+the output from both domains (d01 and d02) has been masked
+to represent Delhi speciﬁcally. Simulations were conducted
+in the period from September 2023 to January 2024 captur-
+ing the high aerosol loading during the stubble burning sea-
+son (mid-October to November) and the winter period in the
+study region. The physics schemes used in the model simula-
+tions include several key components designed to accurately
+represent various atmospheric processes. The WRF Single-
+Moment 6-class (WSM6) scheme is employed for micro-
+physics, which simulates cloud processes (including cloud
+water, rain, snow, and ice) based on a single moment ap-
+proach (Hong and Lim, 2006). Longwave and shortwave ra-
+diation is handled by the RRTMG, which provides efﬁcient
+and accurate computation of radiative transfer and detailed
+representation of the solar radiation absorbed and scattered
+by the atmosphere (Mlawer et al., 1997; Iacono et al., 2008).
+The boundary-layer physics are represented by the Mellor-
+Yamada Nakanishi and Niino 2.5 level (MYNN 2.5) scheme,
+which is designed to model turbulent mixing and the vertical
+structure of the boundary layer (Nakanishi and Niino, 2004).
+For convective parameterization, the Grell-Freitas Ensemble
+scheme is used, for its ability to represent deep convection
+and its interaction with larger-scale weather systems (Grell
+and Freitas, 2014). The scheme is designed to provide a
+seamless transition between parameterized and explicitly re-
+solved convection across different model resolutions by pro-
+gressively reducing the contribution of parameterized con-
+vection as grid spacing decreases (Kwon and Hong, 2017).
+The Uniﬁed Noah Land-Surface Model is utilized to simu-
+late land-surface interactions, including the exchange of heat,
+moisture, and momentum between the surface and the atmo-
+sphere (Chen and Dudhia, 2001). Finally, the Eta Similarity
+scheme is applied in the surface layer, providing near-surface
+turbulent ﬂuxes based on atmospheric stability (Businger et
+al., 1971). These conﬁgurations of the physics schemes have
+been summarized in Table S1 in the Supplement.
+2.1.1
+Meteorological boundary conditions
+The 6-hourly meteorological datasets from the European
+Centre for Medium-Range Weather Forecast (ECMWF) re-
+analysis (ERA5) were utilized to generate the initial and
+boundary conditions for the domain d01. These datasets, with
+a horizontal resolution of 0.25°×0.25°, provide comprehen-
+sive information on various meteorological variables such as
+temperature, pressure, humidity, wind speed, and wind di-
+rection (Hersbach et al., 2020), which are essential for ini-
+tializing the model simulations. The ERA5 data were used
+to deﬁne the conditions at the boundaries of the domain d01;
+no grid nudging or spectral nudging towards ERA5 was ap-
+plied during the model integration. A one-way nesting strat-
+egy was adopted, with domain d02 dynamically downscaled
+from domain 01 without feedback from d02. The model
+output from d01 was subsequently downscaled to provide
+the boundary conditions for the domain d02, which covers
+a smaller region with a higher resolution. For geographi-
+cal data, including terrestrial and land-use information, the
+stationary datasets are interpolated from the Moderate Res-
+olution Imaging Spectroradiometer (MODIS) International
+Geosphere-Biosphere Programme (IGBP) 21-category land-
+cover classiﬁcation datasets (Friedl et al., 2002). The in-
+terpolation ensures that the land-use data are appropriately
+matched to the ﬁner resolution of the model grid, particularly
+for the domain d02.
+2.1.2
+Chemistry formulation: emissions, boundary
+conditions, and mechanism
+The monthly anthropogenic emissions of aerosols were
+derived from the Emission Database for Global Atmo-
+spheric Hemispheric Transport of Air Pollutants version 2.2
+(EDGAR-HTAPv2.2), which provides datasets from 2010 at
+a horizontal resolution of 0.1° × 0.1° (Janssens-Maenhout
+et al., 2015). This global inventory includes sector-speciﬁc
+emissions, such as those from transportation, industrial ac-
+tivities, power and energy generation, residential sources,
+and agriculture. Since the coarse-resolution inventory cannot
+adequately represent the strong spatial variability of urban
+emissions over Delhi-NCR, emissions within the Delhi re-
+gion were reﬁned using the High-resolution Delhi Emission
+Inventory (HrDEI) developed under the System of Air Qual-
+ity and Weather Forecasting and Research (SAFAR) pro-
+gramme (Jena et al., 2021). The HrDEI is a bottom-up in-
+ventory available at 400 m spatial resolution and incorporates
+detailed sector-speciﬁc emissions from transportation, res-
+idential, industrial, construction, waste-burning, and power
+sectors. The high-resolution emissions were aggregated to
+the model grid using a mass-conserving approach to preserve
+total emissions while improving the representation of urban
+emission hotspots. This reﬁnement provides a more realis-
+tic characterization of anthropogenic emissions over Delhi-
+NCR and their inﬂuence on aerosol loading and ARIs. For
+biomass burning and prescribed ﬁre emissions, hourly tem-
+poral data at a 1 km spatial resolution were obtained from the
+Fire Inventory from NCAR version 2.5 (FINNv2.5) (Wiedin-
+myer et al., 2011). The biogenic emissions during the study
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+https://doi.org/10.5194/acp-26-13189-2026
+
+=== PAGE 5 ===
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+13193
+period were incorporated using the Model of Emissions of
+Gases and Aerosol from Nature version 2.0 (MEGANv2.0),
+which estimates emissions from natural sources such as veg-
+etation (Guenther et al., 2006).
+The chemical boundary conditions for the domain d01
+were set using the Model for Ozone and Related Tracers
+version 4 (MOZART-4), which provides chemical climato-
+logical data for the study region (Emmons et al., 2010). The
+gas-phase chemistry was simulated using the chemical mech-
+anisms from this global chemical transport model. Addition-
+ally, the Goddard Chemistry Aerosol Radiation and Trans-
+port (GOCART) model was employed to simulate aerosol
+chemistry and related processes, including transportation,
+deposition, nucleation, and accumulation (Chin et al., 2000).
+GOCART was selected because of its computational ef-
+ﬁciency and its widespread use in both operational and
+research-oriented air quality forecasting applications over In-
+dia (Ghude et al., 2024). This computationally economical
+framework allows long-duration simulations while retaining
+the major aerosol species required to represent ARIs. GO-
+CART tracks aerosol species like BC, OC, and sulfate as bulk
+aerosol species, while dust and sea-salt are resolved in ﬁve
+and four size bins, respectively, for more accurate represen-
+tation of their distribution and behaviour in the atmosphere.
+2.2
+Aerosol optical properties
+In the WRF-Chem model, the PM2.5 is composed of sev-
+eral aerosol species (Govardhan et al., 2024), including hy-
+drophobic and hydrophilic BC (BC1 and BC2), hydrophobic
+and hydrophilic OC (OC1 and OC2), Dust with two size bins
+(Dust1 and Dust2, with effective radii of 0.5 and 1.4 µm, re-
+spectively), Sea-Salt with two size bins (SEAS1 and SEAS2,
+with effective radii of 0.3 and 1.0 µm, respectively), sulfate,
+and an un-speciated primary PM2.5 category (as P25) repre-
+senting other inorganic ﬁne particulate matter. In the aerosol–
+radiation calculations, P25 is assigned the same optical prop-
+erties and refractive indices as mineral dust and is therefore
+treated as a dust-like aerosol species for estimating its radia-
+tive effects. The optical properties of these aerosol species,
+including their scattering and absorption cross-sections, are
+separately computed in the model. These properties depend
+primarily on the complex RI and the morphology (shape and
+size) of the aerosols (Barnard et al., 2010; Tuccella et al.,
+2015). These RIs are basically used in the calculation of op-
+tical properties of the aerosols (such as SSA, AF etc.) using
+3 methods: (a) Volume averaging mixing rule, (b) Maxwell-
+Garnett mixing rule and, (c) Shell-core method in the WRF-
+Chem model. For this study we have used the volume av-
+eraging mixing rule for the calculation of optical properties
+keeping in mind the mixing state of aerosols in the ambi-
+ent environment of Delhi (Srivastava et al., 2018). The de-
+tailed explanation of these rules can be found in the literature
+(Fast et al., 2006; Barnard et al., 2010). In addition to aerosol
+composition, aerosol optical properties in WRF-Chem are
+affected by hygroscopic growth and aerosol water uptake.
+Aerosol water content is diagnosed as a function of aerosol
+composition and ambient relative humidity and is added to
+the dry aerosol volume to determine the wet particle size.
+Aerosol water is also included in the volume-averaged mix-
+ing of complex RIs, yielding an effective wet refractive in-
+dex. Consequently, aerosol optical properties such as extinc-
+tion, AOD, SSA, and AF are calculated using the wet particle
+radius and wet effective refractive index, allowing ARIs to
+respond dynamically to relative humidity. The optical prop-
+erties are then used in the Mie subroutines to solve the radia-
+tive transfer equations in the model. The full Mie calculations
+are computationally expensive in the sense that they solve
+each equation separately and hence require more time for the
+model to simulate radiative transfer ﬂuxes. An alternate sub-
+routine that is computationally fast, but can be less accurate,
+uses the Chebyshev economization method (detailed expla-
+nation in Ghan et al., 2001) for the calculation of radiative
+ﬂuxes. The downwelling shortwave radiation at the ground
+level of the model is then produced after interacting with
+various entities present in the atmosphere. Hence, inaccurate
+prescription of aerosol optical parameters can lead to erro-
+neous simulations of their radiation interactions (Haywood
+and Boucher, 2000).
+To improve the representation of ARIs over the study re-
+gion, the RIs of Dust, BC, OC, and P25 were modiﬁed in
+the model. The values of complex RIs used in the study for
+the aerosol species were obtained from the available litera-
+ture. These values were either region speciﬁc, calculated us-
+ing the sampling techniques or laboratory tested values cal-
+culated under the controlled environment which may be valid
+for any region of interest. The details of the modiﬁed com-
+plex RIs are summarized in Table 1.
+The original values of the RI were found to be independent
+of wavelength in WRF-Chem i.e., these species can scatter
+(real part of RI) and absorb (imaginary part of RI) the radi-
+ation with the same factor for all the 4 shortwave radiation
+bands present in the model. However, in the literature it was
+found that the RI values of these species depend on wave-
+length (except BC) and have different scattering or absorb-
+ing nature in each shortwave radiation band. Furthermore,
+OC was assumed to be non-absorbing in the model, but liter-
+ature suggests an imaginary part of RI at few shortwave ra-
+diation bands (Table 1). The real part of RI values prescribed
+in the model for all the species mentioned above are approx-
+imately in agreement with the literature. However, the imag-
+inary parts differ. Our modiﬁcations to the RI, thus make the
+model aerosol mixture more absorbing. Since aerosol optical
+properties are also calculated for hygroscopically grown par-
+ticles under ambient relative humidity conditions, the revised
+RIs inﬂuence the optical response of hydrated aerosols. Con-
+sequently, aerosol water uptake and particle growth modify
+the scattering and absorption characteristics of the aerosol
+population, while the updated RIs alter the magnitude of
+https://doi.org/10.5194/acp-26-13189-2026
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+
+=== PAGE 6 ===
+13194
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+Table 1. Original and modiﬁed values of the complex refractive indices of aerosol species employed in the WRF-Chem model.
+S. No.
+Aerosol Species
+Wavelength
+Original values of
+Modiﬁed values of
+References
+(um)
+Refractive Indices
+Refractive Indices
+Real
+Imaginary
+Real
+Imaginary
+Part
+Part
+Part
+Part
+(n)
+(k)
+(n)
+(k)
+1
+Dust
+0.3
+1.565
+0.05
+Mishra and Tripathi (2008)
+0.4
+1.55
+0.003
+1.573
+0.028
+0.6
+1.565
+0.0035
+1
+1.548
+0.0005
+2
+Black Carbon (BC)
+0.3
+Moteki et al. (2023)
+0.4
+1.95
+0.79
+1.95
+0.96
+0.6
+1
+3
+Organic Carbon (OC)
+0.3
+1.45
+0.249
+Kirchstetter et al. (2004)
+0.4
+1.45
+0
+1.45
+0.109
+0.6
+1.45
+0.017
+1
+1.45
+0
+4
+Other GOCART
+0.3
+1.565
+0.05
+Mishra and Tripathi (2008)
+Primary PM2.5 (P25)
+0.4
+1.55
+0.003
+1.573
+0.028
+0.6
+1.565
+0.0035
+1
+1.548
+0.0005
+these optical effects. This combined inﬂuence affects aerosol
+optical properties, and ARIs simulated by the model.
+2.3
+Experiment details
+Eight experiments were conducted to assess the impact of
+ARI under various conditions. Among these, three experi-
+ments were designed to evaluate which radiation scheme,
+namely RRTMG, Goddard, or CAM, produces surface ﬂuxes
+most consistent with observations. To isolate the role of
+aerosol–radiation feedback, experiment No-ARF was per-
+formed with the aerosol–radiation feedback turned off. Ad-
+ditionally, four experiments (RI-DUST, RI-BC, RI-OC and
+RI-ALL) were carried out to investigate the individual con-
+tributions of speciﬁc chemical species to the shortwave radi-
+ation reaching the surface. A summary of all experiments is
+provided in Table 2.
+To examine the impacts of modiﬁcations in the optical
+properties of aerosols on the downwelling shortwave radia-
+tion in the WRF-Chem, we selected extreme pollution events
+that occurred over Delhi during the year 2023–2024. Figure 1
+presents the mean observed PM2.5 concentrations recorded
+over Delhi from 20 September 2023 to 31 January 2024. Dur-
+ing this period, concentrations peaked at ∼565 µgm−3, pri-
+marily due to local emissions from ﬁrecrackers burning on
+the eve of the Diwali festival. The observed PM2.5 time series
+also highlights two periods of persistently elevated aerosol
+loading, which were selected as special case studies to eval-
+uate the impact of modiﬁed aerosol optical properties in the
+model: (a) a post-monsoon episode and (b) a typical winter
+event over Delhi.
+The ﬁrst case (Event-I), covers a 10 d period from 1 to
+10 November 2023, chosen to represent intense aerosol load-
+ing due to enhanced anthropogenic activity and widespread
+crop residue burning in neighbouring states. During this
+event, PM2.5 concentrations reached as high as 500 µgm−3,
+with some days recording around 400 µgm−3 (Fig. 1).
+Daytime concentrations typically ranged between 200–
+300 µgm−3. The second case (Event-II), spanning from 8 to
+18 January 2024, was selected to investigate the inﬂuence
+of the modiﬁed optical properties under winter meteorolog-
+ical conditions characterized by low temperatures, high rel-
+ative humidity, and stagnant wind patterns. This event was
+marked by persistent fog and low-level clouds that signiﬁ-
+cantly diminished incoming solar radiation. PM2.5 concen-
+trations during this period peaked at ∼550 µgm−3, with val-
+ues on most days ranging between ∼100 to 300 µgm−3.
+For these high pollution events (Event-I and Event-II), a
+spin-up time of two days was applied for each simulation to
+allow meteorological and MOZART-derived chemical initial
+conditions to adjust to the model dynamics and emissions.
+Also, the comparison of these experiments was carried out
+for the outer domain (d01) with the observations to under-
+stand the regional impacts and variations in ARI.
+The same set of experiments (No-ARF, RI-DUST, RI-BC,
+RI-OC and RI-ALL) was also conducted for the period from
+20 September 2023 to 31 January 2024, with a 10 d spin-
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+https://doi.org/10.5194/acp-26-13189-2026
+
+=== PAGE 7 ===
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+13195
+Table 2. Summary of the experiments performed.
+S. No.
+Experiment name
+Details
+1.
+RRTMG (or CTRL)
+Radiation parameterization with RRTMG
+2.
+Goddard
+Radiation parameterization with Goddard
+3.
+CAM
+Radiation parameterization with CAM
+4.
+No-ARF
+No aerosol–radiation feedback
+5.
+RI-DUST
+Modiﬁed refractive index of Dust only
+6.
+RI-BC
+Modiﬁed refractive index of BC only
+7.
+RI-OC
+Modiﬁed refractive index of OC only
+8.
+RI-ALL
+Modiﬁed refractive index of Dust, BC, OC, and P25
+Figure 1. Ground based PM2.5 measurements over Delhi for the period between 20 September 2023 to 31 January 2024.
+up, over domains d01 and d02. This long-term four-month
+simulation was designed to examine the impacts of modiﬁed
+aerosol optical properties on downwelling shortwave radia-
+tion (hereafter SWDOWN) over an extended period and dur-
+ing non-episodic pollution conditions. The results were anal-
+ysed under both all-sky conditions (atmosphere with clouds,
+aerosols, trace gases etc.) and clear-sky conditions (atmo-
+sphere without clouds). For the clear-sky analysis, all data
+points inﬂuenced by cloud cover were excluded by retaining
+only those grid points and time steps with a cloud fraction
+less than 0.1 at all models’ vertical levels.
+2.4
+Observational datasets
+2.4.1
+Radiation and meteorological data
+The quality-controlled observational datasets used for the
+evaluation of model simulations include downwelling short-
+wave radiation measurements from a four-component net ra-
+diometer, along with meteorological variables such as tem-
+perature at 2 m (T2), relative humidity at 2 m (RH2), and
+wind speed at 10 m (WS10). These data were collected us-
+ing integrated smart weather sensors mounted on a 20 m
+micro-meteorological tower during the Winter Fog Experi-
+ment (WiFEX) campaign, which took place from 2023 to
+2024 at Indira Gandhi International (IGI) Airport, Delhi. The
+meteorological observations were obtained from weather sta-
+tions (Gill Instruments GMX-600 Compact) installed at mul-
+tiple levels (2 and 10 m above ground level (a.g.l.)). Radi-
+ation measurements were acquired using a four-component
+sensor (Delta Ohm LPNET14) installed at approximately
+2 m a.g.l. The instrument consists of upward- and downward-
+facing pyranometers and pyrgeometers that separately mea-
+sure incoming and outgoing shortwave and longwave ra-
+diative ﬂuxes. The shortwave pyranometer sensors operate
+over a spectral range of approximately 0.3–3.0 µm, encom-
+passing most of the solar spectrum relevant for broadband
+shortwave radiation measurements. In this study, only the
+observed downward shortwave radiation (SWDOWN) com-
+ponent was used for comparison with the model-simulated
+SWDOWN.
+To distinguish between clear-sky, cloudy, and foggy con-
+ditions, attenuated backscatter observations from a ceilome-
+https://doi.org/10.5194/acp-26-13189-2026
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+
+=== PAGE 8 ===
+13196
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+ter (CHM 15k NIMBUS-1064 nm) installed at approximately
+8 m a.g.l., were utilized. The ceilometer provides aerosol
+backscatter proﬁles up to a height of about 15 km and was
+used to identify and separate cloudy and foggy periods in
+both the observations and model simulations.
+To ensure the integrity and reliability of the observational
+datasets, a series of quality-control procedures were applied.
+Missing and physically unrealistic values were removed prior
+to analysis. Furthermore, days containing less than 40 %
+valid observations were excluded to minimize uncertainties
+associated with incomplete or malfunctioning sensor mea-
+surements. Since the observational instruments recorded data
+at a temporal resolution of 1 min (15 s for the ceilometer),
+whereas the WRF-Chem simulations were available at hourly
+intervals, all observational datasets were averaged to hourly
+values before comparison with the model output.
+2.4.2
+PM2.5 concentrations data
+The ground-based hourly mass concentrations of PM2.5, col-
+lected by the Central Pollution Control Board (CPCB) and
+Delhi Pollution Control Committee (DPCC) at 40 monitor-
+ing stations across Delhi (Sengupta et al., 2022), were used
+to evaluate the model-simulated PM2.5 concentrations for the
+study region. The CPCB and DPCC follows stringent qual-
+ity control procedures to ensure the accuracy and reliability
+of the air quality data. These datasets offer a comprehensive
+representation of PM2.5 concentrations at various locations
+across the city and serve as a benchmark for comparing the
+model outputs. Before using the data for comparison with the
+model, the datasets underwent thorough quality checks. Any
+missing, erroneous, or zero values were identiﬁed and recti-
+ﬁed to avoid introducing biases into the analysis. This was
+particularly important to ensure the accuracy of the compari-
+son, as gaps or anomalies in the observational data could lead
+to misleading conclusions about the model’s performance. In
+addition, days with signiﬁcant data gaps or sensor malfunc-
+tions were excluded to enhance the reliability of the evalu-
+ation. The utilization of this ground-based dataset allowed
+for a detailed comparison between the observed PM2.5 con-
+centrations and the model-simulated values at the surface
+(∼2 m), offering insights into the model’s ability to repli-
+cate observed air quality patterns. This comparison is crucial
+for evaluating the model’s performance in capturing PM2.5
+pollution, particularly in an urban setting like Delhi, where
+factors such as vehicular emissions, industrial activity, and
+seasonal variations signiﬁcantly inﬂuence air quality.
+2.5
+Statistical evaluation
+The comparison of model-simulated meteorological vari-
+ables (SWDOWN, T2, RH2, WS10), and mass concentra-
+tions of PM2.5 with observational datasets was carried out
+using various statistical parameters to assess the model’s per-
+formance. These parameters included Mean Bias (MB), Root
+Mean Square Error (RMSE), Normalized Mean Square Error
+(NMSE), and Fractional Bias (FB). These statistical metrics
+offer a comprehensive evaluation of how well the model sim-
+ulations align with the observed datasets. The detailed for-
+mulas and descriptions for each of these statistical parame-
+ters are provided in the Supplement (Table S2).
+3
+Results
+3.1
+Choice of shortwave radiation parameterization
+scheme
+To choose the best amongst multiple shortwave radiation pa-
+rameterization schemes available in WRF-Chem, we ran the
+model with the default optical properties of aerosols with
+three different schemes. We chose RRTMG, Goddard and
+CAM for this exercise and compared the diurnal cycles of av-
+eraged SWDOWN simulated over Delhi using these schemes
+with the corresponding observations. The comparisons are
+done for the month of December 2023 under clear-sky con-
+ditions. It should be noted that WRF-Chem does not provide
+a separate clear-sky SWDOWN diagnostic; therefore, clear-
+sky conditions were identiﬁed through cloud screening rather
+than by using a model-generated clear-sky radiation output.
+In the model simulations, cloudy or foggy periods were ex-
+cluded by retaining only those hours for which the cloud frac-
+tion remained below 0.1 at all model levels over Delhi. For
+the observations, cloudy and fog-affected periods were iden-
+tiﬁed using ceilometer backscatter measurements and asso-
+ciated cloud detection products and were subsequently re-
+moved. The SWDOWN evaluation was therefore restricted
+to periods classiﬁed as cloud-free in both the model and ob-
+servational datasets (Fig. 2). It can be seen that, in compari-
+son with RRTMG, the simulated SWDOWN in Goddard and
+CAM, overestimate the observations. Overall, all three radi-
+ation schemes overestimate SWDOWN during the morning
+hours (00:00 to 12:00 LT), whereas Goddard and CAM main-
+tain a positive bias throughout the day. In, contrast, RRTMG
+shows a closer match to the observed values especially dur-
+ing the afternoon hours. However, the persistent morning
+overestimation is evident even after excluding foggy periods
+from the analysis, suggesting that it is not solely associated
+with fog or cloud contamination.
+The biases between Goddard and CAM are roughly at least
+twice or even more of those for RRTMG (Table S3). In fact,
+RRTMG shows a very good agreement with the observations
+during the mid-day hours of 12:00–15:00 LT. The maximum
+differences in the model schemes and the observations oc-
+cur around 09:00 LT, while the minima for RRTMG comes
+at 13:00 LT and that for Goddard and CAM is reached at
+17:00 LT. Thus, RRTMG is found to be more accurate in
+capturing the SWDOWN vis-a-vis the other available radi-
+ation parameterization schemes. Therefore, we choose the
+RRTMG scheme to parameterize the shortwave radiative pro-
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+https://doi.org/10.5194/acp-26-13189-2026
+
+=== PAGE 9 ===
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+13197
+Figure 2. Diurnal cycle of simulated SWDOWN by different radi-
+ation schemes: RRTMG, Goddard, CAM with observations in the
+month of December 2023 (monthly mean) over Delhi. IST refers to
+the Indian Standard Time i.e. Local Time (LT).
+cesses in the further experiments of this study. We refer to
+this conﬁguration as CTRL in the next sections.
+3.2
+Impacts of modiﬁed aerosol optical properties on
+surface shortwave radiation
+As mentioned in Sect. 2.3, we examine the impacts of modi-
+ﬁed aerosol optical properties on the SWDOWN for the two
+extreme pollution cases. The simulated near-surface PM2.5
+dry mass concentration for both these events are shown in
+Fig. S2. Since, we are analysing the impacts of the modi-
+ﬁed aerosol optical properties on SWDOWN mainly in clear-
+sky conditions, here, we show the comparison of modelled
+PM2.5 with the observations in the clear-sky. For Event-I i.e.,
+1 to 10 November 2023 (Fig. S2a), the observations depict
+a peak in PM2.5 mass concentrations during the afternoon
+hours of 5 November, and the values go beyond 500 µgm−3.
+The model in the CTRL conﬁguration rises a little up to
+400 µgm−3, capturing the signature of the peak, but failing
+to capture the exact magnitude. On the contrary, during the
+afternoon hours of 4 November, the observations just man-
+age to cross 400 µgm−3, but the CTRL simulations reach
+beyond 450 µgm−3. For all the other days, the CTRL con-
+ﬁguration captures observed tendency of the PM2.5, even the
+values also are seen to be within ±20 % of the observations.
+However, on the 6 and 7 November, the model shows an over-
+estimation in comparison with observations. This is likely re-
+lated to the uncertain biomass burning emissions from ﬁres
+mainly from the neighbouring states of Punjab and Haryana.
+To conﬁrm this, we have done more simulation in CTRL con-
+ﬁguration without the prescription of biomass burning emis-
+sions. The modelled PM2.5 in that conﬁguration (Fig. S3)
+can be seen to reduce, especially on 6 and 7 November,
+thus highlighting the role played by ﬁre emissions in causing
+the large disagreements between model and observations on
+those days. Overall, the CTRL conﬁguration fails to capture
+the exact magnitude of the observed PM2.5, but the signals
+of the extreme pollution are well captured with PM2.5 mag-
+nitudes not too low vis-a-vis observations.
+For Event-II of extreme pollution i.e. from 8 to 18 Jan-
+uary 2024 (Fig. S2b), most of the days were mainly af-
+fected by dense fog spells (Kant et al., 2025), especially up
+to 14 January. During this period, the model underestimated
+PM2.5 concentrations relative to the observations. The un-
+derestimation is likely associated with the model’s difﬁculty
+in reproducing the observed fog and near-saturated condi-
+tions because of a negative RH bias (Sengupta et al., 2022).
+Lower simulated RH can limit aerosol hygroscopic growth
+and suppress aqueous-phase processing, secondary aerosol
+formation, and gas-particle partitioning, thereby contributing
+to lower PM2.5 concentrations during foggy periods. Never-
+theless, the model fairly captures the signals of the observed
+PM2.5 under clear-sky conditions, though the exact values
+are missed. Thus, for both the events, the model in CTRL
+conﬁguration captures the observed signatures of peak sig-
+nals, however the peak magnitudes are missed. Nevertheless,
+the model’s atmosphere has enough ambient aerosols under
+clear-sky conditions, to interact with the incoming shortwave
+radiation and show impacts of the modiﬁed optical properties
+on it.
+We now evaluate the simulated SWDOWN in the CTRL
+and RI-ALL conﬁguration which is the combined modiﬁed
+RIs of all chemical species and compare it with the corre-
+sponding observational data at the WiFEX site. Due to un-
+availability of data during the Event-I of high Air Quality In-
+dex (AQI) (i.e. during November 2023), we have done the
+model-observation comparisons only for Event-II i.e. dur-
+ing 8 to 18 January 2024 (Fig. 3a). It may be noted that
+the comparisons are done only for the daytime SWDOWN
+values for cloud- and fog-free scenarios. This results in
+screening-out of most of the early morning and nighttime
+data. The simulated SWDOWN shows a satisfactory com-
+parison with the observations by capturing the day-to-day
+variation in high and lows, however the magnitudes dif-
+fer substantially. The RI-ALL conﬁguration tends to reduce
+the SWDOWN in comparison with CTRL. The bias in the
+SWDOWN reduces by around 10–15 Wm−2 especially from
+10–12 January (Fig. 3b). Towards latter half of the study pe-
+riod (14–18 January), the bias vis-a-vis observations in fact
+increases by as high as 25 Wm−2. In general, the RI-ALL
+conﬁguration reduces the downwelling shortwave radiation
+at the surface by 10–25 Wm−2. The MB, RMSE, NMSE,
+and the FB are 4.58 (0.86) Wm−2, 22.45 (21.61) Wm−2,
+0.043 (0.042), and 0.042 (0.008) for the CTRL (RI-ALL) ex-
+periment (Table S5). Thus, modifying the aerosol optical
+properties improves the agreement between simulated and
+observed SWDOWN, primarily through a reduction in mean
+bias, while the improvement in RMSE is relatively modest.
+To isolate the impacts of the modiﬁcations in the indi-
+vidual aerosol species’ optical properties in causing such
+changes in SWDOWN, we plot the hourly difference in clear-
+sky SWDOWN in each of the sensitivity experiments vis-
+https://doi.org/10.5194/acp-26-13189-2026
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+
+=== PAGE 10 ===
+13198
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+Figure 3. (a) Time series of simulated SWDOWN in CTRL and RI-ALL conﬁguration along with observations over Delhi, and (b) bias in
+CTRL and RI-ALL conﬁgurations, excluding nighttime and cloudy/foggy hours, during Event-II.
+a-vis the CTRL conﬁguration in Fig. 4a (for Event-I) and
+4c (for Event-II), the event-mean hourly differences in the
+SWDOWN are plotted in Fig. 4b and d for Event-I and the
+Event-II, respectively. Additionally, the total impacts of ARI
+on the SWDOWN have also been computed as the difference
+between the No-ARF and CTRL conﬁguration. Those values
+have also been plotted in hourly as well as event-mean hourly
+basis in Fig. 4a–d. It may be seen that the hourly changes
+in SWDOWN due to the modiﬁed optical properties of all
+aerosol species could go as high as 80 Wm−2 on the pol-
+luted days of 7 and 8 November (Fig. 4a). These changes
+are roughly 1/3 of the total clear-sky aerosol radiation im-
+pact on the given day. On the contrary, during the winter
+month of January 2024, the corresponding changes on the
+extreme pollution days are around 30–40 Wm−2. This dif-
+ference mainly arises due to the lesser availability of the so-
+lar radiation in the month of January compared to Novem-
+ber. It can also be noticed that the SWDOWN is more sen-
+sitive to the changes in the optical properties of the car-
+bonaceous aerosols compared to the mineral dust species.
+The mean changes in SWDOWN due to the modiﬁcation
+in the optical properties of mineral dust (RI-DUST) is +1.4
+and −0.73 Wm−2 during Event-I and Event-II respectively
+(Table S6). On the other hand, those due to the changes
+in the optical properties of BC (RI-BC) are −22.46 and
+−9.34 Wm−2 during Event-I and Event-II, respectively. The
+corresponding changes due to modiﬁed OC optical properties
+(RI-OC) are −11.35 and −5.69 Wm−2, respectively. Fig-
+ure S4 further shows that the mean PM2.5 composition re-
+mains broadly similar between CTRL and RI-DUST conﬁg-
+urations during both events, indicating that the differences
+in simulated SWDOWN are not primarily associated with
+changes in aerosol mass concentrations. In particular, dust
+contributes only about 6 %–10 % of PM2.5, whereas car-
+bonaceous aerosols (BC + OC) account for nearly 37 %–
+40 % of the total aerosol mass during both events. Therefore,
+the stronger SWDOWN response to RI-BC and RI-OC con-
+ﬁgurations mainly reﬂects the larger radiative inﬂuence of
+carbonaceous aerosols rather than changes in aerosol abun-
+dance. It may be noted that the real parts (scattering ability)
+of the RIs of aerosol have not been substantially modiﬁed
+in this study (Table 1). The major modiﬁcations have oc-
+curred in the imaginary parts (absorption ability). Moreover,
+the changes in the imaginary parts of BC and OC are much
+higher in magnitude than that in the imaginary parts of the RI
+of dust. Therefore, RI-BC and RI-OC experiments produce
+more changes in SWDOWN compared to the RI-DUST. The
+mean changes in SWDOWN during clear-sky due to RI-ALL
+experiment are −27.52 and −13.39 Wm−2 for the Event-I
+and Event-II respectively. With the noon-time values going
+as high as 50 and 25 Wm−2 respectively, which are roughly
+1/3 to 1/4 of the total impacts of direct radiative effects of
+aerosols.
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+https://doi.org/10.5194/acp-26-13189-2026
+
+=== PAGE 11 ===
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+13199
+Figure 4. Reduction in simulated SWDOWN in RI-DUST, RI-BC, RI-OC, and RI-ALL conﬁgurations with respect to CTRL along with
+difference of No-ARF conﬁguration and CTRL during (a) Event-I, and (c) Event-II in clear-sky over Delhi. Diurnal changes in simulated
+averaged SWDOWN during (b) Event-I, and (d) Event-II in clear-sky over Delhi.
+The changes in SWDOWN due to changes in the optical
+properties of all aerosol species are around 20 % (in mag-
+nitude) less than the sum of the changes in SWDOWN due
+to the modiﬁcation of individual species’ optical properties,
+suggesting that the changes in SWDOWN are not strictly lin-
+ear and additive.
+3.3
+Effects of the modiﬁed aerosol optical properties on
+meteorological parameters
+We now examine the impacts of modiﬁed optical properties
+of aerosols on the meteorological parameters mainly through
+the direct radiative interaction and the fast-atmospheric re-
+sponse to those. We compare the impacts on the near-
+surface temperatures (T2), relative humidity (RH2) levels,
+wind speeds (WS10), and the simulated planetary boundary
+layer height (PBLH). We compare the simulated values with
+the corresponding measurements carried out at the WiFEX
+measurement site at the IGI Airport, New Delhi in Fig. 5.
+Figure 5a, c, e, and g, depict the comparisons between the
+meteorological parameters simulated by CTRL and RI-ALL
+conﬁgurations, and the measurements, for the Event-I. Fig-
+ure 5b, d, f, and h, show the impacts of modiﬁed optical
+properties of aerosols on the simulated meteorological pa-
+rameters in the model. For T2, it may be seen that both the
+model conﬁgurations underestimate the temperatures during
+the pre-noon hours and overestimate those in the afternoon
+through early midnight hours. The modiﬁcation in the op-
+tical properties results in the reduction of surface tempera-
+tures by 0.2 °C in the morning hours, while the post-noon
+enhancements in temperatures also reach up to 0.3 °C. The
+late morning reduction in the temperatures is expected, as
+the more optically thick aerosol mixture in the RI-ALL con-
+ﬁguration scatters and absorbs more incoming shortwave ra-
+diation than that in the CTRL conﬁguration, thus resulting
+in surface-cooling. However, the temperature response re-
+mains small and changes sign during different times of the
+day. While the reduction in SWDOWN tends to cool the sur-
+face, the simultaneous decrease in PBLH (Fig. 5h) may re-
+duce turbulent mixing and modiﬁes the redistribution of heat
+within the near-surface layer, partially offsetting the radia-
+tive cooling. Consequently, the net impact on T2 remains
+modest, with differences generally within ±0.3 °C through-
+out the day. The corresponding RMSE values are 1.43 and
+1.59 °C for CTRL and RI-ALL, respectively (Table S4). As
+a consequence of reducing the surface temperature during
+the daytime, the RH2 values are seen to be higher in the RI-
+ALL conﬁguration vis-a-vis CTRL case. On an average the
+changes in RH2 are ∼2 %–4 %. Nevertheless, the simulated
+RH2 values are much lesser compared to the measurements.
+One of the reasons behind this underestimation in RH could
+be related to the drier soil moisture levels in the model, as
+shown by Parde et al. (2022). The changes in WS10 due to
+the modiﬁed optical properties of aerosols are however rel-
+atively higher and sustained morning through evening. On
+an average, the winds are found to be calmer in the RI-ALL
+https://doi.org/10.5194/acp-26-13189-2026
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+
+=== PAGE 12 ===
+13200
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+Figure 5. Diurnal cycle of simulated meteorological parameters in CTRL and RI-ALL along with observations, and changes in RI-ALL
+with respect to CTRL averaged over Delhi for Event-I under clear-sky: (a, b) for T2, (c, d) for RH2, (e, f) for WS10, (g, h) for PBLH, and
+(i,j) for ventilation coefﬁcient.
+conﬁguration vis-a-vis CTRL. The maximum reductions of
+around 0.4 ms−1 are seen to be during the 12:00–16:00 LT
+with the mean winds in the CTRL conﬁguration around 2.5–
+3.25 ms−1. Thus, the near-surface winds are seen to be slow-
+ing down by ∼12 %–16 %, throughout the day, with maxi-
+mum changes during the afternoon hours. This in turn also
+results in better agreements with the observations in com-
+parison with the CTRL run. For WS10, the MB, RMSE,
+NMSE, and the FB are 0.20 (0.01) ms−1, 0.83 (0.75) ms−1,
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+https://doi.org/10.5194/acp-26-13189-2026
+
+=== PAGE 13 ===
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+13201
+0.283 (0.262), and 0.115 (−0.01) for the CTRL (RI-ALL) ex-
+periment (Table S4).
+As a result of the reduction in surface radiative heating due
+to enhanced aerosol extinction, together with weaker near-
+surface wind speeds, the boundary layer turbulence is also
+expected to be reduced in RI-ALL conﬁguration. The PBLH
+which represents the height of the turbulence in the plane-
+tary boundary layer is seen to be reduced in the RI-ALL con-
+ﬁguration vis-a-vis CTRL. Observational estimates of PBLH
+were not available for the study period for validation. The
+mean reductions in the simulated PBLH are seen to be around
+100–200 m during the afternoon hours, with as high as 200–
+300 m during the late afternoon hours (∼17:00–18:00 IST),
+which are ∼15 %–20 % of PBLH in CTRL conﬁguration.
+Thus, the modiﬁed optical properties suppress the boundary-
+layer turbulence by increasing stability, thereby weakening
+vertical mixing and reducing the transport of near-surface
+aerosols into the overlying atmosphere.
+To further investigate the dynamical response of the
+boundary layer, Fig. 6 presents the mean diurnal time–
+height differences in temperature, PM2.5, and turbulent ki-
+netic energy (TKE) between the RI-ALL and CTRL simu-
+lations for the Event-I. The modiﬁed aerosol optical prop-
+erties produce a pronounced daytime reduction in TKE in-
+dicated by contours during the boundary-layer growth pe-
+riod (approximately 10:00–17:00 IST), with the largest neg-
+ative differences (−0.20 to −0.35 m2 s−2) conﬁned below
+∼1.5 km a.g.l. These reductions coincide with warming be-
+tween approximately 700 and 1500 m along with surface
+cooling (up to ∼500 m height) and enhanced the PM2.5 con-
+centrations within the lower boundary layer. Together with
+the reduced surface heating caused by enhanced aerosol ex-
+tinction, the elevated warming strengthens atmospheric sta-
+bility and suppresses buoyancy-driven turbulence. Conse-
+quently, the daytime mixed layer becomes shallower, verti-
+cal transport is weakened, and pollutants are more efﬁciently
+conﬁned within the lower atmosphere, favouring the accu-
+mulation of PM2.5 near the surface. However, a positive TKE
+(max. ∼0.02 m2 s−2) during the early morning and nighttime
+hours above 1 km may have locally destabilised the atmo-
+sphere which resulted in deprived PM2.5 concentrations be-
+tween approximately 100 and 700 m height and the formation
+of a residual PM2.5 layer between 1 to 2 km.
+The changes in the gradient Richardson number (Fig. S5)
+further supports the mechanism of the stability of the atmo-
+sphere. During the daytime, the CTRL simulation exhibits
+a layer of relatively low R (R < 0.25) within the growing
+boundary layer, indicating dynamically unstable conditions
+favourable for turbulent mixing due to solar heating. In con-
+trast, the RI-ALL simulation exhibits substantially larger R
+over the same period, particularly below about 1 km a.g.l.
+due to reduction in SWDOWN, indicating a more stable
+boundary layer. The positive R differences are consistent
+with enhanced atmospheric stability and suppressed turbu-
+lent mixing (Fig. S5c). The concurrent increase in R and
+decrease in TKE therefore provide independent dynamical
+evidence that the modiﬁed aerosol optical properties inhibit
+daytime boundary-layer development, leading to a shallower
+PBLH, weaker ventilation, and reduced vertical dispersion
+of aerosols. These results demonstrate that the impact of the
+modiﬁed aerosol optical properties extends beyond radiative
+cooling at the surface by altering the dynamical structure of
+the boundary layer, thereby reinforcing the positive aerosol–
+boundary layer feedback responsible for enhanced PM2.5 ac-
+cumulation over Delhi.
+A similar analysis of the impacts of the modiﬁed opti-
+cal properties of aerosols on the meteorological parameters
+has been performed for the Event-II of extreme pollution.
+The results are shown in Fig. S6. Similar to the ﬁndings in
+Event-I during the late morning hours, the modiﬁcation of
+aerosol optical properties results in colder near-surface tem-
+peratures (change of −0.2 °C in T2) for the Event-II too.
+The consequent enhancements (of 1 %–2 %) in RH are also
+noticed. Similarly, the wind speeds also seem to reduce by
+around 0.2 ms−1 in the modiﬁed conﬁguration. The PBLH
+also shows a decline by 40–50 m in RI-ALL conﬁguration
+vis-a-vis CTRL. It may be noticed that the changes in all
+the analysed meteorological parameters in the month of Jan-
+uary are lesser compared to that in the month of November.
+As mentioned previously, this behaviour is primarily due to
+the lesser availability of solar radiation in the month of Jan-
+uary, which reduces the magnitude of the impact that mod-
+iﬁed aerosols have on the radiation and thus limits the at-
+mospheric response to the perturbations. Nevertheless, the
+nature and the sign of the impacts on meteorological param-
+eters remains broadly similar to that in November.
+The reduced winds speeds and boundary layer heights
+would result in reduced ventilation coefﬁcient (VC) in the
+RI-ALL conﬁguration vis-a-vis CTRL. The same has been
+veriﬁed in Fig. 5. The VC which is the product of PBLH and
+winds in the boundary layer, has been plotted for both the
+events, for CTRL as well as RI-ALL conﬁguration (Figs. 5i
+and S6i). The changes in VC have also been plotted in
+Figs. 5j and S6j. Furthermore, the VC maximizes during
+the afternoon hours mainly due to higher boundary layer
+heights owing to the well-mixed boundary layer. Conversely,
+the lowest values of VC are noticed during the evening to
+early morning hours (Figs. 5i and S6i) due to shallow bound-
+ary layer and calmer winds. It may be noted that the VC in
+the “RI-ALL” is consistently lower compared to that in the
+CTRL conﬁguration, especially during the sunlit hours and
+even after sunset. The mean reductions are up to 20 % in the
+month of November (Event-I), and up to 10 %–12 % in the
+month of January (Event-II). The maximum changes are ex-
+pectedly seen during the sunlit hours, while they are less in
+magnitude and/or in relative terms during the night hours.
+https://doi.org/10.5194/acp-26-13189-2026
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+
+=== PAGE 14 ===
+13202
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+Figure 6. Mean diurnal time–height cross-sections over Delhi showing the differences in (a) temperature (°C) and (b) PM2.5 concentration
+(µgm−3) between the RI-ALL and CTRL simulations during Event-I. Filled contours represent the differences (RI-ALL−CTRL) in temper-
+ature and PM2.5 concentration. Black contours denote differences in turbulent kinetic energy (TKE; m2 s−2), with solid contours indicating
+positive differences and dashed contours indicating negative differences.
+3.4
+Effects of the modiﬁed aerosol optical properties on
+the near-surface PM2.5 mass concentrations
+As discussed above, the enhanced aerosol extinction in-
+creases the daytime atmospheric stability, suppresses TKE,
+and reduces the boundary layer depth. These dynamical
+changes weaken the VC, which governs the near-surface con-
+centration of aerosols (Govardhan et al., 2015). Therefore,
+one would expect enhanced accumulation of PM2.5 in the
+RI-ALL simulation. The higher (lower) values VC signiﬁes
+greater (reduced) horizontal advection and vertical mixing of
+aerosols in the atmosphere. As shown in Fig. 5, VC in the
+RI-ALL conﬁguration is reduced throughout the sunlit hours
+of the day, one would expect a consequent increase in the
+near-surface mass concentrations of PM2.5 in the model. To
+conﬁrm that, we have examined the near-surface mass con-
+centrations of PM2.5 in both the conﬁgurations and for both
+the events in Fig. 7.
+It may be seen that the PM2.5 indeed increases in RI-ALL
+conﬁguration vis-a-vis CTRL. The mean changes are seen
+to be the highest during the afternoon hours. On average,
+the maximum changes during the polluted events are ∼37–
+40 µgm−3 for the November-event and ∼25 µgm−3 during
+the January-event. For the Event-I, the mass concentrations
+show enhancements throughout the day barring minor re-
+ductions during some late-night to early morning hours. On
+the other hand, for the Event-II, the increments in PM2.5 are
+seen only during the period of 10:00 to 20:00 LT. Neverthe-
+less, during the sunlit hours the mass concentrations of PM2.5
+show expected enhancements.
+3.5
+Effects of modiﬁed optical properties of aerosol:
+monthly-mean picture
+To examine the effects of the modiﬁcations in the optical
+properties of aerosols on meteorological as well as aerosol
+related parameters on a longer timescale, we carried out four
+month-long simulations (for domain d01 and d02) of WRF-
+Chem for the months of October, November, December of
+2023 and January 2024, in CTRL, and all other sensitivity
+conﬁgurations. The clear-sky impacts of modiﬁcations in op-
+tical properties of individual aerosol species and that of the
+all species put together on the surface reaching SWDOWN
+from domain d01 and d02 are shown in Figs. S7 and S8. Sim-
+ilar to that for the extreme pollution events, the impacts of
+modiﬁed optical properties of dust aerosols alone have min-
+imal effect on SWDOWN. This is partly due to the fact that
+the period under consideration in this study is mainly post-
+monsoon and winter, which has relatively slower winds and
+humid conditions, thus lesser long-range transport of mineral
+dust from the deserts of Thar and Arabia to Delhi. This limits
+the concentrations of mineral dust over this region vis-a-vis
+the pre-monsoonal months of March to May. Moreover, as
+shown in Table 1, even after modiﬁcation, the imaginary part
+of the RIs of dust is still much lesser than that for BC or OC,
+hence the consequent impacts of the modiﬁcation in mineral
+dust RI as minimal.
+The SWDOWN reduces by as high as ∼12 Wm−2 at the
+noon time, across all the months barring November, due to
+the changes in the RI of OC and BC individually. For Novem-
+ber, the corresponding changes are approximately twice (∼
+25 Wm−2) of that for the other months. This is mainly due
+to the enhanced concentrations of these aerosol species in
+November mainly owing to the agricultural burning activi-
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+https://doi.org/10.5194/acp-26-13189-2026
+
+=== PAGE 15 ===
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+13203
+Figure 7. Diurnal cycle of averaged simulated PM2.5 mass concentrations in CTRL and RI-ALL along with observations and changes in
+RI-ALL with respect to CTRL: (a, b) for Event-I, and (c, d) for Event-II under clear-sky over Delhi.
+ties that occur predominantly in the neighbouring states of
+Punjab and Haryana in north-western India. The maximum
+impacts of the modiﬁcations in RIs of all aerosols crosses
+25 (37) Wm−2 for October, December, and January (Novem-
+ber). As shown previously also, the noontime impacts of ARI
+on the SWDOWN at surface go as high as 80–100 Wm−2
+for October, December, and January, while that for Novem-
+ber goes beyond 120 Wm−2. Therefore, as shown for the
+pollution episodes, the impacts of modiﬁcations in the RIs
+of aerosols are around 1/3 to 1/4 of the total impacts of
+aerosols on radiation in clear-sky conditions in WRF-Chem,
+even on monthly-mean timescales. Thus, the modiﬁcations
+induce substantial changes in the total ARI in WRF-Chem
+over this region. It is noteworthy that results from the coarser
+domain (d01; 10 km resolution) do not differ signiﬁcantly
+from those of the ﬁner domain (d02; 2 km resolution). A de-
+tailed comparison of simulated SWDOWN for sensitivity ex-
+periments of modiﬁed RIs of chemical species as mentioned
+in Table 2 across all months under clear-sky conditions is
+provided in the Supplement (Tables S7 and S8) for the do-
+mains d01 and d02.
+Comparison with WiFEX observed shortwave ﬂuxes for
+December 2023 and January 2024 further demonstrates im-
+provement in model performance. Under clear-sky (non-
+foggy/cloudy) conditions, the mean SWDOWN bias is sub-
+stantially reduced in the RI-ALL conﬁguration relative to
+CTRL (Table S9). In December, the mean bias decreased
+from 10.53 to 3.96 Wm−2, corresponding to a reduction of
+approximately 62 %, while the RMSE decreased by ∼9 %.
+In January, it decreased from 23.63 to 15.26 Wm−2 (∼35 %
+reduction), accompanied by a reduction in RMSE of ∼12 %.
+These reductions demonstrate that improved representation
+of ARI through revised aerosol optical properties enhances
+model skill.
+The associated impacts of the modiﬁed RIs of aerosols
+on the meteorological parameters as well as PM2.5 concen-
+trations on the monthly-mean time scales are tabulated in
+Table S10. The monthly-mean SWDOWN in RI-ALL con-
+ﬁguration is lesser than the CTRL conﬁguration for all the
+months by around 8–20 Wm−2. The numbers are expectedly
+smaller than the noon-time maximums shown in Fig. S7.
+The resultant changes in T2 are also evident especially for
+the months of December and January, albeit with subdued
+values. The mean RH2 in the model shows greater changes
+(5 %–10 %) in the months of December and January, while
+showing changes of ∼2 %–3 % in October and November.
+The near-surface wind speeds (WS10) show a reduction on a
+monthly-mean basis. Similarly, the monthly-mean PBLH de-
+picts a reduction across all the months upon modiﬁcation in
+the RIs. The consequent changes in the monthly-mean near-
+surface PM2.5 mass concentrations are also evident, though
+smaller in magnitudes.
+The overall impacts of the modiﬁed aerosol optical prop-
+erties in this study are summarized schematically in Fig. 8.
+The implementation of more realistic and optically stronger
+aerosol species enhances the extinction of incoming solar
+radiation, thereby reducing the downwelling shortwave ra-
+diation reaching the surface. The resulting increase in at-
+mospheric heating and decrease in surface heating weakens
+buoyancy production within the planetary boundary layer,
+leading to increased atmospheric stability. The enhanced
+stability suppresses turbulent kinetic energy and weakens
+vertical turbulent mixing, resulting in a shallower plane-
+tary boundary layer together with reduced near-surface wind
+https://doi.org/10.5194/acp-26-13189-2026
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+
+=== PAGE 16 ===
+13204
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+Figure 8. Schematic of physical mechanism explaining the impacts of realistic optical properties on meteorological parameters. Here, c
+denotes CTRL and e denotes EXP e.g., RI-ALL.
+speeds. Consequently, the ventilation of pollutants is dimin-
+ished, promoting the accumulation of PM2.5 within the lower
+atmosphere. The increased aerosol loading further enhances
+the extinction of incoming solar radiation, thereby reinforc-
+ing the suppression of boundary-layer mixing and establish-
+ing a positive aerosol–boundary layer feedback. This feed-
+back mechanism is consistent with previous studies that have
+demonstrated the role of absorbing aerosols in stabilizing the
+lower atmosphere, suppressing boundary-layer development,
+and aggravating severe air pollution episodes (Ding et al.,
+2016; Sharma et al., 2023; Stjern et al., 2023). In the present
+study, this feedback is initiated through the implementation
+of updated and more realistic aerosol optical properties, high-
+lighting the importance of accurately representing aerosol re-
+fractive indices in aerosol–radiation interaction calculations.
+4
+Discussion
+The revised optical properties of aerosols in WRF-Chem re-
+sult in optically thicker and more absorbing aerosols. They
+in-turn reduce the downwelling shortwave radiation reach-
+ing the surface, thus showing better agreements with the
+corresponding observations.
+The reduced surface heating
+enhances atmospheric stability, suppresses turbulent kinetic
+energy, and weakens boundary-layer development. Conse-
+quently, the planetary boundary layer becomes shallower,
+near-surface winds weaken, and the ventilation of pollutants
+is reduced, leading to enhanced daytime surface PM2.5 con-
+centrations. These enhancements are particularly important
+for the AIRWISE system, as the system-simulated PM2.5
+shows a rapid decline during the sunlit hours, and misses the
+morning-time concentrations (Ghude et al., 2024; Sengupta
+et al., 2022). The model seems to over-ventilate the pollu-
+tants. In fact, AIRWISE better captures the night-time peaks
+in PM2.5 concentrations, however mainly due to its inability
+in capturing the morning time concentrations, the simulated
+AQI, which is calculated on the basis of 24 h-running-mean
+values of PM2.5, shows mis-match vis-a-vis observed AQIs.
+Therefore, the modiﬁcations in the optical properties are ex-
+pected to improve the performance of the AIRWISE system
+in capturing the AQI and provide improved warnings to the
+policymakers about forthcoming air pollution episodes.
+As noticed in Fig. 3, the bias in the simulated SWDOWN
+vis-a-vis the observations still exist. One of the major pa-
+rameters that can reduce the bias would be the urban mor-
+phology. The WRF-Chem model employed in this study and
+that used in the AIRWISE system does not include urban
+morphology in its formulation. The urban structures reﬂect
+and absorb the direct as well as diffused sunlight and thus
+reduce SWDOWN reaching the surface. Therefore, lack of
+urban structures in the model may have resulted in the over-
+estimation of SWDOWN at the surface. The simulated sur-
+face temperatures still are biased vis-a-vis the observations.
+In addition to the urban morphology, this behaviour of the
+model may also be linked with the soil moisture levels. It has
+been shown previously that WRF tends to have biases in the
+simulated soil moisture in northern-India especially in post-
+monsoon to winter months (Parde et al., 2022). The latest
+land-use land category data along with the correct informa-
+tion about the extent of irrigation in the ﬁelds may improve
+the simulated soil-moisture and thus the near-surface tem-
+peratures in the model. One of the other limitations of this
+study is related to the lack of observational data for the so-
+lar radiation measurements. Currently, the data available over
+the WiFEX observational site has been used; however, more
+such data locations are needed to validate our ﬁndings. Un-
+fortunately, due to lack of systematic in dataset for radiative
+ﬂuxes especially over the NCR, the study had to be limited to
+only one observational location. In future, it is recommended
+that a network of sites with radiation measurements needs to
+be established to further strengthen the model.
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+https://doi.org/10.5194/acp-26-13189-2026
+
+=== PAGE 17 ===
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+13205
+It has been shown that even after modifying the optical
+properties of aerosols, the model still shows biases for the
+simulated near-surface PM2.5 mass concentrations. It may be
+noted that the emission inventory used in this study as well as
+in the AIRWISE system is old and it needs update keeping in
+mind the technological as well as administrative changes that
+have occurred over the study domain in the last few years.
+Moreover, instead of having a static emissions inventory, it
+will be useful to employ the dynamic emissions inventory in
+the model which dynamically estimates the emissions based
+on real-time capture of vehicular trafﬁc, construction and de-
+molition activities, waste burning and other related activities.
+As noticed in our analysis, one of the major uncertainties in
+the aspect of emissions of particulate pollutants exists in the
+agricultural burning related emissions. The exact timing of
+the farm ﬁres, the locations, the amount of the crop residue
+being burnt, and subsequent emissions of pollutants gener-
+ated from the farm ﬁres contribute to the overall uncertainty
+in the estimates as discussed by Ambulkar et al. (2025). It
+has also been shown by Ghude et al. (2024) that the sys-
+tem mainly shows less skill in the month of November when
+the farm ﬁres are at their peak, thus underscoring their im-
+pact on the simulations. The use of burnt area indices from
+a very high-resolution satellite-data base like Sentinel-2, in-
+stead of ﬁre count information may assist in better capture
+of the ﬁre locations. Further, the chemical mechanism used
+in the WRF-Chem model for AIRWISE purposes, is rather
+simple and lacks comprehensive treatment to secondary or-
+ganic aerosols or some of the secondary inorganic aerosols
+(like nitrates) too. In addition, the GOCART aerosol mod-
+ule employed in the present study uses a bulk aerosol repre-
+sentation and does not explicitly resolve aerosol size distri-
+butions and mixing states. More advanced sectional aerosol
+schemes, such as Model for Simulating Aerosol Interac-
+tions and Chemistry (MOSAIC), provide a more detailed
+treatment of aerosol microphysics, gas-particle partitioning,
+and secondary aerosol formation, and have been successfully
+coupled with the MOZART chemistry mechanism in WRF-
+Chem. The use of such schemes may improve the represen-
+tation of aerosol composition, size distributions, and optical
+properties, particularly during severe pollution episodes over
+northern India. However, it should be noted that uncertainties
+associated with aerosol refractive indices are not unique to
+the GOCART aerosol module. In WRF-Chem, aerosol opti-
+cal properties are calculated using aerosol refractive indices
+irrespective of the aerosol representation employed. There-
+fore, although the quantitative response may vary depend-
+ing on the aerosol scheme, the need for realistic refractive
+indices and the resulting sensitivity of aerosol–radiation in-
+teractions are expected to be relevant across different WRF-
+Chem aerosol modules. In future, fast chemical parameter-
+ization for the inclusion of these species may be exercised.
+Additionally, to improve the performance of the model in
+simulating the composition of PM2.5, more measurements
+of the chemical composition may be carried out in areas of
+heavy pollution.
+5
+Conclusion
+Air pollution remains one of the most critical environmental
+challenges over northern India, particularly during the post-
+monsoon and winter seasons when stagnant meteorological
+conditions, biomass burning, and enhanced aerosol loading
+frequently lead to severe pollution episodes. Accurate fore-
+casting of such extreme air quality events is essential for poli-
+cymakers and public health authorities to mitigate population
+exposure and implement timely emission-control strategies.
+The Air Quality Warning and Integrated Decision Sup-
+port System for Emissions (AIRWISE), developed through
+a collaborative effort between the Indian Institute of Tropical
+Meteorology (IITM), the India Meteorological Department
+(IMD), and the National Center for Atmospheric Research
+(NCAR), has been operational since 2018 and provides real-
+time air quality forecasts across India. Despite its operational
+success, the system exhibits limitations in reproducing ex-
+treme pollution loading events over northern India, partic-
+ularly over Delhi during the crop-residue (stubble) burning
+season in the surrounding states. These high-impact episodes
+are often underestimated partly due to inaccuracies in repre-
+senting aerosol–radiation–meteorology interactions. Improv-
+ing the representation of meteorological feedback processes
+is therefore crucial for enhancing forecast skill. Among these
+processes, shortwave radiation plays a pivotal role in govern-
+ing boundary layer evolution, surface energy balance, atmo-
+spheric stability, and pollutant dispersion. In many numeri-
+cal weather and chemistry models, aerosol optical properties
+are prescribed using globally averaged values, which may
+not adequately represent the complex and highly absorbing
+aerosol mixtures characteristic of northern India. Such sim-
+pliﬁcations introduce biases in surface radiation ﬂuxes, sub-
+sequently affecting boundary layer dynamics and pollutant
+accumulation.
+This study demonstrates that incorporating updated and
+more realistic aerosol optical properties, such as observed
+refractive indices of dominant chemical species, signiﬁ-
+cantly improves the simulation of surface shortwave radi-
+ation, reducing ﬂux biases by 25–37 Wm−2 on monthly
+scales and by up to ∼80 Wm−2 during severe polluted
+episodes. The revised aerosol–radiation interaction modiﬁes
+the surface energy budget, decreasing surface temperature
+(∼0.2 °C), near-surface wind speed (∼0.4 ms−1), and plan-
+etary boundary layer height (∼200 m), while increasing day-
+time relative humidity by 3 %–4 % under polluted conditions
+(PM2.5 > 400–550 µgm−3), thereby enhancing the model’s
+ability to reproduce high surface pollutant concentrations
+(20–40 µgm−3) during extreme events. This surface cool-
+ing, together with atmospheric heating induced by more ab-
+sorbing aerosols, suppresses buoyancy within the boundary
+https://doi.org/10.5194/acp-26-13189-2026
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+
+=== PAGE 18 ===
+13206
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+layer and enhances atmospheric stability. These improve-
+ments highlight the importance of using locally constrained
+aerosol optical parameters rather than relying on global aver-
+ages in regions with complex aerosol compositions.
+However, to extend and generalize these ﬁndings across
+the broader Indian region, additional surface radiation mea-
+surements are required. Expanded observational coverage
+would enable more robust model validation, reduce uncer-
+tainties in aerosol optical parameterization, and further en-
+hance the predictive capability of operational air quality fore-
+casting systems such as AIRWISE.
+Appendix A
+Acronym
+Description
+AF
+Asymmetric Factor
+a.g.l.
+Above Ground Level
+AIRWISE
+Air Quality Warning and Integrated
+Decision Support System for Emissions
+AOD
+Aerosol Optical Depth
+ARI
+Aerosol-Radiation Interaction
+AQI
+Air Quality Index
+AWS
+Automated Weather Stations
+BC
+Black Carbon
+BC1
+Hydrophobic BC
+BC2
+Hydrophilic BC
+CAM
+Community Atmosphere Model
+CRTM
+Community Radiative Transfer Model
+CPCB
+Central Pollution Control Board
+CTRL
+Control Run
+d01
+Outer Domain
+d02
+Inner Domain
+DPCC
+Delhi Pollution Control Committee
+Dust1
+Dust with effective radii of 0.5 µm
+Dust2
+Dust with effective radii of 1.4 µm
+ECMWF
+European Centre for Medium-Range
+Weather Forecast
+EDGAR-HTAP
+Emission Database for Global
+Atmospheric Hemispheric Transport of
+Air Pollution
+ERA5
+ECMWF Fifth Generation Reanalysis
+FB
+Fractional Bias
+FINN
+Fire Inventory from NCAR
+GOCART
+Goddard Chemistry Aerosol Radiation
+and Transport
+HrDEI
+High-resolution Delhi Emission
+Inventory
+IGBP
+International Geosphere-Biosphere
+Programme
+IGI
+Indira Gandhi International
+IGP
+Indo Gangetic Plains
+IITM
+Indian Institute of Tropical
+Meteorology
+IMD
+India Meteorological Department
+IST
+Indian Standard Time
+LAC
+Light Absorbing Carbon
+LT
+Local Time
+MB
+Mean Bias
+MEGAN
+Model for Emissions of Gases and
+Aerosol from Nature
+MODIS
+Moderate Resolution Imaging
+Spectroradiometer
+MOSAIC
+Model for Simulating Aerosol
+Interactions and Chemistry
+MOZART
+Model for Ozone and Related Tracers
+MYNN
+Mellor-Yamada Nakanishi and Niino
+NCAR
+National Center for Atmospheric
+Research
+NCR
+National Capital Region
+NMSE
+Normalized Mean Square Error
+No-ARF
+Experiment with No Aerosol-Radiation
+Feedback
+NWP
+Numerical Weather Prediction
+OC
+Organic Carbon
+OC1
+Hydrophobic OC
+OC2
+Hydrophilic OC
+P25
+Other GOCART Primary PM2.5
+PBLH
+Planetary Boundary Layer Height
+PM2.5
+Particulate Matter of Diameter 2.5 µm
+or less
+R
+Richardson Number
+RH2
+Relative Humidity at 2 m
+RI
+Refractive Index
+RI-ALL
+Experiment with Modiﬁed Refractive
+Index of Dust, BC, OC, and P25
+RI-BC
+Experiment with Modiﬁed Refractive
+Index of BC only
+RI-DUST
+Experiment with Modiﬁed Refractive
+Index of Dust only
+RI-OC
+Experiment with Modiﬁed Refractive
+Index of OC only
+RMSE
+Root Mean Square Error
+RRTMG
+Rapid Radiative Transfer Model for
+Global
+SAFAR
+System of Air Quality and Weather
+Forecasting and Research
+SEAS1
+Sea-Salt with effective radii of 0.3 µm
+SEAS2
+Sea-Salt with effective radii of 1.0 µm
+SSA
+Single Scattering Albedo
+SWDOWN
+Downward Shortwave Radiation
+T2
+Temperature at 2 m
+TKE
+Turbulent Kinetic Energy
+VC
+Ventilation Coefﬁcient
+WiFEX
+Winter Fog Experiment
+WRF
+Weather Research and Forecasting
+WRF-Chem
+WRF coupled with Chemistry
+WS10
+Wind Speed at 10 m
+WSM6
+WRF Single-Moment 6-class
+Atmos. Chem. Phys., 26, 13189–13211, 2026
+https://doi.org/10.5194/acp-26-13189-2026
+
+=== PAGE 19 ===
+S. Kumar et al.: Improving aerosol–radiation interactions in the operational forecasting system
+13207
+Code and data availability. The WRF-Chem model source code
+is publicly available from the National Center for Atmo-
+spheric Research (NCAR) at https://www2.mmm.ucar.edu/wrf/
+users/download/get_source.html (last access: 10 September 2026).
+WiFEX 2023–2024 observational datasets are available at https://
+ews.tropmet.res.in/wifex/observations.php (last access: June 2026).
+Surface PM2.5 observations were obtained from the Central Pollu-
+tion Control Board (CPCB) Central Control Room portal (https://
+airquality.cpcb.gov.in/ccr/#/repository/data, last access: 10 Septem-
+ber 2026). The WRF-Chem model conﬁguration ﬁles, modiﬁed
+module codes, simulations output and analysis scripts generated in
+this study are available from the corresponding author upon reason-
+able request. Data processing and visualization were performed us-
+ing Python 3.13.5 (https://www.python.org/, last access: 10 Septem-
+ber 2026) with standard scientiﬁc libraries and OriginPro 2024 soft-
+ware (OriginLab Corporation, https://www.originlab.com/, last ac-
+cess: 10 September 2026).
+Supplement. The supplement related to this article is available
+online at https://doi.org/10.5194/acp-26-13189-2026-supplement.
+Author contributions. SK:
+Conceptualization,
+Methodology,
+Simulations, Model development, Software, Formal analysis,
+Investigation, Data curation, Visualization, Writing – original
+draft, Writing – review and editing. GG: Conceptualization,
+Methodology, Model development, Supervision, Visualization,
+Writing – review and editing. SD: Simulations, Methodology,
+Formal analysis, Validation. ANP: Methodology, Simulations,
+Writing – review and editing. SW: Data curation, Technical
+support. JD: Model development, Software, Writing – review.
+SDG: Conceptualization, Supervision, Funding acquisition, Project
+administration, Writing – review and editing.
+Competing interests. The contact author has declared that none
+of the authors has any competing interests.
+Disclaimer. Publisher’s note: Copernicus Publications remains
+neutral with regard to jurisdictional claims made in the text, pub-
+lished maps, institutional afﬁliations, or any other geographical rep-
+resentation in this paper. The authors bear the ultimate responsibil-
+ity for providing appropriate place names. Views expressed in the
+text are those of the authors and do not necessarily reﬂect the views
+of the publisher.
+Acknowledgements. The authors sincerely acknowledge the
+Central Pollution Control Board (CPCB) and the Delhi Pollution
+Control Committee (DPCC) for providing the PM2.5 measurement
+data used for model evaluation. The numerical simulations were
+performed on the Pratyush supercomputing facility at the Indian
+Institute of Tropical Meteorology (IITM), Pune. We gratefully ac-
+knowledge the Director, IITM; the Director-General, India Me-
+teorological Department (IMD), New Delhi; and the Head, Na-
+tional Centre for Medium-Range Weather Forecasting (NCMRWF),
+Noida, for their continued encouragement and institutional support,
+particularly during the Winter Fog Experiment (WiFEX) campaign.
+The Ministry of Earth Sciences (MoES), Government of India, is
+also acknowledged for sustained support of the campaign activi-
+ties. We thank the Grandhi Mallikarjuna Rao (GMR) Group and the
+Airports Authority of India (AAI) for logistical support at Indira
+Gandhi International (IGI) Airport, New Delhi. Finally, we appreci-
+ate the handling editor and the anonymous reviewers for their con-
+structive comments, which signiﬁcantly improved the manuscript.
+This research work forms part of the PhD thesis of the ﬁrst author.
+Review statement. This paper was edited by Gunnar Myhre and
+reviewed by two anonymous referees.

@@ -1,0 +1,978 @@
+=== PAGE 1 ===
+Environment, Development and Sustainability
+https://doi.org/10.1007/s10668-026-07726-2
+Satellite and atmospheric models based quantification of 
+crop burning contributions on air quality in parts of the Indo-
+Gangetic Plain
+Chandra Shekhar Dwivedi1
+ · Arunik Baruah1
+ · Arvind Chandra Pandey1 · 
+Prem Chandra Pandey2
+ · Sanjitava Biswas1
+ · Gaurav Sikka3
+ · Yuping Bai4,5
+Received: 19 June 2025 / Accepted: 8 May 2026
+© The Author(s) 2026, modified publication 2026
+Abstract
+Stubbles are the crop residue of harvested rice and wheat crops that accumulate in large quan
+tities across the Indo-Gangetic Plain (IGP). This study presents a novel integrated, multi-
+sensor (Sentinel 2 A, Sentinel 5P and VIIRS) and multi-models to quantify stubble burning 
+and dispersion of atmospheric pollutants across IGP for both pre-monsoon (Kharif) and post-
+monsoon (Rabi) seasons. Sentinel-2 A burned area mapping (The Normalized Burn Ratio 
+(NBR) index with Random Forest algorithm) is utilised to classify land use land cover and 
+map burned areas. Study utilised VIIRS active fire products employing a Fire Radiative Power 
+(FRP) threshold (> 5 MW), along with HYSPLIT and NAAPS modelling, to enhance detection 
+accuracy and assess pollutant movement. The FRP threshold effectively filters low-intensity 
+noise and ensures robust identification of significant stubble-burning events only. Sentinel-5P 
+data were utilized to quantify the Absorbing Aerosol Index (AAI) and atmospheric pollutants 
+(SO₂, NO₂, CO, HCHO, and O₃). The study sites chosen for research are Ajnala (Amritsar, 
+Punjab), Panipat (Haryana), and Siddharth Nagar (Uttar Pradesh). Outcomes reveal that (i) 
+Random Forest classification shows agriculture as the dominant land use (43 to 67%) overall, 
+Panipat (43.18%), Ajnala (60.94%), and Sidharthnagar (66.44%), with the highest burned area 
+in Ajnala (29.75%), followed by Sidharthnagar (15.52%) and Panipat (13.23%), as indicated 
+by VIIRS FRP and Sentinel-2 A data. (ii) significant pollution during burning periods, with ele
+vated AAI (up to 0.50), CO (> 0.04 mol/m²), HCHO (12.5 × 10⁻⁶ mol/m²), and NO₂ (> 6.5 × 10⁻⁵ 
+mol/m²), indicating strong impacts of stubble burning. (iii) The HYSPLIT model indicated that 
+smoke plumes travelled 200–300 km across the Indo-Gangetic Plain, significantly impacting 
+regional air quality. Notably, AAI values over Delhi and its neighbouring regions were higher 
+than other parts of the IGP, suggesting the influence of transported stubble-burning emis
+sions from neighbouring states like Punjab and Haryana. This was further supported by the 
+HYSPLIT model, which showed that north-westerly winds passing over the stubble-burning 
+regions of Punjab and Haryana likely transported atmospheric pollutants towards Delhi and 
+its surrounding regions. Overall, agricultural residue burning is a major driver of regional air 
+pollution across study sites of the Indo-Gangetic Plain. These findings highlights the urgent 
+need for policy interventions and sustainable residue management strategies to reduce stubble 
+burning, mitigate air pollution and protect public health and environmental quality.
+Extended author information available on the last page of the article
+
+=== PAGE 2 ===
+1 3
+C. S. Dwivedi et al.
+Keywords  Crop Residue burning · VIIRS · Fire Radiative Power · Normalized Burn 
+Ratio · HYSPLIT Model · Navy Aerosol Prediction System
+1  Introduction
+The Indo-Gangetic Plain (IGP) is a vital agricultural region in India, covering about 20% of 
+the country’s total land area. It plays a crucial role in the nation’s food security, contribut
+ing roughly 42% of India’s total food grain production and sustaining nearly 40% of the 
+population (Tripathi et al., 2005). The region is characterized by the widespread practice 
+of rice-wheat crop rotation, with approximately 12 million hectares under this farming sys
+tem (Badarinath et al., 2006, 2009). In states such as Punjab, Haryana, and western Uttar 
+Pradesh, the use of combine harvesters for crop harvesting has become common due to their 
+efficiency. However, this method often leaves behind significant amounts of crop residues, 
+particularly straw, in the fields, which are not utilized and can contribute to environmental 
+challenges like how to dispose them. Crop residues are materials left on farmed ground after 
+the crop has been harvested (Lal, 2005). The retention of crop residues after harvesting is 
+considered an efficient anti-erosion measure (Turmel et al., 2015). Crop residue burning 
+is practiced by farmers due to the narrow gap between wet season harvest and dry season 
+planting, requiring quick field preparation (Sidhu et al., 1998). Although a variety of man
+agement options are advocated such as microbial residue management and use of mecha
+nized machineries. Unfortunately, none of them have proven to be effective in large-scale 
+fields (Bhuvaneshwari et al., 2019). Due to the lack of frequent monitoring and adminis
+trative measures, such as legal sanctions on biomass burning in Punjab have often been 
+ineffective in reducing this practice. (Kumar et al., 2015). Equipment and labour to clear 
+agricultural residue on a large scale must be designed to overcome this cultural norm (Lohan 
+et al., 2018). The Indian government has recently considered systematically purchasing crop 
+leftovers from farmers and using them for energy generation (Purohit & Chaturvedi, 2018). 
+However, the practice of stubble burning continues to be widespread, particularly in north
+ern India, leading to significant air quality issues (Cusworth et al., 2018).
+Stubble burning releases large amounts of particulate matter, carbon monoxide, and other 
+pollutants into the atmosphere (Jain et al., 2014). These emissions contribute substantially 
+to the formation of smog and haze, especially during the post-monsoon season, when mete
+orological conditions favour the accumulation of pollutants (Liu et al., 2018). The resulting 
+poor air quality has severe implications for human health, including increased risk of respi
+ratory diseases, cardiovascular problems, and premature mortality (Chhabra et al., 2001; 
+Pande et al., 2002; Aggarwal et al., 2004; Banerjee et al., 2012; Chakrabarti et al., 2019).
+The impact of biomass burning on air quality and climate is significant, with smoke 
+plumes reaching thousands of kilometers downwind (Andreae & Merlet, 2001). Compared 
+with long-term variations, crop residue burning has been found to have a substantially greater 
+influence on short-term fluctuations in Particulate Matter (PM) concentrations (Abdurrah
+man et al., 2020; Lan et al., 2022). This is particularly concerning for high population density 
+urban areas such as Delhi and the National Capital Region (NCR), which have been suffer
+ing from severe pollution, especially during peak winter months from November to January 
+(CPCB, 2016; Abdurrahman et al., 2020; Garg & Singh, 2022). A global air quality survey in 
+2019 revealed 14 of the world’s 20 most polluted cities in India, with several in the northern
+
+=== PAGE 3 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+part of the country (IQAir, 2019). The impact of stubble burning on air quality is not limited 
+to rural areas; it affects urban centres as well as cities such as Delhi, experiencing hazardous 
+levels of air pollution during the stubble burning season (Beig et al., 2020), addressing the 
+issue of stubble burning requires a multifaceted approach, including technological interven
+tions, policy measures, and awareness campaigns (Shyamsundar et al., 2019). While some 
+progress has been reported in recent years (Gulia et al., 2015; Sharma & Mauzerall, 2022), 
+the problem remains a significant challenge for air quality management in this region due to 
+no strict rules and policy for stubble burning. Air quality in North India often reaches haz
+ardous levels (AQI > 400) during winter months, largely due to unfavourable meteorological 
+conditions and pollution accumulation (Bhuyan et al., 2025). Recent assessments highlight a 
+continued deterioration in air quality, driven by both anthropogenic emissions and seasonal 
+factors (NOAA, 2025). Poor air quality has been strongly linked to adverse health outcomes, 
+including respiratory and cardiovascular diseases (India, 2019). Stubble burning remains a 
+major episodic contributor, with its share in pollution rising sharply from 8.6% to 30.91% 
+within a single day from 7th November to 8th November 2025 (Bureau, 2025). A study in 
+Scientific Reports found that stubble burning–induced air pollution significantly increases 
+health risks among populations in Punjab (Yang et al., 2025).
+Recent advancements in satellite technology, particularly the Sentinel-5P TROPOMI 
+(TROPOspheric Monitoring Instrument), have significantly improved the monitoring of 
+atmospheric pollutants with high spatial and temporal resolution (Maurya et al., 2022). 
+Studies highlight the critical role of Earth observation satellites in assessing air quality 
+and pollution sources, with Levelt et al. (2021) and Mejía et al. (2024) demonstrating how 
+Sentinel-5P data enhances pollution detection. Singh et al. (2023) provided a comprehen
+sive analysis of stubble burning’s spatio-temporal dynamics, showing its impact on North
+ern India’s air quality, while Khan et al. (2023) emphasized the compounded effects of 
+stubble burning and firecracker emissions in urban areas like Delhi, severely degrading air 
+quality and public health. Satellite data reveal that stubble burning significantly increases 
+aerosol optical depth, indicating high particulate matter concentrations (Sarkar et al., 2018). 
+Gautam et al. (2010) observed aerosol layers up to 3 km over central India, confirming that 
+crop residue burning emissions disperse over vast areas. The scale of this issue is substan
+tial—India’s major crops generated approximately 284 million tons (MT) of residue in year 
+2000, with wheat alone contributing 40%. Around 7.5% of wheat stubble is burned onsite, 
+releasing harmful trace gases and particulate matter (Gadde et al., 2009). Remote sensing 
+techniques have been widely used to study the extent of stubble burning, with MODIS data 
+analysis from 2002 to 2010 recording an annual average of 63,696 fire incidents, peaking 
+in 2009 (Vadrevu et al., 2012). Advanced methods such as K-means clustering and fire 
+radiant power analysis have further refined fire detection (Kumar et al., 2011). In Haryana, 
+researchers employed multi-date AWiFS data from October to November 2013 to monitor 
+rice stubble burning across ten major districts, facilitating regular assessment and manage
+ment of this recurring issue (Yadav et al., 2014).
+Maurya et al. (2022) reported significant increases in CH4, SO2, CO, aerosols, and related 
+pollutants during April-May-June (Rabi stubble burning) and October-November-Decem
+ber (Kharif stubble burning) seasons using Sentinel-5P data, validated with ground PM₂.₅/
+PM₁₀ observations. HYSPLIT trajectory analysis showed the highest pollutant transport and 
+concentration during October-November-December months, followed by April-May-June 
+months across 2018–2021. While Das et al. (2024) reported a nearly threefold increase
+
+=== PAGE 4 ===
+1 3
+C. S. Dwivedi et al.
+in stubble burning in November compared to October, with 92.58% events in Punjab and 
+7.42% in Haryana, using MODIS and TROPOMI data on GEE. Maurya et al. (2022) took 3 
+months to evaluate pollutant concentrations, while Das et al. (2024) reported that 1 month 
+experienced the highest pollutant concentrations in the northern parts of India. In northern 
+India, Yadav et al. (2025) identified two major stubble burning periods in May and October–
+November, characterized by low Enhanced Vegetation Index (~ 0), high fire counts (5746 
+and 2118), and elevated Ultra Violet Aerosol Index UVAI (> 1.0), corresponding to wheat 
+and paddy harvesting seasons. Authors reported that trajectory analysis indicated that air 
+parcels during January and May move toward the Delhi region, potentially intensifying 
+regional air pollution. Further, to confirm whether stubble burning is the real cause of air 
+pollution and a deteriorating environment in Northern India, a study conducted by Kundu 
+et al. (2020) analysed ground-based evidence. Kundu et al. (2020 confirmed that stubble 
+burning during October–November significantly increases pollutant levels and AQI in 
+Delhi, supported by ground observations, satellite data (MODIS, VIIRS, Sentinel-5P), and 
+HYSPLIT model. (Kundu et al., 2024) utilised trajectory and aerosol models to show strong 
+regional contributions from Punjab and Haryana, with meteorological conditions intensify
+ing winter pollution in Northern India. Shabbir et al. (2024) showed that stubble burning, 
+particularly in November (time period similar to Maurya et al., 2022), significantly intensi
+fies winter pollution in Punjab and Haryana and surrounding regions, with a stronger impact 
+on CO concentrations than NO₂ using Sentinel-5P data.
+Similar studies have been conducted in countries like Turkiye regarding concerns about 
+pollutants. Similarly, Çınar et al. (2025) reported that Sentinel-2 A mapped a 248.77 ha 
+affected area in Southeastern of Türkiye, dominated by moderate–low burn severity, while 
+Sentinel-5P captured a peak SO₂ concentration of 49.6 µg/m³ during the fire, declining post-
+event. Their analysis showed strong validation (R² = 0.86) and highlighted wind-driven dis
+persion, with SO₂ peaking at 67.7 µg/m³ in oak–grass areas compared to agricultural zones.
+To address pollution caused by stubble burning, researchers have explored various remote 
+sensing data, spectral indices and modeling techniques cloud computing as discussed ear
+lier. Landsat 8 OLI images were used to detect stubble burn areas in Punjab from 2014 to 
+2018 using the Normalized Burn Ratio (NBR) index (Chawala & Sandhu, 2020). Beig et al. 
+(2020) combined satellite observations with ground data to create a high-resolution PM2.5 
+emission inventory, offering crucial insights for pollution mitigation strategies. Understand
+ing the contribution of stubble burning to overall pollution levels is vital for air quality 
+management, especially in cities like Delhi, which experience hazardous pollution levels 
+during the burning season (Mishra and Shibata 2012; Kaskaoutis et al. 2014; Mishra et al. 
+2014; Liu et al. 2018; Singh et al. 2023a).
+Despite numerous studies on biomass burning, a gap remains in integrating trajectory 
+analysis with robust validation over the Indo-Gangetic Plain, as existing research often 
+lacks a combined approach using high-resolution satellite observations and atmospheric 
+transport models. To address this, the present study integrates Sentinel-2 A for spatial map
+ping, Sentinel-5P for aerosol and trace gas quantification, and HYSPLIT trajectory analysis 
+to evaluate pollutant dispersion.
+This study investigates the spatiotemporal dynamics of crop residue burning and its 
+implications for atmospheric conditions across selected districts of Punjab (Amritsar), Hary
+ana (Panipat), and Uttar Pradesh (Siddharthnagar). Stubble burning locations were identi
+fied, and seasonal variations during summer and winter harvesting periods were analysed
+
+=== PAGE 5 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+to map burned areas. The study further examines the impact of burning on aerosol index, 
+trace gases, and greenhouse gas concentrations, while correlating these with meteorological 
+parameters such as wind patterns and smoke plume trajectories. This integrated framework 
+provides a more comprehensive understanding of both regional and trans-boundary impacts 
+of stubble burning, offering valuable insights for air quality management. The findings 
+contribute to distinguishing local versus regional pollution sources affecting Delhi and the 
+neighbouring NCR, thereby supporting the development of targeted and effective policy 
+interventions to mitigate air pollution across the Indo-Gangetic Plain.
+Therefore, the aims of the present study are to map the spatio-temporal distribution of 
+stubble burning in Punjab, Haryana, and Uttar Pradesh, and evaluates its impact on air qual
+ity using satellite data Sentinel-2 A and Sentinel-5P, complemented by HYSPLIT trajectory 
+analysis to assess pollutant dispersion. The study focuses on main research points (1) iden
+tifying the spatial distribution of crop residue burning events, (2) analysing its impact on air 
+quality through pollutant concentration and their changes, and (3) validating trajectory mod
+els for pollutant dispersion using the HYSPLIT model. The integrated approach provides 
+robust insights into regional pollution dynamics, supporting policymakers in designing 
+targeted interventions to mitigate air pollution across the Indo-Gangetic Plain, discussing 
+limitations and future scopes.
+2  Study area
+The Indo-Gangetic Plain (IGP), often referred to as India’s agricultural heartland, was 
+selected for this study due to its extensive stubble-burning practices following the Kharif 
+crop harvesting season. The region practices bi seasonal cropping, system with Kharif 
+(June–October) and Rabi (November–April) cycles. Kharif crops (e.g., rice, maize) are 
+sown during June–July and harvested by September–October, while Rabi crops are sown 
+in October–November and harvested during March–April (Biswas et al., 2006; Duncan et 
+al., 2014). The short interval between rice harvest and wheat sowing, particularly in Punjab 
+and Haryana, drives intensive stubble burning in October–November, with comparatively 
+lower burning during the April–May transition period. The states within the IGP, Punjab, 
+Haryana, and Uttar Pradesh exhibit the highest frequency of stubble-burning incidents, sig
+nificantly contributing to seasonal air pollution. To capture representative burning patterns, 
+three locations with the highest recorded burning intensities, Ajnala (Amritsar, Punjab), 
+Panipat (Haryana), and Siddharth Nagar (Uttar Pradesh) were chosen as pilot study sites. 
+The Haryana state experiences extreme temperature variations, with summer highs exceed
+ing 40 °C and winter lows dropping to 2–3 °C (Singh and Rawat 2025a) and receives an 
+average annual rainfall of about 460.8 mm in this region (Kumar et al., 2013). Amritsar 
+(Punjab) records a Tmax of 30.68 °C and a Tmin of 16.52 °C, indicating moderate thermal 
+conditions. It receives moderate levels of precipitation to about 789.55 mm which allows for 
+stable agricultural conditions (Singh and Rawat 2025b). Additionally, Delhi and its neigh
+bouring NCR were included in the analysis to assess the impact of transported emissions on 
+air quality, considering past severe pollution events linked to agricultural residue burning 
+(Tripathi et al. 2005; Badarinath et al. 2006, 2009; Singh et al. 2023a). Figure 1 illustrates 
+the study region, highlighting major cropland areas in yellow, emphasizing the dominant 
+agricultural landscape of the selected states.
+
+=== PAGE 6 ===
+1 3
+C. S. Dwivedi et al.
+3  Methodology
+This study employed a multifaceted approach to analyse fire activity, land use changes, and 
+atmospheric conditions in the Indo-Gangetic Plain (IGP). Methodology integrates data from 
+various satellite sources, atmospheric models, and statistical analysis to provide a compre
+hensive understanding of the complex interactions among these factors as depicted in the 
+flowchart (Fig. 2) and Table 1.
+3.1  Fire detection and fire activity analysis
+The study utilized primary data taken from the Visible Infrared Imaging Radiometer Suite 
+(VIIRS) sensor aboard the joint NASA/NOAA Suomi National Polar-orbiting Partnership 
+(Suomi NPP) and NOAA-20 satellites. Specifically, the VIIRS 375 m thermal anomalies/
+active fire product was employed to detect and monitor fire activity. This product offers 
+several advantages over Moderate Resolution Imaging Spectroradiometer (MODIS) fire 
+detection, including improved spatial resolution (375 m vs. 1 km for MODIS), enhanced 
+sensitivity to small fires, better mapping of fire perimeters, and improved night time perfor
+mance. The VIIRS fire detection algorithm was optimized to balance sensitivity to minor 
+flames while minimizing false alarms. Owing to frequent saturation of the mid-infrared I4 
+channel (3.55–3.93 μm), additional tests and procedures were implemented to avoid pixel 
+categorization errors.
+Fig. 1  Location map of the study area
+
+=== PAGE 7 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+Table 1  Methodological framework and data used for assessing stubble burning impact on air quality
+Methodology 
+component
+Satellite Data/Model
+Description
+Source
+Fire Detection 
+and Fire Activ
+ity analysis
+VIIRS I-Band 375 m Active 
+Fire Data
+Fire Radiative Power (FRP) 
+distribution from VIIRS data
+https://www.earthdata.na
+sa.gov/data/instruments/
+viirs/viirs-i-band-375-m-
+active-fire-data
+Burn Area 
+Assessment
+Sentinel-2 A
+Supervised classification 
+using Sentinel-2 A with ac
+curacy evaluation
+https://dataspace.coperni
+cus.eu/explore-data/data-
+collections/sentinel-data
+Atmospheric 
+Pollutant 
+Analysis
+Sentinel-5P
+Sentinel-5P data used for 
+Absorbing Aerosol Index, 
+HCHO, N O2, S O2, O3, and 
+CO analysis, Evaluating pol
+lutant concentrations during 
+stubble burning periods
+https://developers.google
+.com/earth-engine/datase
+ts/catalog/sentinel-5p
+Accuracy 
+Assessment of 
+LULC
+Sentinel-2 A
+Derived
+kappa coefficient, determin
+ing the land cover value for 
+each point via Google Earth 
+imagery, and comparing the 
+classified values with the 
+reference data
+https://dataspace.coperni
+cus.eu/explore-data/data-
+collections/sentinel-data
+Trajectory 
+Analysis
+NOAA HYSPLIT Model
+NOAA HYSPLIT Model used 
+to track air pollutant move
+ment Determine contributions 
+of smoke and dust aerosols to 
+extreme pollution events.
+https://www.ready.
+noaa.gov/hypub-bin/
+trajtype.pl
+Smoke Disper
+sion Modeling
+1° × 1° grid resolution at 
+6-hour intervals out to 120 h
+NAAPS Smoke Model 
+applied for regional impact 
+assessment
+http://www.nrlmry.navy.
+mil/aerosol
+Statistical 
+Analysis
+Relationship of stubble burn
+ing to air quality dispersion 
+over IGP Region
+Fig. 2  Methodology flowchart
+
+=== PAGE 8 ===
+1 3
+C. S. Dwivedi et al.
+VIIRS daily maximum fire radiative power (FRP) measurements were analysed over the 
+IGP to assess fire activity (Figure 3) during two seasons: Rabi season (October-May 2019) 
+and the Kharif season (June-October 2019). The Fire Information for Resource Manage
+ment System (FIRMS) was used to collect and distribute near real-time (NRT) active fire 
+data within 3 h of satellite observation, allowing for timely analysis of fire patterns and 
+intensities.
+3.2  Land use land cover classification and burned area mapping
+For land use and land cover (LU/LC) classification, Sentinel-2 A satellite imagery was 
+employed. Bands 4 (Red), 3 (Green), and 2 (Blue) were combined to create true-color 
+composite images, which were then used for supervised classification of LU/LC types for 
+assessing different land use land covers. The classification algorithms selected for satellite 
+data and sensors’ dimension are taken into account for LULC (Pandey et al., 2021). This 
+process involved selecting training pixels representing known land cover types, generating 
+signature files for each land cover class, and classifying each pixel into the most similar 
+land cover class.
+3.2.1  Random forest for LULC classification
+The Random Forest is an ensemble learning method introduced by Leo Breiman in 2001, 
+which integrates multiple decision trees for classification and regression tasks (Breiman, 
+2001). It consists of a collection of independently generated classification and regression 
+trees, where each tree is trained using a random subset of input features and samples. Math
+ematically, it can be expressed as,
+	
+di spl a y- e q - Equ 1
+
+(1)
+where x represents the input variables, h denotes the individual decision tree classifier, and 
+θₖ corresponds to independently and identically distributed random vectors used in tree con
+struction. The final output is determined by aggregating predictions from all trees, typically 
+through a majority voting mechanism (Feng et al., 2015).
+RF performs effectively in high-dimensional feature spaces and is particularly suit
+able for classifying complex and heterogeneous datasets, such as texture-rich satellite data 
+(Rodriguez-Galiano et al., 2012). An important advantage of this method is its ability to 
+estimate variable importance, enabling a better understanding of the contribution of each 
+predictor to classification accuracy. By combining multiple decision trees and reducing over 
+fitting through randomness and ensemble averaging, RF provides robust and reliable clas
+sification results (Watts & Lawrence, 2008; Amini et al., 2014).
+3.2.2  NBR for burned area mapping
+To map stubble-burned areas specifically, the normalized burn ratio (NBR) was calculated 
+using Sentinel-2 A imagery of month of November 2019. This imagery utilized the near-
+infrared (NIR, Band 8) and shortwave infrared (SWIR, Band 12) bands. NBR is particularly 
+effective for detecting burned areas because of the strong absorption of SWIR light by
+
+=== PAGE 9 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+charred vegetation and the high reflectance of NIR light by healthy vegetation. The NBR is 
+calculated via the following formula:
+	
+dis p lay - eq-E
+qu2
+
+(2)
+The resulting NBR values were used to identify and map the stubble-burned areas, where 
+lower NBR values indicate burned regions while higher values indicate healthy vegetation.
+3.3  Atmospheric pollutant analysis
+Sentinel-5P satellite imagery were utilised to analyse various atmospheric pollutant concen
+trations i.e. NO2, CO, HCHO, O3, AAI (Boersma et al., 2011). The data were processed via 
+the Google Earth Engine cloud platform. The TROPOspheric Monitoring Instrument (TRO
+POMI), onboard the Sentinel-5 Precursor platform, has attracted significant attention for its 
+potential in air quality monitoring by capturing atmospheric concentration. However, its 
+exploitation in applications such as the operational assimilation into local-scale dispersion 
+models is often complicated by substantial data gaps caused by cloud cover or other retrieval 
+limitations and lack of vertical resolution. These challenges are particularly prominent in 
+high-latitude regions, where significant cloud cover and high solar zenith angles are often 
+prevalent (Schneider et al., 2021). Further, cloud presence and the number of observations 
+per day are other limitation which affect accurate analysis of detailed monitoring of atmo
+spheric pollutants (Vîrghileanu et al., 2020). The TROPOMI Sentinel-5P is employed in 
+cloud computing, GEE to measure the AAI- Absorbing Aerosol Index (GES-DISC, 2022), 
+HCHO - formaldehyde (Finlayson-Pitts & Pitts Jr, 1997; Lyu et al., 2020; Weitekamp et al., 
+2021), NO2- Nitrogen Oxide (Boersma et al., 2011; Baldasano, 2020; Henk Eskes, 2021; 
+Lutz, 2021; Riess et al., 2022), SO2- Sulfur dioxide (Krotkov et al., 2016), O3 -Ozone, and 
+CO- carbon monoxide (Spivakovsky et al., 2000; Veefkind et al., 2012). These data provide 
+valuable insights into the atmospheric impacts of fire events and other pollution sources in 
+the study area. The AAI can be expressed as follows (Eq. 2):
+	
+dis p lay-eq-E
+q
+u3
+
+(3)
+ 
+where:
+	
+●
+Rmeas(λ) is the measured reflectance at wavelengths λ1 and λ2.
+	
+●
+Rcalc(λ,ALER(λ)) is the calculated reflectance considering the Lambert equivalent re
+flectivity (ALER).
+	
+●
+λ1 and λ2 are the selected wavelengths (340 nm and 380 nm).
+The Aerosol Index Product provided by S5P TROPOMI is a qualitative index that measures 
+the presence of aerosols with substantial absorption. All the other pollutant concentrations
+
+=== PAGE 10 ===
+1 3
+C. S. Dwivedi et al.
+are estimated as the vertically integrated column density, measured in mol/m² in our analy
+sis (GES-DISC, 2022). Sentinel 5P is employed to estimate the Vertically integrated CO 
+column density at 0.01 arc degrees, which provide the CO concentrations ranging from min
+imum 0.01 to maximum reported values of 5.71 mol/m2 (S5P Mission., 2021). The TRO
+POMI NO2 processing system is based on the algorithm developments for the DOMINO-2 
+product, and the EU QA4ECV NO2 re-processed dataset for OMI and has been adapted 
+for TROPOMI. This retrieval-assimilation-modelling system uses the 3-dimensional global 
+TM5-MP chemistry transport model at a resolution of 1 × 1 degree as an essential element. 
+Here, Sentinel 5P is employed to estimate the Total vertical column of NO2 (ratio of the slant 
+column density of NO2 and the total air mass factor) at 0.01 arc degrees (Henk Eskes, 2021; 
+Lutz, 2021; Riess et al., 2022). S5P TROPOMI is employed to estimate the SO2 vertical col
+umn density at ground level, calculated using the DOAS technique at 0.01 arc degrees, rang
+ing from 0.4051 to 0.2079 (mol/m2) as reported by S5P- Tropomi outcomes. The weighted 
+mean of cloudy and clear air mass factor (and) weighted by intensity-weighted cloud frac
+tion ranges from 0.1 to 3.387 (mol/m2) and can be measured using sentinel 5P (Maurya 
+et al., 2022). According to the technical user guides available with the Cloud computing 
+engine, GODfit algorithm is used to calculate the total O3 for the offline products (S5P Mis
+sion., 2021). Satellite datasets were utilized for mapping HCHO distribution by (Guan et al., 
+2021), Sentinel 5P Tropomi is considered good for a larger scale with effective and accurate 
+outcomes for HCHO measurement.
+3.4  Accuracy assessment of LU/LC classification
+The accuracy of the LU/LC classification was assessed via high-resolution imagery from 
+Google Earth dated November 14, 2019. This process involved creating a random set of 
+points across the study area, determining the land cover value for each point via Google 
+Earth imagery, and comparing the classified values with the reference data. Accuracy met
+rics, including individual accuracy, overall accuracy, and the kappa coefficient, provide a 
+comprehensive evaluation of our classification results. The equations used are given for 
+clarity.
+	
+display-eq -Equ4
+
+(4)
+ 
+Overall accuracy was measured via Eq. 4:
+	
+displ ay-eq-Equ 5
+
+(5)
+kappa can be used as a measure of agreement between model predictions and reality (Con
+galton, 1991) or to determine if the values contained in an error matrix represent a result 
+significantly better than random. Kappa was computed via Eq. 5.
+	
+d i s p l
+ay- eq- E q u
+6
+
+(6)
+
+=== PAGE 11 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+3.5  Atmospheric transport and smoke dispersion modeling
+To model the atmospheric transport and dispersion of pollutants, we employed two comple
+mentary models. The Hybrid Single-Particle Lagrangian Integrated Trajectory (HYSPLIT) 
+model developed by the National Oceanic and Atmospheric Administration’s Air (NOAA) 
+Air Resources Laboratory(NOAA-ARL, 2022), is used to simulate the transport and disper
+sion of atmospheric pollutants, predicting the movement of smoke and other pollutants from 
+fire sources. The below mentioned equation was implemented to compute the frequency of 
+backward trajectories with no residence time (NOAA-ARL, 2022).
+	
+display-eq -Equ7
+
+(7)
+Additionally, the Navy Aerosol Analysis and Prediction System (NAAPS) model was uti
+lized to simulate smoke dispersion, providing further insights into the transport and dif
+fusion of smoke plumes from fire events. The study employed NAAPS from the Naval 
+Research Laboratory (NAAPS, http://www.nrlmry.navy.mil/aerosol/) to identify possible 
+episodes of long-range transport of atmospheric pollutants. The NAAPS model incorpo
+rate real-time observations of biomass burning based on the joint Navy/NASA/NOAA Fire 
+Locating and Modeling of Burning Emissions system (FLAMBE, http://www.nrlmry.navy.
+mil/flambe/) (Jaffe et al., 2004; Reid et al., 2004).
+Finally, statistical analyses were conducted to identify correlations and relationships 
+between various factors, including fire activity and land use changes, atmospheric pollutant 
+levels and fire events, and smoke dispersion predictions and observed air quality measure
+ments. These analyses aimed to provide a comprehensive understanding of the interactions 
+among fire activity, land use practices, and atmospheric conditions in the study area. This 
+integrated methodology allowed one to examine the complex dynamics of fire activity, land 
+use changes, and atmospheric impacts in the IGP region, providing a foundation for our 
+research findings and conclusions.
+4  Results
+This study assesses the impact of agricultural residue burning (stubble) on air quality in 
+the Indo-Gangetic Plain (IGP). The analysis focuses on monitoring fire activity, identify
+ing key stubble-burning areas in Punjab (Ajnala, Amritsar), Haryana (Panipat), and Uttar 
+Pradesh (Siddharthnagar) during the Rabi and Kharif harvest seasons, and evaluating the 
+spatial and temporal variations in pollutant dispersion. Additionally, air mass trajectory and 
+smoke dispersion patterns are analyzed to understand the atmospheric impact. The findings 
+are presented in the following subsections: (a) Seasonal Monitoring of Fire Activity (b) 
+Identification of Stubble-Burning Areas in Punjab, Haryana, and Uttar Pradesh (c) Spatial 
+and Temporal Variation of Pollutants (d) Air Mass Trajectory Analysis (e) Smoke Disper
+sion Assessment.
+
+=== PAGE 12 ===
+1 3
+C. S. Dwivedi et al.
+4.1  Seasonal monitoring of fire activity using VIIRS FRP measurements
+The seasonal monitoring of fire activity was carried out using VIIRS daily maximum Fire 
+Radiative Power (FRP) measurements for two distinct crop harvest periods: Rabi season 
+(October–May 2019) and the Kharif season (June–October 2019) (Fig.  3). The results 
+revealed significant seasonal variations, with more intense and widespread fire occurrences 
+during the Rabi season, primarily due to agricultural residue burning. Near real-time (NRT) 
+active fire data from the Fire Information for Resource Management System (FIRMS) 
+enabled the detection and assessment of fire events within three hours of satellite observa
+tion. This approach provided valuable insights into fire intensity, frequency, and spatial dis
+tribution, facilitating effective fire monitoring and assessment of biomass burning impacts 
+in the region.
+4.2  Burned area mapping
+The Normalized Burn Ratio (NBR) index is used for burned area classification, where high 
+values indicate healthy vegetation and low values signify burned areas. As shown in Fig. 4, 
+a higher NBR value (0.75) represents healthy vegetation, while a lower value (−0.93) signi
+fies burned areas in the Siddharthnagar district. Figure 5 presents the True Color Composite 
+(TCC, using Bands 4, 3, and 2) alongside satellite image, burned area image and NBR 
+image. The classified burned area image highlights burned areas, which are also evident in 
+the NBR image under crop residue burning and appear black in the TCC image. Figure 6 
+showing a smoke plume resulting from residue burning.
+Fig. 3  Seasonal distribution of Fire Activity Using VIIRS FRP Measurements for 2019 in IGP
+
+=== PAGE 13 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+A supervised Land Use/Land Cover (LU/LC) classification using a Random Forest clas
+sifier was applied. LU/LC classification for the Panipat region reveals that agricultural land 
+is the dominant category, covering 28.32 km² (43.18%) of the total area (refer to Table 2). 
+This indicates the region’s strong agriculture dependence. Settlements occupy 21.49 km² 
+(32.07%), reflecting significant urban expansion. Burned areas account for 8.67  km² 
+(13.23%), indicating fire activities, likely due to agricultural stubble burning. Other vegeta
+tion, including grasslands and forests, covers 4.58 km² (6.98%), supporting ecological sta
+bility. Water bodies make up 2.42 km² (3.69%), indicating limited surface water availability.
+For Ajnala (Amritsar), agricultural land is dominant, covering 21.75 km² (60.94%) of the 
+total area, confirming regions’ dependency upon agriculture (refer to Table 2). Burned areas 
+Fig. 6  (a).True Colour Composite (TCC), (b). Satellite Image, (C). Burned area and (d). NBR of the 
+Ajnala, Punjab November 2019
+ 
+Fig. 5  (a). True colour composite (TCC), (b). Satellite image, (C). Burned area and (d). NBR of Panipat 
+district, Haryana, November 2019
+ 
+Fig. 4  (a). True Colour Composite (TCC), (b). Satellite Image, (C). Burned area and NBR of Siddharth
+nagar, district, Uttar Pradesh November 2019
+
+=== PAGE 14 ===
+1 3
+C. S. Dwivedi et al.
+account for 10.62 km² (29.75%), indicating extensive seasonal burning. Water bodies cover 
+3.32 km² (9.30%), representing the available surface water resources essential for irrigation, 
+biodiversity, and local ecosystems.
+In Sidharthnagar region, LULC classification highlights the dominance of agricultural 
+lands, covering 25.21 km² (66.44%) of the total area (Refer to Table 2), confirming agricul
+ture as the primary land use. Burned areas account for 5.89 km² (15.52%), indicating moder
+ate fire affected areas compared to Anjala (10.62 km2) which is two times of Sidharthnagar. 
+Other vegetation covers 4.12 km² (10.85%), contributing to ecological balance, while water 
+bodies occupy 2.72 km² (7.16%), indicatingavailable surface water resources. The majority 
+of burning is seen in Punjab, India, with data from the Visible Infrared Imaging Radiometer 
+Suite (VIIRS) indicating elevated daily maximum fire radiative power (FRP) measurements, 
+showing the intensity of these fires. Also, Sentinel-2 satellite imagery identified that approxi
+mately 29.76% of the total land use in our study area of Ajanala in Amritsar, Punjab has been 
+affected by these burning activities by Sidharthnagar (15.52%) and Panipat (13.23%).
+The accuracy assessment of the land cover classification for the Panipat region follows 
+a contingency matrix approach similar to that presented for Russell Cave National Monu
+ment (Refer to Table S1). The overall classification accuracy was 82.9%, indicating a strong 
+agreement between the mapped and observed vegetation classes. The producer’s accuracy, 
+which measures how well the reference data were classified, varied across categories: agri
+cultural land (73%), built-up land (88%), burned area (96%), croplands (100%), and water 
+bodies (100%). Meanwhile, the user’s accuracy, reflecting classification reliability from the 
+user’s perspective, was highest for burned areas (90%) and water bodies (90%), with agri
+cultural land (80%), settlements (78%), and other vegetation (75%) showing slightly lower 
+values. The Kappa statistic of 0.78 further supports the substantial agreement between clas
+sified and observed vegetation classes. The accuracy assessment of the land cover classifi
+cation for the Ajnala, Amritsar reveals an overall accuracy of 77.7%, indicating a moderate 
+to strong agreement between the classified and observed vegetation classes (Table S2). The 
+producer’s accuracy, which measures the proportion of correctly classified reference pixels, 
+was highest for burned areas (80%), followed by agricultural lands (79%) and water bodies 
+(75%). On the other hand, the user’s accuracy, reflecting the reliability of each class from 
+the classification perspective, was highest for water bodies (90%), while agricultural lands 
+(79%) and burned areas (67%) showed relatively lower values, indicating some misclas
+sification in these categories. The Kappa statistic of 0.66 suggests a substantial agreement 
+in classification accuracy. The accuracy assessment of land cover classification for the Sid
+harthnagar as shown in Table S3 reveals an overall accuracy of 82.1%, indicating a mod
+erate to strong classification performance. The producer’s accuracy, which assesses how 
+Table 2  Land Use/Land Cover (LU/LC) area statistics (2019) for study regions
+LU/LC Class
+Sidharthnagar
+Panipat
+Ajnala, Amritsar
+Area
+(km²)
+Area in (%)
+Area
+(km²)
+Area in (%)
+Area (km²)
+Area in (%)
+Agricultural Land
+25.21
+66.44
+28.32
+43.67
+21.75
+60.94
+Burned Areas
+5.89
+15.55
+8.67
+13.43
+10.62
+29.76
+Water Bodies
+2.72
+7.16
+2.42
+3.85
+3.32
+9.3
+Settlements
+-
+-
+21.49
+32.07
+-
+-
+Other Vegetation
+4.12
+10.85
+4.58
+6.98
+-
+-
+ Total
+37.94
+100
+65.48
+100
+35.69
+100
+
+=== PAGE 15 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+well reference data are classified, was highest for agricultural lands (85.7%), followed by 
+burned areas (83.3%) and water bodies (76.9%). The user’s accuracy, representing classifi
+cation reliability from the user’s perspective, varied across classes: water bodies (90.9%), 
+agricultural lands (80%), and burned areas (76.9%), suggesting some misclassifications in 
+the burned areas. The Kappa statistic of 0.73 indicates substantial agreement between the 
+mapped and observed vegetation classes. The classification results provide crucial insights 
+into land cover dynamics, emphasizing the need for effective land and fire management 
+strategies to ensure environmental sustainability in the region. Moreover, it provides under
+standings of land cover distribution and can support sustainable land management and con
+servation efforts in the region. The burned area maps (Figs. 4, 5 and 6) along with the 
+Google Earth imagery used for validation (Fig. 7) are presented below, offering a visual rep
+resentation of the affected areas and the classification results. Table 2 shows the Land Use/
+Land Cover (LU/LC) Classes Distribution across the three study regions. The LU/LC maps 
+and corresponding classification tables can be found in the Supplementary Information.
+4.3  Spatial and temporal patterns of pollutants
+The impact of stubble burning on air quality was assessed by analyzing the spatial and tem
+poral variations of key pollutants, including Aerosol Absorbing Index (AAI), NO2, HCHO, 
+SO2, O3, and CO. Temporal trends revealed recurring spikes in pollutant levels, with down
+wind regions experiencing deteriorated air quality due to transported emissions. Spatial 
+analysis highlighted the dispersion of pollutants over large areas, affecting urban and rural 
+air quality across the IGP.
+The spatial analysis revealed distinct patterns in the distributions of various pollutants 
+across the IGP, as illustrated in Fig. 8 (a) - (f). Higher aerosol absorbing index (AAI) values 
+were observed in Uttar Pradesh than in Punjab and Haryana during the Kharif season har
+vest. This spatial variation indicates localized intensification of aerosol absorption, likely 
+due to differential agricultural practices and biomass burning patterns across the region. 
+Fig. 7  Validation through Google Earth imagery during stubble burning: (A, B) from Panipat district; (C, 
+D) from Ajnala in Amritsar district; and (E, F) from Siddharthnagar district.Source Satellite Data
+
+=== PAGE 16 ===
+1 3
+C. S. Dwivedi et al.
+The spatial distribution of NO2 concentrations was significantly greater in urban centers 
+and industrial clusters within the IGP, forming distinct hotspots on the map. These hotspots 
+reflected the varying contributions of road transport, power production, and industry across 
+different sub regions of the IGP (Garg et al., 2006). In terms of HCHO, higher concentra
+tions were detected in areas with dense vegetation and regions prone to biomass burning. 
+This pattern underscores the importance of biogenic sources in HCHO emissions across 
+the IGP, with notable spatial heterogeneity linked to land use and vegetation cover. The 
+analysis also revealed an anomaly in SO2 concentrations across northern India during both 
+the Kharif and Rabi seasons, with several areas exhibiting maximum concentrations reach
+Fig. 8  (a). Spatial variation in AAI across the IGP, where may month experiences variation in AAI among 
+all months. (b). Spatial variation in NO2 across the IGP. The circles highlight the different regions rep
+resenting the variation in NO2concentrations. (c). Spatial variation in SO2 across the IGP. (d)-Spatial 
+variation in HCHO across the IGP. (e)-Spatial variation in CO across the IGP. (f)-Spatial variation in O3 
+across the IGP
+
+=== PAGE 17 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+ing 2.04 × 10− 3mol/m². Distinct hotspots were observed, particularly in industrial zones and 
+areas affected by stubble burning, where SO2 levels were 10–20 times higher than the base
+line levels in some regions. For O3, a complex distribution pattern was observed, with the 
+Trans-Gangetic plain showing a rate of increase in tropospheric O3 more than twice that 
+Figure 8  (continued)
+
+=== PAGE 18 ===
+1 3
+C. S. Dwivedi et al.
+of other parts of the IGP. The spatial variability in O3 concentrations was influenced by 
+precursor emissions, meteorological conditions, and regional atmospheric chemistry pro
+cesses. The CO total column concentrations were particularly high in the eastern part of 
+the IGP, which was attributable to diverse industrial and economic activities. Several CO 
+hotspots were identified, with notable spatial differences between the March–May and Sep
+Figure 8  (continued)
+
+=== PAGE 19 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+tember–November periods of 2019, reflecting seasonal variations in emission sources and 
+atmospheric conditions.
+The analysis revealed significant temporal variations in pollutant concentrations, par
+ticularly between the Kharif (June–October) and Rabi (November–April) agricultural sea
+sons. These seasonal shifts in spatial patterns were most pronounced for AAI and HCHO, 
+reflecting the impact of stubble burning practices. During the early stages of stubble burn
+ing, monthly mean columnar SO2 concentrations ranged from 6.0 × 10− 3 to 9.0 × 10− 3mol/
+m² in affected areas, significantly above background levels (< 0.0015 mol/m²). The spatial 
+extent of elevated SO2, AAI and HCHO concentrations further expanded during peak burn
+ing periods, especially in November. Although this study focuses on a single year to cap
+ture the immediate effects of stubble burning, future research should consider incorporating 
+long-term datasets. This will help analyse inter-annual variations, track changing emission 
+patterns, and assess the effectiveness of policy interventions over time.
+4.4  Air mass trajectory analysis
+To complement the spatial analysis of pollutants observed by Sentinel-5P, the Hybrid Sin
+gle-Particle Lagrangian Integrated Trajectory (HYSPLIT) model was utilized to understand 
+the transport of air masses and pollutants across the Indo-Gangetic Plains. This analysis 
+was particularly crucial in tracing the impact of stubble burning emissions from the studied 
+regions in Punjab, Haryana and Uttar Pradesh on the air quality of the Delhi and neighbour
+ing National Capital Region (NCR). The HYSPLIT model, driven by meteorological data 
+from the Global Data Assimilation System (GDAS), was used to generate backward trajec
+tories of air masses arriving in the Delhi NCR (Stein et al., 2015). The higher-resolution 
+GDAS0P5 dataset with a 0.5° horizontal resolution and 55 vertical layers were utilized, 
+which provides a more detailed representation of the regional meteorology than does the 
+coarser GDAS1 dataset (Draxler & Hess, 1998; NOAA-ARL, 2022).
+The backward trajectories consistently revealed predominant air mass movement from 
+northwest to southeast during the post-monsoon season (October-November), which coin
+cided with the peak stubble burning period in Punjab and Haryana Figure 9 (a) - (b). The 
+forward trajectory analysis was conducted starting from the districts studied in this research. 
+These forward trajectories provide crucial insights into the potential spread and impact of 
+pollutants from their source regions. The analysis revealed that emissions from these areas 
+not only affected the Delhi and neighbouring NCR but also had the potential to impact 
+a wider area of the IGP, including parts of Uttar Pradesh, and even extended to Bihar in 
+some cases. The frequency and intensity of air masses originating from stubble burning 
+regions strongly correlated with the agricultural burning calendar in these states, peaking in 
+late October and early November. Trajectory analysis indicated that pollutants from stubble 
+burning were primarily transported in the lower troposphere (below 1500 m AGL), facilitat
+ing their impact on surface air quality in the NCR. The strength and direction of these tra
+jectories were found to be significantly influenced by synoptic weather patterns, particularly 
+the withdrawal of the monsoon and the establishment of winter circulation patterns. Con
+clusively the trajectory patterns strongly related with the spatial distributions of pollutants, 
+especially HCHO and CO, as observed by Sentinel-5P TROPOMI, validating the transport 
+pathways of biomass burning emissions.
+
+=== PAGE 20 ===
+1 3
+C. S. Dwivedi et al.
+This trans-boundary nature of pollutants highlights the need for regional-scale air qual
+ity management strategies targeting emission sources. The integration of high-resolution 
+satellite sensors and trajectory modelling offers a robust and powerful tool to understand 
+complex dynamics of air pollutant dispersal and movement in the IGP. This approach can 
+inform policymakers about the timing and intensity, and accordingly interventions can be 
+applied to mitigate the impact. Previous studies confirm that large scale stubble burning 
+significantly contributes to air quality deterioration in Delhi NCR during post monsoon 
+season (Sharma & Mandal, 2017; Kulkarni et al., 2020). Sustainable alternative, such as no 
+till farming and microbial residue decomposition, offer effective pathways to reduce stubble 
+burning (Bhattacharyya et al., 2008). Overall, coordinated interstate action is essential to 
+address this recurring air quality challenge across the Indo-Gangetic Plain.
+4.5  Dispersion of smoke
+The Navy Aerosol Analysis and Prediction System (NAAPS) model was utilized to simulate 
+smoke surface concentrations. It provided critical insights into the transport and dispersion 
+of smoke plumes originating from fire events. The simulations revealed significant disper
+sion patterns, with smoke plumes spreading across several states in the Indo-Gangetic Plain. 
+The model tracked plumes movement from source regions with intense biomass burning, 
+such as Punjab and Haryana, towards the Delhi NCR and parts of Uttar Pradesh. These 
+simulation results also highlighted the strong influence of wind patterns and atmospheric 
+conditions on smoke distribution. The plumes are observed to travel hundreds of kilometres 
+and affecting air quality far from origin fire sources. The surface smoke concentrations 
+were especially high in downwind regions during peak burning seasons. This indicates a 
+significant impact on air quality across large parts of the IGP. The figures below (Figure 10) 
+illustrate the simulated smoke concentrations and their dispersion patterns across the region.
+Fig. 9  (a) HYSPLIT Backward Trajectory (14 Nov 2019) showing air mass movement from NW to SE 
+during peak stubble burning, (b) Forward Trajectories (11 Nov 2019) depicting pollutant dispersion from 
+source regions
+
+=== PAGE 21 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+5  Discussions
+The Normalized Burn Ratio (NBR) was used to map burned areas (Figs. 4, 5 and 6), while 
+Random Forest-based LU/LC classification showed agricultural dominance in Panipat 
+(43.18%), Ajnala (60.94%), and Sidharthnagar (66.44%). Burned area extent was highest in 
+Ajnala (29.75%), followed by Sidharthnagar (15.52%) and Panipat (13.23%), consistent with 
+VIIRS FRP and Sentinel-2 A observations. Similar trends have been observed in previous 
+studies, where Sentinel-2 and VIIRS data effectively captured burned area extents in agri
+cultural landscapes (K, Vadrevu, and K, Lasko., 2015; Das et al., 2024; Singh et al., 2009).
+Fig. 10  NAAPS Model Simulation of Smoke Surface Concentrations (µg/m³) in November, 2019, de
+picting the transport and dispersion of biomass burning emissions across the Indo-Gangetic Plain and 
+surrounding regions
+
+=== PAGE 22 ===
+1 3
+C. S. Dwivedi et al.
+The analysis of pollutant concentrations and their spatiotemporal distribution high
+lights the significant impact of stubble burning on air quality across the Indo-Gangetic 
+Plain (IGP). Sentinel-5P observations indicate that Aerosol Absorbing Index (AAI) values 
+ranged from 0.01 to 0.50, with the highest levels recorded over Punjab and Haryana dur
+ing peak burning periods, indicating substantial aerosol loading. Previous studies reported 
+AAI values of 0.4–1.2 during October and November (Nair et al., 2020). Liu et al. (2018) 
+reported crop residue burning with increased aerosol concentrations in North India, worsen
+ing haze conditions in accordance with outcomes. Formaldehyde (HCHO) concentrations 
+increased sharply in areas with extensive biomass burning, reaching 12.5 × 10⁻⁶ mol/m². 
+This rise is likely due to the incomplete combustion of organic matter, which contributes 
+significantly to atmospheric HCHO. Elevated NO₂ concentrations exceeding 6.5 × 10⁻⁵ mol/
+m² were observed near urban-industrial zones, indicating a combined influence of vehicular 
+emissions and crop residue combustion. Carbon monoxide (CO) concentrations exhibited a 
+pronounced increase over stubble-burning areas, with column densities exceeding 0.04 mol/
+m² in Punjab and Haryana. These findings support the hypothesis that crop residue burning 
+is a major contributor to atmospheric pollution. This aligns with Moorthy et al. (2020), who 
+reported CO levels between 0.03 and 0.05 mol/m² in the IGP due to agricultural fires. Sulfur 
+dioxide (SO₂) levels, peaking at 2.04 × 10⁻³ mol/m², were notably higher near industrial and 
+power plant zones. Tropospheric ozone (O₃) concentrations exhibited a non-linear trend, 
+peaking at 0.13 mol/m² over regions with high NO₂ emissions, likely due to photochemical 
+reactions intensified by solar radiation, as previously noted by Mishra and Shibata (2012).
+The HYSPLIT trajectory analysis confirmed the long-range transport of pollutants, with 
+air masses carrying biomass burning emissions over 200–300 km from Punjab and Hary
+ana towards Delhi and its neighbouring NCR. Further to support this, Nair et al. (2020), 
+demonstrated that Delhi’s pollution in November is largely attributed to upwind stubble 
+burning. The NAAPS smoke dispersion model further validated these findings, showing 
+high surface smoke concentrations and regional air pollution impacts extending beyond the 
+burning zones. These results align with Kaskaoutis et al. (2014), who highlighted that trans-
+boundary smoke transport significantly deteriorates air quality across Northern India. These 
+established a link between stubble burning and air pollutant concentrations in the northern 
+parts of India for a few months during the kharif crop summer season and a few months dur
+ing the rabi crop winter season. Similarly, several researchers reported a link between atmo
+spheric pollutants due to stubble burning in states of Northern India during specific months 
+of the summer and winter seasons (Cusworth et al. 2018; Bikkina et al. 2019; Chowdhury et 
+al. 2019; Kulkarni et al. 2020; Takigawa et al. 2020; Maurya et al. 2022; Singh et al. 2023b; 
+Das et al. 2024; Shabbir et al. 2024; Çınar et al. 2025).
+6  Conclusion and recommendations
+Remote sensing plays a crucial role in predicting and assessing stubble burn areas, particu
+larly during winter, when rice stubble burning peaks, exacerbating air pollution. The result
+ing smoke-fog interaction forms smog, reducing visibility and posing severe health risks. 
+Absorbing Aerosol Index (AAI) values peaked in early November across the Indo-Gangetic 
+Plain (IGP), correlating with intense stubble burning. The NOAA HYSPLIT model traced
+
+=== PAGE 23 ===
+1 3
+Satellite and atmospheric models based quantification of crop burning…
+smoke trajectories, while the NAAPS model simulated dispersion, highlighting the severe 
+impact of IGP’s stubble burning on Delhi-NCR air quality.
+The study confirmed that pollutant levels exceeded National Ambient Air Quality Stan
+dards (NAAQS) from October to November, with higher emissions compared to April–May, 
+primarily due to greater rice stubble combustion. Consistent westerly winds transported 
+pollutants from Punjab and Haryana towards Delhi, affecting regional air quality. While 
+Google Earth Engine (GEE) provides an initial assessment, burned areas may be misclassi
+fied due to spectral confusion with dark soils or shadows. Comprehensive ground truthing 
+through field surveys would improve classification accuracy, validate burn severity, and 
+provide insights into vegetation type and local agricultural practices. The findings reaffirm 
+that stubble burning significantly deteriorates air quality, with AAI values between 0.01 and 
+0.50, CO concentrations exceeding 0.030 mol/m², and NO₂ levels surpassing 0.1 × 10⁻⁵ mol/
+m². HYSPLIT and NAAPS models demonstrated that pollutants from Punjab and Haryana 
+traveled over 300 km, severely impacting Delhi and neighboring NCR. Compared to previ
+ous studies (Beig et al., 2020; Kulkarni et al., 2020; Sarkar et al., 2018; Kaskaoutis, 2014), 
+this study integrates higher spatial resolution data and multiple satellite products for a com
+prehensive assessment.
+This study provides critical insights for policymakers to develop targeted strategies for 
+mitigating air quality degradation caused by stubble burning in the Indo-Gangetic Plain. By 
+mapping the spatial and temporal distribution of burning events and analyzing their impact 
+on air pollution using satellite-based remote sensing and trajectory models, the research 
+offers data-driven evidence to support regulatory measures. The findings emphasize the 
+need for stricter enforcement of stubble burning bans, incentives for sustainable residue 
+management, and investment in alternative technologies. Additionally, integrating remote 
+sensing with policy frameworks can enhance real-time environmental monitoring, enabling 
+timely interventions to protect public health and improve air quality in affected regions.
+Policy recommendations for the local authorities to implement for improving the agricul
+tural practices and avoiding stubble burnings. The recommendations for the regions, to cat
+egories into zones like, high stubble burning, moderate or low/no stubble burning zones, and 
+accordingly provide the incentives and reward farmers with government-developed policy 
+packages for each zone, like below:
+	
+●
+High-burning, mechanized regions → subsidy + enforcement
+	
+●
+Low-burning, resource-poor regions → awareness + incentives
+	
+●
+Transitional regions → pilot interventions
+Limitations of the present study is mainly related to two aspects, (i) When the burning is car
+ried out outside of satellite viewing hours, it works as an advantage to farmers. Therefore, 
+burning conducted outside satellite overpass times creates systematic under-detection and 
+can mislead regulatory assessments, and (ii) Cloud/haze interference for optical datasets 
+like Sentinel-5P and Temporal gaps in satellite overpass.
+Accordingly, the suggested future scope for carrying out stubble burning may involve, 
+(i) The use of high temporal datasets, with increased revisit time in future, can be employed 
+to keep an eye on the burning. (ii) to include post-burning and post-fire analysis, (iii) highly 
+advanced sensors to detect land use and land cover changes with high spatial resolution and 
+frequent revisit time, if available for stubble burning, and (iv) future studies may include a
+
+=== PAGE 24 ===
+1 3
+C. S. Dwivedi et al.
+few more aspects like- reported fire counts, burned area products, assess peak burning peri
+ods for stubbles in the areas. Future studies should incorporate extensive field validation to 
+overcome these limitations and develop more robust assessments of burned area extent and 
+their environmental consequences. Therefore, by combining technological advancements 
+in remote sensing and GIS with targeted interventions and community engagement, it is 
+possible to develop sustainable solutions that balance agricultural productivity with envi
+ronmental and public health priorities.
+Acknowledgements  The authors gratefully acknowledge the NOAA Air Resources Laboratory (ARL) for 
+providing the HYSPLIT transport and dispersion model and/or READY website (https://www.ready.noaa
+.gov) used in this publication. The NAAPS model output was used via the NRL/Monterey Aerosol Page 
+(https://www.nrlmry.navy.mil/aerosol), the contents of which contain products generated from models under 
+development by researchers at the Marine Meteorology Division of the Naval Research Laboratory (NRL).
+Author contributions  Conceptualization: Chandra Shekhar Dwivedi; Methodology: Chandra Shekhar 
+Dwivedi; Formal analysis and investigation: Chandra Shekhar Dwivedi, Arunik Baruah, Sanjitava Biswas; 
+Writing- original draft preparation: Chandra Shekhar Dwivedi, Arunik Baruah; Writing - review and edit
+ing: Chandra Shekhar Dwivedi, Arvind Chandra Pandey, Prem Chandra Pandey, Gaurav Sikka, Yuping Bai; 
+Supervision: Chandra Shekhar Dwivedi
+Funding  This study is supported by the National Natural Science Foundation of China (Grant No. 72474200).
+Data availability  The data supporting the findings of this study are available from the corresponding author 
+upon reasonable request.
+Declarations
+Conflict of interest  The authors declare that they have no conflicts of interest.
+Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-
+NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and 
+reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the 
+source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. 
+You do not have permission under this licence to share adapted material derived from this article or parts of it. 
+The images or other third party material in this article are included in the article’s Creative Commons licence, 
+unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative 
+Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, 
+you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit 
+http://creativecommons.org/licenses/by-nc-nd/4.0/.

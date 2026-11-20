@@ -1,0 +1,1008 @@
+=== PAGE 1 ===
+LETTER • OPEN ACCESS
+Synergistic multi‐pollutant controls yield major
+reductions in air pollution and acute mortality
+across South Asia
+To cite this article: Ali Ismaeel et al 2026 Environ. Res. Lett. 21 154029
+ 
+View the article online for updates and enhancements.
+You may also like
+Large sub-regional differences of ammonia
+seasonal patterns over India reveal
+inventory discrepancies
+Christopher A Beale, Fabien Paulot,
+Cynthia A Randles et al.
+-
+India’s peak air pollution puzzle:
+untangling the role of meteorology,
+emissions, and cross-border contribution
+Nimish Singh, Dilip Ganguly, Sagnik Dey
+et al.
+-
+Uncertainties in emissions estimates of
+greenhouse gases and air pollutants in
+India and their impacts on regional air
+quality
+Eri Saikawa, Marcus Trail, Min Zhong et
+al.
+-
+This content was downloaded from IP address 158.132.161.240 on 07/09/2026 at 08:54
+
+=== PAGE 2 ===
+Environ. Res. Lett. 21 (2026) 154029
+https://doi.org/10.1088/1748-9326/ae916d
+OPEN ACCESS
+RECEIVED
+11 April 2026
+REVISED
+7 July 2026
+ACCEPTED FOR PUBLICATION
+28 July 2026
+PUBLISHED
+6 August 2026
+Original content from
+this work may be used
+under the terms of the
+Creative Commons
+Attribution 4.0 licence.
+Any further distribution
+of this work must
+maintain attribution to
+the author(s) and the title
+of the work, journal
+citation and DOI.
+LETTER
+Synergistic multi-pollutant controls yield major reductions in air
+pollution and acute mortality across South Asia
+Ali Ismaeel1,2, Amos P K Tai3,4,5,∗, Hemraj Bhattarai6and Qihao Weng1,2,7,∗
+1 JC STEM Laboratory of Earth Observations, Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic
+University, Hung Hom, Hong Kong Special Administrative Region of China, People’s Republic of China
+2 Research Centre for Artificial Intelligence in Geomatics, The Hong Kong Polytechnic University, Hung Hom, Hong Kong Special
+Administrative Region of China, People’s Republic of China
+3 Department of Earth and Environmental Sciences, The Chinese University of Hong Kong, Hong Kong Special Administrative Region
+of China, People’s Republic of China
+4 State Key Laboratory of Agrobiotechnology, The Chinese University of Hong Kong, Hong Kong Special Administrative Region of China,
+People’s Republic of China
+5 Institute of Environment, Energy and Sustainability, The Chinese University of Hong Kong, Hong Kong Special Administrative Region
+of China, People’s Republic of China
+6 Division of Environment and Sustainability, The Hong Kong University of Science and Technology, Hong Kong Special Administrative
+Region of China, People’s Republic of China
+7 Research Institute for Land and Space, The Hong Kong Polytechnic University, Hung Hom, Hong Kong Special Administrative Region
+of China, People’s Republic of China
+∗Authors to whom any correspondence should be addressed.
+E-mail: amostai@cuhk.edu.hk and qihao.weng@polyu.edu.hk
+Keywords: air pollution, South Asia, PM2.5 exposure, acute mortality, air-quality modeling
+Supplementary material for this article is available online
+Abstract
+South Asia (SA) faces the world’s highest burden of fine particulate matter (PM2.5), yet accurately
+characterizing the extent of PM2.5 pollution remains challenging due to substantial uncertainties
+in global emission inventories, which hinder effective air-quality assessments and mitigation plan-
+ning. By integrating a refined, region-specific ammonia (NH3) inventory into the GEOS-Chem
+High Performance model, this study improves the representation of aerosol precursors by address-
+ing substantial uncertainties in agricultural NH3 emissions that are poorly captured in global
+datasets. Comparisons with ground-based and satellite-constrained observations show that the
+localized NH3 inventory improves the accuracy of simulated PM2.5 concentrations, particularly
+over the Indo-Gangetic Plain (IGP). Acute exposure analysis indicates widespread exceedances of
+both national air quality standards and World Health Organization (WHO) 24-hour PM2.5 guide-
+lines. Using the WHO threshold (15 µg m−3) as a baseline, short-term exposures above this level
+are linked to approximately 502 100 premature deaths annually. Mitigation experiments show lim-
+ited sensitivity to moderate NH3 controls in NH3-rich regimes but reveal strong synergistic reduc-
+tions when simultaneously targeting secondary inorganic aerosols and biomass burning emissions.
+A 25% multi-sector reduction in these precursors lowers annual PM2.5 by up to 97 µg m−3 and
+could avert ∼40 830 premature deaths. However, even after this reduction, winter PM2.5 in the
+IGP would remain well above WHO guidelines due to unfavorable meteorology and high back-
+ground aerosol levels. This study highlights the need for region-specific emission inventories,
+multi-pollutant strategies, and coordinated airshed-level policies to achieve sustained improve-
+ments in air quality and public health across SA.
+1. Introduction
+Air pollution is a major global health threat and
+a leading cause of premature mortality (Lelieveld
+et al 2015, Cohen et al 2017). South Asia (SA)
+experiences the highest pollution levels worldwide,
+driven by rapid urbanization, expanding industrial
+and agricultural activities, and dependence on legacy
+transport and coal-based energy systems (Anjum
+et al 2021, Guercio et al 2021, Sengupta et al 2022).
+© 2026 The Author(s). Published by IOP Publishing Ltd
+
+=== PAGE 3 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+Seasonal meteorology strongly influences pollution
+severity: summer dust storms elevate particulate con-
+centrations until monsoon rainfall provides par-
+tial relief, whereas winter consistently exhibits the
+most severe air-quality degradation due to stagnant
+conditions intensified by topographic confinement,
+frequent thermal inversions, and restricted atmo-
+spheric mixing (Mogno et al 2021, Singh et al 2021).
+These conditions, combined with increased seasonal
+emissions from post-harvest crop-residue burning
+and greater use of solid fuels for heating and domestic
+energy, result in persistent regional haze during win-
+ter (Saharan et al 2024, Chakraborty et al 2025).
+A central component of this pollution burden
+is fine particulate matter (PM2.5), particles smaller
+than 2.5 µm, which can penetrate deep into the res-
+piratory system and enter the bloodstream, caus-
+ing respiratory and cardiovascular diseases and exac-
+erbating pre-existing conditions (Xing et al 2016,
+Krittanawong et al 2023). Globally, short-term PM2.5
+exposure is associated with approximately one mil-
+lion premature deaths annually (Yu et al 2024). In SA,
+PM2.5 concentrations remain persistently high across
+both urban and rural areas, contradicting the percep-
+tion that severe outdoor air pollution is primarily an
+urban issue (Ravishankara et al 2020).
+A key driver of elevated PM2.5 levels in the region
+is the formation of secondary inorganic aerosols
+(SIA), which form through the oxidation of sul-
+fur dioxide (SO2) and nitrogen oxides (NOx) fol-
+lowed by neutralization with ammonia (NH3), largely
+emitted from agricultural activities (Rastogi et al
+2014). Wintertime observations from Delhi indicate
+that SIA contributes 48%–55% of total PM2.5 mass,
+dominated by ammonium nitrate (∼19%–25%)
+and ammonium sulfate (∼27%–38%) (Lalchandani
+et al 2022). Among SIA precursors, NH3 emissions
+are particularly uncertain in global emission inven-
+tories due to their strong dependence on localized
+agricultural practices, fertilizer application methods,
+and seasonal crop cycles, which are often poorly rep-
+resented at coarse spatial resolution (Ismaeel et al
+2025). In contrast, emissions of NOx and SO2 from
+industrial and energy sectors are generally better con-
+strained, making NH3 a critical target for region-
+specific refinement to improve the representation of
+SIA formation and PM2.5 levels across SA.
+Multiple emission sectors contribute to the PM2.5
+problem in SA. Crop-residue burning emits black car-
+bon, organic aerosols, volatile organic compounds,
+and trace amounts of PM2.5 precursors (Lin and
+Begho 2022, Hartner et al 2024), contributing an
+estimated 9%–13% of ambient PM2.5 levels in India
+(Venkataraman et al 2006), where approximately
+116 Tg of residue are burned annually (Hartner
+et al 2024). Transportation, industrial activities, and
+power generation are substantial sources of NOx and
+SO2, together accounting for roughly one-third of
+regional PM2.5 levels (Chatterjee et al 2023). While
+mitigation policies have historically prioritized urban
+transport and industrial sectors, recent interventions
+increasingly target crop-residue burning due to its
+dominant influence on winter haze (Sarkar et al
+2018, Dipoppa and Gulzar 2024). In contrast, agri-
+cultural NH3 emissions—averaging 5.7 Tg yr−1 and
+increasing by ∼25% since 2003 due to agricultural
+intensification—have received relatively limited pol-
+icy attention, despite their critical role in SIA forma-
+tion (Ismaeel et al 2025).
+Given that PM2.5 formation is governed by com-
+plex, nonlinear chemical interactions among pre-
+cursor gases, in addition to diverse primary emis-
+sion sources and meteorological influences, advanced
+tools such as chemical transport models (CTMs)
+are invaluable for understanding the processes of
+emission, dispersion, chemical transformation, and
+removal of PM2.5 in the atmosphere (Chipperfield
+1999). Past CTM-based studies consistently show
+that the Indo-Gangetic Plain (IGP) experiences the
+highest PM2.5 levels in SA, particularly during win-
+ter due to unfavorable meteorological conditions
+(Kota et al 2018, Singh et al 2021). Although PM2.5
+concentrations have declined by ∼8% in parts of
+the IGP, other regions have experienced increases
+of up to 130% (Sharma et al 2022). Health-impact
+assessments based on CTMs estimate that long-term
+exposure to high annual PM2.5 levels contributes to
+approximately 0.8–1 million premature deaths across
+India (McDuffie et al 2021, Pai et al 2022), with 60%–
+70% attributable to locally emitted anthropogenic
+sources (David et al 2019, Guo et al 2019).
+Previous CTM-based studies have demonstrated
+substantial long-term health benefits from individ-
+ual mitigation strategies in SA. For example, eliminat-
+ing emissions from the energy, transport, and indus-
+trial sectors could prevent 92 380 premature deaths
+(Upadhyay et al 2018). Reducing biomass burning
+(BB) could avoid up to 98 000 premature deaths
+annually in India (Lan et al 2022). Additionally,
+controlling agricultural NH3 emissions could avert
+another 247 000 deaths by reducing long-term PM2.5
+exposure across SA (Wang et al 2025). Moreover,
+these assessments rely heavily on global emission
+inventories, which contain substantial uncertainties
+due to outdated, aggregated country-level emission
+factors (Hua et al 2024), affecting the reliability
+of estimated health benefits. Large-scale analyses
+also overlook local variability in emissions, atmo-
+spheric processes, and socioeconomic conditions
+that influence mitigation effectiveness (Pisoni et al
+2025). Moreover, limited research evaluates the com-
+bined impacts of reducing multiple major anthro-
+pogenic sources or explores potential synergistic or
+antagonistic effects. Here, synergistic effects refer to
+2
+
+=== PAGE 4 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+enhanced PM2.5 reductions from coordinated multi-
+sector emission controls, driven by interacting pre-
+cursor chemistry rather than isolated single-sector
+mitigation. In addition, most studies focus on long-
+term PM2.5 exposure, with limited emphasis on short-
+term exposure and associated acute health risks (Chen
+et al 2024, Irfan 2024). Short-term exposure assess-
+ments provide complementary insight to chronic
+burden studies by quantifying the health impacts of
+daily pollution episodes and the near-term benefits of
+emission-control measures.
+To address these gaps, this study integrates a
+region-specific agricultural NH3 emission inventory
+into the GEOS-Chem High Performance (GCHP)
+CTM to produce refined PM2.5 estimates across SA.
+Model simulations using this localized configura-
+tion are evaluated against a standard global-inventory
+setup using extensive ground-based observations.
+The resulting high-resolution simulations capture
+daily and seasonal variability in PM2.5 and its pre-
+cursors, quantify acute mortality burdens and associ-
+ated socioeconomic disparities, and assess the effec-
+tiveness of coordinated multi-pollutant mitigation
+strategies under three emission-reduction scenarios
+targeting NH3, SIA precursors, and BB.
+2. Methodology
+2.1. GCHP model
+We employed the GCHP model, an open-source
+three-dimensional CTM that simulates atmospheric
+advection, diffusion, chemistry, and deposition of
+gases and aerosols (Eastham et al 2018). The GCHP
+model is built on a cubed-sphere grid and uses
+distributed-memory parallelism through the Message
+Passing Interface, enabling efficient high-resolution
+simulations (Martin et al 2022). Its stretched-grid
+capability allows computational resources to be con-
+centrated over regions of interest while maintaining
+global coverage (Bindle et al 2021).
+In this study, we conducted GCHP simulations
+using a cubed-sphere resolution of 48. The stretched-
+grid functionality was enabled with a stretch factor
+of 4.0, centered at 23.0◦N and 80.0◦E to encom-
+pass SA. The effective grid spacing over the target
+region was refined from ∼52 km to ∼25 km using
+GCHP’s interpolation approach. Simulations covered
+the period from May 2018 to April 2019 and were
+preceded by a three-month spin-up to minimize the
+influence of initial conditions. Meteorological inputs
+were obtained from the GEOS-Forward Processing
+system at a horizontal resolution of 0.25◦× 0.3125◦.
+2.2. Emission inventories
+To better capture the spatial and seasonal vari-
+ability of agricultural emissions, we replaced the
+default NH3 emissions in GCHP over SA with a
+region-specific inventory developed by Ismaeel et al
+(2025). This inventory integrates satellite observa-
+tions with information on local farming practices
+to estimate cropland NH3 emissions at 250 m res-
+olution, improving the representation of emission
+hotspots and seasonal peaks associated with fertil-
+izer application. Emissions from other anthropogenic
+sectors—including energy production, transporta-
+tion, industry, residential activities, and agriculture—
+were based primarily on the Community Emissions
+Data System, the default global inventory for GCHP
+(Hoesly et al 2023), while biomass-burning emis-
+sions were sourced from the Global Fire Emissions
+Database version 4 (GFED4). Together, these invento-
+ries provide comprehensive coverage of major PM2.5
+precursor sources across the study domain. Sector-
+wise emissions of PM2.5 precursors and the spatial
+variability of mean annual NH3 emissions are shown
+in figure 1.
+2.3. Reference data and evaluation metrics
+Model performance was evaluated using ground-
+based PM2.5 observations from the Continuous
+Ambient Air Quality Monitoring (CAAQM) net-
+work operated by the Central Pollution Control
+Board of India, with 49 stations used in this study
+(Ganguly et al 2020, Roychowdhury and Somvanshi
+2020). Additional daily PM2.5 observations were
+obtained from five U.S. Embassy monitoring sites
+across SA. Station locations are shown in figure 1(b).
+Additionally, a gridded monthly PM2.5 dataset at
+10 km resolution, developed by Shen et al (2024),
+was used to evaluate the regional-scale spatiotempo-
+ral accuracy of our simulations. This dataset, gen-
+erated using a deep learning approach, integrates
+ground-based observations, satellite data, and a pri-
+ori simulations to correct for local biases in PM2.5
+estimates.
+To assess the modeling accuracy of GCHP for
+PM2.5 using both global and local emission inven-
+tories, we employed statistical metrics including
+the correlation coefficient (R), root mean square
+error (RMSE), and normalized mean bias (NMB).
+Furthermore, we used the mean fractional bias
+(MFB), a metric specifically designed for evaluating
+PM2.5 modeling performance. The equation used to
+calculate MFB is shown below:
+MFB = 1
+N
+N
+∑
+i=1
+(Mi −Oi)
+( Mi+Oi
+2
+)
+(1)
+where M and O represent the modeled and observed
+PM2.5 concentrations at time i, respectively, and N is
+the total number of observations. Model performance
+was assessed following recommended MFB thresh-
+olds of ±30% (goal) and ±60% (criterion) (Boylan
+and Russell 2006).
+3
+
+=== PAGE 5 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+Figure 1. Sector-wise emissions of PM2.5 precursors and the spatial variability of NH3 emissions. In panel (a), biomass burning
+(BB) represents open biomass burning sources, including crop residue burning, savanna fires, and deforestation fires. The point
+markers in panel (b) indicate the locations of PM2.5 observation stations.
+2.4. Modeling acute health-risk exposure and
+mortality burden
+Acute mortality attributable to short-term PM2.5
+exposure was assessed using daily PM2.5 concentra-
+tions relative to World Health Organization (WHO)
+interim targets (ITs) and national air-quality stan-
+dards (AQS). The threshold for WHO ITs and
+national AQS for daily PM2.5 is shown in table S1.
+Population-weighted daily exposures exceeding these
+thresholds were evaluated across SA. The grid-level
+acute mortality burden attributable to daily PM2.5
+pollution at grid i on a day t was estimated using the
+following equation:
+AMBgt = RRgt
+(
+∆Cgt
+)
+−1
+RRgt
+(
+∆Cgt
+)
+× Pi × DBMc
+(2)
+where AMBgt represents the daily grid-level acute
+mortality burden, and RRgt is the daily grid-level
+relative risk subject to the daily change in PM2.5
+concentration (∆Cgt) above the 24 hr national and
+international threshold. Pi is the grid-level popu-
+lation, and DBMc is the age-specific daily baseline
+mortality rate, derived from annual all-cause (non-
+accidental) mortality rates obtained from the Global
+Health Data Exchange (GHDx) of the Institute for
+Health Metrics and Evaluation (IHME 2026) and
+converted to daily values. A linear exposure–response
+relationship was assumed, with a relative risk of
+1.0065 per 10 µg m−3 increase in daily PM2.5 concen-
+tration, based on Orellano et al (2020), selected for
+its robust global multi-city evidence on short-term
+exposure–response relationships and its ability to
+capture near-linear acute mortality responses across
+typical concentration ranges. Because Orellano et al
+(2020) reported a pooled short-term concentration–
+response estimate for the general population rather
+than age-specific effect estimates, the same relative-
+risk coefficient was applied across all age groups.
+Age-specific population data were obtained from
+the WorldPop dataset (Bondarenko et al 2025), avail-
+able at a spatial resolution of 1 km. The popu-
+lation was classified into 15 age groups, and age-
+specific population counts were paired with corre-
+sponding age-specific mortality rates (table S2) to
+estimate attributable mortality for each age group
+before aggregation. The resulting estimates there-
+fore reflect age-adjusted excess daily all-cause (non-
+accidental) premature mortality attributable to short-
+term PM2.5 exposure above the defined thresholds.
+2.5. Modeling scenarios
+To assess the impacts of PM2.5 exposure and asso-
+ciated health risks under both current and reduced-
+emission conditions, we conducted a series of GCHP
+simulations. Two baseline simulations represent-
+ing actual emissions were performed: one using
+global emission inventories (GC-Global) and another
+incorporating the region-specific agricultural NH3
+inventory (GC-Local), with the latter used as the
+reference for health-impact analyses. In addition,
+three emission-reduction scenarios were evaluated.
+For the reduced-emission scenarios, we conducted
+three GCHP-based simulations. In the first sim-
+ulation (GC-R-NH3), agricultural NH3 emissions
+were reduced by 25%, a threshold chosen based on
+recent findings showing that incorporating nitro-
+gen fertilizers into the soil at crop sowing in SA
+can lower annual NH3 emissions by a similar mag-
+nitude (Ismaeel et al 2025). The second scenario
+(GC-R-SIA) applied a combined 25% reduction in
+agricultural NH3 and emissions of NOx and SO2
+from the energy, transportation, and industrial sec-
+tors, with a uniform reduction magnitude adopted to
+ensure comparability across scenarios, to target sec-
+ondary inorganic aerosol formation. The third sce-
+nario (GC-R-SIA + BB) implemented a comprehen-
+sive 25% reduction in all major anthropogenic PM2.5
+precursor emissions, including NH3, NOx, SO2, and
+biomass-burning emissions from agricultural and
+4
+
+=== PAGE 6 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+forest sources. The major sectors contributing the
+NH3, NOx, SO2, and BB emissions are shown in
+figure 1(a). These scenarios were designed to evalu-
+ate both individual and synergistic effects of coordi-
+nated multi-pollutant mitigation strategies on PM2.5
+concentrations and acute mortality across the study
+region.
+3. Results
+3.1. Model evaluation
+A comprehensive comparison of observed and mod-
+eled PM2.5 concentrations from GC-Local and GC-
+Global across multiple temporal and spatial scales
+is presented in figure 2. The locations of ground
+observation stations are shown in figure 1(b). At
+the five U.S. Embassy monitoring sites (figure 2(a)),
+the GCHP model reproduces both the magni-
+tude and seasonal variability of daily PM2.5 obser-
+vations, with GC-Local consistently outperform-
+ing GC-Global, achieving a higher mean cor-
+relation (R =
+0.77 vs. 0.73) and lower RMSE
+(36.55 vs. 39.44 µg m−3). Delhi exhibits the largest
+RMSE for both configurations, irrespective of emis-
+sions inventory. NMB reveals coherent spatial pat-
+terns: Chennai and Kolkata show positive biases,
+Dhaka and Mumbai show negative biases, while
+Delhi remains nearly unbiased. Monthly compar-
+isons at the CAAQM stations in India (figure 2(b))
+further underscore GC-local’s relative advantage,
+with underestimations occurring at only 10 sta-
+tions compared to 13 for GC-global. Despite both
+models showing average overestimations (GC-local:
+17.45 µg m−3; GC-global: 19.50 µg m−3), GC-local
+achieves a stronger correlation (R = 0.81 vs. 0.76).
+The MFB evaluation (figure 2(c)) shows that 69%
+of GC-Local predictions fall within the performance
+goal threshold, compared with 60% for GC-global,
+with only 1% and 3% of predictions falling outside
+performance criteria, respectively. Spatiotemporal
+comparisons using remote-sensing-based gridded
+PM2.5 data (figure 2(d)) also show that GC-local
+delivers superior results, with a higher correlation
+(R = 0.69), lower RMSE (29.07 µg m−3), and lower
+NMB (30.82%) than GC-global.
+3.2. Spatiotemporal patterns of air pollutants
+The spatial distribution of simulated annual mean
+concentrations of PM2.5, NH3, and SIA across SA
+reveals marked regional disparities, with PM2.5 levels
+exceeding 100 µg m−3 primarily over the IGP, where
+annual concentrations are on average 64% higher
+than in other areas (figure 3(a)). Annual mean NH3
+concentrations are most intense in the northwest-
+ern region (⩾20 µg m−3), while SIA concentrations
+peak in the northeast (⩾30 µg m−3). Monthly spa-
+tial distributions of these pollutants are provided in
+figures S1–S3. Seasonal patterns at the regional scale
+(figure 3(b)) exhibit bimodal peaks in PM2.5 and NH3
+concentrations, occurring in both summer and win-
+ter. Notably, the wintertime surge in NH3 coincides
+with a sharp increase in PM2.5 and SIA, underscor-
+ing the critical role of NH3 emissions in PM2.5 for-
+mation under cold and stagnant meteorological con-
+ditions. Conversely, although NH3 emissions reach
+their highest levels in July and August, SIA concentra-
+tions remain relatively stable, and PM2.5 levels decline
+following a June peak. This suggests that SIA forma-
+tion is more sensitive to atmospheric conditions than
+to the mere abundance of precursor gases alone.
+Monthly compositional analysis of PM2.5 across
+SA reveals strong seasonality driven by atmospheric
+chemistry,
+regional
+meteorology,
+and
+emission
+sources (figure 3(c)). In winter, nitrate (NO3−)
+becomes the dominant component of PM2.5, con-
+tributing up to 32% in January. This increase is driven
+by low temperatures and high humidity, which pro-
+mote the formation of particulate ammonium nitrate
+(NH4NO3). The formation occurs through both day-
+time photochemical oxidation of NOx and nighttime
+heterogeneous chemistry. At night, dinitrogen pen-
+toxide (N2O5) forms via reactions between NO2 and
+ozone (O3), and subsequently hydrolyses on aerosol
+surfaces to produce nitric acid (HNO3), further con-
+tributing to nitrate levels (Jeon et al 2024). Regions
+with high humidity, such as Bangladesh and West
+Bengal, exhibit the highest NO3−contribution to
+PM2.5 (⩾40%) during winter months. The organic
+carbon (OC) fraction in PM2.5 also peaks in win-
+ter due to BB and reduced boundary layer height.
+Ammonium (NH4+) particulate remains relatively
+stable year-round, acting as a neutralizing agent for
+acidic species.
+Sulfate (SO42−) overall contributes more to PM2.5
+than NO3−, with a peak in spring and early summer
+(April–May), reaching up to 25% due to enhanced
+photochemical oxidation of SO2. Mineral dust (DST)
+contributions surge from April to June, reaching
+up to 58%, under arid conditions and strong west-
+erly winds. During the monsoon, wet scavenging
+suppresses secondary aerosol formation, although
+dust remains elevated due to long-range transport
+by persistent southwesterlies. These winds carry
+mineral dust from arid regions such as the Thar
+Desert and the Arabian Peninsula, and the coarse-
+mode nature of dust as characterized by low hygro-
+scopicity and reduced wet scavenging efficiency
+allows it to remain airborne even in the pres-
+ence of increased rainfall. Post-monsoon months
+show renewed increases in NO3−and OC, reflect-
+ing resumed anthropogenic activity and favorable
+conditions for secondary aerosol formation. Annual
+5
+
+=== PAGE 7 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+Figure 2. Spatiotemporal comparison of reference and modeled PM2.5 concentrations. Panel (a) compares daily mean PM2.5
+levels from observations and model simulations at U.S. Embassy monitoring stations. Panel (b) shows the spatial variability
+of statistical metrics by comparing monthly mean PM2.5 concentrations across 49 stations in India’s continuous ambient air
+quality monitoring system. Panel (c) evaluates the predictive performance of each model using mean fractional bias plotted
+against absolute PM2.5 concentrations. Panel (d) provides a scatter plot comparing gridded monthly PM2.5 estimates derived
+from remote sensing with those simulated by the GCHP model, using both local and global emission inventories.
+PM2.5 composition (figure 3(d)) indicates that SIA
+(NO3−, SO42−, and NH4+) constitutes the largest frac-
+tion (41%), followed by DST (34%), OC (18%), and
+remaining components categorized as others (7%).
+These remaining components include black carbon,
+sea salt, and secondary organic aerosols, whose mini-
+mal contribution highlights the limited influence of
+combustion-related carbonaceous particles, marine
+sources, and VOC-driven chemistry on the annual
+PM2.5 burden.
+6
+
+=== PAGE 8 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+Figure 3. Spatiotemporal variation of air pollutants. Panel (a) illustrates the annual mean concentrations of fine particulate mat-
+ter (PM2.5), ammonia (NH3), and secondary inorganic aerosols (SIA). The Indo-Gangetic Plain hotspot region is highlighted,
+along with the regional boundary of South Asia. Panel (b) shows the monthly regional-scale variations of PM2.5, NH3, and SIA.
+Panel (c) depicts the monthly contribution of different chemical species to PM2.5. Panel (d) displays a pie chart representing the
+annual mean chemical composition of PM2.5 in the region.
+3.3. Acute health-risk exposure and mortality
+burden
+Population-weighted daily PM2.5 analysis across SA
+states reveals widespread exceedance of four WHO
+ITs from IT1 to IT4 (table S1). The northern
+regions of India and Pakistan exhibit the high-
+est frequency of days above these thresholds, with
+12 states primarily in the IGP surpassing IT4 (daily
+PM2.5 > 25 µg m−3) on nearly 100% of days. In
+contrast, southern Indian states such as Kerala and
+Karnataka show markedly lower exceedance, partic-
+ularly for IT1 (daily PM2.5 > 75 µg m−3) and IT2
+(daily PM2.5 > 50 µg m−3). Overall, most regions
+exceed IT3 (daily PM2.5 > 37.5 µg m−3) and IT4 for
+over 60% of the year, underscoring pervasive air
+quality challenges (figure 4(a)). More than half of
+the year, Bangladesh not only exceed WHO-IT2 but
+also national standard (daily PM2.5 > 65 µg m−3),
+indicating severe air quality challenges. The Punjab
+province of Pakistan exceeds the national standards
+for the year based on daily PM2.5 levels (daily
+PM2.5 > 35 µg m−3). Only 10 states in eastern and
+southern India meet the national air quality stan-
+dard (daily PM2.5 > 60 µg m−3) for more than 70%
+of the year. Spatial patterns of daily exposure risks,
+expressed as the percentage of days exceeding WHO
+ITs, are shown in figure 4(b). According to the WHO
+air quality guidelines, which limit 24-hour PM2.5
+exposure to 15 µg m−3, nearly all inhabited areas in
+SA experience short-term PM2.5 levels far above safe
+limits.
+Analysis of all-cause premature mortality, using
+the WHO threshold (15 µg m−3) as a baseline,
+indicates that approximately 502 100 annual deaths
+in SA are linked to short-term exposure to ele-
+vated PM2.5 levels. This accounts for about 4.7%
+of the region’s total non-accident all-cause mor-
+tality. PM2.5-related deaths exhibit strong seasonal-
+ity, with winter contributing 60.5% and summer
+39.5%. Population-normalized mortality averages
+26.8 deaths per 100 000 (winter: 16.3; summer: 10.5),
+and 80% of regions show winter-dominant patterns,
+driven by cold-season inversions, increased coal and
+biomass combustion, and reduced atmospheric dis-
+persion. In contrast, western SA experiences higher
+summer mortality primarily due to dust storms.
+Among Indian states, Delhi and Punjab record
+the highest PM2.5-related mortality at 48 deaths
+per 100 000. Similarly, Punjab in Pakistan exhibits
+41 deaths per 100 000 annually, with equal con-
+tributions from both seasons. Bangladesh shows
+30 deaths per 100 000, with 72% occurring dur-
+ing winter. Southern Indian states (e.g. Karnataka,
+Tamil Nadu, and Kerala) show the lowest PM2.5-
+related mortality at about 10 deaths per 100 000,
+largely due to favorable geography and meteo-
+rological conditions that facilitate rapid pollutant
+dispersion.
+7
+
+=== PAGE 9 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+Figure 4. Spatial representation of health-risk exposure and mortality burden. Panel (a) illustrates the state-level average short-
+term exposure risk to PM2.5, expressed as the percentage of days in a year exceeding the four WHO interim targets. Panel (b)
+depicts the pixel-level spatial distribution of WHO ITs overlaid with state/province boundaries. Panel (c) shows the annual and
+seasonal spatial variation in mortality burden per 100 000 people due to elevated PM2.5 levels. Panel (d) presents the average
+country-level exposure risk, indicating the percentage of the population in each socioeconomic class exceeding WHO IT1 and
+national standards, along with a boxplot summarizing regional averages of mortality burden across these classes. Note that the
+annotations in Panel (a) represent: BH Bihar; CG Chhattisgarh; DL Delhi; HR Haryana; JH Jharkhand; OD Odisha; PP Punjab-
+Pakistan; PI Punjab-India; RA Rajasthan; UP Uttar Pradesh; WB West Bengal.
+Furthermore, to quantify disparities in PM2.5
+exposure and associated health burdens across
+socioeconomic strata, we used a gridded wealth
+microestimates dataset at 2.4 km resolution provided
+by Chi et al (2022). This dataset provides a relative
+wealth index (RWI), a standardized metric rang-
+ing from −2 (poorest) to +2 (wealthiest), derived
+through a machine-learning framework that inte-
+grates satellite imagery, mobile phone data, topo-
+graphic features, and social connectivity signals,
+calibrated against nationally representative house-
+hold surveys. For this analysis, we divided RWI
+values into four classes: poor (−2 to −0.5), lower-
+middle (−0.5–0), upper-middle (0–0.5), and well-off
+(0.5–2). Analysis shows that short-term exposure to
+PM2.5 concentrations above the WHO-IT1 guide-
+line is widespread across all income groups, with
+wealthier classes often more affected (figure 4(d)).
+In Pakistan, 51%–54% of upper-middle and rich
+populations exceed this threshold compared with
+31% of the poor. In India, the upper-middle class is
+most exposed (33%), while in Bangladesh, the lower-
+middle class faces the highest burden (44%). When
+evaluated against national air quality standards, the
+burden becomes even more severe. In Pakistan, 74%–
+92% of all income classes are exposed, while India
+and Bangladesh show 35%–47% and 34%–52%
+respectively, again with higher-income groups dis-
+proportionately impacted. Mortality estimates follow
+these exposure patterns, as illustrated by boxplots
+of annual PM2.5-related deaths per 100 000 across
+wealth classes (figure 4(d)). Median mortality rates
+are broadly comparable across income groups, rang-
+ing from approximately 20–23 deaths per 100 000,
+with overlapping interquartile ranges. Notably, the
+interquartile range widens progressively from poorer
+to wealthier groups, indicating greater mortality vari-
+ability among higher-income populations.
+8
+
+=== PAGE 10 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+3.4. Impact of mitigation scenarios on PM2.5 and
+mortality
+The spatiotemporal variation in the absolute change
+in PM2.5 levels relative to the GC-local baseline sce-
+nario under three mitigation scenarios is shown in
+figure 5(a). Regional analysis across SA states revealed
+pronounced spatial and seasonal heterogeneity, with
+winter reductions consistently exceeding summer
+reductions across all scenarios. Under the NH3-only
+reduction scenario (GC-R-NH3), annual reductions
+were modest, ranging from 4 µg m−3 in Balochistan
+to 40 µg m−3 in Bihar. In contrast, the SIA-focused
+control scenario (GC-R-SIA) achieved more substan-
+tial reductions, from 13 µg m−3 in the Gilgit-Baltistan
+region to 81 µg m−3 in Bihar. The northern parts of
+IGP showed the maximum impact, with an average
+annual reduction of 65 µg m−3. The combined SIA
+and BB reduction scenario (GC-R-SIA + BB) pro-
+duced synergistic effects, with Punjab (India) expe-
+riencing the largest annual reduction of 97 µg m−3.
+This reduction showed pronounced seasonal varia-
+tion, including a winter decrease of 67 µg m−3 com-
+pared to 30 µg m−3 in summer. The winter months of
+October and November are particularly affected due
+to a reduction in post-harvest crop residue burning in
+the region. Northern Indian states such as Haryana,
+Delhi, Uttar Pradesh, and Bihar exhibited an aver-
+age annual reduction of 89 µg m−3, while Himalayan
+and western SA regions showed comparatively lower
+reductions (<10 µg m−3).
+Figure 5(b) depicts the population-weighted
+reduction in annual mortality rate (per 100 000 peo-
+ple) under each mitigation scenario, relative to the
+GC-local baseline. These health benefits closely mir-
+ror the spatiotemporal patterns of PM2.5 reductions
+observed across scenarios (figure 5(a)). Under the
+most improved air quality (GC-R-SIA + BB) sce-
+nario, Punjab (India) exhibited the largest decrease in
+annual mortality burden (3.8 deaths per 100 000 peo-
+ple), followed by Bihar (3.6) and Delhi (3.5). Other
+IGP states, such as Uttar Pradesh (3.1) and West
+Bengal (3.4), also showed substantial improvements,
+while Bangladesh recorded a regional reduction of
+2.9. In contrast, southern Indian states with low base-
+line PM2.5 exposure exhibited minimal reductions
+(<1.4). In Pakistan, Punjab achieved the highest ben-
+efit (2.1), whereas western provinces remained below
+1. Overall, the northern and eastern parts of IGP
+emerged as the primary beneficiaries of these miti-
+gation strategies. Analysis of the absolute reduction
+in annual deaths under the GC-R-SIA + BB sce-
+nario suggests that approximately 40 830 premature
+deaths could be avoided by reducing emissions of
+SIA-forming precursors and BB by 25%.
+4. Discussion and conclusion
+This study underscores the pivotal role of region-
+ally optimized chemical transport modeling for accu-
+rately assessing air quality and associated health
+risks across diverse regions like SA, where sub-
+stantial emissions from agricultural, energy and
+transportation sectors interact nonlinearly to pro-
+duce complex pollution outcomes. By implement-
+ing the GC-local configuration, which incorporates
+a refined, region-specific NH3 emission inventory,
+we achieved measurable improvements in reproduc-
+ing observed PM2.5 concentrations across diverse spa-
+tiotemporal scales, consistently outperforming the
+GC-global simulation based on default global inven-
+tories (figure 2). This enhancement is most evi-
+dent over the IGP, where extreme wintertime pol-
+lution and complex heterogeneous chemistry have
+historically challenged CTMs relying on coarse global
+inventories and model grid resolution (Ojha et al
+2020, Jat et al 2021). Year-long simulations further
+reveal strong regional contrasts: eastern SA, particu-
+larly the IGP, is dominated by anthropogenic aerosol
+formation and shows high sensitivity to emission
+perturbations, while western SA is influenced by
+both anthropogenic and natural sources, with min-
+eral dust playing a major role in summer and mod-
+ulating aerosol composition and chemical pathways
+(figure 3).
+To contextualize the estimated acute mortal-
+ity burden (∼502 100 deaths annually), we com-
+pare our findings with recent evidence on short-
+term PM2.5 exposure across regions. However, direct
+regional comparisons for SA remain limited because
+most existing studies focus on single-city or multi-
+city analyses within individual countries rather than
+providing comprehensive, region-wide assessments.
+Within this context, a multi-city study in India
+reported a 1.4% increase in daily mortality per
+10 µg m−3 (95% CI: 0.7–2.2), attributing approxi-
+mately 33 600 annual deaths across ten cities to con-
+centrations exceeding WHO guidelines (de Bont et al
+2024). In China, about 169 000 deaths per year have
+been linked to short-term exposure, indicating a sub-
+stantial but declining burden in a country undergoing
+continued air-quality improvements (Li et al 2019).
+In contrast, the U.S. shows a smaller risk estimate
+(∼0.67% per 10 µg m−3), corresponding to lower
+mortality impacts consistent with its comparatively
+lower PM2.5 levels (Liu et al 2022). Globally, short-
+term PM2.5 exposure is estimated to cause roughly
+one million premature deaths each year, with the bur-
+den concentrated largely in Asia and Africa (Yu et al
+2024).
+9
+
+=== PAGE 11 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+Figure 5. Impacts of mitigation scenarios on PM2.5 and mortality. Panel (a) shows the seasonal and annual reductions in PM2.5
+concentrations (µg m−3) across three mitigation scenarios. Panel (b) illustrates the annual decrease in population-weighted
+mortality burden under the same scenarios.
+Mitigation experiments indicate that much of
+SA lies within an NH3-rich regime, explaining the
+limited PM2.5 response to moderate NH3 emission
+reductions in the GC-R-NH3 scenario (Cheng and
+Wang-Li 2019). In these conditions, excess NH3
+already neutralizes acidic aerosol precursors, so mod-
+erate emission reductions yield only small decreases
+in aerosol mass, resulting in an insignificant PM2.5
+response, particularly over the northwestern IGP.
+Recent research shows that PM2.5 responds nonlin-
+early to NH3 emission reductions in this region, with
+concentrations declining sharply only when NH3
+emissions are reduced by more than 70%. Even under
+a hypothetical complete removal of NH3 emissions,
+modeled PM2.5 reductions remain limited to about
+11%, underscoring the region’s overall weak sensi-
+tivity of PM2.5 to NH3 controls (Wang et al 2025).
+However, our study identifies a pronounced PM2.5
+response under GC-R-NH3 scenario over the east-
+ern IGP, where high emissions of NOx and SO2
+from coal-based power plants and industrial activities
+increase aerosol formation sensitivity to NH3 reduc-
+tions (Chutia et al 2022, Kuttippurath et al 2022).
+Consistent with winter peaks in coal production and
+consumption in eastern and central India (Prasad
+et al 2012, ICED 2025), the GC-R-SIA scenario yields
+10
+
+=== PAGE 12 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+pronounced wintertime reductions in PM2.5 of up to
+75 µg m−3.
+The public health implications of these reduc-
+tions are amplified by the exceptionally high oxidative
+potential of aerosols in the IGP, which is among the
+highest globally and up to five times greater than lev-
+els reported for European and Chinese cities (Bhattu
+et al 2024). The BB contributes substantially to this
+burden, accounting for 37% of wintertime aerosol
+oxidative potential (Tripathi et al 2024). Under these
+conditions, our study finds that the GC-R-SIA + BB
+scenario could reduce prevailing PM2.5 concentra-
+tions by up to 120 µg m−3 (figure 5). These ben-
+efits extend beyond air quality, as reducing crop-
+residue burning preserves soil organic carbon and
+reactive nitrogen, supporting soil fertility and micro-
+bial functioning (Lin and Begho 2022). Field evi-
+dence from SA further shows that enforcement of
+anti-burning regulations can reduce fire activity by
+14.5% with fines providing additional deterrence
+(13%), and that even modest reductions in burn-
+ing could avert 1.8–2.7 child deaths per 1 000—
+underscoring the significant health and sustainability
+gains achievable through targeted, enforceable inter-
+ventions (Dipoppa and Gulzar 2024).
+Under the GC-R-SIA + BB scenario, moderate
+reductions in anthropogenic emissions would allow
+eastern and central Indian states to meet the WHO-
+IT1 for daily PM2.5 concentrations for up to 96%
+of the year. In contrast, air quality across the IGP
+would remain poor for roughly half of the year, even
+when evaluated against this relatively lenient thresh-
+old. Notably, during the strict COVID-19 lockdowns,
+when mobility was close to zero, maximum reduc-
+tions of ∼5%–60% in PM2.5 levels were reported
+across various IGP cities (Mahato et al 2020, Singh
+et al 2020, Ravindra et al 2021, Goyal et al 2023, Nandi
+et al 2025). However, even if the upper-end reduction
+of 60% were applied to present-day daily concentra-
+tions, PM2.5 levels across the IGP would still exceed
+national ambient air quality standards and remain
+far above the WHO daily guideline of 15 µg m−3,
+particularly during winter. This persistent wintertime
+exceedance reflects the IGP’s pronounced meteoro-
+logical disadvantage. Weak near-surface winds (Vinoj
+and Pandey 2022), frequent temperature inversions,
+and a shallow planetary boundary layer suppress hor-
+izontal and vertical ventilation, trapping pollutants
+near the surface (Nair et al 2007). Moreover, sparse
+winter precipitation limits wet scavenging (Wadhwa
+et al 2025) while high aerosol loadings further stabi-
+lize the atmosphere through aerosol–radiation feed-
+backs that cool the surface and delay boundary-layer
+development (Bharali et al 2019).
+Additionally, while this study focuses primar-
+ily on short-term exposure to daily PM2.5 extremes,
+which is highly relevant to seasonal spikes in hos-
+pital admissions and acute mortality, it is critical to
+acknowledge that populations across SA are chron-
+ically exposed to elevated PM2.5 levels year after
+year. Studies focusing on long-term effects of high
+PM2.5 exposure have reported a loss of 1.2–1.9 years
+in life expectancy in the region (Apte et al 2018,
+Balakrishnan et al 2019). The mortality burden asso-
+ciated with long-term exposure is also substantial;
+studies from India estimate that 1.5–1.67 million
+deaths annually are attributable to chronic PM2.5
+exposure exceeding WHO guidelines (Pandey et al
+2021, Jaganathan et al 2024). Moreover, sustained
+exposure to elevated ambient PM2.5 has been shown
+to increase the risk of cardiovascular disease by about
+10%–12% for every 10 µg m−3 increase in long-term
+PM2.5 levels (Sethi et al 2026). However, there is addi-
+tional uncertainty in attributing health risks to PM2.5
+mass alone, as emerging evidence shows that PM2.5
+is a heterogeneous mixture whose toxicity and oxida-
+tive potential depends on its chemical composition
+(Sangkham 2026). Recent multi-city cohort studies
+demonstrate that failing to account for key compo-
+nents (e.g. SO42−, NO3−and NH4+) can bias mortal-
+ity risk estimates (Masselot et al 2024, Weichenthal
+et al 2024), indicating that observed associations may
+reflect a combination of both the quantity of pol-
+lution and variations in particle composition, rather
+than a consistent exposure–response relationship.
+The observed pattern of higher ambient PM2.5
+exposure among higher-income populations reflects
+the spatial concentration of wealth and economic
+activity in major urban centers, which are also pollu-
+tion hotspots (Behrer and Heft-neal 2024; figure 4).
+However, ambient concentrations do not capture
+individual-level exposure, which is shaped by hous-
+ing quality (Tsekeri et al 2025), commuting behavior
+(Benoussaïd et al 2025), occupational environments
+(MacMurdo et al 2025), and access to mitigation mea-
+sures such as air filtration and healthcare (Sun et al
+2017, Sharpe et al 2020). When indoor air pollu-
+tion from solid-fuel use is considered, lower-income
+populations bear a disproportionate total exposure
+burden, underscoring the multidimensional nature
+of air-pollution inequality in SA (Rao et al 2021,
+Chatterjee et al 2023).
+In summary, this study shows that robust assess-
+ment and effective mitigation of PM2.5 pollution in
+SA depend on regionally optimized modeling frame-
+works that resolve local emissions, chemical sen-
+sitivities, and meteorological constraints. The GC-
+Local configuration reveals strong spatial heterogene-
+ity in both pollution drivers and policy effectiveness,
+demonstrating that NH3 controls alone offer limited
+benefits across much of the IGP, whereas coordinated
+reductions in SIA precursors and BB deliver substan-
+tially larger air-quality and health gains. Nevertheless,
+persistent wintertime meteorological constraints and
+high background aerosol loads will continue to limit
+progress toward WHO guidelines, emphasizing the
+11
+
+=== PAGE 13 ===
+Environ. Res. Lett. 21 (2026) 154029
+A Ismaeel et al
+need for sustained, region-specific, multi-pollutant
+mitigation strategies supported by robust monitoring
+and cross-regional cooperation.
+Acknowledgments
+This research was supported by a Global STEM
+Professorship,
+Hong
+Kong
+SAR
+Government
+(P0039329), the Otto Poon Charitable Foundation
+(P0055919), and Hong Kong Polytechnic University
+(P0048671, P0046482, and P0055412) given to Q
+Weng, and a Collaborative Research Fund from
+the Hong Kong Research Grants Council (RGC)
+(Reference No. C4028-24GF) given to APK Tai.
+Data availability statement
+All data that support the findings of this study are
+included within the article (and any supplementary
+files).
+Supplementary data 1 available at: https://doi.
+org/10.1088/1748-9326/ae916d/data1.
+Author contributions
+Ali Ismaeel 0000-0001-7598-0988
+Conceptualization (lead), Formal analysis (lead),
+Investigation (equal), Methodology (lead), Writing –
+original draft (lead)
+Amos P K Tai 0000-0001-5189-6263
+Funding acquisition (equal), Methodology (equal),
+Resources (lead), Software (equal),
+Supervision (equal), Writing – review &
+editing (equal)
+Hemraj Bhattarai 0000-0002-7132-6660
+Data curation (equal), Software (equal), Writing –
+review & editing (equal)
+Qihao Weng 0000-0002-2498-0934
+Funding acquisition (equal), Supervision (equal),
+Writing – review & editing (equal)

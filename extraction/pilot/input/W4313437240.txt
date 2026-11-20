@@ -1,0 +1,1395 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 23, 41–59, 2023
+https://doi.org/10.5194/acp-23-41-2023
+© Author(s) 2023. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Chloride (HCl / Cl−) dominates inorganic aerosol
+formation from ammonia in the Indo-Gangetic
+Plain during winter: modeling and
+comparison with observations
+Pooja V. Pawar1,2, Sachin D. Ghude1, Gaurav Govardhan1,3, Prodip Acharja1, Rachana Kulkarni4,
+Rajesh Kumar5, Baerbel Sinha6, Vinayak Sinha6, Chinmay Jena7, Preeti Gunwani1,
+Tapan Kumar Adhya2, Eiko Nemitz8, and Mark A. Sutton8
+1Indian Institute of Tropical Meteorology (IITM), Ministry of Earth Sciences, Pune, India
+2Department of Chemical Technology, Kalinga Institute of Industrial Technology (KIIT), Bhubaneshwar, India
+3National Centre for Medium Range Weather Forecasting, Noida, Uttar Pradesh, India
+4Department of Environmental Sciences, Savitribai Phule Pune University, Pune, India
+5National Center for Atmospheric Research (NCAR), Boulder, CO, USA
+6Department of Earth and Environmental Sciences, Indian Institute of Science Education and Research Mohali,
+Punjab, India
+7India Meteorological Department (IMD), Ministry of Earth Sciences, Lodhi Road, New Delhi, India
+8UK Centre for Ecology & Hydrology (UKCEH), Edinburgh, UK
+Correspondence: Sachin D. Ghude (sachinghude@tropmet.res.in)
+Received: 28 March 2022 – Discussion started: 22 April 2022
+Revised: 24 November 2022 – Accepted: 30 November 2022 – Published: 3 January 2023
+Abstract. The Winter Fog Experiment (WiFEX) was an intensive ﬁeld campaign conducted at Indira Gandhi
+International Airport (IGIA) Delhi, India, in the Indo-Gangetic Plain (IGP) during the winter of 2017–2018.
+Here, we report the ﬁrst comparison in South Asia of high-temporal-resolution simulation of ammonia (NH3)
+along with ammonium (NH+
+4 ) and total NHx (i.e., NH3+ NH+
+4 ) using the Weather Research and Forecasting
+model coupled with chemistry (WRF-Chem) and measurements made using the Monitor for AeRosols and Gases
+in Ambient Air (MARGA) at the WiFEX research site. In the present study, we incorporated the Model for
+Simulating Aerosol Interactions and Chemistry (MOSAIC) aerosol scheme into WRF-Chem. Despite simulated
+total NHx values and variability often agreeing well with the observations, the model frequently simulated higher
+NH3 and lower NH+
+4 concentrations than the observations. Under the winter conditions of high relative humidity
+(RH) in Delhi, hydrogen chloride (HCl) was found to promote the increase in the particle fraction of NH+
+4 (which
+accounted for 49.5 % of the resolved aerosol in equivalent units), with chloride (Cl−) (29.7 %) as the primary
+anion. By contrast, the absence of chloride (HCl / Cl−) chemistry in the standard WRF-Chem model results in
+the prediction of sulfate (SO2−
+4 ) as the dominant inorganic aerosol anion. To understand the mismatch associated
+with the fraction of NHx in the particulate phase (NH+
+4 / NHx), we added HCl / Cl−to the model and evaluated
+the inﬂuence of its chemistry by conducting three sensitivity experiments using the model: no HCl, base case
+HCl (using a published waste burning inventory), and 3 × base HCl run. We found that 3 × base HCl increased
+the simulated average NH+
+4 by 13.1 µg m−3 and NHx by 9.8 µg m−3 concentration while reducing the average
+NH3 by 3.2 µg m−3, which is more in accord with the measurements. Thus HCl / Cl−chemistry in the model
+increases total NHx concentration, which was further demonstrated by reducing NH3 emissions by a factor of
+3 (−3 × NH3_EMI) in the 3 × base HCl simulation. Reducing NH3 emissions in the 3 × base HCl simulation
+successfully addressed the discrepancy between measured and modeled total NHx. We conclude that modeling
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+42
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+the fate of NH3 in Delhi requires a correct chemistry mechanism accounting for chloride dynamics with accurate
+inventories of both NH3 and HCl emissions.
+1
+Introduction
+The Indo-Gangetic Plain (IGP) is one of the global hotspots
+of atmospheric ammonia (NH3) and faces a range of en-
+vironmental challenges, particularly during the winter sea-
+son, including adverse air pollution episodes, especially as
+NH3 plays a substantial role in secondary aerosol formation
+(Ghude et al., 2020, 2008a, b; Kumar et al., 2021; Saraswati
+et al., 2019; Sharma et al., 2020; Singh et al., 2021). At-
+mospheric NH3, along with oxides of nitrogen (NOx), to-
+gether accounts for the largest source of reactive nitrogen
+(Nr), which is primarily emitted by agricultural activities,
+livestock population, industrial activities, and transportation
+(Ghude et al., 2009, 2010, 2012, 2013; Móring et al., 2021;
+Pawar et al., 2021). Ammonia in the environment plays a cru-
+cial role in atmospheric chemistry and the eutrophication and
+acidiﬁcation of ecosystems (Datta et al., 2012; Pawar et al.,
+2021; Sharma et al., 2008, 2012, 2014b). Control of NH3 be-
+comes a key priority in an emerging international strategy
+to manage the global nitrogen cycle (Gu et al., 2021; Sutton
+et al., 2020). Ammonia is one of the important aerosol pre-
+cursor gases, and ammonium (NH+
+4 ) is a major counter ion
+for the three anions such as chloride (Cl−), nitrate (NO−
+3 ),
+and sulfate (SO2−
+4 ) contributing to PM2.5 composition (Se-
+infeld et al., 2016). In addition, as the dominant alkaline gas
+in the atmosphere, NH3 has attracted the interest of scien-
+tiﬁc researchers since it has been known to promote new
+aerosol formation, both in the initial homogeneous nucle-
+ation and in the subsequent growth, especially during win-
+tertime (Acharja et al., 2020, 2021; Ali et al., 2019; Duan et
+al., 2021; Wagh et al., 2021).
+In this study, we focus on wintertime since this season is
+characterized by low-to-dense fog events, lower temperature
+(T ), and variability of relative humidity (RH), which ﬂuc-
+tuates from 40 % to 100 % (Ghude et al., 2017; Kumar et
+al., 2020). Ammonia acts as a neutralization agent for deter-
+mining the acidity of aerosol particles (Acharja et al., 2020;
+Ali et al., 2019; Ghude et al., 2017). It also affects PM2.5,
+the acidity of clouds, and the wet deposition of nitrogen by
+neutralizing acidic species (Gu et al., 2021; Xu et al., 2020).
+Increasing NH3 concentration over Delhi compared with the
+surrounding area leads to an increase in PM2.5 concentrations
+(Ghude et al., 2022; Sharma et al., 2008, 2012, 2014a), which
+in turn affects air quality, human health, and climate (Behera
+et al., 2013; Ghude, 2016; Ghude et al., 2008b; Nivdange et
+al., 2022; Sutton et al., 2017; Sutton and Howard, 2018).
+Satellite observations (Van Damme et al., 2018; Warner
+et al., 2017), chemical transport models (CTMs) (Clarisse et
+al., 2009, 2010; T. Wang et al., 2020), and ground-based ob-
+servations (Pawar et al., 2021) revealed that the IGP is the
+largest regional hotspot of NH3 concentrations on Earth. Pre-
+vious studies have identiﬁed various sources of NH3, for ex-
+ample, agricultural activities, industrial sectors, motor vehi-
+cles, garbage, sewage, and urine from rural populations at
+the global scale (Behera et al., 2013; Huang et al., 2012;
+Sutton et al., 2008). However, in Delhi, agricultural activity
+(including surrounding arable and suburban livestock farm-
+ing) is estimated to be the dominant source of NH3, along
+with trafﬁc emissions (Kuttippurath et al., 2020; Móring et
+al., 2021; Sharma et al., 2020), but its emissions are subject
+to large uncertainty. Globally, various modeling efforts have
+investigated the relative effectiveness of reducing NH3 emis-
+sions in curtailing PM2.5 formation (Gu et al., 2021; Pinder
+et al., 2007, 2008; Zhang et al., 2020). However, over India,
+the impact on reducing PM2.5 might be limited because NH3
+emission reductions may be more challenging due to its di-
+verse and area-wide sources. Ianniello et al. (2010) and Lan
+et al. (2021) have investigated the variation of atmospheric
+NH3 at an urban and suburban site of Beijing with respect to
+meteorological factors, where RH was found to be a strong
+factor in inﬂuencing the NH3 mixing ratio. A few studies
+over Asia have highlighted the gas-to-particle conversion of
+NH3 in Delhi (Acharja et al., 2021; Saraswati et al., 2019)
+and China and its subsequent impact on the aerosol forma-
+tion (Wang et al., 2015; Xu et al., 2020). Furthermore, excess
+NH3 during fog can also enhance secondary aerosol forma-
+tion in Delhi during winter (Acharja et al., 2021). However,
+the wintertime behavior of NH3 in Delhi in CTMs has not
+yet been investigated and remains poorly understood (Ellis
+et al., 2011; Metzger et al., 2006). In a recent study, Pawar
+et al. (2021) highlighted uncertainties associated with gas-
+to-particle partitioning of NH3 in a global model (Model
+for Ozone And Related chemical Tracers, MOZART-4) and
+found a signiﬁcant overestimation of NH3 in the model com-
+pared with the measurements. The overestimation of NH3
+in the model led the authors to hypothesize that a source-
+speciﬁc NH3 emission inventory in India, considering agri-
+cultural statistics on fertilizer use and animal distribution,
+was missing. Also, there was a need for a high-resolution
+regional model with advanced chemistry to resolve the NH3
+emissions on the local scale.
+The present study utilizes the regional Weather Research
+and Forecasting model coupled with chemistry (WRF-Chem)
+interpreted using measurements from the Winter fog Ex-
+periment (WiFEX), including NH3, water-soluble ions in
+PM2.5, other trace gases, and meteorological parameters dur-
+ing December–January 2017–2018. For the ﬁrst time in
+South Asia, we discuss and compare the modeled and ob-
+Atmos. Chem. Phys., 23, 41–59, 2023
+https://doi.org/10.5194/acp-23-41-2023
+
+=== PAGE 3 ===
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+43
+served temporal variation in gaseous NH3, particulate NH+
+4 ,
+and total NHx (i.e., NH3+ NH+
+4 ). Since we found that the
+total modeled NHx matches well with the observations, we
+investigate the ability of the model to accurately describe
+the gas-to-particle partitioning of the measurements (Mon-
+itor for AeRosols and Gases in Ambient Air, MARGA)
+by evaluating the fraction of NHx in the particulate phase
+(NH+
+4 / NHx). We conducted several sensitivity experiments
+with and without adding anthropogenic waste burning emis-
+sions of hydrochloric acid (HCl) in the model. The updated
+model with HCl / Cl−chemistry was used to analyze and
+compare the temporal variation of NH3, NH+
+4 , and total NHx
+from the WiFEX measurements.
+2
+Data and methodology
+2.1
+Observational datasets
+2.1.1
+Description of MARGA
+In the present study, we used the same dataset which was
+previously published by Acharja et al. (2020, 2021), which
+described the aerosol time series and chemistry measured
+with a Monitor for AeRosols and Gases in Ambient Air,
+model 2S instrument (MARGA). The MARGA system has
+two channels, one for sampling PM1 and the other for sam-
+pling PM2.5 for ground-based observations. The MARGA
+system (two sampling boxes, analytical box, and connected
+pumps) was located inside Indira Gandhi International Air-
+port (IGIA), Delhi (28.56◦N, 77.09◦E), with the inlet PM1
+and PM2.5 impactors ﬁxed on the terrace with 2 m long in-
+let lines sampling outdoor air at 8 m above ground and 2 m
+above the rooftop. Measurements covered a winter period
+(19 December 2017 to 21 January 2018) with frequent mod-
+erate to dense fog events. Following intake through the PM1
+and PM2.5 impactors, the air was passed through two parallel
+inlet tubes 2 m long and 14 mm inner diameter polytetraﬂuo-
+roethylene (PTFE) to the PM1 and PM2.5 sampling channels
+of the MARGA. The air ﬂow rate in each MARGA sampling
+box is regulated to a volumetric ﬂow of 1 m3 h−1. The mea-
+surements are close to being real-time, as two sets of syringes
+are employed to collect the samples in which a set of syringes
+collects the sample, and another set sends the collected sam-
+ples from the previous hour for analysis. Each MARGA sam-
+pling system consists of a steam jet aerosol collector (SJAC)
+and a wet rotating denuder (WRD) for collecting and mea-
+suring water-soluble inorganic particulate species and gases
+in the ambient air. The continuous coating of the WRD by a
+thin ﬁlm of absorption solution (10 ppm hydrogen peroxide
+(H2O2)) allows for the diffusion of gases into the absorption
+solution. By contrast, the low diffusion velocity of submi-
+cron particles restricts the ability of water-soluble aerosols
+to diffuse into the absorption solution. The absorption solu-
+tion is continually changed to replace that abstracted for ion
+chromatography (IC) analysis of the dissolved gases. The air
+stream, depleted of gases by the WRD, subsequently enters
+the SJAC, where the steam enhances water-soluble aerosols
+to grow, allowing for their mechanical capture in a cyclone.
+The aqueous solutions deriving from two cyclones (for PM1
+and PM2.5, respectively) are then supplied to the IC for chem-
+ical analysis (Acharja et al., 2020).
+Ambient surface concentrations of NH3 along with other
+trace gases (HCl, nitrous acid (HONO), nitric acid (HNO3),
+and sulfur dioxide (SO2)) and water-soluble inorganic com-
+ponents of PM1 and PM2.5 (Cl−, nitrate (NO−
+3 ), SO2−
+4 , NH+
+4 ,
+sodium (Na+), potassium (K+), magnesium (Mg2+), and
+calcium (Ca2+) were then quantiﬁed online by anion and
+cation chromatography in the analytical box at an hourly res-
+olution. We have only used PM2.5 inorganic water-soluble
+components and the gaseous measurements (available from
+both the PM1 and PM2.5 MARGA collection systems). Since
+NH+
+4 with the three major anions, Cl−, NO−
+3 , and SO2−
+4 , con-
+stituted 97.3 % of the total measured ions in PM2.5 (Acharja
+et al., 2020), we consider these four signiﬁcant ions in our
+present study. In contrast, the remaining ionic species (i.e.,
+Na+, K+, Mg2+, and Ca2+) contributed only about 3 % of
+the total measured ions and were neglected as it would not
+impact our present study signiﬁcantly (Acharja et al., 2020).
+Anions are separated in a Metrosep A Supp 10 (75/4.0) col-
+umn with sodium carbonate (Na2CO3) and sodium bicarbon-
+ate (NaHCO3) (7/8 mmol L−1) eluent, whereas for cation
+separation, a Metrosep C4 (100/4.0) cation column with
+3.2 mmol L−1 HNO3 eluent was used (Acharja et al., 2020).
+To suppress the eluent background conductivity of anion
+chromatographs, three ion exchange units were used to en-
+sure that the ion exchange unit is regenerated in each analy-
+sis. For this purpose, 1 M phosphoric acid (H3PO4) was used.
+This was performed to improve the signal-to-noise (S / N)
+of the anion chromatographs. Details of the MARGA instru-
+ment can be found in Makkonen et al. (2012), Thomas et
+al. (2009), and Twigg et al. (2015).
+2.1.2
+Quality assurance and quality control (QA/QC) of
+MARGA
+To ensure the observation’s accuracy and check the data’s
+quality, we have followed best practices during the study. The
+eluents, absorption, and regenerant solutions were prepared
+with minimum manual intervention. The operational param-
+eters like anion and cation conductivity, SJAC heater tem-
+perature, column oven temperature, and airﬂow were regu-
+larly monitored to keep them within the safe limit. In addi-
+tion to these, before injection of each sample into the anion
+and cation IC columns, the lithium bromide (LiBr) internal
+standard solution containing 320 µg L−1 lithium (Li+) and
+3680 µg L−1 bromide (Br−) was mixed with each sample to
+provide calibration of each analysis. This ensures that each
+analysis is calibrated, and the concentration of gaseous and
+ionic samples is measured accurately. The PM1 and PM2.5
+impactors were typically cleaned fortnightly to remove any
+https://doi.org/10.5194/acp-23-41-2023
+Atmos. Chem. Phys., 23, 41–59, 2023
+
+=== PAGE 4 ===
+44
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+material that may have stuck on the surface and inlets of
+the impactors. The lower detection limits (LODs) of the
+species monitored by MARGA were mentioned in Acharja
+et al. (2021). It shows that concentrations of species like Cl−,
+NO−
+3 , SO2−
+4 , NH+
+4 , SO2, and NH3 were always higher than
+LODs during the winter period. Concentrations of species
+like Na+, K+, Ca2+, Mg2+, HCl, HONO, and HNO3 were
+sometimes below LODs, but the fraction of them was less
+than ∼10 % of the total observation period. We have omit-
+ted these values and treated them as not available (NA). As
+the fraction of observational hours is small, and these species
+contribute much less to the PM1 and PM2.5 mass concentra-
+tions, we believe values that are below the LODs would not
+signiﬁcantly deviate our results. The quality of the data ob-
+tained was then checked using the ion-balance method. As
+an additional quality check, the ratio of the sum of cations
+to anions (nano equivalent per cubic meter – neq m−3) was
+used as an indicator for the viable data. We have checked
+the cation-to-anion ratio of each hourly sample expressed in
+units of neq m−3. We only accepted those values near to unity
+and rejected those not within the 10 % error bar limit. Based
+on this evaluation method, overall, for the campaign, the ra-
+tio was near unity (1.06 for PM1 and 0.96 for PM2.5). Ex-
+cellent charge balance between anions and cations measured
+by the system also conﬁrms that there are no signiﬁcant con-
+tamination issues associated with the aerosol measurements.
+Values in slight excess of unity may indicate the presence of
+formate and acetate in the aerosol, which MARGA does not
+measure. Further details on the quality control of MARGA
+can be found in Acharja et al. (2020).
+2.1.3
+Other ground-based measurements
+Hourly NOx measurements were made by the chemilumines-
+cence method, and hourly ozone (O3) measurements were
+made by the UV photometric method (CPCB, 2011) at the
+nearest air quality monitoring station (AQMS) of IGIA, oper-
+ated by the Central Pollution Control Board (CPCB). CPCB
+follows the United States Environmental Protection Agency
+(USEPA)-approved AC32M NOx and 42M O3 analyzer man-
+ufactured by Environment S.A. India Private Limited. We
+used 1 h monitored NOx and O3 values in our study. These
+air quality monitoring stations’ quality control and assurance
+processes were followed as outlined in CPCB (2014, 2020).
+For data quality of CPCB, we omitted all those observed val-
+ues which fell below the LOD of the instrument (2 µg m−3
+for NOx and 4 µg m−3 for O3) (Technical speciﬁcations for
+CAAQM station, 2019) and above 500 µg m−3 for NOx and
+140 µg m−3 for O3 and treated them as NA at a given site. For
+the NOx and O3 datasets, only a small fraction of data (2 %)
+were outside the instrument operating ranges speciﬁed. This
+step aims to remove any short-term local inﬂuence that the
+models cannot capture and retain the regional-scale variabil-
+ity because the nearest sites are located in the urban environ-
+ment. We removed a single spike represented by a change of
+more than 100 µg m−3 in just 1 h for all the data in CPCB
+monitoring stations to ﬁlter out random ﬂuctuations in the
+observations. We removed some very high NOx and O3 val-
+ues that appeared in the time series right after measurement
+gaps. Meteorological parameters, including air temperature
+(T ), relative humidity (RH), wind speed, and wind direction,
+were measured with the automatic weather station (AWS)
+platform on a 20 m ﬂux tower (Ghude et al., 2017). For de-
+tailed information on the measurement site and its meteoro-
+logical parameters, refer to Ali et al. (2019).
+2.2
+WRF-Chem v 3.9.1 model
+The Weather Research and Forecasting model coupled with
+chemistry (WRF-Chem v3.9.1) was employed in this study
+to simulate atmospheric gases and aerosols over Delhi dur-
+ing the peak winter period, starting from 19 December 2017
+to 21 January 2018. We recently used a similar model con-
+ﬁguration to simulate the air quality over Delhi (Ghude
+et al., 2020; Kulkarni et al., 2020). This study used the
+Model for Ozone And Related chemical Tracers (MOZART-
+4) gas-phase chemical mechanism coupled with the Model
+for Simulating Aerosol Interactions and Chemistry (MO-
+SAIC) aerosol scheme, which simulates SO2−
+4 , NH+
+4 , NO−
+3 ,
+methanesulfonate, Na+, Ca2+, Cl−, carbonate, black carbon,
+and primary organic mass. Other inert minerals, trace ele-
+ments, and inorganic species are lumped together as different
+inorganic masses. MOSAIC allows for gas-to-particle for-
+mation, which includes NH3, HCl, sulfuric acid (H2SO4),
+HNO3, and methane sulfonic acid (MSA) and also includes
+secondary organic aerosols (SOAs). Aerosol size distribu-
+tions are represented by a sectional aerosol bin approach with
+four size bins (Georgiou et al., 2018). MOSAIC incorporates
+the thermodynamic and gas–particle partitioning module de-
+scribed by Zaveri et al. (2008). To reduce the computational
+cost, we selected a four-bin MOSAIC mechanism that simu-
+lates thermodynamic equilibrium and other aerosol processes
+such as condensation, coagulation, and nucleation. The same
+mechanism has been widely used with WRF-Chem for sim-
+ulations outside India (Bucaram and Bowman, 2021; Sha et
+al., 2019; Yang et al., 2018), but only a limited number of
+studies have applied it to the Indian domain to include more
+detailed chemistry and species (Gupta and Mohan, 2015;
+Jena et al., 2020; Kumar et al., 2018). The SOA formation
+in MOSAIC is simulated using the volatility basis set ap-
+proach (Knote et al., 2015). For consistency with the PM2.5
+MARGA measurements, we have chosen three bins accord-
+ing to simulated aerosol size (0.04–0.156, 0.156–0.625, and
+0.625–2.5 µm) in accordance with the WRF-Chem aerosol
+size distribution.
+The model domain covers the entire northern region of
+India, but here model simulations are compared with the
+observations at IGIA, Delhi (28.56◦N, 77.09◦E). The do-
+main was set with a horizontal grid spacing of 10 km in
+both the latitudinal and longitudinal directions. The model
+Atmos. Chem. Phys., 23, 41–59, 2023
+https://doi.org/10.5194/acp-23-41-2023
+
+=== PAGE 5 ===
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+45
+top vertical grid included 47 vertical levels, with the model
+top set to 10 hPa. The physical parameterization schemes
+of model conﬁguration are the same as those described by
+Ghude et al. (2020) and Jena et al. (2021). EDGAR-HTAP
+(Emission Database for Global Atmospheric Research for
+Hemispheric Transport of Air Pollution) for the year 2010
+at 0.1◦× 0.1◦grid resolution was used in this study for an-
+thropogenic emissions of aerosols and trace gases (PM2.5,
+PM10, organic carbon (OC), black carbon (BC), CO, and
+NOx, etc.) and is scaled to 2018 as per Jena et al. (2021).
+Biogenic emissions are calculated online using the Model
+of Emissions of Gases and Aerosols from Nature version
+2.1 (MEGAN2.1) (Guenther et al., 2006), and dust emis-
+sions are based on the traditional Goddard Global Ozone
+Chemistry Aerosol Radiation and Transport (GOCART) dust
+scheme that works with MOSAIC (Ginoux et al., 2001).
+Fire INventory from NCAR (FINNv1.5, 2017) was used in
+this study for daily open biomass burning emissions that
+are vertically distributed within the model using Freitas et
+al. (2007). The chemical initial and lateral boundary con-
+ditions come from the global model simulations from the
+Model for Ozone and Related Chemical Tracers (MOZART-
+4), and the meteorological initial and lateral boundary condi-
+tions are provided from the ﬁfth-generation European Cen-
+tre for Medium-Range Weather Forecasts (ECMWF) atmo-
+spheric reanalysis of the global climate (ERA5) with 6-
+hourly temporal resolution. The simulations were reinitial-
+ized every ﬁfth day to limit the growth of meteorological er-
+rors in our simulations, but the chemical ﬁelds were carried
+forward from the previous simulation.
+3
+Results and discussion
+3.1
+Comparison of temporal variation in NH3, NH+
+4 , and
+total NHx using WRF-Chem and MARGA
+3.1.1
+Diurnal variation
+To investigate how well a state-of-the-art chemical transport
+model performs in capturing the diurnal behavior of NH3 and
+NH+
+4 , we compared observed and model-simulated diurnal
+proﬁles of NH3 and NH+
+4 . Figure 1 displays the compari-
+son of diurnal variation (00:00 to 23:00 Indian standard time
+(IST)) in meteorological parameters (T and RH) at the IGIA
+site in Delhi (Fig. 1a) along with NH3 and NH+
+4 averaged
+over the study period (Fig. 1b) between observations and the
+model. We adopted diurnal variation in emissions from a re-
+cent study by Jena et al. (2021). Note that diurnal variability
+in the model simulations is primarily controlled by the plan-
+etary boundary layer mixing. We ﬁrst investigated the ability
+of WRF-Chem to accurately predict the meteorological pa-
+rameters of RH and T , which are important determinants of
+the gas-to-aerosol partitioning of (semi-)volatile compounds.
+As shown in Fig. 1a, simulated T and RH are in reasonable
+agreement with the observations, with the simulated RH val-
+ues falling in the range of 50 %–90 %. Overall, it can be seen
+that the model shows cold and wet bias compared to the ob-
+servations but shows warm bias (about 2–3 ◦C) and dry bias
+(about 10 %–12 %) in the afternoon hours. In spite of the
+small change in the amplitude of the diurnal cycle of RH,
+the phase characteristics of the diurnal cycle of both T and
+RH are reasonably well captured by the model. Figure 1b
+shows that simulated NH3 and NH+
+4 are very different com-
+pared with the MARGA measurements. The model predicts
+an average NH3 and NH+
+4 ± 1σ mass loading of 56.7 ± 14.3
+and 14.7 ± 4.9 µg m−3, respectively, while MARGA mea-
+surements indicate an average NH3 and NH+
+4 ± 1σ mass
+loading of 28.2 ± 12.4 and 36.9 ± 15.1 µg m−3, respectively.
+We ﬁnd the diurnal variation of gas-phase NH3 is sig-
+niﬁcantly overestimated by the model (normalized mean
+bias (NMB) = 1.02). Conversely, NH+
+4 is underestimated
+by about 60 % (NMB = −0.60). Simulated NH3 concentra-
+tions peak between 07:00–09:00 and 22:00–23:00 with bi-
+modal variation, whilst MARGA shows a single peak around
+12:00–13:00. Conversely, a nearly ﬂat diurnal proﬁle of NH+
+4
+is predicted by the model, whereas the average MARGA
+NH+
+4 concentration maxima and minima were observed dur-
+ing nighttime (16:00–03:00) and daytime (03:00–08:00 and
+09:00–16:00), respectively.
+We also looked into the average diurnal proﬁle of NOx and
+NH3 during dense fog events, and the details can be found
+in the Supplement (Figs. S1 and S2). It is evident that the
+observed daytime peak of NH3 did not coincide with NOx
+peaks, suggesting that trafﬁc emissions do not contribute sig-
+niﬁcantly to the observed NH3 rise. The observed correla-
+tion between fog water and enhanced NH3 pulses is con-
+sistent with what would also be expected from the evapo-
+ration of dew (Sutton et al., 1998; Wentworth et al., 2014,
+2016) (Fig. S2 in the Supplement) but is not sufﬁcient to
+identify whether it is the main cause of the daytime increase
+of NH3. In the future, measurements of the dew water NH+
+4
+and the accumulation of dew water would be ideal for il-
+luminating the contributing processes. The daytime increase
+in NH3 concentration could be associated with NH+
+4 aerosol
+volatilization driven by an associated sharp change in T and
+RH (∼11:00–12:00) (Sutton et al., 2009a, 2013) off-ground
+surfaces. The fastest increase in T is 12:00, which is indeed
+when NH3 was at maximum concentration, indicating that
+gas-to-particle partitioning may impact the diurnal behavior
+of NH3 at Delhi during winter (Sutton et al., 2009a, b). How-
+ever, in the model, because the largest increase in simulated
+NH3 also precedes the large changes in simulated meteo-
+rological parameters, and because the simulated particulate
+NH+
+4 is ﬂat compared to observations, simulated meteorol-
+ogy is ruled out as a signiﬁcant contribution to high bias in
+simulated NH3. Also, the current model does not include the
+bidirectional exchange of NH3 with surfaces such as dew and
+fog water.
+https://doi.org/10.5194/acp-23-41-2023
+Atmos. Chem. Phys., 23, 41–59, 2023
+
+=== PAGE 6 ===
+46
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+Figure 1. Comparison of observed and simulated average diurnal variation in (a) meteorological parameters such as temperature (T in ◦C)
+and relative humidity (RH in %) and (b) NH3 and NH+
+4 concentration (µg m−3) during the sampling period (bar indicates mean standard
+deviation of each hour).
+3.1.2
+Daily mean variation
+To assess the validity of the model, the ratio between sim-
+ulated and observed (model / obs) was tested. Figure 2 dis-
+plays the model / obs ratio of daily mean variations in
+the NH3, NH+
+4 , and total NHx concentrations. The model
+shows large differences in NH3 and NH+
+4 compared with
+observations. We ﬁnd a model / obs higher than 1 (1.5–
+4.5) in simulated NH3, indicating the model is biased high
+(NMB = 1.02), while there is a poor agreement for NH+
+4
+(model / obs less than 0.5), indicating the model is biased
+low (NMB = −0.62). There is good agreement between
+the modeled total NHx, which is mostly consistent with
+the observation (model / obs close to 1) with a small bias
+(NMB = 0.08). Despite the adequate ability of the model to
+reproduce the accurate total NHx, the model is biased low
+for NH+
+4 and high for NH3, indicating that the model’s rep-
+resentation of the gas-to-particle partitioning is not correct. It
+is, therefore, necessary to understand missing chemical pro-
+cesses in gas-to-particle partitioning responsible for the over-
+estimation of NH3 and underestimation of NH+
+4 in the model.
+3.2
+Gas-to-particle partitioning
+We investigated the ability of the model to accurately de-
+scribe the gas-to-particle partitioning of the measurements
+(MARGA) by evaluating the fraction of total NHx in the
+particulate phase (NH+
+4 / NHx) (Ellis et al., 2011; Wang et
+al., 2015) for which statistical values are summarized in Ta-
+ble 1. The correlation coefﬁcient (r) indicates an inverse re-
+lationship of NH+
+4 / NHx with NH3 for both MARGA and
+the model (r = −0.57, −0.58, respectively). A strong corre-
+lation of the MARGA ratio NH+
+4 / NHx with the dominant
+anion concentration (Cl−: r = 0.79) was observed. However,
+the measurement shows a poor relationship between SO2−
+4
+Figure 2. Ratio of model / obs of the daily mean NH3, NH+
+4 , and
+total NHx concentration.
+and NH+
+4 / NHx followed by NO−
+3 , which is probably due
+to very low concentrations that do not change NH+
+4 / NHx
+signiﬁcantly, even when SO2−
+4
+and NO−
+3 are neutralized
+(see Fig. 6). By contrast, the model shows a strong corre-
+lation between NH+
+4 / NHx with SO2−
+4
+concentration (r =
+0.77). MARGA indicates high particulate fractions of NH+
+4
+and Cl−, while the modeled composition is dominated by
+NH+
+4 and SO2−
+4 . This mismatch is due to the complete ab-
+sence of Cl−chemistry in the standard model. The measured
+NH+
+4 / NHx suggests that anthropogenic HCl may be pro-
+moting this increase in particle fraction of NH+
+4 and Cl−
+via partitioning into the aerosol, deprotonating in the aerosol
+water, followed by NH3 partitioning and being protonated
+by the ionization of the strong electrolyte HCl (Chen et al.,
+2022; Gunthe et al., 2021).
+Atmos. Chem. Phys., 23, 41–59, 2023
+https://doi.org/10.5194/acp-23-41-2023
+
+=== PAGE 7 ===
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+47
+Figure 3. Share of major components of gases and particulate matter (PM2.5) based on the mean concentrations during WiFEX (share
+according to µeq m−3).
+Table 1. Performance statistics of correlation coefﬁcient (r) of
+NH+
+4 / NHx with NH3 and aerosols (NH+
+4 , Cl−, SO2−
+4 , and NO−
+3 ).
+Gases and
+MARGA
+Model
+aerosols
+correlation
+correlation
+coefﬁcient (r) with
+coefﬁcient (r) with
+NH+
+4 / NHx ratio
+NH+
+4 / NHx ratio
+Ammonia (NH3)
+−0.57
+−0.58
+Ammonium (NH+
+4 )
+0.70
+0.67
+Chloride (Cl−)
+0.79
+–
+Sulfate (SO−
+4 )
+0.09
+0.77
+Nitrate (NO−
+3 )
+0.13
+0.57
+Figure 3 shows the percentage contribution of gases (NH3,
+SO2, HCl, HNO3, and HONO) and PM2.5 aerosol (NH+
+4 ,
+SO2−
+4 , NO−
+3 , and Cl−) during the WiFEX measurements.
+The pie charts for the gases show that NH3 (accounting for
+53.3 % of the measured total gas concentration) dominates
+the gas phase, followed by sulfur dioxide (SO2) (35.61 %),
+whereas PM2.5 aerosol shows NH+
+4 (49.5 %) as a major
+cation and Cl−(29.7 %) as a signiﬁcant anion followed by
+NO−
+3 (11.7 %) and SO2−
+4
+(9 %). There is also a very high
+amount of SO2 reaching the site from the nearby industrial
+area, which is not converted to SO2−
+4
+very quickly (Acharja
+et al., 2021). In a normally NH3-rich atmosphere, gas-phase
+oxidation of SO2 is much slower than the aqueous-phase oxi-
+dation by O3, and due to nearby sources, much of the sulfur is
+present as SO2 (Li et al., 2007). This appears to be because of
+the slow rate of gas-phase oxidation of SO2. Although the at-
+mosphere is rich in NH3, in principle favoring aqueous-phase
+oxidation via O3, it appears that O3 concentrations are often
+insufﬁcient (mean = 36.3, median = 33.8, minimum = 26.5,
+and maximum = 53.9 µg m−3 respectively) at the IGIA site
+(Fig. S3 in the Supplement). Hence for many periods during
+the WiFEX campaign, SO2
+4 and NO−
+3 are very low, with the
+result that the NH+
+4 / NHx ratio does not change appreciably
+when SO2−
+4
+is neutralized (Table 1).
+According to thermodynamic equilibrium theory, an aque-
+ous solution maintains charge neutralization initially by bal-
+ancing NH3 uptake with the uptake of sulfuric acid (H2SO4)
+before HNO3 and HCl can partition into the aqueous aerosol;
+hence all SO2−
+4
+in the condensed phase will be fully neutral-
+ized before any HNO3 or HCl can partition (Behera et al.,
+2013). Typical Delhi winter conditions of excess NH3, high
+RH, and low T favor gas-to-particle partitioning of NH3. The
+principal inorganic chemical reactions that occur in aqueous
+atmospheric aerosols form pairs of non-volatile NH+
+4 and
+acid anions (SO2−
+4 , NO−
+3 , and Cl−) and are summarized in
+Reactions (R1) to (R3) (Seinfeld et al., 1998).
+2NH3(g) + H2SO4(g) ⇄NH+
+4 + SO2−
+4
+(R1)
+NH3(g) + HNO3(g) ⇄NH+
+4 + NO−
+3
+(R2)
+NH3(g) + HCl(g) ⇄NH+
+4 + Cl−
+(R3)
+NH+
+4 and Cl−(Reaction R3), which are favored by low T and
+high RH, form a reversible equilibrium with NH3 and HCl
+(Ianniello et al., 2011; Seinfeld and Pandis, 2016), which
+was the case during WiFEX. It is likely that high Cl−in
+Delhi resulted from gas–to-particle partitioning of HCl into
+aerosol water in the presence of excess NH3 (Reaction R3),
+with aqueous-phase Cl−stimulating further water uptake and
+jointly driving aerosol mass composition and growth through
+co-condensation (Chen et al., 2022; Gunthe et al., 2021).
+Hence, to understand the driver of the measured NH+
+4 and
+the role of aqueous chemistry, we plotted the fraction of the
+ratio of HCl to Cl−(HCl / Cl−) as a function of NH+
+4 con-
+centration and RH in Fig. 4. The decrease in the fraction of
+HCl / Cl−is associated with an increase in NH+
+4 concen-
+tration at high RH between 70 %–100 %. The HCl / Cl−is
+https://doi.org/10.5194/acp-23-41-2023
+Atmos. Chem. Phys., 23, 41–59, 2023
+
+=== PAGE 8 ===
+48
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+highly anticorrelated (r = −0.53) with NH+
+4 concentration
+in the presence of high RH (70 %–100 %), further support-
+ing the view that HCl promotes the increase in the particle
+fraction of NH+
+4 (49.5 %), with Cl−(29.7 %) the primary an-
+ion.
+We investigated the directions of local emission sources
+associated with concentration increases of NH3, NH+
+4 , Cl−,
+and NHx through bivariate polar graphs using the OpenAir
+software (Carslaw and Ropkins, 2012) at the IGIA site. Fig-
+ure 5 shows the bivariate polar plots of mean NH3 (Fig. 5a),
+NH+
+4 (Fig. 5b), Cl−(Fig. 5c), and total NHx (Fig. 5d) con-
+centration for the observation period in relation to wind speed
+and wind direction. The 270–300◦sector dominated the wind
+direction at IGIA (Acharja et al., 2021). Figure 5a shows
+that the highest NH3 concentration was associated with the
+winds coming from the east and southeast of the site, where
+it could have been emitted from dairy farms, including an-
+imal houses, yards, and manure storage, as well as by the
+application to the farmland of urea and other ammoniacal
+fertilizers, ammoniacal wastes, and ruminant urine located
+at this region (Hindustan Times, 2021; Leytem et al., 2018;
+Sherlock et al., 1994). Such sources of NH3 volatilization
+(Hristov et al., 2011; Laubach et al., 2013) can also explain
+the higher concentrations of total NH+
+4 (and, by deﬁnition,
+NHx) for air coming from the southeast of the measurement
+site (Fig. 5b and d). This enhancement in the southeast re-
+gion is not only affected by emissions, but also by meteo-
+rology and chemistry. Thus higher NH3 concentration may
+also be due to the lack of turbulent mixing, which restricts
+the dilution of plumes from local point sources at lower wind
+speeds (Ianniello et al., 2010). The bivariate polar plots of
+NH+
+4 (Fig. 5b) and Cl−(Fig. 5c) concentration point to the
+west direction as a principal source for thermodynamic parti-
+tioning of NH3 and HCl to the condensed phase to form NH+
+4
+and Cl−. Two industrial sources are located in this direction:
+the site is impacted by a cluster in northwest Delhi of indus-
+trial processes, such as steel pickling industries, and others
+include metal ﬁnishing and electroplating, which are known
+to be vital HCl emitters (Acharja et al., 2021; Jaiprakash et
+al., 2017). Near the source, abundant quantities of NH3 may
+drive the partitioning of HCl to the condensed phase, result-
+ing in high concentrations of NH+
+4 and Cl−towards the west
+at lower wind speeds. Thus, high NH+
+4 and Cl−correspond
+to the lowest NH3 concentration region (inverse relation),
+which can be observed in Fig. 5a, b, and c, highlighting the
+importance of nearby HCl industrial sources in driving the
+particle fraction of NH+
+4 and Cl−.
+To gain insight into the role of NH+
+4 in the neutraliza-
+tion of anions (SO2−
+4 , NO−
+3 , and Cl−), the aerosol neutral-
+ization ratio (ANR) was calculated using the observed data.
+The ANR is deﬁned as the equivalent ratio of NH+
+4 to the
+sum of SO2−
+4 , NO−
+3 , and Cl−because these species represent
+the dominant cations and anions in PM2.5, respectively. Fig-
+ure 6 demonstrates, on average, how well the charge balance
+Figure 4. Fraction of HCl / Cl−ratio as a function of NH+
+4 con-
+centration (µgm−3) and relative humidity (RH).
+works between Cl−, NO−
+3 , and SO2−
+4
+(in µeq m−3) as the
+anions and NH+
+4 as the major cation (ANR close to unity),
+with Cl−as the most signiﬁcant anion followed by NO−
+3 and
+SO2−
+4 . The mean ± 1σ ANR value for PM2.5 during the ob-
+served period was 0.96 ± 0.14. It ranges from a minimum
+of 0.35 ± 0.04 to a maximum of 2.31 ± 0.08. Higher val-
+ues than unity may indicate the presence of organic acids
+in the aerosol, which MARGA does not measure (Acharja
+et al., 2020). Also, high standard error in Fig. 6 indicates
+the possibility of uncertainties associated with the break-
+through of NH3 spikes on the denuder at high concentration
+(∼1 %) (Stieger et al., 2019). However, the good charge bal-
+ance indicates this was not a major issue. There also were
+certain periods where low concentrations were observed of
+Cl−and NO−
+3 (3–6 January 2018 and 16–17 January 2018)
+in Fig.6. Comparing the model / obs for NH3, NH+
+4 , and to-
+tal NHx during these periods provides some degree of vali-
+dation of the model where sulfur chemistry dominates the re-
+action with NH3. Figure S4 (in the Supplement) shows that
+model / obs indicates substantial variability, which appears
+to be overestimating NH3 (model / obs >1) while underesti-
+mating total NH+
+4 (model / obs <1) on average in the model.
+3.3
+Inﬂuence of HCl / Cl−chemistry in WRF-Chem
+We further conducted three scenario simulations for the pe-
+riod 7–16 January 2018 (10 d) to explore the potential im-
+pacts of the addition of anthropogenic chloride (HCl / Cl−)
+emissions in the concentrations of NH3, NH+
+4 , and total
+NHx. We employ the HCl emissions from trash-burning
+activities in Delhi, as predicted by Sharma et al. (2019)
+in our model setup. We tested the three sensitivity experi-
+ments, named no HCl (0 mol km−2 h−1), base case HCl (3×
+Sharma et al., 2019; 24.8 mol km−2 h−1), and 3 × base HCl
+(74 mol km−2 h−1) scenarios, reﬂecting adjustments which
+are consistent with the more recent upward adjustments in
+Atmos. Chem. Phys., 23, 41–59, 2023
+https://doi.org/10.5194/acp-23-41-2023
+
+=== PAGE 9 ===
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+49
+Figure 5. Bivariate plots of mean (a) NH3 concentration, (b) NH+
+4 concentration, (c) Cl−concentration, and (d) total NHx concentration in
+relation to wind speed (m s−1) and direction.
+the amount of waste burned in landﬁlls by Chaudhary et
+al. (2021) and also reﬂect additional industrial HCl sources
+not accounted for in the inventory. Figure 7 presents the box-
+and-whisker plots for secondary inorganic aerosols and trace
+gases from the observations (MARGA) and those simulated
+by the model for the three sensitivity experiments. Daily
+mean ± 1σ values are summarized in Table 2 for three dif-
+ferent model scenarios. As can be observed from Fig. 7a–c,
+increasing the HCl emissions (Fig. 7g) in the model parti-
+tions more NH3 to the condensed phase due to its high con-
+centrations, reaching maximum mass loadings of NH+
+4 and
+Cl−of 70 and 110 µg m−3, respectively, in the 3 × base HCl
+scenario while increasing the total mean NHx concentration
+by 15 µg m−3 compared to the no HCl run, presumably re-
+ﬂecting the longer residence time of NH+
+4 for near-surface
+air measurements.
+The simulated NO−
+3 concentration (Fig. 7e) generally ex-
+ceeds the measurements in all three experiments; since the
+main neutralizing species for NO−
+3 is NH+
+4 , it is controlled
+via the equilibrium between NO−
+3 , HNO3, and NH3, but also
+the competition with HCl for free NH3. Simulated HNO3 is
+signiﬁcantly underestimated (by ∼3 µg m−3) (Fig. 7h) by the
+model compared to the observations. As a consequence, the
+model suggests that NO−
+3 formation from gaseous NH3 and
+HNO3 cannot occur. The gas fraction of observed HNO3 will
+be determined by aerosol pH and liquid water content based
+on NH3 and NO−
+3 availability (Nenes et al., 2020). The over-
+prediction of NH3 concentration in the model compared with
+the observations generates more NO−
+3 (and simultaneously
+reduces HNO3), with the total fraction of HNO3+ NO−
+3
+(THNO3) concentration in the model also exceeding the ob-
+served THNO3, which is more strongly affected by reduc-
+ing the NH3 emissions in the model (Fig. S5 in the Sup-
+plement). On average, THNO3 reduced by only 0.38 µg m−3
+in 3 × base HCl compared to the no HCl run. But reduc-
+ing NH3 emissions by a factor of 3 (−3 × NH3_EMI) in the
+3 × base HCl scenario reduced mean THNO3 by a further
+4.71 µg m−3. The extent of partitioning and accumulation of
+NH4NO3 depends on T , aerosol water, and pH, as well as
+NH3 availability (Nenes et al., 2020). Our model simulations
+ﬁnd that the presence of HCl / Cl−does not signiﬁcantly al-
+ter THNO3 but that the excess NH3 with missing chloride
+https://doi.org/10.5194/acp-23-41-2023
+Atmos. Chem. Phys., 23, 41–59, 2023
+
+=== PAGE 10 ===
+50
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+Figure 6. Neutralizing effect between Cl−, NO−
+3 , and SO2−
+4
+as the anions (µeq m−3) and aerosol neutralization ratio (ANR), where ANR >1
+indicates over-neutralized (alkaline), and ANR <1 indicates under-neutralized (acid) (orange bar indicates daily mean standard error).
+Figure 7. Box-and-whisker plot for trace gases and secondary inorganic aerosols from the observations (MARGA) and simulated in
+sensitivity test with changes in HCl emissions in no HCl (0 mol km−2 h−1), base case HCl (24.8 mol km−2 h−1), and 3 × base HCl
+(74 mol km−2 h−1) runs at IGIA, Delhi.
+Atmos. Chem. Phys., 23, 41–59, 2023
+https://doi.org/10.5194/acp-23-41-2023
+
+=== PAGE 11 ===
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+51
+Table 2. Daily mean ± 1σ in gases and inorganic aerosol concentration observed (MARGA) and simulated in sensitivity test with changes
+in total HCl emissions in no HCl (0 mol km−2 h−1), base case HCl (24.8 mol km−2 h−1), and 3 × base HCl (74 mol km−2 h−1).
+Species
+MARGA
+No HCl
+Base case HCl
+3 × base HCl
+concentration
+(µg m−3)
+NH3
+20 ± 8.52
+50.2 ± 11.7
+48.2 ± 11.31
+44.5 ± 10.8
+NH+
+4
+35.9 ± 17.7
+13.9 ± 3.04
+21.4 ± 6.65
+34.5 ± 15.2
+NHx
+56.6 ± 17.1
+64 ± 13.2
+69.6 ± 16.6
+79.5 ± 23.7
+Cl−
+50.6 ± 39.4
+–
+15.1 ± 9.65
+40.9 ± 27.2
+NO−
+3
+27.9 ± 8.17
+35.9 ± 7.23
+35.6 ± 7.05
+35.5 ± 7.03
+SO2−
+4
+17.1 ± 5.63
+9.62 ± 2.78
+9.56 ± 2.71
+9.56 ± 2.71
+HCl
+0.86 ± 0.35
+–
+0.20 ± 0.23
+0.22 ± 0.25
+HNO3
+3.43 ± 1.68
+0.18 ± 0.21
+0.17 ± 0.22
+0.18 ± 0.23
+SO2
+30.6 ± 18.4
+46.6 ± 12.4
+46.7 ± 12.4
+46.7 ± 12.4
+chemistry is a major contributor and will lead to mismatches
+in the model between measured simulated gas and particulate
+matter concentrations.
+The simulated SO2−
+4
+concentration (Fig. 7f) was underesti-
+mated (by ∼7.5 µg m−3), while gas-phase SO2 (Fig. 7i) was
+found to be overestimated by about 16 µg m−3 in all three
+experiments compared with the observations. This may be
+caused by the fact that the drivers for typical sulfate produc-
+tion via OH or aqueous H2O2 oxidation pathway are likely to
+be wrong in the model. The missing chemistry may underlie
+this mismatch and requires further sensitivity studies consid-
+ering different SO2 oxidation pathways. This requires further
+study, such as scenario evaluation of altered SO2 emissions in
+the model, to examine the main pathway(s) for SO2 to SO2−
+4
+conversion. Measurements of OH and other radicals in Delhi
+are currently lacking, making it difﬁcult to constrain the as-
+sociated chemical schemes. To investigate the further impact
+of 3 × base HCl in the model, uptake of gaseous NH3 to form
+NH+
+4 and Cl−was analyzed via a strong correlation coefﬁ-
+cient values of r = 0.84 for NH+
+4 / NHx with Cl−concentra-
+tion, indicating that a fraction of gas-to-particle conversion
+in the model correlates well with the Cl−concentration and
+was reasonably well simulated in the 3 × base HCl run.
+3.4
+Comparison of the temporal variation in NH3, NH+
+4 ,
+and NHx using WRF-Chem (HCl / Cl−) and MARGA
+3.4.1
+Diurnal variation
+Here, diurnal variations of monitored aerosol compounds and
+gases were analyzed to investigate the gas-to-particle con-
+version of NH3 in the model. We analyzed the simulation
+results of the 3 × base HCl run. The diurnal variations for
+NH3 and NH+
+4 are controlled mainly by thermodynamic gas-
+to-particle partitioning, boundary layer mixing, and emission
+and deposition processes, along with vertical and horizontal
+advection (Meng et al., 2018). Figure 8 (top) presents the
+diurnal variations of NH3 and NH+
+4 (in µg m−3), along with
+particulate NH+
+4 , Cl−, NO−
+3 , SO2
+4, SO2, HCl, and HNO3 con-
+centrations (in µeq m−3) measured (Fig. 8a (top)) and mod-
+eled (Fig. 8b (top)), along with meteorological parameters
+such as T and RH (Fig. 8 (bottom)). We adopted diurnal vari-
+ation in emissions from Jena et al. (2021) based on bound-
+ary layer mixing. It can be seen in Fig. 8a (top and bottom)
+that a much bigger peak in NH3 concentration is observed
+in the daytime than is modeled (despite turbulence differ-
+ences), indeed suggesting a much stronger NH3 in the middle
+of the day (11:00–13:00). As evaporation proceeds mainly in
+the morning (08:00–12:00), getting warmer, the peak is near
+midday (11:00–13:00), rather than in the afternoon (13:00–
+14:00), when warmest, similar to what was also observed in
+Sutton et al. (1998). Indeed, the decreasing NH+
+4 and Cl−
+during the late morning (10:00) correspond to the increas-
+ing NH3 peak, which reﬂects the fact that warming promotes
+the shift of aerosols to the gas phase. Ammonium decreases
+more than NH3 during the day, as this also evaporates to form
+NH3. Similarly, Cl−evaporates during the day since the HCl
+concentration increases. However, it can be seen that NO−
+3
+and SO2−
+4
+are slightly changed diurnally, inferring longer-
+range transport perhaps, whereas HCl and Cl−are from more
+local sources. The diurnal variability in gases and aerosols in
+3 × base HCl simulations in Fig. 8b (top) is primarily con-
+trolled by the planetary boundary layer mixing, meteorolo-
+gy/dispersion, environment (T and RH in Fig. 8b (bottom)),
+and transport. So presumably, maximum NH3 at 08:00 is due
+to limited turbulence/boundary layer, with dilution by mixing
+after 08:00. However, the model is able to represent the diur-
+nal variation of NH+
+4 and Cl−well, both in terms of amount
+and pattern, which was not the case in the no HCl run, where
+NH+
+4 was observed to be ﬂat in Sect. 1. During the hours
+of 09:00 and 11:00, when measured NH3 rises, the model
+predicts a large decrease in NH3, while during 19:00–23:00,
+when measured NH3 decreases, the model predicts a large
+increase. Furthermore, the modeled HCl and HNO3 are very
+low compared to the measurements, whereas SO2 concentra-
+https://doi.org/10.5194/acp-23-41-2023
+Atmos. Chem. Phys., 23, 41–59, 2023
+
+=== PAGE 12 ===
+52
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+Figure 8. Top: average diurnal cycles of NH3 and NH+
+4 concentration (µg m−3) with mole equivalents of Cl−, NO−
+3 , SO2−
+4 , NH+
+4 , SO2,
+HCl, and HNO3 (µeq m−3) of (a) measured (MARGA) and (b) modeled (3 × base HCl run), along with meteorological parameters (bottom).
+tion matches well with the observations. It can be seen that
+NO−
+3 and SO2−
+4
+are ﬂat in the model. This highlights the need
+to develop accurate diurnal variability in NH3 emissions over
+this region.
+Figure 9 presents the differences in diurnal variation of
+mean NH3 (Fig. 9a), NH+
+4 (Fig. 9b), and total NHx (Fig. 9c)
+concentration for the three sensitivity experiments. While the
+simulated NH3 concentrations decrease in the 3 × base HCl
+compared to the no HCl and base case HCl run (Table 2),
+none of the model experiments capture the diurnal cycle of
+NH3. Higher levels of observed NH3 during daytime and
+modeled NH3 during nighttime highlight the need to improve
+diurnal variability in NH3 emissions over this region based
+on the nature and strength of the actual sources. Between
+the no HCl and the 3 × base HCl run, the NMB for NH3
+reduced from 1.38 to 1.13, and NMB for NH+
+4 systemati-
+cally improved from −0.61 to −0.03. In contrast, NMB for
+total NHx increased from 0.12 to 0.39. Table 3 summarizes
+the statistical indicators for the three sensitivity experiments.
+An increase in HCl emissions in the 3 × base HCl leads to a
+higher mass concentration of NH+
+4 and Cl−, which also in-
+creases total mean NHx concentration by 22.4 µg m−3, pre-
+sumably reﬂecting the longer atmospheric lifetime of NH+
+4
+compared with NH3. We ﬁnd consistent high bias in all the
+simulations for NH3, which is highest during the early morn-
+ing and at nighttime. In order to better understand the re-
+lationship between NH3, NH+
+4 , and NHx concentrations in
+the diurnal proﬁle of model, one sensitivity study is con-
+ducted in the best case HCl experiment to simulate the re-
+sponse of NHx concentrations by changing NH3 emissions.
+In these simulations, only NH3 emissions were reduced fur-
+ther by a factor of 3 (−3 × NH3_EMI) in the 3 × base HCl
+experiment, while all other processes and chemical schemes
+were unchanged. Figure S6 in the Supplement shows the
+diel proﬁle of model / obs ratio for NH3 (Fig. S6a), NH+
+4
+(Fig. S6b), and total NHx (Fig. S6c) concentration simulated
+with the 3 × base HCl and −3 × NH3_EMI scenario. Re-
+ducing NH3 emissions in the model (−3 × NH3_EMI) sig-
+niﬁcantly improves model–measurement agreement for NH3
+(mean model / obs = 1.9), NH+
+4 (mean model / obs = 0.9),
+and total NHx concentration(mean model / obs = 1.2) com-
+pared to the 3 × base HCl run, further suggesting that the
+longer lifetime of NH+
+4 may be the controlling driver for the
+total NHx concentration in the model.
+3.4.2
+Variation of daily means
+Figure S7 in the Supplement illustrates a time-series graph
+that compares daily mean NH3 (Fig. S7a), NH+
+4 (Fig. S7b),
+and total NHx concentrations (Fig. S7c) for the three sen-
+sitivity experiments, and Table 2 shows the mean ± 1σ of
+Atmos. Chem. Phys., 23, 41–59, 2023
+https://doi.org/10.5194/acp-23-41-2023
+
+=== PAGE 13 ===
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+53
+Figure 9. Diurnal variation in the mean (a) NH3 concentration (b) NH+
+4 concentration and (c) total NHx concentration observed (black),
+simulated in no HCl (dotted red), base case HCl (dashed red), and 3 × base HCl (solid red) runs.
+Table 3. Model performance statistics for NH3, NH+
+4 , and total NHx concentration at IGIA, Delhi, from three sensitivity experiments in no
+HCl (0 mol km−2 h−1), base case HCl (24.8 mol km−2 h−1), and 3 × base HCl (74 mol km−2 h−1) runs and the MARGA.
+Species
+No HCl
+Base case HCl
+3 × base HCl
+Correlation
+Normalized
+Correlation
+Normalized
+Correlation
+Normalized
+coefﬁcient
+mean bias
+coefﬁcient
+mean bias
+coefﬁcient
+mean bias
+(r)
+(NMB)
+(r)
+(NMB)
+(r)
+(NMB)
+NH3
+−0.58
+1.38
+−0.60
+1.29
+−0.65
+1.13
+NH+
+4
+0.45
+−0.61
+0.75
+−0.40
+0.76
+−0.03
+NHx
+0.69
+0.12
+0.70
+0.22
+0.70
+0.39
+these variables. The results show that compared to the no
+HCl run, NH3 mean concentrations decreased by 2 µg m−3
+in the base case HCl and decreased by a further 3.2 µg m−3
+in the 3 × base HCl run. Conversely, NH+
+4 mean concentra-
+tion increases in the base case HCl by 7.5 µg m−3 and further
+increases by 13.1 µg m−3 (3 × base HCl). This decrease in
+NH3 is associated with the enhanced gas-to-particle conver-
+sion of NH3 to NH+
+4 . Associated with these changes, total
+mean NHx also increased by 5.5 and 9.8 µg m−3 in the base
+case HCl and 3 × base HCl, respectively, compared to the no
+HCl. This is likely due to associated increases in the atmo-
+spheric lifetime of NHx with respect to deposition as the par-
+titioning shifted from the faster depositing gas phase to the
+aerosol phase. The lifetime of NH3 is very short, a few hours,
+while that of NH+
+4 is 1 to 15 d (Aneja et al., 1998; Nair and
+Yu, 2020; Pawar et al., 2021; Q. Wang et al., 2020).
+To understand the overestimation of total NHx in the
+daily mean variation by the model further, we compared the
+3 × base HCl and −3 × NH3_EMI sensitivity experiment.
+Figure 10 shows the ratio of model / obs for NH3 (Fig. 10a),
+NH+
+4 (Fig. 10b), and total NHx (Fig. 10c) concentration.
+It can be seen that the model–measurement agreement im-
+proves signiﬁcantly (model / obs closer to 1) after reducing
+NH3 emissions for all three metrics. The −3 × NH3_EMI
+run would reduce the mean NH3, NH+
+4 , and total NHx con-
+centration by ∼8.1, 3.2, and 11.3 µg m−3, respectively, com-
+pared to the 3 × base HCl run. Even though NH3 emissions
+are reduced, they are still sufﬁcient to react rapidly with the
+varying HCl in the sensitivity experiments, contributing to
+an increase in NH+
+4 . As can be seen in Fig. 10b, initially,
+NH+
+4 is somewhat lower, but it increases later and matches
+the 3 × base HCl run. This suggests that NH+
+4 formation in
+the model is more sensitive to changes in HCl than changes in
+https://doi.org/10.5194/acp-23-41-2023
+Atmos. Chem. Phys., 23, 41–59, 2023
+
+=== PAGE 14 ===
+54
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+Figure 10. Comparison of ratio of model / obs in the daily mean (a) NH3 concentration, (b) NH+
+4 concentration, and (c) total NHx concen-
+tration in the 3 × base HCl and -3 × NH3_EMI scenarios.
+NH3 emission, while total NHx agrees well by reducing the
+NH3 emissions. In general, CTMs have higher NH3 concen-
+tration than observations, further supporting models having
+too much NH3. A few factors might contribute to the model
+discrepancies for NH3: there are uncertainties in the emis-
+sion inventory of the bottom-up approach of NH3, and the
+model does not currently include the bidirectional exchange
+of NH3 with surfaces, such as dew and fog water. Also, the
+model does not have accurate industrial sources of HCl emis-
+sion. Diurnal emission proﬁles are uncertain for both NH3
+and HCl. Furthermore, gas-to-particle partitioning associated
+with SO2 oxidation pathways in the model is not correct at
+present.
+4
+Conclusions
+In this study, for the ﬁrst time in South Asia we have evalu-
+ated the performance of a chemical transport model (WRF-
+Chem) in modeling NH3, NH+
+4 , and total NHx, by com-
+paring them against the WiFEX measurements (MARGA).
+In daily means, we ﬁnd NH3 is signiﬁcantly overestimated
+by the model, and NH+
+4 was underestimated, while simu-
+lated total NHx agreed well with the measurement, indi-
+cating that incorrect gas-to-particle partitioning, along with
+missing chemical processes, may impact this mismatch in
+the model. The ability of the model to accurately describe
+the gas-to-particle partitioning of the MARGA was eval-
+uated by the fraction of total NHx (i.e., NH3+ NH+
+4 ) in
+the particulate phase (NH+
+4 / NHx). A strong relation of
+MARGA NH+
+4 / NHx was observed with the dominant an-
+ion (Cl−) (r = 0.79), whereas the standard model showed a
+strong correlation between NH+
+4 / NHx with the dominant
+anion (SO2−
+4 ) (r = 0.77), pointing to the missing chloride
+(HCl / Cl−) chemistry in the model.
+We incorporated HCl / Cl−emissions in the model and
+conducted three sensitivity experiments of varying HCl emis-
+sions, named the no HCl (0 mol km−2 h−1), base case HCl
+(3× Sharma et al., 2019; 24.8 mol km−2 h−1), and 3 × base
+HCl (74 mol km−2 h−1) run. The revised model shows that
+by adding HCl emissions, more NHx was partitioned to the
+condensed phase, improving agreement with the observa-
+tions. The 3 × base HCl run was able to represent the diurnal
+variation of NH+
+4 and Cl−well, both in terms of amount and
+pattern with improved NMB for NH3. Additional sensitivity
+tests in changing NH3 emissions (reduction by a factor of 3)
+in the 3 × base HCl also improved NH3, NH+
+4 , and NHx con-
+centrations. We ﬁnd excess NH3 along with longer lifetime
+of NH+
+4 may act as a controlling driver for NHx overestima-
+tion in the model. These results highlight the need to include
+correct industrial sources of HCl emissions, along with ap-
+propriate emissions of NH3, to reduce biases in NHx. Appro-
+priate NH3 emissions are developed using country-speciﬁc
+Atmos. Chem. Phys., 23, 41–59, 2023
+https://doi.org/10.5194/acp-23-41-2023
+
+=== PAGE 15 ===
+P. V. Pawar et al.: Chloride (HCl / Cl−) dominates inorganic aerosol formation
+55
+emission inventories, which are currently under development
+as part of the Global Challenges Research Fund (GCRF),
+South Asian Nitrogen Hub (SANH). Also, there is potential
+to develop top-down constraints on NH3 emissions by taking
+inference from the satellite-, model-, and ground-based ob-
+servations. Challenges remain in simulating NH3 as a con-
+tributor to particulate matter due to temporal factors in am-
+monia peaks, including the role of fog and dew, where more
+work is needed. This work also suggests that model improve-
+ments to SO2 oxidation pathways could improve NHx parti-
+tioning.
+Data availability. The 0.1◦× 0.1◦emission grid maps can be
+downloaded from the EDGAR website at https://edgar.jrc.ec.
+europa.eu/htap_v2/index.php?SECURE=_123 and HCl emissions
+available at https://doi.org/10.17632/546t9249bv.1 (Sinha et al.,
+2019). The model data are available on the AADITYA supercom-
+puter at the Indian Institute of Tropical Meteorology (IITM) and can
+be provided upon request to the corresponding author. The observa-
+tional and meteorological data of WiFEX are available by contact-
+ing the corresponding author.
+Supplement. The supplement related to this article is available
+online at: https://doi.org/10.5194/acp-23-41-2023-supplement.
+Author contributions. SDG designed the research; PVP per-
+formed the WRF-Chem model simulations and led the analysis; PA
+and RK contributed to data collection and its quality control and as-
+surance; GG, RK, and PG helped with the model setup; and PVP
+and SDG wrote the paper with contributions from all co-authors.
+Competing interests. The contact author has declared that none
+of the authors has any competing interests.
+Disclaimer. Publisher’s note: Copernicus Publications remains
+neutral with regard to jurisdictional claims in published maps and
+institutional afﬁliations.
+Acknowledgements. We thank the Director at IITM for his con-
+tinuous support and encouragement. IITM is funded by the Min-
+istry of Earth Sciences (MoES), Government of India. We wish to
+thank the MoES for supporting the WiFEX campaign. The lead au-
+thor’s fellowship was supported by the National Supercomputing
+Mission (NSM) program grant at C-DAC, and PhD fees are covered
+by the Natural Environment Research Council (NERC) of the UK
+Research and Innovation (UKRI) Global Challenges Research Fund
+(GCRF), South Asian Nitrogen Hub (SANH), and we are grateful
+to the Executive Director and the Director General of C-DAC and
+the SANH Director and Chair of the Executive Board. We acknowl-
+edge the availability of CPCB-NOx, NO2, and O3 data from the
+CPCB web portal (https://app.cpcbccr.com/ccr, last access: 1 De-
+cember 2021). We wish to acknowledge that the National Center for
+Atmospheric Research is sponsored by the National Science Foun-
+dation.
+Review statement. This paper was edited by Eleanor Browne and
+reviewed by two anonymous referees.

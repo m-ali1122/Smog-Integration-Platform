@@ -1,0 +1,3049 @@
+=== PAGE 1 ===
+Geosci. Model Dev., 11, 2067–2091, 2018
+https://doi.org/10.5194/gmd-11-2067-2018
+© Author(s) 2018. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+WRF and WRF-Chem v3.5.1 simulations of meteorology and black
+carbon concentrations in the Kathmandu Valley
+Andrea Mues1, Axel Lauer2, Aurelia Lupascu1, Maheswar Rupakheti1, Friderike Kuik1, and Mark G. Lawrence1
+1Institute for Advanced Sustainability Studies (IASS), Potsdam, Germany
+2Deutsches Zentrum für Luft- und Raumfahrt (DLR), Institut für Physik der Atmosphäre, Oberpfaffenhofen, Germany
+Correspondence: Andrea Mues (andrea.mues@iass-potsdam.de) and Axel Lauer (axel.lauer@dlr.de)
+Received: 8 September 2017 – Discussion started: 4 October 2017
+Revised: 13 March 2018 – Accepted: 8 May 2018 – Published: 8 June 2018
+Abstract. An evaluation of the meteorology simulated us-
+ing the Weather Research and Forecast (WRF) model for the
+region of south Asia and Nepal with a focus on the Kath-
+mandu Valley is presented. A particular focus of the model
+evaluation is placed on meteorological parameters that are
+highly relevant to air quality such as wind speed and di-
+rection, boundary layer height and precipitation. The same
+model setup is then used for simulations with WRF including
+chemistry and aerosols (WRF-Chem). A WRF-Chem sim-
+ulation has been performed using the state-of-the-art emis-
+sion database, EDGAR HTAP v2.2, which is the Emission
+Database for Global Atmospheric Research of the Joint Re-
+search Centre (JRC) of the European Commission, in coop-
+eration with the Task Force on Hemispheric Transport of Air
+Pollution (TF HTAP) organized by the United Nations Eco-
+nomic Commission for Europe, along with a sensitivity sim-
+ulation using observation-based black carbon emission ﬂuxes
+for the Kathmandu Valley. The WRF-Chem simulations are
+analyzed in comparison to black carbon measurements in the
+valley and to each other.
+The evaluation of the WRF simulation with a horizontal
+resolution of 3 × 3 km2 shows that the model is often able
+to capture important meteorological parameters inside the
+Kathmandu Valley and the results for most meteorological
+parameters are well within the range of biases found in other
+WRF studies especially in mountain areas. But the evalua-
+tion results also clearly highlight the difﬁculties of capturing
+meteorological parameters in such complex terrain and re-
+producing subgrid-scale processes with a horizontal resolu-
+tion of 3×3 km2. The measured black carbon concentrations
+are typically systematically and strongly underestimated by
+WRF-Chem. A sensitivity study with improved emissions in
+the Kathmandu Valley shows signiﬁcantly reduced biases but
+also underlines several limitations of such corrections. Fur-
+ther improvements of the model and of the emission data are
+needed before being able to use the model to robustly assess
+air pollution mitigation scenarios in the Kathmandu region.
+1
+Introduction
+Severe air pollution has become an increasingly important
+problem in Nepal, in particular in the highly populated area
+of the Kathmandu Valley where about 12 % of the entire pop-
+ulation of Nepal lives. Despite the air quality problems re-
+lated to the rapid population growth and the associated addi-
+tional anthropogenic emissions in the valley, extensive mea-
+surements of air pollutants in the Kathmandu Valley were
+not made until recently. In collaboration with scientists from
+nearly 20 different research institutions in different countries,
+an atmospheric characterization campaign (SusKat-ABC –
+a Sustainable Atmosphere for the Kathmandu Valley, en-
+dorsed by the Atmospheric Brown Cloud (ABC) program
+of the United Nations Environment Programme (UNEP))
+measuring meteorological parameters and air pollutants in
+Nepal with a focus on the Kathmandu Valley was conducted
+from December 2012 to June 2013 (Rupakheti et al., 2018).
+The measurement results obtained during SusKat-ABC high-
+light the severe air pollution and the need for a better un-
+derstanding of the emissions as well as of the meteorologi-
+cal and chemical processes resulting in such high pollution
+levels in the valley. Modeling studies using regional atmo-
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+2068
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+spheric chemistry models with sufﬁciently high spatial res-
+olution (e.g., 3 × 3 km2 over the valley) to start resolving
+key features of the very complex topography in this region
+can support the analysis and interpretation of the measure-
+ment results. Here, ﬁrst simulations covering the January to
+June 2013 period during the SusKat-ABC campaign with
+the Weather Research and Forecasting Model (WRF) (Ska-
+marock et al., 2008) and a WRF version including chemistry
+and aerosols (WRF-Chem) (Fast et al., 2006; Grell et al.,
+2005) are performed in the framework of the projects SusKat
+and BERLiKUM (an assessment of the impact of black car-
+bon on air quality and climate in the Kathmandu Valley and
+surroundings – a model study). Previous model studies on
+meteorology and air quality (e.g., related to the Indian Ocean
+Experiment, INDOEX) are mainly limited to the south Asian
+and Indian region (e.g., Kumar et al., 2012a, b; Lawrence
+and Lelieveld, 2010, and references therein) but only very
+few model studies have been conducted so far over Nepal or
+the Kathmandu Valley (e.g., Panday et al., 2009).
+Meteorology as well as emissions, mixing and transport,
+chemistry and deposition of air pollutants are key processes
+for air quality. All of these processes are particularly chal-
+lenging to simulate in the Nepal region because of the very
+complex topography of the Himalayas and the lack of a dense
+measurement network, translating into large uncertainties in
+the lateral boundary conditions from reanalysis data for this
+region as well as large uncertainties in the parameterized pro-
+cesses in the WRF-Chem model. It is therefore important to
+ensure a reasonable skill of the model in reproducing the ob-
+served meteorology as a precondition for using the model
+for air quality studies, e.g., assessments of different emission
+scenarios.
+In a ﬁrst step, a nested model simulation with the WRF
+model (meteorology only) is performed over south Asia and
+Nepal for the time period of January through June 2013. This
+model simulation is then evaluated against available mete-
+orological observations, focusing on the Kathmandu Valley
+and on the temporal and spatial distributions of meteoro-
+logical parameters that are particularly relevant to air qual-
+ity such as, temperature, wind speed and direction, mixing
+layer height and precipitation. In a second step, two WRF-
+Chem simulations including chemistry and aerosols are an-
+alyzed with a particular focus on black carbon concentra-
+tions in the Kathmandu Valley. The ﬁrst WRF-Chem simula-
+tion uses data from the readily available emission database,
+EDGAR HTAP v2.2, which is the Emission Database for
+Global Atmospheric Research of the Joint Research Centre
+(JRC) of the European Commission, in cooperation with the
+Task Force on Hemispheric Transport of Air Pollution (TF
+HTAP) organized by the United Nations Economic Commis-
+sion for Europe; in the second simulation, the black carbon
+emission ﬂuxes for the valley are modiﬁed to be consistent
+with a top-down emission estimate based on SusKat-ABC
+measurements of black carbon concentrations and mixing
+layer height in the valley (Mues et al., 2017). Both WRF-
+Chem simulations are performed for two different months
+(February and May 2013) representing different meteorolog-
+ical regimes, the dry winter season and the pre-monsoon sea-
+son. The black carbon concentrations from both WRF-Chem
+simulations are evaluated against measurements and com-
+pared against each other in order to assess the skill of the
+model in reproducing observed black carbon levels and the
+possibility to improve available emission data that are known
+to have a large uncertainty in this region.
+The WRF model and the WRF-Chem model have been
+widely used for a variety of different applications and have
+been evaluated against observations in different regions, in-
+cluding, for instance, Europe (e.g., Tuccella et al., 2012),
+North America (e.g., Yver et al., 2013) and east Asia (e.g.,
+Gao et al., 2014). Kumar et al. (2012a) set up the WRF-
+Chem model over south Asia and evaluated the simulated
+meteorological ﬁelds for the year 2008 against observations.
+They found that the spatial and temporal variability in me-
+teorological ﬁelds is simulated well by the model, with tem-
+perature and dew point temperature being typically overes-
+timated during the summer monsoon and underestimated in
+winter. They also found that the spatiotemporal variability
+of precipitation is reproduced reasonably well in this region
+but with an overestimation of precipitation in summer and
+an underestimation during other seasons. In the literature re-
+viewed for this study, black carbon concentrations are con-
+sistently underestimated by the WRF-Chem model, indepen-
+dent of the region (e.g., Europe, Tuccella et al., 2012; east
+Asia, Zhang et al., 2016; India, Govardhan et al., 2016 and
+south Africa, Kuik et al., 2015). Black carbon (BC) concen-
+trations were also found to be systematically underestimated
+in a study with the regional climate model RegCM4 over the
+south Asian region by Nair et al. (2012). Consistent with
+these ﬁndings, aerosol optical density (AOD) was found to
+be underestimated in multiple global aerosol models in all of
+south Asia, particularly during the post-monsoon and winter
+season when agricultural waste burning and anthropogenic
+emissions play a dominant role (Pan et al., 2015). Similarly,
+the observed upward trend in observed AOD at stations in
+India is thought to be primarily linked to an increase in the
+anthropogenic fraction (Moorthy et al., 2013).
+2
+Model description, model simulations, observational
+data and evaluation metrics
+2.1
+The WRF/WRF-Chem model and model
+simulations
+The WRF model is a widely used three-dimensional atmo-
+spheric model that offers a large set of physical parameteri-
+zations including multiple dynamical cores. WRF is a com-
+munity model and has been developed through a collabora-
+tive partnership of numerous agencies with main contribu-
+tions from the National Center for Atmospheric Research
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 3 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2069
+(NCAR) and NOAA’s National Centers for Environmental
+Prediction (NCEP). WRF can be applied at different hori-
+zontal and vertical resolutions and over different regions. The
+option of nested simulations allows for high-resolution sim-
+ulations at, for instance, 3 km over a domain of particular in-
+terest. WRF-Chem is an extended version of WRF including
+atmospheric chemistry and aerosols. WRF-Chem can simu-
+late trace gases and particles in an interactive way, allowing
+for feedbacks between the meteorology and radiatively active
+gases and particles.
+In this study, WRF and WRF-Chem version 3.5.1 are
+used. In WRF-Chem, we apply the Regional Acid Deposi-
+tion Model 2 (RADM2) chemistry scheme with the Modal
+Aerosol Dynamics Model for Europe (MADE)/Secondary
+Organic Aerosol Model (SORGAM) aerosol module and
+aqueous-phase chemistry (Community Multi-scale Air Qual-
+ity model – CMAQ). The combination of RADM2 and
+MADE has already been applied in many different studies
+(e.g., Grell et al., 2011). Aqueous-phase chemistry has been
+switched on as we expect this to be of relevance particularly
+when simulating aerosols and their wet deposition during
+the pre-monsoon season. The model domain (D01) covers
+large parts of the Himalayas, India and Nepal (68–107◦E,
+16–43◦N, Fig. 1a) at a horizontal resolution of 15 × 15 km2.
+The central part of Nepal and the Kathmandu Valley are cov-
+ered by an additional nested domain (D02) at a horizontal
+resolution of 3 × 3 km2 (Fig. 1b). WRF and WRF-Chem are
+conﬁgured with 31 vertical σ levels and with a model top at
+10 hPa. The complete set of physics and chemistry options
+as well as the data used as initial and lateral boundary condi-
+tions and emissions used are summarized in Table 1.
+Two modiﬁcations have been applied to WRF-Chem com-
+pared to the standard model version. Firstly, the online cal-
+culation of the sea salt emissions in the default WRF-Chem
+version does not distinguish between ocean and freshwater
+grid cells (lakes). The model code has been modiﬁed to pre-
+vent sea salt emissions from small inland lakes. Secondly,
+currently, there is no calculation of gravitational settling of
+aerosol particles in WRF-Chem for the chemical mecha-
+nism used in this study. Gravitational settling of particulate
+matter following the method implemented for aerosol parti-
+cles in the Goddard Chemistry Aerosol Radiation and Trans-
+port (GOCART) model (Ginoux et al., 2001) but using the
+sedimentation velocities calculated by the aerosol module
+MADE has been implemented into the model code.
+The model conﬁguration was tested in several sensitivity
+simulations to ﬁnd the “best” combination for the study re-
+gion and is chosen in such a way that allows for simula-
+tions over a time period of 6 months and over a relatively
+large area, and to use the same model setup for the WRF-
+Chem simulations. Certain aerosol and chemistry options in
+WRF-Chem are compatible with only speciﬁc physics op-
+tions. Therefore, the physics options for the meteorology-
+only simulation (WRF) have been chosen in such a way that
+they are compatible with the chemistry and aerosol scheme
+in the WRF-Chem simulations.
+The main characteristics and the acronyms of the WRF
+and WRF-Chem simulations analyzed in this study are sum-
+marized in Table 2. The reference WRF_ref simulation is
+a one-way nested meteorology-only (WRF) simulation with
+two domains (WRF_ref_D01, WRF_ref_D02) (Fig. 1). The
+time period of January through June 2013 has been cho-
+sen to cover the entire measurement period of the SusKat-
+ABC campaign providing a comprehensive set of meteoro-
+logical and air pollutant measurements that are well suited
+for comparison with the model results. Two different nested
+model simulations have been performed with WRF-Chem
+(including chemistry and aerosols) for the months of Febru-
+ary and May 2013. The month of February has been cho-
+sen as an example of a month in the dry season and because
+the brick kilns, which are in operation then, are thought to
+be major emitters of black carbon in the Kathmandu Val-
+ley. The brick kilns are typically active between December
+and April, and generally emit continuously throughout the
+entire day and night. In contrast, May represents a month
+in the transition phase to the monsoon season (summer) and
+other sources with more pronounced diurnal cycles become
+main emitters of black carbon. The ﬁrst WRF-Chem simu-
+lation (WRFchem_ref) has been performed using the global
+EDGAR HTAP emission inventory v2.2 which is described
+in more detail in Sect. 2.2.1. For the second WRF-Chem sim-
+ulation (WRFchem_BC), the EDGAR HTAP emission in-
+ventory v2.2 has also been used, but with the black carbon
+emission values inside the Kathmandu Valley modiﬁed to be
+consistent with estimates based on measurements of black
+carbon concentrations and mixing layer height (Mues et al.,
+2017). A detailed description of the emission ﬂux estimates
+is presented in Sect. 2.2.2.
+2.2
+Black carbon emission data
+2.2.1
+EDGAR HTAP
+The gridded EDGAR HTAP v2.2 air pollutant emission data
+(Janssens-Maenhout et al., 2015) combine the latest avail-
+able regional information within a complete global data set.
+HTAP uses nationally reported emissions combined with
+regional inventories. The emission data are complemented
+with EDGAR v4.3 data for those regions with missing
+data. The global data set is a joint effort of the US En-
+vironmental Protection Agency (US-EPA), the MICS-Asia
+group, EMEP/TNO, the Regional Emission inventory in Asia
+(REAS) and the EDGAR group for scientiﬁc studies of
+hemispheric transport of air pollution. The EDGAR HTAP
+v2.2 data set provides emissions of CH4, CO, SO2, NOx,
+non-methane volatile organic compounds (NMVOCs), NH3,
+PM10, PM2.5, BC and organic carbon (OC) on a 0.1◦× 0.1◦
+grid for the years 2008 and 2010 with a monthly time reso-
+lution. In the region considered in this study, the emissions
+www.geosci-model-dev.net/11/2067/2018/
+Geosci. Model Dev., 11, 2067–2091, 2018
+
+=== PAGE 4 ===
+2070
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+75
+80
+85
+90
+95
+100
+15
+20
+25
+30
+35
+40
+45
+0
+1000
+2000
+3000
+4000
+5000
+6000
+7000
+G42379
+G42182
+83
+84
+85
+86
+87
+26
+27
+28
+29
+G 1206
+G 1030
+G
+1015
+G 0909
+G 0804
+G 0017
+G
+0014
+G42379
+(a)
+(b)
+Figure 1. Model domains D01 (a) and D02 (b) as used in the WRF and WRF-Chem simulations. Shown are the terrain heights (m) and the
+locations and station numbers of the measurement sites.
+are based on data from REAS (Kurokawa et al., 2013) which
+have a resolution of 0.25◦× 0.25◦.
+2.2.2
+Observation-based estimates of black carbon
+emission ﬂuxes for the Kathmandu Valley
+In Mues et al. (2017), a method is presented to estimate black
+carbon emission ﬂuxes for the Kathmandu Valley from mix-
+ing layer height data, derived from ceilometer measurements,
+and black carbon concentrations measured during SusKat-
+ABC at the Bode station (number 0017) located within the
+valley (Table 3 and Fig. 1). These estimated emission ﬂuxes
+are based on measurement data from March 2013 to Febru-
+ary 2014 and calculated for each month. The emission es-
+timates are based on the assumptions that (i) black carbon
+aerosols are horizontally and vertically well mixed within the
+mixing layer, (ii) the variation of the mixing layer height is
+only small at night (as frequently observed in the ceilome-
+ter measurements used in the study), (iii) the vertical mixing
+between the mixing layer and the free atmosphere is small
+(consistent with a stable mixing layer height), and (iv) the
+horizontal transport of air pollutants into and out of the val-
+ley is small (consistent with low nocturnal wind speeds).
+The use of these observationally based black carbon emis-
+sion ﬂuxes is motivated by the ﬁnding that the emission
+ﬂuxes in the EDGAR HTAP inventory for the Kathmandu
+Valley are rather small compared to other big cities such as
+Delhi and Mumbai, where black carbon concentrations are
+measured that are similar to the black carbon measurements
+in the Kathmandu Valley. Table 4 summarizes the main dif-
+ferences between the two emission data sets for the Kath-
+mandu Valley for February and May. In the WRFchem_BC
+simulation, these monthly means were used as black carbon
+emission ﬂuxes for the grid cells representing the valley. For
+all other grid cells, the EDGAR HTAP emissions are used.
+For a more detailed description of the estimation of the black
+carbon emission ﬂuxes, we refer to Mues et al. (2017).
+2.3
+Observational data
+Measurements of several meteorological parameters and
+black carbon concentrations are used in this study to eval-
+uate the model performance. These measurements were col-
+lected from different sources. An overview of the locations of
+the measurement stations is presented in Fig. 1 and Table 3;
+more details on the sources of the measurements are given
+below.
+2.3.1
+SusKat-ABC ﬁeld campaign
+The SusKat project started with a 2-month long intensive
+measurement campaign (December 2012 to February 2013),
+which was extended until June 2013, providing detailed ob-
+servations of a large number of chemical compounds and me-
+teorological parameters. From December 2012 to June 2013,
+more than 40 scientists representing nine countries and 18
+research groups deployed more than 160 measurement in-
+struments for intensive ground-based monitoring at the ur-
+ban supersite Bode and a network of 22 additional satellite
+and regional sites in the Kathmandu Valley and other parts of
+Nepal (Rupakheti et al., 2018). SusKat-ABC was so far the
+second largest international air pollution measurement cam-
+paign conducted in south Asia, following the Indian Ocean
+Experiment during 1998 to 1999 (Ramanathan et al., 2001;
+Lelieveld et al., 2001). SusKat-ABC provides the most de-
+tailed air pollution data for the foothills of the central Hi-
+malayan region available to date. Hourly data of the fol-
+lowing meteorological parameters are available: near-surface
+temperature, wind direction and speed, relative humidity and
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 5 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2071
+Table 1. WRF and WRF-Chem setup including namelist settings.
+WRF/WRF-Chem model setup
+Description
+Model version
+3.5.1
+Domain
+Domain D01
+Resolution: 15 × 15 km2
+Latitude: 15.5–43.5◦, longitude: 67.6–107.4◦
+Number of grid cells: west–east 221, north–south 201
+Domain D02
+Resolution: 3 × 3 km2
+Latitude: 25.4–29.6◦, longitude: 82.6–87.9◦
+Number of grid cells: west–east 171, north–south 151
+One-way nesting
+Vertical levels
+Number of levels: 31σ levels, model top: 10 hPa
+Physics
+Microphysics scheme
+Lin et al. (option 2) (Lin et al., 1983)
+Longwave radiation scheme
+RRTMG (option 4) (Iacono et al., 2008)
+Shortwave radiation scheme
+Goddard (option 2) (Chou and Suarez, 1994)
+PBL physics scheme
+YSU (option 1) (Hong et al., 2006)
+Surface layer
+Revised MM5 scheme (option 11) (Jiménez et al., 2012)
+Cumulus parameterization scheme
+New Grell (option 5) (Grell, 1993; Grell and Dévényi, 2002)
+Land-surface model
+Noah land-surface model (option 2) (Tewari et al., 2004)
+Chemistry
+Chemistry option
+RADM2/SORGAM with aqueous reactions included
+feedback between meteorology and chemistry switched on (option 41)
+(Ackermann et al., 1998; Schell et al., 2001)
+Biogenic emission
+MEGAN biogenic emissions online based upon the weather,
+land use data (Guenther et al., 2006)
+Biomass burning
+Biomass burning emissions (Fire Inventory from the National Center for Atmospheric Research
+(NCAR) version 1: FINN, Wiedinmyer et al. (2011) and plume rise calculation
+Dry deposition
+Dry deposition of gas and aerosol species
+Dust
+GOCART dust emissions with AFWA modiﬁcations (Ginoux et al., 2001)
+Input data
+Boundary cond. meteorology
+ERA-Interim (Dee et al., 2011), resolution: 0.75◦× 0.75◦,
+37 vertical levels from surface to 1 hPa
+Sea surface temperature (SST)
+NOAA OI SST (Reynolds et al., 2007)
+Land use
+USGS
+Albedo
+NCEP
+Anthropogenic emissions
+EDGAR HTAP (Janssens-Maenhout et al., 2015)
+Boundary conditions chemistry
+MOZART (global CTM)
+precipitation. Furthermore, data on the mixing layer height
+derived from ceilometer measurements are available (Mues
+et al., 2017). Black carbon measurements at the Bode site are
+used in this study for comparison with the WRF-Chem simu-
+lations. The black carbon concentrations were measured with
+a dual-spot aethalometer (Aethalometer AE33, Magee Scien-
+tiﬁc, USA) (Drinovec et al., 2015) with a time resolution of
+1 min. For the model evaluation, all data are used with a time
+resolution of 1 h calculated as means from the original data.
+In contrast to the densely built-up center of the Kathmandu
+Valley, the surroundings of the Bode site are characterized
+by a mixed residential and agricultural setting in a suburban
+location with only light trafﬁc and scattered buildings.
+Besides Bode, BC concentrations were also measured at
+Pakanajol, a site near the center of the Kathmandu metropoli-
+tan city about 9 km (aerial distance) to the northwest of the
+Bode site. The BC concentrations at both sites were found
+comparable in all seasons (Putero et al., 2015, 2018) and have
+therefore not been used in this study.
+www.geosci-model-dev.net/11/2067/2018/
+Geosci. Model Dev., 11, 2067–2091, 2018
+
+=== PAGE 6 ===
+2072
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+Table 2. WRF and WRF-Chem simulations.
+Name
+Description
+Resolution
+Period
+WRF_ref
+Nested WRF simulation
+(meteorology only)
+WRF_ref_D01
+model setup as in Table 1
+Domain 01 (D01) 15 × 15 km2
+Jan–Jun 2013
+WRF_ref_D02
+reference simulation
+Domain 02 (D02) 3 × 3 km2
+Jan–Jun 2013
+WRFchem_ref
+Nested WRF-Chem simulation
+(including aerosol and chemistry)
+WRFchem_ref_02_D01
+Domain 01 (D01) 15 × 15 km2
+Feb 2013
+WRFchem_ref_02_D02
+model setup as in Table 1 using
+Domain 02 (D02) 3 × 3 km2
+Feb 2013
+WRFchem_ref_05_D01
+EDGAR HTAP v2.2 emissions
+Domain 01 (D01) 15 × 15 km2
+May 2013
+WRFchem_ref_05_D02
+Domain 02 (D02) 3 × 3 km2
+May 2013
+WRFchem_BC
+Nested WRF-Chem simulation
+(including aerosol and chemistry)
+WRFchem_BC_02_D01
+Domain 01 (D01) 15 × 15 km2
+Feb 2013
+WRFchem_BC_02_D02
+model setup as in Table 1 using
+Domain 02 (D02) 3 × 3 km2
+Feb 2013
+WRFchem_BC_05_D01
+updated emission ﬂux for black carbon
+Domain 01 (D01) 15 × 15 km2
+May 2013
+WRFchem_BC_05_D02
+Domain 02 (D02) 3 × 3 km2
+May 2013
+Table 3. Overview and description of the measurement stations (T indicates temperature, WS indicates wind speed and WD indicates wind
+direction). DHM indicates the Department of Hydrology and Meteorology of the Ministry of Population and Environment of the Government
+of Nepal, and IGRA indicates the Integrated Global Radiosonde Archive. MLH indicates mixing layer height.
+Station
+Longitude (◦)
+Latitude (◦)
+Altitude (m)
+Source
+Measured and analyzed parameters,
+number
+observations, D01, D02
+availability of data in percent
+based on hourly data
+1206
+86.50
+27.32
+1720, 1558, 1571
+DHM
+2 m T (100), 10 m WS (100), 10 m WD (100)
+1030
+85.37
+27.70
+1337, 1407, 1315
+DHM
+10 m WS (95)
+1015
+85.20
+27.68
+1630, 1464, 1653
+DHM
+2 m T (70), 10 m WS (74), 10 m WD (75)
+0909
+84.98
+27.17
+130 , 159, 137
+DHM
+10 m WS (84), 10 m WD (84)
+0804
+84.00
+28.22
+827 , 1053, 864
+DHM
+2 m T (86)
+0017
+85.38
+27.68
+1326, 1407, 1326
+SusKat
+2 m T (71), 10 m WS (91), 10 m WD (91),
+RR (100), MLH (64)
+0014
+85.31
+27.72
+1380, 1464, 1301
+SusKat
+2 m T (77), 10 m WS (78), 10 m WD (77)
+42379
+83.37
+26.75
+IGRA
+T and relative humidity
+42182
+77.2
+28.58
+IGRA
+T and relative humidity
+Table 4. Black carbon emission ﬂuxes per month used in the two
+simulations (WRFchem_ref and WRFchem_BC) for the area of the
+Kathmandu Valley.
+Month
+EDGAR
+Estimated BC
+HTAP v2.2
+emission ﬂux
+(ngm−2 s−1)
+(ngm−2 s−1)
+February 2013
+28
+196
+May 2013
+19
+137
+2.3.2
+DHM measurement data
+The Department of Hydrology and Meteorology (DHM) of
+the Ministry of Population and Environment of the Govern-
+ment of Nepal hosts a network of meteorological stations.
+Data from ﬁve stations within this network were used in or-
+der to compare the meteorology simulated with WRF to ob-
+servations. Hourly data of 2 m temperature and 10 m wind
+speed and direction were used (Table 3).
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 7 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2073
+2.3.3
+ERA-Interim data set
+ERA-Interim is a reanalysis data set compiled by the Eu-
+ropean Centre for Medium-Range Weather Forecasts (Dee
+et al., 2011). Zonal and meridional wind ﬁelds at 500 and
+800 hPa are used for comparison with the modeled wind
+ﬁelds, as a general consistency check of the model results.
+As observations in this region are scarce, the reanalysis data
+for this region are expected to have larger uncertainties than
+in regions with a higher coverage of observations.
+2.3.4
+Radiosonde data
+No radiosonde data are available for the Kathmandu Val-
+ley, but radiosonde data from the Integrated Global Ra-
+diosonde Archive (IGRA) at two locations (Table 3) within
+the modeling domain D01 can be used for comparison with
+the model results (Durre et al., 2006, 2008; Durre and Yin,
+2008). Both of these two radiosonde stations are located in
+northern India (Fig. 1), and only one of the stations lies
+within the highly resolved model domain D02. For sta-
+tion 42182 (New Delhi/Safdarjung), observations are avail-
+able at around 00:00 and 12:00 UTC between January and
+June 2013. As launch time of the radiosondes varied, obser-
+vations for 00:00 UTC also include 23:00 and 01:00 UTC ob-
+servations, and proﬁles for 12:00 UTC also include observa-
+tions for 11:00, 13:00 and 14:00 UTC. In total, 174 proﬁles
+were available at around 12:00 UTC and 180 proﬁles were
+available at around 00:00 UTC. For station 42379 (Gorakh-
+pur), observations are available only at around 00:00 UTC,
+which also includes observations at 01:00 and 02:00 UTC
+due to varying launch times. In total, 77 proﬁles were avail-
+able. The processing of the radiosonde observations is further
+described in Sect. 2.4.
+2.3.5
+Tropical Rainfall Measuring Mission data
+Tropical Rainfall Measuring Mission (TRMM)-based precip-
+itation estimates are used to analyze the geographical dis-
+tribution of the simulated precipitation ﬁelds (Adler et al.,
+2000). TRMM is a joint mission of NASA and the Japan
+Aerospace Exploration Agency (JAXA) to measure tropical
+rainfall for weather and climate research. The TRMM pre-
+cipitation data are widely used and contributed to improving
+the understanding of, for instance, tropical cyclone structure
+and evolution, convective system properties, lightning–storm
+relationships, climate and weather modeling, and human im-
+pacts on rainfall. For the analysis in this study, daily precip-
+itation rates with a spatial resolution of 0.25◦× 0.25◦were
+used (TRMM product 3B-42).
+2.4
+Evaluation metrics
+The model setup chosen in this study is particularly aimed
+at performing air quality studies in the Kathmandu region.
+Therefore, a focus in the evaluation of the WRF simulation
+is on meteorological parameters which are particularly im-
+portant for air quality. This includes the meteorological pa-
+rameters temperature, wind speed and direction, the mixing
+layer height and precipitation. A special focus of the evalua-
+tion is on measurement stations in the valley because suitable
+air quality measurements are only available for this region.
+For this reason, in particular results for the nested second
+domain (D02) are shown and discussed. In order to analyze
+the performance of the WRF model over the target region,
+the WRF simulation is compared against measurements ob-
+tained at surface stations, from radiosondes, as well as satel-
+lite products (see Sect. 2.3). For the comparison with the
+gridded observational data (ERA-Interim), the model results
+were interpolated onto a regular longitude–latitude grid by
+applying a simple inverse distance square weighting method.
+In the case of the station measurements, a station-to-model-
+grid comparison is done, meaning that the simulation results
+from the grid cell in which the individual station is located
+are compared to the station measurements. The model re-
+sults were saved every 3 h starting at 00:00 UTC. For the
+model evaluation, only hours with both model and measure-
+ment data available were taken into account when producing
+the ﬁgures and the statistics. Here, stations are only consid-
+ered when they have a data availability of at least 70 % based
+on hourly data for the time period of interest (except for the
+mixing layer height) (Table 3).
+Radiosonde data are compared to model results in order to
+evaluate the model’s skill in reproducing the observed ver-
+tical structure of the atmosphere. Both the observations and
+model data are averaged over the same pressure bins as well
+as over the whole period of 6 months. The mean temperature
+and the median relative humidity over the whole time period
+and each pressure bin are compared here. The standard de-
+viation indicates the variability over the whole time period
+within each bin. Model results have only been included in
+the comparison if observations exist for the respective times.
+The statistical metrics used to evaluate the model perfor-
+mance are mean bias (MB) (Eq. 1), root mean square error
+(RMSE) (Eq. 2) and the Pearson (temporal) correlation co-
+efﬁcient (r) (Eq. 3). The metrics are deﬁned as follows, with
+N being the number of model and observation pairs, M the
+model and O the observation values, and σM and σO the
+standard deviations of modeled and observed values, respec-
+tively:
+MB = 1
+N
+N
+X
+i=1
+(Mi −Oi)
+(1)
+RMSE =
+sPN
+i=1(Mi −Oi)2
+N
+(2)
+r =
+1
+N −1
+N
+X
+i=1
+ 
+Mi −M
+σM
+! 
+Oi −O
+σO
+!
+.
+(3)
+www.geosci-model-dev.net/11/2067/2018/
+Geosci. Model Dev., 11, 2067–2091, 2018
+
+=== PAGE 8 ===
+2074
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+Emery et al. (2001) proposed the idea to use benchmark
+values derived from several ﬁfth-generation mesoscale re-
+gional weather model (MM5) simulations to assess whether
+model errors in simulating meteorological variables are con-
+sidered acceptable or not. Speciﬁcally, they proposed bench-
+mark values for the temperature MB of ±0.5 K and for the
+wind speed RMSE of 2 ms−1. Even though these benchmark
+values were derived from MM5 simulations, they have been
+also used as references in several studies that evaluate the
+performance of WRF such as Kumar et al. (2012a) and Zhang
+et al. (2014).
+The precipitation simulated by the model is evaluated
+against measurements taken at the Bode site and against
+daily precipitation ﬁelds from TRMM (see Sect. 2.3.5). The
+TRMM data are averaged over domain D02 as an estimate
+for the precipitation particularly relevant to air pollutant con-
+centrations in the Kathmandu Valley and its surroundings.
+In the context of air quality, a good hit rate of the occur-
+rence of precipitation events by the model is especially im-
+portant, rather than the exact representation of the amount of
+precipitation. The hit rate (H) (Eq. 4), the false-alarm ratio
+(FAR) (Eq. 5) and the critical success index (CSI) (Eq. 6)
+(Kang et al., 2007) have been calculated for precipitation at
+the Bode site and the time period of January to June 2013.
+These metrics are calculated as follows:
+H =
+
+b
+b + d
+
+· 100%
+(4)
+FAR =
+
+a
+a + b
+
+· 100%
+(5)
+CSI =
+
+b
+a + b + c
+
+· 100%.
+(6)
+Here, a represents the number of forecast precipitation
+days (daily sum > 0.5 mm) that were not observed, b repre-
+sents the number of correctly forecast precipitation days, and
+d represents the number of precipitation days which were
+not forecast. Metric H is the percentage of observed pre-
+cipitation days that are correctly forecast by the model. CSI
+indicates how well precipitation days were predicted by the
+model by considering false alarms as well as missed fore-
+casts of precipitation days. In order to compare the two dif-
+ferent observations (station measurements and TRMM data),
+the metrics have also been calculated for the satellite data.
+3
+Results
+3.1
+Evaluation of the WRF model simulation –
+meteorology
+3.1.1
+Zonal and meridional wind ﬁelds
+As a ﬁrst assessment of the model’s performance in repro-
+ducing the large-scale wind pattern, the model results are
+compared to the 500 and 800 hPa wind ﬁelds from the ERA-
+Interim reanalysis. It should be kept in mind that because of
+the sparsity of available observations in this region, the re-
+analysis data for this region are expected to have larger un-
+certainties than in better observed regions. The spatial dis-
+tributions of the zonal and meridional wind components at
+500 and 800 hPa from WRF and the ERA-Interim reanal-
+ysis averaged over February and May 2013 are shown in
+Figs. 2 and S1 (in the Supplement), respectively. The over-
+all pattern of the zonal wind component is qualitatively sim-
+ilar in both data sets for February, with lower values over
+India in the model simulation. Differences of up to 5 ms−1
+are found in the 500 hPa zonal wind component in Febru-
+ary, south of the Himalayas, extending in the east–west di-
+rection throughout the whole model domain. At 800 hPa, the
+zonal wind component exhibits differences up to 5 ms−1 in
+the north of Bangladesh. In May, the zonal wind speed at
+500 hPa simulated with the model is much lower compared
+to ERA-Interim data as shown by the domain-averaged mean
+bias of 2.9 ms−1. ERA-Interim shows here a stronger west-
+erly wind component. At 800 hPa, the zonal wind is up to
+20 ms−1 higher at the bottom of the Himalayas in regards to
+ERA-Interim data, while the meridional wind is over most
+of Indian territory up to 5 ms−1 lower than ERA-Interim.
+The spatial distribution of the meridional wind component
+simulated by the model is also qualitatively similar to the
+ERA-Interim ﬁelds in both months, with some difference in
+the southeast of domain D01 in February and over India in
+May 2013. The domain-averaged mean bias of the monthly
+mean meridional (zonal) wind ﬁelds is 0.1 ms−1 (2.2 ms−1)
+for February and 0.3 ms−1 (2.9 ms−1) for May, and the spa-
+tial correlations of the meridional and zonal wind distribu-
+tions are 0.9/0.8 and 0.9/0.8 for February and May, respec-
+tively.
+3.1.2
+Vertical proﬁles
+In order to evaluate the ability of the model to correctly repre-
+sent the vertical structure of the atmosphere, measurements
+from radiosondes for temperature and relative humidity are
+compared to the model results (Figs. 3 and 4). This compari-
+son only provides a limited quality check of the model, since
+there is only a single radiosonde station available within D02.
+The comparison shows that WRF is able to capture the basic
+features of the vertical proﬁles of temperature and relative
+humidity with the modeled vertical proﬁles being within the
+variability estimated by the standard deviation (shaded ar-
+eas), with the largest differences typically between about 900
+and 700 hPa and near the surface.
+The measured vertical proﬁles of temperature at station
+42182 show an inversion layer that is also captured by the
+model. At 00:00 and 12:00 UTC, the observed mean near-
+surface temperatures are 15 and 24 ◦C; at 960 hPa, they are
+22 and 31 ◦C, respectively. The modeled temperatures are
+about 3 ◦C higher at 00:00 UTC and about 1 ◦C lower at
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 9 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2075
+70
+80
+90
+100
+110
+20
+25
+30
+35
+40
+WRF_ref_D01 Feb zonal wind
+70
+80
+90
+100
+110
+20
+25
+30
+35
+40
+ERA−Interim Feb zonal wind
+−20
+−15
+−10
+−5
+0
+5
+10
+15
+20
+25
+30
+35
+70
+80
+90
+100
+110
+20
+25
+30
+35
+40
+WRF_ref_D01 Feb meridional wind
+70
+80
+90
+100
+110
+20
+25
+30
+35
+40
+ERA−Interim Feb meridional wind
+−20
+−15
+−10
+−5
+0
+5
+10
+15
+20
+25
+30
+35
+70
+80
+90
+100
+110
+20
+25
+30
+35
+40
+WRF_ref_D01 May zonal wind
+70
+80
+90
+100
+110
+20
+25
+30
+35
+40
+ERA−Interim May zonal wind
+−20
+−15
+−10
+−5
+0
+5
+10
+15
+20
+25
+30
+35
+70
+80
+90
+100
+110
+20
+25
+30
+35
+40
+WRF_ref_D01 May meridional wind
+70
+80
+90
+100
+110
+20
+25
+30
+35
+40
+ERA−Interim May meridional wind
+−20
+−15
+−10
+−5
+0
+5
+10
+15
+20
+25
+30
+35
+(a)
+(b)
+(c)
+(d)
+(e)
+(f)
+(g)
+(h)
+Figure 2. Zonal and meridional wind ﬁelds in 500 hPa averaged over February and May 2013 for the WRF_ref_D01 simulation (a, c, e, g)
+and from the ERA-Interim reanalysis (b, d, f, h) in ms−1.
+12:00 UTC compared to the measurements. On average, the
+modeled mean temperature is overestimated by more than
+1 ◦C over the entire column compared with the radiosonde
+data. The largest differences between model and measure-
+ments are up to 6.5 ◦C at 700 hPa (00:00 UTC) and up to
+10 ◦C at 890 hPa (12:00 UTC). At 740 hPa, the model shows
+an underestimation of up to 3 ◦C. At station 42379, the mod-
+eled mean temperatures are overestimated by less than 2 ◦C
+compared with the observations. The standard deviation of
+the simulated temperature proﬁles in the lower half of the
+troposphere is typically around 6 ◦C, which is similar to ob-
+served one of around 7 ◦C.
+The measured vertical relative humidity proﬁles are well
+reproduced by the model within the ﬁrst ﬁve vertical lay-
+ers with the model bias at each model level ranging between
+−4 and 4 %. Between 900 and 740 hPa, the model overesti-
+mates relative humidity by up to 20 %. As for temperature,
+the model reproduces the observed standard deviation of rel-
+ative humidity quite closely at all heights investigated, with
+the standard deviation ranging from 16 % at surface up to
+25 % at about 570 hPa.
+www.geosci-model-dev.net/11/2067/2018/
+Geosci. Model Dev., 11, 2067–2091, 2018
+
+=== PAGE 10 ===
+2076
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+(a) 42182 00:00 UTC
+(b) 42182 12:00 UTC
+(c) 42379 00:00 UTC
+500
+600
+700
+800
+900
+1000
+−20
+0
+20
+40 −20
+0
+20
+40 −20
+0
+20
+40
+Temperature [°C]
+Pressure [hPa]
+G
+G
+G
+Measurements
+WRF_ref_D01
+WRF_ref_D02
+Figure 3. Averaged vertical proﬁles derived from radiosonde data and WRF simulations for temperature (◦C) for the period of January–
+June 2013. The ﬁgures show the results for station 42182 at 00:00 (a) and 12:00 UTC (b) and station 42379 at 00:00 UTC (c). The shaded
+areas show the standard deviation, indicating the variability over the whole time period within each bin.
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+G
+(a) 42182 00:00 UTC
+(b) 42182 12:00 UTC
+(c) 42379 00:00 UTC
+500
+600
+700
+800
+900
+1000
+0
+25
+50
+75
+100
+0
+25
+50
+75
+100
+0
+25
+50
+75
+100
+Relative humidity [%]
+Pressure [hPa]
+G
+G
+G
+Measurements
+WRF_ref_D01
+WRF_ref_D02
+Figure 4. Averaged vertical proﬁles derived from radiosonde data and WRF simulations for relative humidity (%) for the period of January–
+June 2013. The ﬁgures show the results for station 42182 at 00:00 UTC (a) and 12:00 UTC (b) and station 42379 at 00:00 UTC (c). The
+shaded areas show the standard deviation, indicating the variability over the whole time period within each bin.
+3.1.3
+2 m temperature
+The daily mean 2 m temperature increases during the simu-
+lation period at all stations shown in Fig. 5, from about 5–
+10 ◦C in January to 20–30 ◦C in June, which is also shown
+by the model (WRF_ref_D02). While the observed temporal
+evolution of the daily mean near-surface temperature is well
+reproduced by the model (correlation above 0.9; Fig. 5), the
+absolute values are systematically over- or underestimated
+at several stations. The mean bias for WRF_ref_D02 ranges
+between −1.9 and 2.2 K (Fig. 5). This MB is larger than the
+benchmark value of ±0.5 K from Emery et al. (2001). Here,
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 11 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2077
+Table 5. Statistical overview of the model performance averaged over the time period of January–June 2013 and all available stations based
+on 3-hourly data. Station measurements are included in the statistics if the data availability is over 70 % (Table 3).
+Observations
+WRF_ref_D02
+WRF_ref_D02
+Observations
+WRF_ref_D02
+corrected
+Temperature
+Wind speed
+Mean (◦C)
+17.8
+18.6
+18.5
+Mean (m s−1)
+1.7
+2.7
+Min/max (◦C)
+13.6/23.2
+14.3/23.4
+14.6/22.7
+Min/max (m s−1)
+0.6/3.5
+0.8/5.5
+RMSE (◦C)
+–
+3.1
+3.0
+RMSE (m s−1)
+–
+2.2
+Correlation
+–
+0.9
+0.9
+Correlation
+–
+0.4 (0.1–0.6)
+it should be noted that at several stations the over- or underes-
+timation of measured temperature is associated with a differ-
+ence between the actual elevation of the measurement station
+and the elevation of the model grid cell the station is located
+in. For example, at station 1206, the elevation of the grid cell
+in the domain D02 is 149 m lower than the elevation of the
+measurement station (1720 m); given a typical atmospheric
+vertical temperature gradient of 6–7 Kkm−1, one would ex-
+pect a bias of about 1 K, which is close to the actual mean
+temperature bias of 0.8 K. In order to correct for the tem-
+perature biases caused by differences in elevation, a height
+correction has been applied to the model data by linearly in-
+terpolating the modeled vertical temperature proﬁle to the
+elevation of the measurement station. For the stations, the
+mean bias was reduced by 1 K (station 0014) to 0.2 K (sta-
+tion 1206) (Fig. 5) when considering this height correction.
+Table 5 summarizes the statistics averaged over all avail-
+able stations and the whole simulated time period based on
+3 h data. On average, the model overestimates the observed
+mean temperatures by 0.7 K, which is slightly larger than the
+benchmark value from Emery et al. (2001) but still suggest-
+ing that the model performance is acceptable given the chal-
+lenging topography of the Himalayas. The mean daily min-
+imum and maximum temperatures are overestimated by 1 K
+and underestimated by 0.5 K, respectively. The main features
+of the average diurnal cycle of the 2 m temperature (Fig. 6)
+are reproduced by the model but the daily temperature ampli-
+tudes (difference between the daily minimum and maximum
+temperature) are often smaller in the model simulation than
+in the measurements. This is mainly caused by a high bias
+in the simulated values in the morning hours. In contrast, the
+daily variability of the 2 m temperature shown by the 25th
+and 75th percentiles in Fig. 6 is reproduced quite well by the
+model.
+The temperature biases found at stations in the present
+study are in the same range as the ones found in other regions
+with WRF (Zhang et al., 2013, 2016; Mar et al., 2016; Kuik
+et al., 2015), particularly when considering that the reported
+2 m temperature biases in these studies tend to be higher
+in mountainous terrain than in other regions. For example,
+Zhang et al. (2016) found a mean bias in the 2 m tempera-
+ture of −1.5 to 1 K at stations in east Asia, while at single
+stations the mean bias can range between −5 and +5 K in
+January and July 2005, respectively. Kuik et al. (2015) found
+a good agreement between WRF-Chem simulations for south
+Africa and ERA-Interim reanalysis data 2 m temperature in
+2010 (mean bias 0.4 and −0.03 K, spatial correlation 0.93
+and 0.91, for September and December, respectively). Mar
+et al. (2016) found that the spatial variability in measured 2 m
+temperature is well reproduced by WRF-Chem in all seasons
+in 2007 over Europe with values of the absolute mean bias
+of generally less than 1 K. Both Mar et al. (2016) and Zhang
+et al. (2013) found the largest biases in 2 m temperature in the
+Alps. Mar et al. (2016) describes an overprediction by more
+than 1 K in this region, whereas Zhang et al. (2013) found a
+cold bias of −5 to −2 K.
+3.1.4
+10 m wind speed and direction
+The wind speed has an essential impact on the horizontal
+transport of pollutants. For example, low wind speeds favor
+an accumulation of pollutants close to their sources, whereas
+higher wind speeds lead to the transport of pollutants away
+from their source. The average measured wind speed over
+all stations and over the 6 months based on hourly data is
+1.7 ms−1 (Table 5), which is overestimated by the model
+by 1 ms−1. The averaged RMSE value over all stations of
+2.2 ms−1 is close to the benchmark value of 2 ms−1 pro-
+posed by Emery et al. (2001). In fact, at most individual sta-
+tions, the RMSE values are within the benchmark range. At
+individual stations where wind speed data are available, the
+biases range between 0 and 1.7 ms−1. The temporal correla-
+tion coefﬁcient of hourly wind speed is on average 0.4 with
+a range of 0.1 to 0.6 at these individual stations (Table 5).
+The overestimation in wind speed in the WRF_ref_D02 sim-
+ulation can probably be attributed to a large extent to an
+overestimation of the maximum wind speed during daytime,
+which is on average biased positively by 2 ms−1. In contrast,
+the daily minimum wind speed is close to the observation
+(MB of 0.2 ms−1) (Table 5). This is also clearly seen in the
+frequency distributions of the wind speeds (Fig. S1), which
+typically have a much broader distribution with higher wind
+speeds and a maximum shifted to larger values for the model
+compared to the observations.
+www.geosci-model-dev.net/11/2067/2018/
+Geosci. Model Dev., 11, 2067–2091, 2018
+
+=== PAGE 12 ===
+2078
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+Jan
+Mar
+May
+Jul
+5
+10
+15
+20
+25
+30
+2013
+2 m temperature [°C]
+Observation 0804
+WRF_ref_D02
+WRF_ref_D02_corr
+WRF_ref_D02 WRF_ref_D02_corr
+Correlation
+0.9
+0.9
+Mean bias
+1.9
+2.1
+(a)
+Jan
+Mar
+May
+Jul
+5
+10
+15
+20
+25
+30
+2013
+2 m temperature [°C]
+Observation 0014
+WRF_ref_D02
+WRF_ref_D02_corr
+WRF_ref_D02 WRF_ref_D02_corr
+Correlation
+0.9
+0.9
+Mean bias
+2.2
+1.2
+(c)
+Jan
+Mar
+May
+Jul
+5
+10
+15
+20
+25
+30
+2013
+2 m temperature [°C]
+Observation 1206
+WRF_ref_D02
+WRF_ref_D02_corr
+WRF_ref_D02 WRF_ref_D02_corr
+Correlation
+0.9
+0.9
+Mean bias
+0.8
+0.6
+(e)
+Jan
+Mar
+May
+Jul
+5
+10
+15
+20
+25
+30
+2013
+2 m temperature [°C]
+Observation 1015
+WRF_ref_D02
+WRF_ref_D02_corr
+WRF_ref_D02 WRF_ref_D02_corr
+Correlation
+1
+1
+Mean bias
+−1.9
+−1.8
+(b)
+Jan
+Mar
+May
+Jul
+5
+10
+15
+20
+25
+30
+2013
+2 m temperature [°C]
+Observation 0017
+WRF_ref_D02
+WRF_ref_D02
+Correlation
+0.9
+Mean bias
+1.2
+(d)
+Figure 5. Time series of measured, simulated (WRF_ref_D02) and simulated but height-corrected (WRF_ref_D02_corr) daily mean 2 m
+temperature (◦C) during January–June 2013 at stations 0804 (a), 1015 (b), 0014 (c), 0017 (d) and 1206 (e). The tables in the subﬁgures give
+the temporal correlation and the mean bias between simulated and measured values (◦C).
+This performance of WRF in reproducing the observed
+mean 10 m wind speed is consistent with biases reported in
+the literature, especially when considering stations in moun-
+tain regions. For example, Mar et al. (2016) found an overes-
+timation of the modeled wind speed over Europe, especially
+during winter and fall with a bias of 2 ms−1 and more. Re-
+gions with a larger bias include the mountain region of the
+Alps, indicating the challenges of simulating wind accurately
+over complex terrain. The temporal correlation of the mod-
+eled 10 m wind speed in Europe is typically above 0.7 but
+lower (0.4–0.6) over the Alps and close to the Mediterranean
+(Mar et al., 2016), which is still higher than the correlation
+found at some stations in this study. Zhang et al. (2013) de-
+scribe a signiﬁcant overprediction at almost all sites investi-
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 13 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2079
+2 m temperature [°C]
+Hour (LT)
+10
+15
+20
+25
+30
+35
+00
+02
+04
+06
+08
+10
+12
+14
+16
+18
+20
+22
+ 
+Observation 0804
+WRF_ref_D02
+(a)
+ 
+Observation 0804
+WRF_ref_D02
+WRF_ref_D02_corr
+2 m temperature [°C]
+Hour (LT)
+5
+10
+15
+20
+25
+30
+00
+02
+04
+06
+08
+10
+12
+14
+16
+18
+20
+22
+ 
+Observation 0017
+WRF_ref_D02
+(c)
+2 m temperature [°C]
+Hour (LT)
+10
+15
+20
+25
+30
+00
+02
+04
+06
+08
+10
+12
+14
+16
+18
+20
+22
+ 
+Observation 0014
+WRF_ref_D02
+ 
+Observation 0014
+WRF_ref_D02
+WRF_ref_D02_corr
+(b)
+2 m temperature [°C]
+Hour (LT)
+5
+10
+15
+20
+25
+30
+00
+02
+04
+06
+08
+10
+12
+14
+16
+18
+20
+22
+ 
+Observation 1206
+WRF_ref_D02
+WRF_ref_D02_corr
+(d)
+Figure 6. Diurnal cycle of the measured, simulated (WRF_ref_D02) and simulated but height-corrected (WRF_ref_D02_corr) 2 m tempera-
+ture (◦C) for the period of January–June 2013 as a boxplot (showing the median, the upper and lower quantiles) at stations 0804 (a), 0014 (b),
+0017 (c) and 1206 (d).
+gated in Europe (MB of 2.1 ms−1) with the largest biases
+over several countries in low-lying coastal areas and over
+the Alps as well as the Carpathian Mountains. They argue
+that these results indicate the difﬁculty of the WRF model in
+simulating wind patterns and mesoscale circulation systems
+(such as sea breeze and bay breeze) and their interaction with
+land over complex terrain. Furthermore, they state that this
+high bias in 10 m wind speed can be mainly attributed to a
+poor representation of surface drag exerted by the unresolved
+topography in WRF. Yver et al. (2013) tested different plane-
+tary boundary layer (PBL) schemes in their model setup and
+also found an overestimation of wind speed at stations in Cal-
+ifornia in all cases, although of different magnitude (about
+0.5 to 3 ms−1). Zhang et al. (2016) found a signiﬁcant over-
+prediction of 10 m wind speed at stations in east Asia with a
+mean bias of 1.9–3.1 ms−1.
+An evaluation of the 10 m wind speed and especially the
+wind direction at the individual measurement stations (not
+shown) strongly suggests that these parameters are highly
+dependent on the stations’ locations and the topography of
+their surroundings, especially in mountain areas. The mea-
+surements at some of these sites are therefore probably only
+representative of a rather small area around the station. Be-
+cause of the complex topography in this region, a horizontal
+resolution of 3 × 3 km2 is too coarse to represent the near-
+surface wind at sites strongly inﬂuenced by small-scale fea-
+tures such as individual mountains. Therefore, the main focus
+of the evaluation of the 10 m wind is on the Kathmandu Val-
+ley. The Kathmandu Valley, with a diameter of about 30 km,
+is starting to be large enough to be resolved at the model res-
+olution of 3 × 3 km2. The relatively ﬂat valley ﬂoor further
+facilitates a comparison of the 3 × 3 km2 model grid cells
+with observational data, as measurements inside the valley
+www.geosci-model-dev.net/11/2067/2018/
+Geosci. Model Dev., 11, 2067–2091, 2018
+
+=== PAGE 14 ===
+2080
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+are expected to be less inﬂuenced by small-scale topography
+than at most stations outside the valley.
+The frequency distribution of wind speed per wind direc-
+tion based on 3-hourly data for the whole simulation period
+is shown in Fig. 7 as wind roses for all available stations in
+the valley. The main wind directions in the east of the val-
+ley (station 1015) are north–northwest, east–southeast and
+south, with wind speeds of typically up to 6 ms−1. In con-
+trast to the observations, the model shows wind directions
+from north–northwest to south–southeast. Wind speeds are
+similar as observed. The main wind direction at stations in
+the west of the valley (0014 and 0017) is less clearly dom-
+inated by particular sectors more than that in the east of
+the valley but rather characterized by predominately westerly
+winds. This pattern is reproduced by the model, although the
+wind speed is generally overestimated. The observed diur-
+nal cycle of wind speed at the Bode station (Fig. 8a) shows
+very low median values between 0 and 1 ms−1 during the
+night and a maximum median wind speed during daytime of
+about 4 ms−1. As discussed before, the low wind speed dur-
+ing night is well reproduced by the model but the maximum
+wind speed during daytime is overestimated. The main wind
+direction during nighttime is from the east–southeast (around
+100◦) in the observations (Fig. 8b), while it is from around
+180◦in the model. For such low wind speeds, however, the
+measured wind direction is expected to be affected by small-
+scale dynamics such as turbulence and thus not expected to
+be directly comparable to a 3 × 3 km2 model grid cell. In the
+transition phase from low to high wind speed during morning
+hours (09:00–11:00 LT) and from high to low wind speed in
+the evening (19:00–21:00 LT), the model does not reproduce
+the wind direction correctly. In contrast, the main wind direc-
+tion during daytime is west–southwest (around 250◦) which
+is reasonably well reproduced by the model.
+3.1.5
+Mixing layer height
+A key parameter for air quality is the depth of the mix-
+ing layer which is a part of the planetary boundary layer
+and characterized by a strong gradient in parameters such
+as potential temperature and aerosol concentration, and by
+an unstable layer and strong mixing due to turbulence dur-
+ing daytime and a rather stable layer during nighttime. Thus,
+the mixing layer has an important impact on the dispersion
+or accumulation of pollutants at the ground level. In the
+WRF model, the mixing layer height is a diagnostic vari-
+able which is calculated based on the Richardson number
+(Hong et al., 2006). The model output is compared to the
+values derived from ceilometer measurements obtained dur-
+ing SusKat-ABC (Mues et al., 2017). In Fig. 9, the diurnal
+cycle of the mixing layer height calculated from data cov-
+ering the two time periods (January–February and March–
+June 2013) is shown for the model (WRF_ref_D02) in com-
+parison with the ceilometer data. Both model and observa-
+tions show a distinct diurnal cycle with low mixing layer
+heights during the night and morning hours and higher val-
+ues during the day. While the lowest measured nocturnal val-
+ues are around 160 m in January–February and around 200 m
+in March–June, the modeled values typically go down to
+less than 50 m in all seasons. The maximum mixing layer
+height values are measured at around 16:00 LT in the after-
+noon with a median of 1060 m in winter and 1053 m in the
+pre-monsoon season. The simulated values are higher during
+the day, with a median of 1132 m at 15:00 LT in winter and
+of 1512 m during the pre-monsoon season. These over- and
+underestimations of the maximum and minimum in the diur-
+nal cycle are also shown for individual months, for instance,
+a high/low bias for the maximum/minimum mixing layer
+height of +244/−76 m in February and +280/−122 m in
+June. The mean bias in the modeled maximum/minimum di-
+urnal mixing layer height is +81/−32 m in January–February
+and +438/−372 m in March–June.
+A similar pattern was also found by Kuik et al. (2016)
+for WRF-Chem simulations over Germany in summer, with
+a mean bias of −113 m for the daily minimum and 287 m
+for the daily maximum mixing layer height. This is also in
+agreement with Singh et al. (2016), who showed an overes-
+timation up to 204 m in February 2012, and up to 584 m in
+March 2012 of the modeled boundary layer height predicted
+at a measurement site in the central Himalayas.
+Furthermore, the simulated diurnal cycle of the increase in
+mixing layer height during daytime is shifted by about 2 h
+to earlier times compared to the measurements. During the
+day, convection is an important process for determining the
+mixing layer height. A premature onset of convection found
+in many models is a long-standing issue and has been identi-
+ﬁed in numerous previous modeling studies, including stud-
+ies with WRF (e.g., Pohl et al., 2014).
+3.1.6
+Precipitation
+A good representation of the precipitation in the model is
+important for the calculation of wet deposition of air pollu-
+tants such as particulate matter including black carbon. The
+domain-averaged daily precipitation totals from the model
+(WRF_ref_D02) and TRMM are shown as a time series in
+Fig. 10. The near absence of strong rain events in the dry sea-
+son (January through April) is reproduced well by the model,
+and also the timing of the single rain events between January
+and March is reproduced relatively well, although the total
+amount of precipitation is overestimated by the model. This
+overestimation is particularly strong during the dry season, as
+can also be seen for February in Fig. 11. Here, the strongest
+overestimation of precipitation by the model is seen in the
+northern part of Nepal and seems to be related to the particu-
+larly high and steep orography in this part of the country. The
+transition to and start of the rainy season in late April/early
+May as seen in the TRMM data are reproduced reasonably
+well by the WRF simulation. The geographic distribution of
+the observed average precipitation rates during the rainy sea-
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 15 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2081
+(a)   Observation 1015 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+25 %
+30 %
+35 %
+40 %
+45 %
+(m s−1) 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 13
+(b)   WRF_ref_D02 1015 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+(m s−1) 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 13
+(c)   Observation 0014 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+25 %
+(m s−1) 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 13
+(d)   WRF_ref_D02 0014 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+25 %
+30 %
+(m s−1) 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 13
+(e)   Observation 0017 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+25 %
+(m s−1) 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 13
+(f)   WRF_ref_D02 0017 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+25 %
+(m s−1) 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 13
+Figure 7. Wind roses based on measured and simulated (WRF_ref_D02) wind speed and direction at four stations – 0018 (a, b), 1015 (c, d),
+0014 (e, f) and 0017 (g, h) – in the Kathmandu Valley for the time period of January–June 2013 based on 3 h data. Shown are wind speed
+(color) (ms−1) and the frequency of counts by wind direction (%).
+Wind speed [m s−1]
+Hour (LT)
+(a)
+0
+1
+2
+3
+4
+5
+6
+7
+00
+02
+04
+06
+08
+10
+12
+14
+16
+18
+20
+22
+ 
+Observation 0017
+WRF_ref_D02
+Wind direction [°]
+Hour (LT)
+(b)
+0
+50
+100
+150
+200
+250
+300
+350
+00
+02
+04
+06
+08
+10
+12
+14
+16
+18
+20
+22
+ 
+Observation 0017
+WRF_ref_D02
+Figure 8. Diurnal cycle of the measured and simulated (WRF_ref_D02) wind speed (ms−1) (a) and wind direction (◦) (b) for the period of
+January–June 2013 as a boxplot (showing the median, the upper and lower quantiles) at the Bode station.
+son which is shown in Fig. 11 for May shows rain rates be-
+tween 6 and 15 mmday−1 particularly over Nepal, and rain
+rates between 0 and 5 mmday−1 over northern India and the
+part of the Tibetan Plateau covered by model domain D02.
+This is qualitatively well reproduced by the model.
+The statistics summarized in Table 6 represent the skill of
+the model (WRF_ref_D02) to reproduce precipitation events
+at a single station in the valley (Bode). It shows that 62/57 %
+(H) of the observed precipitation days are correctly captured
+by the model when using the Bode station measurements and
+www.geosci-model-dev.net/11/2067/2018/
+Geosci. Model Dev., 11, 2067–2091, 2018
+
+=== PAGE 16 ===
+2082
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+Mixing layer height [m]
+Hour (LT)
+0
+500
+1000
+1500
+2000
+00
+02
+04
+06
+08
+10
+12
+14
+16
+18
+20
+22
+Observation 0017
+WRF_ref_D02
+Mixing layer height [m]
+Hour (LT)
+0
+500
+1000
+1500
+2000
+2500
+00
+02
+04
+06
+08
+10
+12
+14
+16
+18
+20
+22
+Observation 0017
+WRF_ref_D02
+(a)
+(b)
+Figure 9. Diurnal cycle of the mixing layer heights (m) as a boxplot (showing the median, the upper and lower quantiles) as diagnosed by
+the WRF model (WRF_ref_D02) and as determined from ceilometer measurement data at the Bode site for the period of January–February
+(a) and March–June 2013 (b).
+Table 6. Number of observed and forecast precipitation days (days with sum of precipitation > 0.5 mmday−1) during the period of January–
+June 2013. Yes/yes – both data sets have a precipitation day at the same time; yes/no – ﬁrst data set has a precipitation day, second does
+not; no/yes – ﬁrst has no precipitation day, second does; no/no – both do not have a precipitation day. FAR – false-alarm ratio, CSI – critical
+success index, H – hit ratio.
+Yes/yes
+Yes/no
+No/yes
+No/no
+FAR (%)
+CSI (%)
+H (%)
+Station measurement/TRMM
+40
+16
+19
+106
+32
+53
+71
+Station measurement/WRF_ref_D02
+36
+22
+17
+106
+32
+48
+62
+TRMM/WRF_ref_D02
+34
+26
+19
+102
+36
+43
+57
+2013
+Precipitation [mm day−1]
+0
+10
+20
+30
+40
+50
+Jan
+Feb
+March
+April
+May
+June
+WRF_ref_D02
+TRMM
+Figure 10. Time series of precipitation (mmday−1) averaged over
+the domain D02 from WRF_ref_D02 and TRMM per day for
+January–June 2013 based on daily sums.
+the TRMM data, respectively, as reference data. The ratio
+of days when precipitation was present in the model data
+but not measured relative to all forecasted precipitation days
+(FAR) is relatively high: 32 % for the station measurements
+and 36 % for the TRMM data. Other than the hit rate, the CSI
+also considers false alarm and missed forecast, but it is not
+inﬂuenced by correctly forecast no-precipitation days. The
+CSI score indicates that 48 % of the forecast and observed
+precipitation days are correct. When using the TRMM data
+as observational reference, the score is a bit smaller (43 %).
+Hit rate and CSI are both lower for the model if considering
+TRMM as reference. Differences between the two observa-
+tional data sets (station measurement and TRMM data) are
+shown in Table 6. The hit rate for the station measurements
+and the TRMM data (station measurement/TRMM) indicates
+that 71 % of the measured precipitation days at the Bode sta-
+tion are also visible in the TRMM data. The differences ob-
+tained when using the two different observational data sets
+also show the uncertainties and limitations particularly of the
+TRMM data for this kind of comparison. Since some of the
+precipitation events can be rather localized (e.g., convective
+rain) and can thus not be expected to be fully reproduced by a
+3×3 km2 model simulation, they might also be missed in the
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 17 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2083
+rather coarse spatial and temporal (satellite overpass times)
+resolution satellite data.
+3.1.7
+Sensitivity of temperature and wind speed to
+nudging and land use data
+In order to test that the simulated large-scale circulation does
+not drift or deviate from the observed synoptic condition, a
+sensitivity simulation in which a grid nudging technique was
+employed for horizontal winds, temperature and water vapor
+above boundary layer has been performed. In this simulation,
+we obtained similar results as in the reference simulation; for
+example, the RMSE of temperature is 3.0 K using the nudg-
+ing approach compared to 3.1 K in the reference run. The
+model performance for wind speed does not change. In the
+upper troposphere, the differences in the simulated meteoro-
+logical variables in the reference and the sensitivity runs were
+not statistically signiﬁcant, suggesting that the WRF model
+results in this altitude range are mostly driven by the pre-
+scribed boundary conditions. In a second sensitivity simula-
+tion, we have analyzed the impact of using MODIS land use
+data instead of the default USGS data set. In this simulation,
+the impact of using the MODIS data together with applying
+the nudging technique on WRF results is tested for temper-
+ature and wind speed parameters. As in the ﬁrst sensitivity
+simulation, the RMSE of temperature does not deviate much
+from the one obtained from the reference simulation, i.e., us-
+ing USGS land use data and no nudging, leading to a RMSE
+of 2.9 K compared with 3.1 K in the WRF_ref_D02 simula-
+tion. In contrast to temperature, the model performance for
+wind speed worsens with a RMSE of 3.2 ms−1 and an aver-
+age correlation coefﬁcient of 0.21. Since the relatively small
+number of measurement stations in the evaluation domain
+might not be representative of the whole domain, we have
+also compared the results from the sensitivity simulations
+with the reference simulation. When applying the nudging
+technique, the domain-averaged mean bias between the sen-
+sitivity and the reference simulation is −0.03 K for tempera-
+ture and 0.08 ms−1 for wind speed. For the MODIS land use
+sensitivity simulation, the domain-averaged mean bias when
+compared to the reference simulation is 0.08 K for temper-
+ature and 0.2 ms−1 for wind speed. This suggests that the
+changes in temperature and wind speed when applying the
+nudging technique and using the MODIS land use data set
+are rather small and not expected to be important factors in
+explaining the differences between the model results and ob-
+servations found.
+3.2
+WRF-Chem model simulations of black carbon
+3.2.1
+Results from the WRFchem_ref and
+WRFchem_BC model simulations
+Two WRF-Chem simulations have been performed with an
+identical model conﬁguration but using different black car-
+bon emissions. The WRF-Chem reference simulation uses
+the EDGAR HTAP emissions (WRFchem_ref); the second
+simulation uses the same emission data but with black car-
+bon emission ﬂuxes over the Kathmandu Valley replaced
+by emission estimates based on SusKat-ABC measurements
+(WRFchem_BC) (see Sects. 2.2.1 and 2.2.2 for details on the
+emission data sets). The black carbon emission ﬂuxes used in
+both WRF-Chem simulations are shown in Fig. 12.
+Monthly mean black carbon concentrations measured in
+the Kathmandu Valley at the Bode station are 27 µgm−3
+in February 2013 and 11 µgm−3 in May 2013. These val-
+ues are strongly underestimated in the reference simula-
+tion WRFchem_ref_D02 (using EDGAR HTAP emissions),
+which average only 3 µgm−3 (89 % underestimate) in Febru-
+ary and 2 µg m−3 (82 % underestimate) in May. The WRF-
+Chem sensitivity simulation using the black carbon emission
+ﬂuxes inside the Kathmandu Valley estimated from observa-
+tions (WRFchem_BC_D02) shows signiﬁcantly reduced bi-
+ases, averaging 12.5 µgm−3 (54 % low bias) in February and
+6 µgm−3 (45 % low bias) in May. These results from WR-
+Fchem_BC_D02 are in much better agreement with the mea-
+surements at the Bode site, even though black carbon is still
+underestimated by the model. The improvement of the sim-
+ulated black carbon concentrations when using the observa-
+tionally based estimated ﬂuxes can also be seen in the time
+series of daily mean black carbon concentrations (Fig. 13).
+Measured daily black carbon concentrations reach values of
+up to 35 µgm−3 in February and up to 28 µgm−3 in May,
+with a pronounced variability within the same month (e.g., 2–
+5 May vs. 6–8 May). The daily mean black carbon concentra-
+tions from the reference simulation WRFchem_ref_D02 are
+below 5 µgm−3 in both months. The differences between the
+two months as well as the large daily variability are not repro-
+duced by the reference simulation. In contrast, the time series
+of the WRFchem_BC_D02 sensitivity simulation shows val-
+ues of up to 20 µgm−3 in February and up to 8 µgm−3 in
+May. In addition, the observed differences between February
+and May as well as the daily variability are better reproduced
+than in the reference simulation WRFchem_ref_D02. In or-
+der to compare the spatial variability of the simulated black
+carbon concentration in the valley, also the daily mean con-
+centrations simulated in the grid cells with the highest and
+lowest values of all neighboring grid cells of the Bode grid
+cell are shown in Fig. 13. The spatial variability of the simu-
+lated black carbon concentration is higher (in absolute and in
+relative terms) in the WRFchem_BC_D02 simulation com-
+pared to WRFchem_ref_D02. This ﬁgure also shows that the
+grid cell with the Bode station is not an outlier but gener-
+ally at the upper end of the range of minimum and maximum
+concentrations of its neighbors.
+The histogram of the measured hourly black carbon con-
+centrations (Fig. 14) shows values of up to 90 µgm−3 and
+a maximum of the distribution between 0 and 10 µgm−3.
+These values of the measured frequency distribution are not
+reproduced by the reference simulation WRFchem_ref_D02,
+www.geosci-model-dev.net/11/2067/2018/
+Geosci. Model Dev., 11, 2067–2091, 2018
+
+=== PAGE 18 ===
+2084
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+83
+84
+85
+86
+87
+88
+26.0
+27.0
+28.0
+29.0
+WRF_ref_D02 Feb precipitation
+(a)
+83
+84
+85
+86
+87
+88
+26.0
+27.0
+28.0
+29.0
+TRMM Feb precipitation
+(b)
+0
+1
+2
+3
+4
+5
+6
+8
+10
+12
+15
+20
+83
+84
+85
+86
+87
+88
+26.0
+27.0
+28.0
+29.0
+WRF_ref_D02 May precipitation
+(c)
+83
+84
+85
+86
+87
+88
+26.0
+27.0
+28.0
+29.0
+TRMM May precipitation
+(d)
+0
+1
+2
+3
+4
+5
+6
+8
+10
+12
+15
+20
+Figure 11. Monthly mean precipitation rates in mmday−1 for domain D02 from WRF_ref_D02 (a, c) and TRMM (b, d) for February and
+May 2013.
+in which the black carbon concentrations range only be-
+tween 0 and 6 µgm−3 with a maximum frequency between 1
+and 1.5 µgm−3. The histograms of the WRFchem_BC_D02
+simulation for February and May show a wider frequency
+distribution compared to the reference simulation WR-
+Fchem_ref_D02 with maximum concentrations of up to 40
+and 20 µgm−3, and maximum frequencies in the interval 0
+to 10 µgm−3 and around 5 µgm−3 (in February and May, re-
+spectively).
+The pollution roses in Fig. 15 show the measured and sim-
+ulated black carbon concentrations coinciding with each spe-
+ciﬁc wind direction at the Bode station and the frequency of
+the occurrence of the corresponding wind direction in per-
+cent. The ﬁgure shows that the observed main wind direction
+in February is from the west and west–southwest, but high
+black carbon concentrations are found for all wind directions.
+Simulated main wind directions span a wider range than in
+the observations (west–northwest, southwest and south) but
+the model reproduces the observation that high black carbon
+concentrations are found independent of the actual wind di-
+rection. In May, the observed main wind direction is from
+the west (and slightly north and south of west), and the high-
+est concentrations are measured for winds from the north and
+east–southeast (Fig. 15d). Again, the model does not fully re-
+produce the main wind directions (here northwest to south)
+and underestimates black carbon concentrations in all wind
+directions.
+These ﬁndings strongly suggest that the EDGAR HTAP
+emissions of black carbon in the valley are underestimated
+and that there is a need for further improvements of the
+local emissions in the Kathmandu Valley. Despite this im-
+provement in the simulated black carbon concentrations in
+the Kathmandu Valley when using the black carbon emission
+ﬂuxes estimated from observations, the measured concentra-
+tions are still signiﬁcantly underestimated by the model.
+3.2.2
+Discussion of the observation-based emission
+estimates for black carbon
+Two possible reasons for the abovementioned underestima-
+tion of the observed black carbon concentrations in the
+WRFchem_BC_D02 simulation are an overestimation of the
+dispersion of the black carbon aerosols away from the ground
+and too small observation-based black carbon emission es-
+timates. Even though the model tends to overestimate the
+observed near-surface wind speed, the model bias of about
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 19 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2085
+Figure
+12.
+Black
+carbon
+emission
+ﬂux
+used
+for
+the
+WRFchem_ref_02/05_D02 (a, b) and WRFchem_BC_02/05_D02
+(c, d) simulations for February (left) and May 2013 (right) in
+µgm−2 s−1.
+1 ms−1 is not expected to be large enough to explain the large
+differences in simulated and observed black carbon concen-
+trations through an overestimated horizontal dispersion. The
+observed and simulated mixing layer heights (Fig. 9) are
+quite similar, suggesting that the model is able to produce
+a reasonable vertical dispersion. Furthermore, particularly at
+nighttime, the smaller-than-observed simulated mixing layer
+height would rather lead to an overestimation of the observed
+black carbon concentrations by the model. This suggests that
+biases in the modeled dispersion (horizontal and vertical)
+alone are unlikely to be able to explain the large differences
+in modeled and observed black carbon levels. This, in turn,
+suggests that the top-down emissions determined by Mues
+et al. (2017) based on the observed black carbon concentra-
+tions and mixing layer heights might be underestimated – de-
+spite the fact that they are several times as high as the values
+in the state-of-the-art EDGAR HTAP v2.2 data set (for fur-
+ther discussion of the observation-based emission estimates
+for BC in comparison with available emission inventories,
+we refer to Mues et al., 2017).
+There are various possible reasons why the top-down
+emissions derived from measurements at the Bode station
+might be underestimated or not fully representative of the
+entire Kathmandu Valley as assumed in the sensitivity study
+WRFchem_BC. One main reason is that the Bode station is
+not located in the urban center. Thus, throughout most of
+the year, during the months when the brick kilns near Bode
+are not operating, several important urban emission sources
+such as trafﬁc, cooking and open burning of trash might be
+underestimated due to applying the top-down method to de-
+termine the black carbon emission ﬂux based on the semi-
+urban Bode site data. Future development of high-resolution
+(e.g., 1 × 1 km2) emission data sets (Sadavarte et al., 2018)
+may help to resolve this possible discrepancy. An important
+ﬁrst step for such work is the measurements of various fuel-
+based emission factors obtained during the Nepal Ambient
+Monitoring and Source Testing Experiment (NAMaSTE, Ja-
+yarathne et al., 2018).
+The other main possible reason for the top-down emis-
+sions to underestimate actual emissions is that the method
+currently only considers sources that are active at night, when
+the mixing layer height is stable and the increase in black
+carbon concentrations can be directly attributed to emissions
+during that time period. It is assumed that the average emis-
+sions during the rest of the day are the same as during this
+period. This can lead to either an over- or underestimation,
+depending especially on the extent to which the morning
+food preparation and rush hour trafﬁc occur during the pe-
+riod of the stable nocturnal boundary layer. It is possible that
+the contribution of black carbon sources which are mainly
+active during daytime, after the nocturnal boundary layer be-
+gins to break up, exceeds the nighttime emissions. Since the
+daytime-speciﬁc emissions such as rush hours throughout
+much of the year and the generally heavier daytime trafﬁc
+are not taken into account by the top-down computation, this
+could lead to an underestimation in the black carbon emis-
+sion ﬂuxes. This is consistent with the statement by Mues
+et al. (2017) that the top-down emission estimate is “likely a
+lower bound” and thus strongly supports the indication of an
+underestimation of the values in current emission data sets.
+Unfortunately, no technique has yet been found to apply the
+top-down method for the full diurnal cycle in the situation of
+the Kathmandu Valley, so it will be left to emission inven-
+tory developers to improve their estimates based on updated
+emission factors and activity data for the region, in order to
+hopefully determine what is missing according to the top-
+down analysis.
+Despite that offset that is apparently due to the emissions,
+the temporal correlation coefﬁcient between daily data of
+the WRFchem_BC_D02 results and the Bode observations is
+relatively high (0.7) in February, while it is much lower (0.2)
+in May 2013. There are likely two factors that contribute to
+this difference. Firstly, in May, the day-to-day variability of
+the emission strength from different sources can expected to
+be higher because brick kilns, which emit black carbon rela-
+tively constantly throughout the day and night, are no longer
+running, and emission sources with a much clearer diurnal
+cycle like cooking, trafﬁc and trash burning take on a greater
+relative importance. Secondly, the meteorology in May is
+more difﬁcult to simulate than that in February as convective
+precipitation becomes more frequent. The correct simulation
+of the occurrence of daily precipitation events is particularly
+important in this context. Although the transition from the
+www.geosci-model-dev.net/11/2067/2018/
+Geosci. Model Dev., 11, 2067–2091, 2018
+
+=== PAGE 20 ===
+2086
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+Feb 04
+Feb 09
+Feb 14
+Feb 19
+Feb 24
+Mar 01
+Observation
+WRFchem_ref_02_D02
+WRFchem_ref_min/max
+WRFchem_BC_02_D02
+WRFchem_BC_min/max
+Black carbon concentration [µg m
+]
+−3
+February 2013
+0
+10
+20
+30
+40
+50
+(a)
+Apr 30
+May 05
+May 10
+May 15
+May 20
+May 25
+May 30
+Observation
+WRFchem_ref_05_D02
+WRFchem_ref_min/max
+WRFchem_BC_05_D02
+WRFchem_BC_min/max
+Black carbon concentration [µg m
+]
+−3
+May 2013
+0
+5
+10
+15
+20
+25
+30
+(b)
+Figure 13. Time series of daily mean measured and simulated (WRFchem_ref_02/05_D02, WRFchem_BC_02/05_D02) black carbon con-
+centrations (µgm−3) at the Bode station for February (a) and May (b) 2013.
+February 2013
+ 
+February 2013
+ 
+February 2013
+ 
+Observation
+WRFchem_ref_02_D02
+WRFchem_BC_02_D02
+Black carbon concentration [µg m−3]
+Frequency
+(a)
+0
+10
+20
+30
+40
+50
+60
+0
+20
+40
+60
+80
+100
+May 2013
+ 
+May 2013
+ 
+May 2013
+ 
+Observation
+WRFchem_ref_05_D02
+WRFchem_BC_05_D02
+Black carbon concentration [µg m−3]
+0
+50
+100
+150
+0
+20
+40
+60
+80
+100
+Frequency
+(b)
+Figure 14. Black carbon concentrations at the Bode site, measured and simulated with WRF-Chem for February 2013 WR-
+Fchem_ref_02/05_D02 (a) and for May 2013 WRFchem_ref_02/05_D02 (b) as a histogram calculated from the 3 h values.
+dry season in winter to the wet season in summer is captured
+well by the model, there are several days when precipitation
+was observed and not simulated in the model and the other
+way around (Table 6), which has an important impact on the
+simulated day-to-day variability of black carbon. In addition
+to particles being removed by wet deposition, also certain
+emission sources such as burning of trash and biomass, can
+be affected by precipitation.
+4
+Summary and outlook
+An evaluation of the simulated meteorology with the WRF
+model over south Asia and Nepal with a focus on the Kath-
+mandu Valley for the time period of January to June 2013
+is presented in this study. The model evaluation is done
+with a particular focus on meteorological parameters and
+conditions that are relevant to air quality. The same model
+setup is then used for simulations with the WRF model in-
+cluding chemistry and aerosols (WRF-Chem). Two WRF-
+Chem simulations have been performed: a reference simula-
+tion using emissions from the state-of-the-art EDGAR HTAP
+v2.2 database along with a sensitivity study using modiﬁed,
+observation-based estimates of black carbon emission ﬂuxes
+for the Kathmandu Valley. The WRF-Chem simulations have
+been performed for February and May 2013 and are com-
+pared to black carbon measurements in the valley obtained
+during the SusKat-ABC campaign.
+The ability of the model to reproduce the large-scale cir-
+culation is tested in this study by comparing the simulated
+zonal and meridional wind components on the 500 hPa level
+to ERA-Interim reanalysis data. The spatial distribution of
+the simulated wind ﬁelds is in good agreement with the ERA-
+Interim ﬁelds except for the zonal wind component in May
+when large differences between the two data sets are found
+over the whole domain. WRF is also able to capture the ba-
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 21 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2087
+(a) February 2013 observation 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+BC 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 14
+14 to 16
+16 to 18
+18 to 20
+20 to 30
+30 to 40
+40 to 50
+50 to 60
+60 to 70
+70 to 80
+80 to 90
+(b) February 2013 WRFchem_ref_02_D02 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+25 %
+BC 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 14
+14 to 16
+16 to 18
+18 to 20
+20 to 30
+30 to 40
+40 to 50
+50 to 60
+60 to 70
+70 to 80
+80 to 90
+(c) February 2013 WRFchem_BC_02_D02 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+BC 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 14
+14 to 16
+16 to 18
+18 to 20
+20 to 30
+30 to 40
+40 to 50
+50 to 60
+60 to 70
+70 to 80
+80 to 90
+(d) May 2013 observation 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+25 %
+30 %
+BC 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 14
+14 to 16
+16 to 18
+18 to 20
+20 to 30
+30 to 40
+40 to 50
+50 to 60
+60 to 70
+70 to 80
+80 to 90
+(e) May 2013 WRFchem_ref_02_D02 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+25 %
+30 %
+BC 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 14
+14 to 16
+16 to 18
+18 to 20
+20 to 30
+30 to 40
+40 to 50
+50 to 60
+60 to 70
+70 to 80
+80 to 90
+(f) May 2013 WRFchem_BC_02_D02 
+W
+S
+N
+E
+5 %
+10 %
+15 %
+20 %
+25 %
+BC 
+0 to 2
+2 to 4
+4 to 6
+6 to 8
+8 to 10
+10 to 12
+12 to 14
+14 to 16
+16 to 18
+18 to 20
+20 to 30
+30 to 40
+40 to 50
+50 to 60
+60 to 70
+70 to 80
+80 to 90
+Figure 15. Pollution rose for black carbon at the Bode site calculated from the measured and simulated (WRFchem_ref_02/05_D02 and
+WRFchem_BC_02/05_D02) 3 h values of black carbon, wind speed and direction in February (a, b, c) and May (d, e, f) 2013. The ﬁgures
+represent the black carbon concentrations which coincide with a certain wind direction at the station and the frequency of occurrence of the
+wind direction in percent.
+sic features of the vertical proﬁles of temperature and relative
+humidity, with the modeled vertical proﬁles being within the
+variability of the measurements from radiosondes in India,
+although differences are clearly seen in the proﬁles for rel-
+ative humidity near the ground. At most of the stations, the
+modeled 2 m temperature is biased positively with an aver-
+age bias of less than 1 K, which is well within the range of
+temperature biases found in other WRF studies. The aver-
+age temporal correlation of the modeled 2 m temperature is
+0.9. In the 2 m temperature diurnal cycles, the main features
+of the cycle are reproduced by the model, but the daily tem-
+perature amplitudes are often underestimated by the model.
+The measured 10 m wind speed and direction are typically
+highly dependent on the stations’ locations and the topogra-
+phy of their surroundings and thus difﬁcult to compare with
+a 3×3 km2 horizontal model resolution. For wind speed, es-
+pecially the maxima during daytime are overestimated by the
+model, which is also found in other WRF studies particularly
+in mountain areas. The temporal correlation of wind speed is
+comparably low, highlighting again the difﬁculty to represent
+station measurements of 10 m wind speed with this model
+resolution. In contrast, the wind measurements taken inside
+the Kathmandu Valley are considered more representative of
+a larger area such as a model grid cell, as the topography in-
+side the valley is more homogeneous than in the surroundings
+of the other measurement stations. The wind direction at sta-
+tions in the Kathmandu Valley is in general reproduced rea-
+sonably well considering the generally quite complex topog-
+raphy in the whole model domain. The modeled mixing layer
+height is compared to ceilometer data obtained at the Bode
+station inside the valley and shows a good overall agreement,
+but with a 10 % overestimation in mixing layer height dur-
+ing daytime and a shift of the diurnal cycle by about 2–3 h
+earlier than observed. For precipitation, the transition from
+the dry to the rainy season is fairly well reproduced by the
+model, although the amount of precipitation per day is dif-
+ferent than in the TRMM data. During the 6 months, about
+62 % of observed precipitation days at the Bode station in the
+valley are correctly captured by the model. In general, the
+results for most meteorological parameters are well within
+the range of biases found in other WRF studies especially in
+mountain areas. But the evaluation results also clearly high-
+light the difﬁculties of capturing meteorological parameters
+in complex terrain and reproducing subgrid-scale processes.
+To address these issues, a higher horizontal resolution in the
+model would be necessary, which would then also require a
+www.geosci-model-dev.net/11/2067/2018/
+Geosci. Model Dev., 11, 2067–2091, 2018
+
+=== PAGE 22 ===
+2088
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+higher resolution of the input data, which are currently not
+available for this region.
+The simulated meteorology has an important impact on the
+skill of the model in correctly representing air pollutants in
+the WRF-Chem simulations. The focus here is on the Kath-
+mandu Valley and black carbon concentrations as a pre-study
+of assessing different air pollution mitigation scenarios in the
+future. The overestimation of daytime wind speed and mix-
+ing layer height might lead to an overly rapid transport of
+black carbon away from its sources and out of the valley
+and thus to an enhanced effective vertical mixing and too
+strong dilution of black carbon near the surface. The low
+wind speeds in the valley during nighttime are reproduced
+well by the model, and thus the resulting accumulation of
+black carbon at night can in principle be captured by the
+model, although the underestimation of the nighttime mix-
+ing layer height by the model will tend to cause too much
+accumulation of black carbon at night. Most precipitation
+and dry days were correctly forecast by the model (a total of
+142 days), while 22 precipitation days were not and 17 were
+incorrectly forecast. On individual days, the incorrect simu-
+lation of precipitation can lead to an over- or underestimation
+of wet deposition of black carbon.
+In addition to the meteorology, also a good representation
+of the emissions is crucial in order to simulate air pollu-
+tants such as black carbon concentrations correctly. Using the
+state-of-the-art emission database EDGAR HTAP v2.2 in the
+WRF-Chem simulation leads to a very strong underestima-
+tion of the measured black carbon concentration at the Bode
+station, with a monthly mean bias of about 90 % in February
+and 80 % in May. Using top-down estimated emission ﬂuxes
+for black carbon, this bias can be reduced to about 50 %. This
+conﬁrms the strong need for an updated black carbon emis-
+sion database for this region. However, it also became clear
+that a simple correction of the emission ﬂuxes using the top-
+down method by Mues et al. (2017) also has several limi-
+tations. One of these limitations is an over-representation of
+emissions which are relatively constant throughout the day
+(e.g., from brick kilns) while underrepresenting emissions
+which are mainly occurring during the daytime (e.g., traf-
+ﬁc). Compared to the WRFchem_BC_D02 simulation, we
+notice that the nighttime black carbon relative MBs are vary-
+ing between −57 and −8 % in February and between −52 %
+and −25 % in May, while the daytime black carbon MBs
+are within a range of −69 to −45 % in February and −69
+to −48 % in May. This is consistent with an underestima-
+tion of trafﬁc emissions, as stated previously. In addition, the
+analysis showed that the monthly mean emissions currently
+used in the model cannot resolve short-term episodes with
+reduced or enhanced emission ﬂuxes. The analysis of the ob-
+servations further suggests that such episodes play an impor-
+tant role in explaining the observed variation in daily black
+carbon concentrations in the valley. In order to further im-
+prove the simulation of black carbon, an updated emission
+database for the Kathmandu Valley and its surroundings is
+essential. Emission time proﬁles, describing the diurnal cy-
+cle of emission per sector, especially for months when the
+continuously emitting brick kilns are not active, are expected
+to further improve the simulation results. Such improvements
+of the emission data seem urgently needed before being able
+to use the model to robustly assess air pollution mitigation
+scenarios in this region in a meaningful way.
+Code availability. WRF-Chem
+is
+an
+open-source
+community
+model. The source code is available at http://www2.mmm.ucar.edu/
+wrf/users/download/get_source.html (last access: January 2017).
+The two modiﬁcations described in Sect. 2 (Lauer and Mues, 2017)
+are available online via ZENODO at http://doi.org/10.5281/zenodo.
+1000750 (last access: October 2017).
+Data availability. The initial and lateral boundary conditions
+used for the model simulations in this study are publicly avail-
+able. Meteorological ﬁelds were obtained from ECMWF at
+http://www.ecmwf.int/en/research/climate-reanalysis/era-interim/
+(last access: January 2017) and chemical ﬁelds from MOZART-
+4/GEOS-5, provided by NCAR at http://www.acom.ucar.edu/
+wrf-chem/mozart.shtml (last access: January 2017). Anthro-
+pogenic emissions were obtained from EDGAR HTAP, available
+at
+http://edgar.jrc.ec.europa.eu/htap_v2/
+(last
+access:
+January
+2017). Observational data from TRMM are available from
+NASA
+at
+https://pmm.nasa.gov/data-access/downloads/trmm/
+(last
+access:
+January
+2017),
+radiosonde
+data
+from
+the
+Integrated
+Global
+Radiosonde
+Archive
+(IGRA)
+at
+https://www.ncdc.noaa.gov/data-access/weather-balloon/
+integrated-global-radiosonde-archive/
+(last
+access:
+January
+2017)
+and
+ERA-Interim
+reanalysis
+data
+from
+ECMWF
+at
+http://www.ecmwf.int/en/research/climate-reanalysis/era-interim/
+(last access: January 2017). Meteorological data from stations
+maintained by the Department of Hydrology and Meteorology
+(DHM), Nepal, can be purchased from the DHM, Nepal. SusKat-
+ABC data will also be made publicly available through the IASS
+website. SusKat-ABC campaign data used in this study can also be
+obtained by emailing the ﬁrst author.
+Supplement. The supplement related to this article is available
+online at: https://doi.org/10.5194/gmd-11-2067-2018-supplement.
+Competing interests. The authors declare that they have no conﬂict
+of interest.
+Acknowledgements. We would like to thank the WRF and
+WRF-Chem developers for their support in setting up the model.
+We would furthermore like to acknowledge the Department of
+Hydrology and Meteorology (DHM) of the Ministry of Population
+and Environment of the Government of Nepal for providing station
+measurements of meteorological parameters. We acknowledge
+the National Research Council of Italy (Institute of Atmospheric
+Sciences and Climate) for elaborating meteorological parameters
+Geosci. Model Dev., 11, 2067–2091, 2018
+www.geosci-model-dev.net/11/2067/2018/
+
+=== PAGE 23 ===
+A. Mues et al.: WRF and WRF-Chem v3.5.1 simulations
+2089
+recorded by Ev-K2-CNR at the Paknajol station. This work was
+hosted by IASS Potsdam, with ﬁnancial support provided by the
+German Research Foundation (DFG), the Federal Ministry of
+Education and Research of Germany (BMBF) and the Ministry
+for Science, Research and Culture of the State of Brandenburg
+(MWFK).
+Edited by: Simone Marras
+Reviewed by: three anonymous referees

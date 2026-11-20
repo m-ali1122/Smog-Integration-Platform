@@ -1,0 +1,943 @@
+=== PAGE 1 ===
+1 
+ 
+Season, not lockdown, improved air quality during COVID-19 State of Emergency in 
+1 
+Nigeria 
+2 
+Tunde Ogbemi Etchie,a Ayotunde Titilayo Etchie,b* Aliyu Jauro,c Rachel T. Pinker,d 
+3 
+Nedunchezhian Swaminathan,e 
+4 
+ 
+5 
+a Department of Industrial Chemistry, Federal University Lokoja, Nigeria 
+6 
+b Department of Chemistry, Covenant University, Ota, Nigeria 
+7 
+c National Environmental Standards and Regulations Enforcement Agency (NESREA), Garki-
+8 
+Abuja, Nigeria 
+9 
+d Department of Atmospheric and Oceanic Science, University of Maryland, College Park, 
+10 
+USA 
+11 
+e Department of Engineering, University of Cambridge, Cambridge, UK 
+12 
+ 
+13 
+ 
+14 
+* Corresponding author, Tel.: +2348038327730, ayotunde.etchie@covenantuniversity.edu.ng 
+15 
+(A.T. Etchie) 
+16 
+Full address: Department of Chemistry, College of Science and Technology, Covenant 
+17 
+University, Ota, Ogun State, Nigeria 
+18 
+ 
+19 
+Email 
+addresses: 
+tunde.etchie@fulokoja.edu.ng 
+(T.O. 
+Etchie), 
+20 
+ayotunde.etchie@covenantuniversity.edu.ng (A.T. Etchie), alijauro@nesrea.gov.ng (A. Jauro), 
+21 
+pinker@atmos.umd.edu (R.T. Pinker), ns341@cam.ac.uk (N. Swaminathan) 
+22 
+ 
+23 
+Manuscript (double-spaced and continuously LINE and PAGE
+numbered)-for final publication
+Accepted on 10/Jan/2021 for Publication in Science of Total Environment
+
+=== PAGE 2 ===
+2 
+ 
+Abstract 
+24 
+Globally, ambient air pollution claims ~9 million lives yearly, prompting researchers to 
+25 
+investigate changes in air quality. Of special interest is the impact of COVID-19 lockdown. 
+26 
+Many studies reported substantial improvements in air quality during lockdowns compared 
+27 
+with pre-lockdown or as compared with baseline values. Since the lockdown period coincided 
+28 
+with the onset of the rainy season in some tropical countries such as Nigeria, it is unclear if 
+29 
+such improvements can be fully attributed to the lockdown. We investigate whether significant 
+30 
+changes in air quality in Nigeria occurred primarily due to statewide COVID-19 lockdown. We 
+31 
+applied a neural network approach to derive monthly average ground-level fine aerosol optical 
+32 
+depth (AODf) across Nigeria from year 2001–2020, using the Multi-angle Implementation of 
+33 
+Atmospheric Correction (MAIAC) AODs from Terra and Aqua Moderate Resolution Imaging 
+34 
+Spectroradiometer (MODIS) satellites, AERONET aerosol optical properties, meteorological 
+35 
+and spatial parameters. During the year 2020. we found a 21% or 26% decline in average AODf 
+36 
+level across Nigeria during lockdown (April) as compared to pre-lockdown (March), or during 
+37 
+the easing phase-1 (May) as compared to lockdown, respectively. Throughout the 20-year 
+38 
+period, AODf levels were highest in January and lowest in May or June, but not April. 
+39 
+Comparison of AODf levels between 2020 and 2019 shows a small decline (1%) in pollution 
+40 
+level in April of 2020 compare to 2019. Using a linear time-lag model to compare changes in 
+41 
+AODf levels for similar months from 2002–2020, we found no significant difference (Levene’s 
+42 
+test and ANCOVA; α=0.05) in the pollution levels by year, which indicates that the lockdown 
+43 
+did not significantly improve air quality in Nigeria. Impact analysis using multiple linear 
+44 
+regression revealed that favorable meteorological conditions due to seasonal change in 
+45 
+temperature, relative humidity, planetary boundary layer height, wind speed and rainfall 
+46 
+improved air quality during the lockdown.          
+47
+
+=== PAGE 3 ===
+3 
+ 
+Keywords: PM2.5 in Nigeria; Linear time-lag model for trend analysis; Terra and Aqua 
+48 
+Moderate Resolution Imaging Spectroradiometer (MODIS) satellites; Artificial Neural 
+49 
+Network (ANN); Multi-angle Implementation of Atmospheric Correction of Aerosol optical 
+50 
+depth (AOD) (MAIAC-AOD). 
+51
+
+=== PAGE 4 ===
+4 
+ 
+52 
+1. 
+Introduction 
+53 
+Following the declaration of World Health Organization on March 11, 2020 that the 
+54 
+novel coronavirus (COVID-19) is a global pandemic (Cucinotta and Vanelli, 2020), many 
+55 
+countries took some form of actions to prevent or reduce this virus spread. Among others, these 
+56 
+actions involved mandatory shutdown of economic activities and restriction of non-essential 
+57 
+travel. The global response to COVID-19 provided researchers a unique opportunity to assess 
+58 
+the short-term impact of intervention measures on ambient air quality. Such studies are 
+59 
+critically important considering that about nine million people, worldwide, die every year from 
+60 
+stroke, heart disease, respiratory infections, chronic obstructive pulmonary disease and lung 
+61 
+cancer caused by exposures to ambient fine particulate matter (PM2.5) pollution (Cohen et al. 
+62 
+2005; Burnett et al., 2018; Yin et al. 2020). Exposure to PM2.5 pollution has also been linked 
+63 
+to increased deaths from diabetes mellitus (Meo et al., 2015; Weinmayr et al., 2015) and more 
+64 
+recently, COVID-19 (Hendryx and Luo, 2020; Setti et al., 2020; Wu et al., 2020). 
+65 
+Several studies reported substantial improvements in air quality during COVID-19 
+66 
+lockdown compared to pre-lockdown (Abdullah et al., 2020; Chen et al., 2020; Li et al., 2020; 
+67 
+Menut et al., 2020; Rodríguez-Urrego and Rodríguez-Urrego, 2020; Tobias et al., 2020; Wang 
+68 
+et al., 2020; Zambrano-Monserrate et al., 2020; Zheng et al., 2020). Other studies comparing 
+69 
+PM2.5 pollution levels during lockdown with baseline average also found substantial declines 
+70 
+in PM2.5 pollution levels during the lockdown period. For example, between 10% and 54% 
+71 
+reductions in PM2.5 pollution levels were reported for different localities in India during 
+72 
+lockdown compared to baseline averages (Chauhan and Singh, 2020; Kumar et al., 2020; 
+73 
+Mahato et al., 2020; Ranjan et al., 2020; Sharma et al., 2020). Similar or lower reductions in 
+74 
+PM2.5 pollution levels were also reported for localities in China (Pei et al., 2020; Zheng et al., 
+75 
+2020), Brazil (Dantas et al., 2020; Nakada and Urban, 2020), United States and Canada 
+76
+
+=== PAGE 5 ===
+5 
+ 
+(Adams, 2020; Berman and Ebisu, 2020), and in many parts of the world (Baldasano, 2020; 
+77 
+Chauhan and Singh, 2020; Muhammad et al., 2020). 
+78 
+Except for China, many countries began lockdown between mid-March and early April. 
+79 
+During this period, most countries transitioned from one weather season to the next.  For 
+80 
+example, India transitioned from winter to summer, while Nigeria moved from dry to rainy 
+81 
+season. Some seasons such as winter are known to aggravate air pollution, while others such 
+82 
+as rainy seasons reduce pollution level. Indeed, air pollution levels were found to be strongly 
+83 
+influenced by season (Etchie et al. 2018a). For instance, studies conducted in India observed 
+84 
+higher levels of PM2.5 pollution during winter compared with summer (Pandey et al. 2013; 
+85 
+Singla et al., 2012; Tiwari et al., 2012), or during dry (summer) compared to rainy (monsoon) 
+86 
+season (Etchie et al., 2017). Recently, Chauhan and Singh (2020) attributed about 20% and 
+87 
+30% reduction in PM2.5 pollution level during COVID-19 lockdown period in New York and 
+88 
+Los Angeles, respectively, to rainfall. Likewise, the analysis of long-term trends (2015–2020) 
+89 
+in PM2.5 pollution during the months of January to May in New York did not find a significant 
+90 
+change in air pollution resulting from COVID-19 lockdown (Zangari et al., 2020). 
+91 
+Improvement in air quality during the lockdown months in New York was attributed to 
+92 
+seasonal change and previous environmental interventions (Zangari et al., 2020). To the best 
+93 
+of our knowledge, no study has examined the long-term seasonal changes in air quality in 
+94 
+tropical countries (such as a transition from dry to rainy season) in the months of COVID 
+95 
+lockdown. This study aims to shed light on the changes in PM2.5 pollution level in a tropical 
+96 
+country and its relation on COVID lockdown. 
+97 
+Satellite-based aerosol optical depth (AOD), which represents the extinction capability 
+98 
+of total atmospheric column content were found to correlates with ground-level (ambient) 
+99 
+PM2.5 measurements (Wang and Christopher 2003; Gupta et al. 2006; Guo et al. 2009; Jiang et 
+100 
+al. 2021). Thus, satellite AODs have been widely used to derive ambient PM2.5 concentrations 
+101
+
+=== PAGE 6 ===
+6 
+ 
+due to their high spatial (global) and temporal (~20 years of daily observations) coverages. 
+102 
+Several methods have been utilized to derive ambient PM2.5 concentrations at a high 
+103 
+spatiotemporal resolution using satellite AOD products (Wei et al. 2019). The methods include: 
+104 
+semi empirical models (Lin et al. 2015; Zhang and Li, 2015); chemical transport models (van 
+105 
+Donkelaar et al. 2019); and statistical models such as linear model (Chudnovsky et al. 2013), 
+106 
+mixed-effect model (Chudnovsky et al. 2014; Kloog et al. 2015; Xiao et al. 2017; Zhang et al. 
+107 
+2019), generalized additive model (Ma et al. 2016) and geographically and/or temporally 
+108 
+weighted regression models (Hu et al. 2013; He and Huang 2018). 
+109 
+Recently, machine learning algorithms have been used to predict ambient PM2.5 levels 
+110 
+from satellite AODs. This is due to their flexibility in solving large, complex and non-linear 
+111 
+relationships among environmental, meteorological and geographical predictors. Thus, 
+112 
+overcoming the inherent limitations of the statistical model assumptions such as normality, 
+113 
+homoscedasticity, multicollinearity and independence (Chen et al. 2019a; Li and Zhang 2019). 
+114 
+The machine learning algorithms frequently used for PM2.5 predictions from satellite AODs 
+115 
+include: neural network (NN) (Gupta and Christopher 2009; Wu et al. 2012; Zou et al. 2015; 
+116 
+Li et al. 2017a), deep belief network (Li et al. 2017b), extreme gradient boosting (Chen et al. 
+117 
+2019b), support vector machines (Liu et al. 2017; Wang et al. 2017), decision tree (Reid et al. 
+118 
+2015; Zhang et al. 2017), random forest (Brokamp et al. 2018; Park et al. 2019, 2020; Yang et 
+119 
+al. 2020; Jiang et al. 2021) and extremely randomized tree (Wei et al. 2019, 2020, 2021).  
+120 
+The lack of ground-level monitoring network for PM2.5 in Nigeria makes it difficult to 
+121 
+derive spatial and temporal datasets for PM2.5. Consequently, AERONET’s (Aerosol Robotic 
+122 
+Network) measurements have been utilized to assess local aerosol pollution levels in Nigeria 
+123 
+(Nwofor et al. 2018; Ogunjobi and Awoleye 2019). Satellite AODs have also been utilized to 
+124 
+assessed long-term trends in aerosol pollution levels in China (Guo et al. 2011; Cheng et al. 
+125 
+2013), South Africa (Kumar et al. 2014), United States (Tang et al. 2017) and India (Mahato 
+126
+
+=== PAGE 7 ===
+7 
+ 
+et al., 2020; Ranjan et al., 2020). Satellite AODs however represent both natural and 
+127 
+anthropogenic aerosol pollution level, and may have high measurements error compared to 
+128 
+ground-level fine mode AODs (AODf), which have radii between 0.1 and 0.25 (Park et al. 
+129 
+2019) and are mainly anthropogenic. 
+130 
+In this study, we utilized NN to derive monthly average ground-level AODf across 
+131 
+localities in Nigeria from the year 2001 to 2020 using satellites AOD products, AERONET 
+132 
+aerosol optical properties, meteorological parameters and spatial predictors. We statistically 
+133 
+assessed the long-term trends (2001 to 2020) in AODf  in order to ascertain whether changes in 
+134 
+air quality occurred in Nigeria due to COVID-19 lockdown or not. We believe that ours is a 
+135 
+first study to statistically examine the long-term trends in air quality in a tropical country with 
+136 
+high baseline air pollution level, high frequency of rainfall and no environmental intervention 
+137 
+measures prior to 2020.  
+138 
+2. 
+Materials and methods  
+139 
+2.1. 
+Overview of the COVID-19 State of Emergency in Nigeria 
+140 
+ 
+Nigeria detected the first COVID case in Ogun State on February 28, 2020 traced to an 
+141 
+Italian visitor to Nigeria through the Murtala Muhammed International Airport in Lagos. On 
+142 
+26th March 2020, the first COVID fatality was recorded in Nigeria, prompting the Federal 
+143 
+Government to declare a nationwide lockdown in effect from 11 pm on 30th March 2020. The 
+144 
+lockdown, spanning from 30th March to 3rd May 2020, banned all non-essential international 
+145 
+and domestic travels, and shutdown economic activities including schools.  
+146 
+Between 4th May and June 1st of 2020, the first phase of easing of the lockdown (easing 
+147 
+phase-1) took place. During this period, intrastate movement resumed but commercial drivers 
+148 
+were allowed to take only 60% of their normal carriage capacities. Also, overnight curfew from 
+149 
+8 pm to 6 am was exercised but was later shortened from 10 pm to 4 am in most States of 
+150 
+Nigeria. Senior public offices and private businesses were allowed to work only on Mondays, 
+151
+
+=== PAGE 8 ===
+8 
+ 
+Wednesdays and Fridays. In the second phase of easing (easing phase-2), which was from 2nd 
+152 
+June to 29th June 2020, banks resumed normal working hours. Religious gatherings less than 
+153 
+20 persons were allowed to hold just one service per week. Government offices opened from 
+154 
+Monday to Friday but working hours were from 9 am to 2 pm. This second phase was later 
+155 
+extended to September 03, 2020. During this extension, domestic travels resumed followed by 
+156 
+international flights. Vehicles were mandated to travel with 50% of their carriage capacities, 
+157 
+with compulsory use of face mask. 
+158 
+2.2. 
+Data acquisition and processing 
+159 
+2.2.1. Satellites AOD products 
+160 
+We obtained daily Multi-angle Implementation of Atmospheric Correction (MAIAC) 
+161 
+AOD products (green band at 0.55 µm) (MCD19A2) over land from the Terra and Aqua 
+162 
+Moderate Resolution Imaging Spectroradiometer (MODIS) satellites. The MAIAC processed 
+163 
+AOD products are level-2 gridded datasets with spatial resolution of 1 km × 1 km (Lyapustin 
+164 
+and Wang, 2018a,b). We acquired and processed monthly average AODs for all pixels covering 
+165 
+Nigeria, as well as the average values for pre-lockdown (January 01–March 30), lockdown 
+166 
+(March 31–May 03), easing phase-1 (May 04–June 01), and easing phase-2 (June 02– August 
+167 
+25) for each year from 2001 to 2020 using codes in Google Earth Engine (GEE) cloud platform 
+168 
+(https://code.earthengine.google.com/). We used the GEE‘s built-in country boundary feature 
+169 
+(USDOS/LSIB_SIMPLE/2017) to specify Nigeria using the FIPS country code. The phase-
+170 
+wise means of AOD over Nigeria were exported and processed in QGIS 3.12.3. Zonal statistics 
+171 
+were computed using Nigeria’s administrative unit layers for States (Etchie et al., 2018b, 2019).  
+172 
+2.2.2. AERONET aerosol optical properties   
+173 
+AERONET, developed by the United States National Aeronautics and Space 
+174 
+Administration (NASA), is a global network of ground-level sun photometers. The sun 
+175 
+photometers measure aerosol optical properties such as AOD, AODf and fine mode fraction 
+176
+
+=== PAGE 9 ===
+9 
+ 
+(FMF) at multiple wavelengths ranging from 340 to 1020 nm (Tian and Gao 2019; Aldabash 
+177 
+et al. 2020). The instruments are well-calibrated and have high temporal resolution taking 
+178 
+measurements for every 15 minutes. AERONET has only one ground-monitoring station in 
+179 
+Nigeria, which is at Ilorin (8.48° N, 4.67° E, at elevation of 400 meters). We downloaded 
+180 
+version 3, level 2 (cloud screened and quality controlled with pre-field and post-field 
+181 
+calibration applied), monthly aerosol optical properties (AOD and AODf at 500 nm and the 
+182 
+Angstrőm exponents at 440–870 nm and 500 nm, respectively) from 2001 to 2019 (the most 
+183 
+recent year) from https://aeronet.gsfc.nasa.gov/. Since the satellite AODs were at 550 nm 
+184 
+wavelength, we converted the AERONET AODs and AODf to 550 nm following a standard 
+185 
+algorithm (Holben et al. 2001; Bibi et al. 2015; Ogunjobi and Awoleye 2019). 
+186 
+2.2.3. Meteorological and spatial predictors of AODf 
+187 
+ 
+We downloaded different monthly average meteorological predictors over Nigeria: 
+188 
+rainfall (RF) (mm), relative humidity (RH) (%), air temperature at 2 m above the ground (T) 
+189 
+(K), wind speed at 10 m above ground (WS) (m/s), and planetary boundary layer height 
+190 
+(PBLH) (m), for each year from 2001 to 2020 from the second Modern-Era Retrospective 
+191 
+Analysis 
+for 
+Research 
+and 
+Applications 
+(MERRA-2) 
+site 
+192 
+(https://gmao.gsfc.nasa.gov/reanalysis/MERRA-2/). Additional downloaded predictors were 
+193 
+monthly averages of normalized difference vegetation index (NDVI) for each year from 2001 
+194 
+to 2020 from Terra MODIS (https://modis.gsfc.nasa.gov/data/dataprod/mod13.php); and 
+195 
+yearly average gridded population density (PD) (number of persons per square kilometer) for 
+196 
+the year 2000, 2005, 2015 and 2020 from the Socioeconomic Data and Application Center 
+197 
+(SEDAC) (https://sedac.ciesin.columbia.edu/data/set/gpw-v4-population-density-rev11). The 
+198 
+datasets were processed and downloaded using GEE cloud platform with its built-in country 
+199 
+boundary feature for Nigeria. 
+200 
+2.3. 
+Spatiotemporal modeling of AODf across Nigeria 
+201
+
+=== PAGE 10 ===
+10 
+ 
+First, we evaluated the satellite MAIAC AODs (AODMAIAC) against the corresponding 
+202 
+ground-level AERONET AOD datasets at 550 nm (AODAERONET) at Ilorin using simple linear 
+203 
+regression, after removing outliers (n = 9). The validation result is shown in Equation 1:  
+204 
+𝐴𝑂𝐷𝑀𝐴𝐼𝐴𝐶= 0.54 × 𝐴𝑂𝐷𝐴𝐸𝑅𝑂𝑁𝐸𝑇+ 0.04  
+ 
+ 
+(1) 
+205 
+The correlation coefficient (r) is 0.84, and the root mean squared error (RMSE) is 0.10. 
+206 
+The regression intercept is 0.04. The small value of intercept suggests that the MAIAC 
+207 
+algorithm greatly reduced measurement error due to surface reflectance. However, a slope of 
+208 
+0.54 shows that the monthly average MAIAC AODs underestimate the actual ground-level 
+209 
+measurements from AERONET. This suggests that the Terra and Aqua MODIS AOD 
+210 
+measurements at Ilorin at 10:30 am and 1:30 pm local time underrepresent AERONET’s 
+211 
+measurements taken every 15 minutes, by approximately half, at the monthly time scale. A 
+212 
+previous study that also utilized monthly AODs from AERONET at Ilorin, but over shorter 
+213 
+period of time (2004–2014) to validate monthly AODs from the MODIS Deep Blue algorithm 
+214 
+reported a relatively weaker correlation coefficient (r = 0.58), larger intercept (0.09), but 
+215 
+comparable slope value of 0.51 (Ogunjobi and Awoleye 2019). 
+216 
+We utilized the multilayer perceptron, neural network (MLP-NN) procedure, which is 
+217 
+a feedforward architecture from the input layer through the hidden layer to the output layer. 
+218 
+The input parameters were location, year, month, AODMAIAC, RF, RH, Temp, WS, PBLH, 
+219 
+NDVI and PD, while the output parameter was ground-level AODf. We obtained the number 
+220 
+of nodes in the hidden layer from training without external interference. The main function of 
+221 
+the NN model was to estimate the nonlinear monthly average values of AODf from 2001 to 
+222 
+2020 across Nigerian localities using MAIAC AODs, meteorological and spatial predictors. 
+223 
+The analysis was performed using IBM SPSS 23 statistics package.   
+224 
+2.4 
+Statistical analyses 
+225
+
+=== PAGE 11 ===
+11 
+ 
+2.4.1 Time-lag modeling 
+226 
+ 
+We used a quantitative method to assess and compare the monthly average AODf (from 
+227 
+January to August) in 2020 with the corresponding values for the previous eighteen years (2002 
+228 
+– 2019). In other words, we took into account any potential decline in air pollution going from 
+229 
+year 2002 to 2020, while testing if there has been a significant short-term decrease in air 
+230 
+pollution levels in 2020 as a result of COVID lockdown. We utilized a linear time-lagged 
+231 
+regression model (Eq. 2) and analysis of covariate (ANCOVA) to test for statistically 
+232 
+significant difference in pollution level for the same period by year (Zangari et al., 2020).  The 
+233 
+time-lagged regression is given by: 
+234 
+𝑦= 𝛽0 + 𝛽1𝑋+ 𝛽𝑛𝑍𝑛+ 𝑋𝑍𝑛+ 𝑡𝑛+ 𝜀  
+ 
+ 
+ 
+ 
+(2)   
+235 
+Where: 𝛽0 is intercept for year 2020, 𝛽1 is coefficient for time, X. Here, X is covariate for 
+236 
+month of the year (January–August). 𝛽1𝑋 is slope for 2020, while 𝛽𝑛𝑍𝑛 and 𝑋𝑍𝑛 are the 
+237 
+intercept and slope, respectively, for each nth year (2002–2019). 𝑡𝑛 is time lag for each year 
+238 
+(2002–2020) and 𝜀 is error term (Zangari et al., 2020). 
+239 
+ 
+We performed ANCOVA using F-test for type III sums of squares, testing for 
+240 
+homogeneity of the regression intercepts (change in air pollution levels) and homogeneity of 
+241 
+the regression slopes for time, X (rate of change of air pollution) for each previous year relative 
+242 
+to 2020, using a dummy covariate for year (2002–2019 = 0; and 2020 = 1). The analyses were 
+243 
+performed using IBM SPSS 23 statistics package.   
+244 
+2.4.2. Impact analysis 
+245 
+ 
+We investigated the impact of local meteorological conditions on the AODf, using 
+246 
+multiple linear regression, of the form:   
+247 
+𝑦= 𝛽0 + 𝛽1𝑋+ 𝛽2𝑆 + 𝛽3𝑅𝐻+ 𝛽4𝑅𝐹+ 𝛽5𝑇+ 𝛽6𝑊𝑆+ 𝛽7𝑃𝐵𝐿𝐻+ 𝛽8𝑍+ 𝜀  
+(3) 
+248
+
+=== PAGE 12 ===
+12 
+ 
+Where y is AODf,  𝛽0 is intercept, 𝛽1 to  𝛽8 are the coefficients for time (X, is month of the 
+249 
+year from January to August), season (S: dry season is January–February, while rainy season 
+250 
+is March–August.), relative humidity (RH), rainfall (RF), temperature (T), wind speed (WS), 
+251 
+planetary boundary layer height (PBLH) and year (Z, is 2001–2020), respectively. 𝜀 is error 
+252 
+term. 
+253 
+2. 
+Results and discussion 
+254 
+2.1. 
+Spatiotemporal trend of satellite aerosols (AODs) across Nigeria 
+255 
+ 
+The monthly average AODs across Nigeria during pre-lockdown, lockdown and easing 
+256 
+phases in the year 2020 are shown in Fig. 1. There were substantial reductions in AOD levels 
+257 
+across the States in Nigeria during the period of lockdown or easing phases compared to pre-
+258 
+lockdown in year 2020 (Fig. 1). During lockdown, the average air pollution level in Nigeria 
+259 
+fell by about 69% in comparison to the pre-lockdown value, with further reduction of about 
+260 
+23% during easing phase-1. In Lagos, the pollution levels changed by about 81% and 6% 
+261 
+respectively for the above two phases, and the reduction was observed to be about 50% and 
+262 
+56% respectively for these phases in FCT area. Generally, air pollution reductions during 
+263 
+lockdown appeared to be greater in Southern States than in the Northern States. Also, the lowest 
+264 
+pollution levels were observed during easing phase-1, but not during lockdown. The pollution 
+265 
+levels increased considerably, particularly in the Central States, during easing phase-2. The 
+266 
+percentage increase in pollution levels in Nigeria as a whole, Lagos or FCT during easing 
+267 
+phase-2 compared with easing phase-1 was approximately 44%, 11% or 381% respectively. 
+268 
+ 
+A time-series analysis of historical changes in AOD levels from 2010 to 2020 (Fig. 2) 
+269 
+did not reveal a considerable change during lockdown or phase easing in 2020 compared to the 
+270 
+past ten years. Seasonal influence and local meteorological conditions, rather than lockdown, 
+271 
+appear to account for the reduction in air pollution level during lockdown or phase easing. For 
+272 
+example, the mean pollution level during lockdown in 2020 in Nigeria of 0.22 was greater than 
+273
+
+=== PAGE 13 ===
+13 
+ 
+the corresponding period in 2013 or 2014, which is 0.19 or 0.21, respectively. Similarly, the 
+274 
+AOD levels during easing phase-2 in 2020 of 0.25 exceeded the value for similar period in year 
+275 
+2016, 2018 or 2019, which is 0.22, 0.23 or 0.22, respectively. The mean AOD level during 
+276 
+easing phase-1 in the years 2020 and 2012 are similar i.e. 0.17.  
+277 
+Two distinct AOD spikes could be seen in the period corresponding to the COVID 
+278 
+lockdown in the year 2015 and 2018 (Fig. 2). We attempted to unravel the cause of the spike 
+279 
+by examining the long-term trends (2001–2020) of AOD, surface temperature and rainfall for 
+280 
+the month of April, which is the dominant month of the lockdown. The result (Fig. 3) shows 
+281 
+that throughout the 20-year period, surface temperature was almost stable, but rainfall showed 
+282 
+considerable fluctuations. The amount of rainfall dropped considerably in year 2015, which 
+283 
+probably caused the spike in AOD level. However, this was not the case in year 2018 where 
+284 
+both the AOD level and the amount of rainfall were high. Thus, while we could attribute the 
+285 
+spike in AOD in the period corresponding to the COVID lockdown in year 2015 to reduced (or 
+286 
+delayed) rainfall, we could not suggest the same for the AOD spike for the same period in 2018.  
+287 
+2.2. 
+Spatiotemporal trend of ground-level fine mode aerosols (AODf) across Nigeria 
+288 
+The COVID lockdown measures in Nigeria is expected to impact mainly anthropogenic 
+289 
+pollution sources. Therefore, we statistically assessed the long-term trends (2001–2020) in 
+290 
+ground-level fine mode aerosols (AODf) across localities in Nigeria. The MLP-NN validation 
+291 
+result for the prediction is shown in Fig. 4. About 65% of the datasets were used for training, 
+292 
+while 35% was used for testing. The relative error for training and testing was 0.08 and 0.05, 
+293 
+respectively. The model R2 and RMSE was 0.93 and 0.034, respectively. 
+294 
+The spread of fine aerosol pollution across localities in Nigeria from January to April 
+295 
+in years 2020 and 2019 are shown in Fig. 5. There were substantial reductions in the pollution 
+296 
+levels across the localities during COVID lockdown (April) compared to pre-lockdown months 
+297 
+(January to March) both year 2020 and 2019. The trends of fine aerosols from year 2001 to 
+298
+
+=== PAGE 14 ===
+14 
+ 
+2020 using monthly means are shown in Fig. 6. In year 2020 the average level of fine aerosols 
+299 
+fell by about 21% during the lockdown month of April compared to March, with further 
+300 
+reduction of about 26% in May (easing phase-1). Similar pattern of decline in fine aerosol 
+301 
+levels of 7% or 28% was observed during the month of lockdown or easing phase-1 in 2019. 
+302 
+The pollution levels however increased in June, July or August by 7%, 46% and 25% in 2020 
+303 
+or by 7%, 41% and 19% in 2019, compared to the preceding month. Comparison of the average 
+304 
+pollution level in Nigeria between lockdown month (April) of 2020 and 2019 shows a decline 
+305 
+in the pollution level by 1% in 2020 compared to 2019. Furthermore, fine aerosol pollution 
+306 
+levels were generally higher in the Northern States compared to the Southern States. During 
+307 
+the lockdown month of April, 2020, the level of fine aerosol pollution declined by about 10% 
+308 
+and 48% in Lagos and FCT, respectively, compared to the pre-lockdown month of March 2020. 
+309 
+Comparison of the lockdown month of 2020 and 2019 however showed that fine aerosol 
+310 
+pollution levels increased by about 28% in Lagos, but decreased by 3% in FCT in 2020 
+311 
+lockdown compared to 2019. 
+312 
+Throughout the 20-year period, the levels of fine aerosol pollution were highest in 
+313 
+January, and lowest in May or June, but not April, which is the lockdown month. Both Levene’s 
+314 
+test and ANCOVA did not detect a statistically significant difference (α = 0.05) between the 
+315 
+pollution levels (intercepts of the time-lag model) or the change in pollution levels (slopes of 
+316 
+the time-lag model) in Nigeria by year (see the Supplemental Materials Tables S1 and S2). 
+317 
+This indicates that both the pollution level and the rate of change of pollution in 2020 are 
+318 
+similar to the values for the previous eighteen years (2002–2019). 
+319 
+The impact analysis using multiple linear regression shows that seasonal change and 
+320 
+variations in local meteorological conditions are significant (α = 0.05) factors influencing fine 
+321 
+mode aerosol levels across Nigeria (Table 1). The prevailing temperature has the greatest effect 
+322 
+on fine aerosols pollution in Nigeria, followed in a decreasing order by month of the year, 
+323
+
+=== PAGE 15 ===
+15 
+ 
+relative humidity, PBLH, season and wind speed. The negative sign in Table 1 indicates 
+324 
+negative correlation between the parameter of interest and AODf. For example, when the 
+325 
+surface temperature increases, the convective currents become stronger dispersing ground level 
+326 
+aerosols leading to a decrease in AODf levels. Similarly, increase in surface relative humidity 
+327 
+favors the hygroscopic size growth and accumulation of fine mode aerosols into coarse mode 
+328 
+aerosols (Hu et al. 2010) resulting in lower AODf levels. High wind speed reduces AODf levels 
+329 
+by dispersion. Aerosols interact strongly with meteorological parameters within the PBLH. 
+330 
+PBLH characterize the convective and turbulent processes, entrainment and dispersion of 
+331 
+aerosols and was found to correlate negatively with surface relative humidity (Zhang et al. 
+332 
+2013; Miao et al. 2019), except over desert region dominated with stable PBL regime (Zhang 
+333 
+et al., 2018). Therefore, a decrease in PBLH (i.e. increase in surface relative humidity) may 
+334 
+lead to the growth/accumulation of coarse mode aerosols from fine mode aerosols, leading to 
+335 
+a reduction in AODf levels. 
+336 
+For the coastal state of Lagos, the effect was greatest for temperature followed in a 
+337 
+decreasing order by month of the year, rainfall, wind speed, season, year and PBLH. The result 
+338 
+for Lagos suggests that rainfall may also have statistically significant effects on aerosol 
+339 
+pollution levels in other southern States of Nigeria where the intensity of rainfall is high. Heavy 
+340 
+rainfall can reduce aerosol pollution levels by directly scavenging the pollutants or indirectly, 
+341 
+by limiting outdoor activities that cause the pollution. For instance, both economic and 
+342 
+commercial activities are affected by heavy rainfall. Rainfall also reduces household burning 
+343 
+of solid fuels and wastes. In periods of heavy downpour, rainfall degrades roads and causes 
+344 
+flood, leading to reductions in non-essential movements. Floods also pollute drinking water 
+345 
+resources considerably (Adewuyi et al., 2014; Etchie et al., 2013, 2014, 2020). 
+346 
+Very few investigations are available on the impact of seasonal change on air quality 
+347 
+in Nigeria. A study that assessed ground-level concentrations of PM2.5 in residential, 
+348
+
+=== PAGE 16 ===
+16 
+ 
+commercial and industrial areas in Ibadan, Nigeria reported substantial lower concentrations 
+349 
+of PM2.5 in rainy season (July to October) of 8–30 μg/m3 compared to dry season (November 
+350 
+to February) of 25–60 μg/m3 (Akinlade et al. 2015). Owoade et al. (2013) assessed 
+351 
+concentrations of ambient PM2.5 in residential, commercial and industrial areas of Lagos from 
+352 
+February to October, 2010, and reported PM2.5 concentrations ranging from 2 μg/m3 to 67 
+353 
+μg/m3. However, no comparison was made between PM2.5 levels in rainy and dry seasons. 
+354 
+Another study that assessed concentrations of PM10 and PM2.5 outside a scrap iron and steel 
+355 
+smelting facility in Osun State, Nigeria reported a statistically significant decline in 
+356 
+concentrations of PM10, but not PM2.5, during rainy season compare to dry season (Owoade et 
+357 
+al., 2015). Ogundele et al. (2017) assessed heavy metal concentrations in PM2.5 outside the 
+358 
+steel smelting facility, but did not report the impact of seasonal change on metal concentrations. 
+359 
+Our statistical analyses show that favorable seasonal change and local meteorological 
+360 
+conditions, rather than COVID-19 intervention measures, accounted for the reductions in 
+361 
+aerosol pollution levels in Nigeria during the period of lockdown or phase easing compared to 
+362 
+pre-lockdown in 2020. Local meteorological condition have been implicated to significantly 
+363 
+impact both the PM2.5 level and its composition (Cui et al., 2020). Our studies (Etchie et al., 
+364 
+2017, 2018b) found significantly lower concentrations of PM2.5 and airborne polycyclic 
+365 
+aromatic hydrocarbons in an Indian district (Nagpur) during rainy (monsoon) season compared 
+366 
+to summer, winter or post-monsoon season. Recently, Chauhan and Singh (2020) attributed 
+367 
+about 20% and 30% reductions in PM2.5 pollution levels during COVID-19 lockdown in New 
+368 
+York and Los Angeles, respectively, to rainfall. 
+369 
+Recent studies in different parts of the world have reported significant improvements 
+370 
+in air quality during COVID-19 lockdown (Berman and Ebisu, 2020; Chen et al. 2020; Kumar 
+371 
+2020; Kumar et al. 2020; Mahato et al., 2020; Muhammad et al., 2020; Ranjan et al., 2020; 
+372 
+Rodríguez-Urrego and Rodríguez-Urrego, 2020). However, studies that analyzed the long-term 
+373
+
+=== PAGE 17 ===
+17 
+ 
+changes in air pollution in temperate localities found no significant improvement resulting from 
+374 
+the lockdown measures (Adams, 2020; Zangari et al., 2020). Using ground-level fine mode 
+375 
+aerosol levels across Nigeria from 2001 to 2020, we have, for the very first time, shown that 
+376 
+the COVID-19 shutdown measures did not contribute significantly to air quality improvement 
+377 
+in Nigeria. Although there was substantial decline in the pollution levels during the COVID 
+378 
+lockdown and phasing easing months (April–August, 2020) compared with pre-lockdown 
+379 
+months (January–March, 2020), the change in pollution was similar in magnitude to reductions 
+380 
+occurring during the same period in past years (2001 to 2019). The impact analysis revealed 
+381 
+that seasonal change to favorable meteorological conditions in Nigeria is responsible for the 
+382 
+decline in air pollution during the COVID lockdown period. 
+383 
+We note some limitations of this study. First, we derived the levels of fine aerosols 
+384 
+across Nigeria using AERONET’s ground-level measurements due to the lack of ground-level 
+385 
+monitoring stations for PM2.5 or gaseous pollutants such as Nox and SO2 in Nigeria. Thus we 
+386 
+could not interpret the magnitude of the changes in fine aerosols in terms of actual 
+387 
+concentrations or risk to human health in Nigeria. Secondly, our estimates of fine aerosols were 
+388 
+based on datasets from the only AERONET monitoring station in Nigeria, which is at Ilorin. 
+389 
+Therefore, the spatio-temporal variability of fine aerosols across Nigeria is dependent on the 
+390 
+variability in MAIAC AODs, spatial predictors and meteorological parameters utilized. 
+391 
+4. 
+Conclusion 
+392 
+From this study, we conclude that there were significant improvements in air quality 
+393 
+across Nigerian localities during the COVID-19 lockdown and easing phases, compared with 
+394 
+pre-lockdown period in year 2020. However, the air quality improvements were not due to the 
+395 
+lockdown measures, but seasonal change of favorable meteorological conditions. Namely, 
+396 
+improvement in air quality resulting from the 2020 COVID lockdown measures in Nigeria was 
+397 
+not statistically significant because of the strong effects of seasonal weather changes. Possibly, 
+398
+
+=== PAGE 18 ===
+18 
+ 
+this conclusion may also be applicable to other tropical countries that transitioned into a season 
+399 
+characterized by low pollution levels at the time of COVID shutdown, and should be 
+400 
+investigated in future studies. To our knowledge, ours is the first study that has statistically 
+401 
+assessed the effect of COVID-19 lockdown intervention on air quality in a tropical country 
+402 
+with high baseline pollution level, strong seasonality and no environmental intervention history 
+403 
+before 2020. 
+404 
+Acknowledgement 
+405 
+This study was made possible by the efforts of numerous persons over many years that 
+406 
+collectively developed and maintained high quality datasets that enabled the analyses presented 
+407 
+here. Our thanks to Dr. Alexei Lyapustin and his staff for their effort in establishing and 
+408 
+maintaining the MAIAC MODIS AOD products used in this study. We thank the staff of 
+409 
+AERONET at NASA and at the Ilorin site for maintaining high quality aerosol optical 
+410 
+properties datasets. We are grateful to the NASA’s Goddard Space Flight Center, Global 
+411 
+Modeling and Assimilation Office for providing the meteorological datasets (MERRA-2) used 
+412 
+in this study. The NASA’s Socioeconomic Data and Application Center (SEDAC) and Center 
+413 
+for International Earth Science Information Network (CIESIN) at Columbia University are 
+414 
+acknowledged for providing gridded population density datasets (GPWv4) used in this study. 
+415 
+We acknowledge Meteorology, Environment & Demographic Surveillance (MEDsurveillance) 
+416 
+Ltd, Port Harcourt, Nigeria, for support under grant (19-20-A0001). 
+417

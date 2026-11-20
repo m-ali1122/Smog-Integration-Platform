@@ -1,0 +1,2312 @@
+=== PAGE 1 ===
+ARTICLE IN PRESS
+Article in Press
+YOLO based stubble burning detection system for 
+Northern regions of India
+Scientific Reports
+Received: 5 May 2025
+Accepted: 12 March 2026
+Cite this article as: Vohra H., Sharma S. 
+& Arora R. YOLO based stubble burning 
+detection system for Northern regions 
+of India. Sci Rep (2026). https://doi.
+org/10.1038/s41598-026-44657-4
+Harpreet Vohra, Saurabh Sharma & Rohit Arora
+We are providing an unedited version of this manuscript to give early access to its 
+findings. Before final publication, the manuscript will undergo further editing. Please 
+note there may be errors present which affect the content, and all legal disclaimers 
+apply.
+If this paper is publishing under a Transparent Peer Review model then Peer 
+Review reports will publish with the final article.
+https://doi.org/10.1038/s41598-026-44657-4
+© The Author(s) 2026. Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International 
+License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit 
+to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do 
+not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this 
+article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the 
+article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain 
+permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by-nc-nd/4.0/.
+
+=== PAGE 2 ===
+Corresponding Author: Saurabh Sharma 
+(saurabh.sharma@thapar.edu)
+YOLO based Stubble Burning 
+Detection System for Northern 
+regions of India
+ 
+Harpreet Vohra1, Saurabh Sharma1,*, Rohit Arora1
+1 Department of Electronics and Communication Engineering, Thapar Institute of 
+Engineering and Technology, Patiala, Punjab, India
+* Corresponding Author: saurabh.sharma@thapar.edu
+Abstract: Stubble burning (SB) is a pervasive practice in Northern India, 
+contributing significantly to winter air pollution, particularly exacerbated by 
+the widespread use of combined harvesters. Despite its illegality, SB 
+continues, releasing harmful pollutants and significantly deteriorating air 
+quality. Recent advancements in computer vision, particularly those utilizing 
+neural networks like YOLO, have significantly improved object detection 
+capabilities. This paper proposes a novel approach to address this pressing 
+issue by developing a cost-effective neural network-based fire and smoke 
+detection model for an automated SB detection system. The proposed model 
+is built upon YOLOv5 to efficiently detect the stubble burning: Architectural 
+modifications of basic YOLOv5 are done by updating the Neck, Backbone and 
+Head enhancing the feature extraction and object localization. We assess the 
+model’s performance on our custom dataset using F-score, Mean Average 
+Precision (mAP), and accuracy. Additionally, we perform an ablation study to 
+examine the effects on inference time and mAP, as well as to evaluate the 
+relationship between modal weights and processing speed.
+Keywords: Stubble burning, neural network-based, automated detection system, 
+YOLOv5, real-time monitoring, environmental impacts.
+1. Introduction
+In northern Indian states such as Punjab, Haryana, Uttar Pradesh, and parts 
+of Uttarakhand, around 4 million hectares of land are dedicated to rice and 
+wheat cultivation. After harvesting paddy in mid-October, farmers need to 
+plant wheat by mid-November to ensure a successful harvest by mid-April, 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 3 ===
+requiring a growth period of 140-150 days. However, since paddy residues 
+have limited economic value, farmers often burn the leftover stalks within 15-
+20 days to prepare the fields for wheat planting. This practice, unfortunately, 
+coincides with the Diwali season and significantly exacerbates winter 
+pollution in the capital [1]. According to MODIS data, the stubble burn area 
+for Haryana and Punjab during October (1st to 31st) and November (1st to 
+16th) varied significantly. In October, Haryana recorded 214 square 
+kilometers of stubble burn under nominal quality data and 1 square kilometer 
+under high-quality data. Meanwhile, Punjab experienced a larger affected 
+area, with 536 square kilometers under nominal quality and 33 square 
+kilometers under high quality.  In November, Haryana's stubble burn area 
+was 159 square kilometers (km) under nominal quality and 3 square 
+kilometers under high quality. Punjab substantially increased, with 1,929 
+square km. under nominal quality and 92 square km. under high quality.
+Overall, in October, the total stubble burn area for both states combined was 
+750 square km (nominal) and 34 square kilometers (high quality). In 
+November, these figures rose significantly to 2,088 square km (nominal) and 
+95 square kilometers (high quality). A study conducted by Prerita et al. [2] 
+highlights the importance of implementing stringent policy measures after 
+the monsoon season to curtail agricultural crop burning. It also underscores 
+the necessity of focused efforts to control human-made emissions across the 
+Indo-Gangetic Plain (IGP) to prevent similar extreme incidents in the future. 
+Stubble burning not only deteriorates air quality but also depletes soil 
+nutrients, increases the need for fertilizers, and negatively impacts soil 
+microbes and fauna. Additionally, it can damage electrical equipment, cause 
+uncontrolled fires, and promote disease and pest carry-over to subsequent 
+crops. Despite being illegal, stubble burning remains widespread across 
+North Indian states, making monitoring and enforcement challenging. 
+Various detection methods are used both nationally and internationally to 
+address this issue. Thermal remote sensing provides real-time monitoring of 
+fire events across different regions using sensors like VIIRS, MODIS [3], and 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 4 ===
+AVHRR. Temporal remote sensing techniques, such as using Sentinel-2A/B 
+data, help identify burnt paddy fields and measure atmospheric pollution. 
+Early research on SB detection has been predominantly grounded in satellite 
+based remote sensing and threshold driven image analysis, where 
+multispectral indices and temporal change detection were utilized to examine 
+the fire events over the agricultural lands. While such approaches provide 
+large scale coverage, they often suffer from coarse spatial resolution, cloud 
+interference, delayed detection, and limited responsiveness to short-duration 
+burning events. Meanwhile, in densely populated areas, the smog 
+complicates the monitoring further All these limitations restrict their 
+suitability for real- time enforcement and rapid interventions. Consequently, 
+recent efforts have shifted towards vision-based approaches that leverage 
+UAV and ground-level imagery for fine -grained and near real-time detection. 
+To address the challenges, recent studies have explored computer vision and 
+deep learning frameworks using the UAV and the ground based imagery. One 
+stage detector such as YOLO family have gained particular attention due to 
+their real-time inference speed and suitability for the edge deployment. These 
+models enable localized fire and smoke detection with higher precision. 
+Recent YOLO-based detection systems developed across multiple application 
+domains demonstrate that reliable real-world performance depends primarily 
+on task specific architectural adaptations rather than simply increasing 
+network depth. In medical diagnostics, dimensionally reduced YOLO 
+configurations have been shown to sustain stable detection under 
+heterogeneous acquisition quality, noise and low contrast imagery, thereby 
+emphasizing the value of compact yet discriminative representations of 
+degraded inputs [4]. Similarly, assistive robotic platforms adopt lightweight 
+YOLO variants to enable robust facial-feature tracking under mobility, 
+latency and embedded hardware constraints, highlighting the importance of 
+computational efficiency for edge deployments [5]. In educational monitoring 
+environments, cascaded YOLO frameworks with staged feature enhancement 
+improve reliability in cluttered and unconstrained classromm scences [6], 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 5 ===
+while hybrid YOLO-ResNet architecture further demonstrates that multi-
+scale representation learning enhances detection precision in crowded 
+public-safety scenarios [7]. 
+In practical deployments, aerial and edge systems often transmit compressed 
+imagery due to bandwidth and storage contraints. Studies in aerial 
+surveillance demonstrate that lossy compression introduces artifacts that 
+significantly degrade detection performance. Hybrid feature extraction and 
+multi-branch architectures have been shown to improve resilience of YOLO -
+based detectors under such distortions [8]. Similarly, investigations in facial 
+recognition systems report substantial accuracy drop when images are 
+degraded by compression or low quality, motivating compression aware 
+architectures and robust feature fusion strategies [9]. These findings are 
+directly relevant to SB detection, where UAV feeds, CCTV streams, or edge 
+devices frequently operate under constrained transmission conditions. 
+Beyond compression, real world computer vision models are vulnerable to 
+multiple environmental perturbations, including the illumination variation, 
+occlusion, cluttered backgrounds and partial visibility. A comprehensive 
+survey of identity- threat scenarios highlights how such factors systematically 
+degrade detection reliability and lead to misclassification in unconstrained 
+settings [10]. Insights from other signal processing and pattern- recognition 
+domains which further emphasize the importance of learning discriminative 
+and noise resilient feature representations for challenging real-world 
+conditions can be explored. For example: deep embedding approaches 
+developed for forensic speaker verification highlight how deep models 
+trained under ideal conditions may fail when subtle inter class differences 
+that are masked by noise or shared characteristics [10]. Such phenomena are 
+analogous to SB scenes, where smoke plumes, soil texture and post-harvest 
+residues often produce visually similar pattern that complicate fire-non fire 
+discrimination.  Similar research on explainable and learning free feature 
+extractors demonstrates that incorporating interpretable and structurally 
+grounded representations can enhance resilience against corruption and 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 6 ===
+adversarial 
+perturbations 
+while 
+improving 
+transparency 
+[11]. 
+such 
+explainability is particularly valuable in policy-sensitive applications like crop 
+burning survelliance, where automated decisions may directly influence the 
+enforcement actions 
+Considering the stringent importance of eradicating the problem of stubble 
+burning, the law enforcemnet and state authorities are employing both 
+punitive and administrative measures against the farmers involved in SB. The 
+actions involve fines ranging from 5000- 30,000 Rs., Police case, prohibition 
+from selling/mortgaging the land etc. Since the automated recognition 
+systems 
+influence 
+the 
+regulatory actions, 
+research 
+on 
+algorithmic 
+misidentification is necessary to avoid: the false positives and false negatives 
+which may lead to legal / socio-economic consequences, and delay in 
+mitigation, worsen air quality respectively [12]. Hence, detection systems 
+must prioritize calibrated confidence estimation, transparency and reliability 
+alongside raw accuracy. Therefore, it necessitates that no false reporting 
+should be done by the detection systems. Explainable hierarchical filtering 
+approaches illustrate that the transparent, trainable feature mechanisms can 
+provide robustness to corruptions and partial visibility while maintaining 
+accountable reasoning. Complementarily, a comprehensive survey of identity 
+threat mitigation strategies systematically categorized environmental 
+degradations such as occlusion, illumination shifts, low resolution and clutter 
+as primary causes of recognition failure in unconstrained deployment [13], 
+while an extended taxonomy further details how acquisition variability, noise, 
+and scene complexity propagate misclassification risks and necessitates 
+countermeasure-aware system design. collectively, these studies establish 
+that robustness emerges from corruption -aware training, feature fusion, 
+lightweight inference, and explainable reasoning rather than from 
+architectural scaling alone. Such principles directly inform environmental 
+monitoring tasks, including SB detection. 
+Consequently, there is a stringent need to explore computer vision-based 
+automation supporting aerial and ground level imagery to enable near real 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 7 ===
+time detection while addressing the issues of smoke, haze, illumination 
+variability, and heterogenous agricultural backgrounds. Meanwhile, reliable, 
+accurate and transparent automated decisions are made for fair enforcement 
+and policy compliance. 
+1.1 Motivation and our contributions
+In recent years, computer vision and remote sensing methods have emerged 
+as highly effective techniques for monitoring and detecting fires and smoke. 
+The computer vision method highlights the importance of being robust and 
+aware of deployment, along with accuracy, particularly for environmental 
+monitoring applications. In this work, we take a deployment-focused 
+approach. We aim for reliable object detection in the face of real-world noise, 
+background clutter, and computational limits. Instead of creating new trust 
+frameworks, our proposed method follows practical best practices for 
+dependable and responsible vision-based environmental sensing. The key 
+technical contributions of the proposed work are as follows:
+
+A model is built upon YOLOv5 to efficiently detect the stubble burning: 
+Architectural modifications of basic YOLOv5 are done by updating the 
+Neck, Backbone and Head enhancing the feature extraction and object 
+localization.
+
+Weight allocation and object optimization so that the framework 
+achieves better accuracy while maintaining computational efficiency.
+
+Performance evaluation using parameters like F-score, mAP, and 
+Accuracy on custom dataset. Analysis of the impact of inference time 
+on mAP, alongside an assessment of the model’s weight and speed to 
+support the ablation study.
+
+Creation of web application for easy user interface.
+1.2 Article organization
+The paper is structured as follows: Section 2 provides a comprehensive 
+literature review, outlining the work conducted at both national and 
+international levels. It also offers a brief overview of relevant AI models 
+employed in fire detection. Section 3 presents the proposed work in detail. 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 8 ===
+Section 4 discusses the experimental setup and various test cases conducted 
+to validate the effectiveness of the proposed system. Finally, Section 5 
+concludes the paper by summarizing the findings and suggesting avenues for 
+future research.
+2. Related Works
+Research into the detection of smoke, fire, wildfires, and stubble burning has 
+expanded significantly in recent years. Many researchers have made 
+substantial progress in developing algorithms for fire detection, particularly 
+through video frame processing. These image processing-based systems for 
+fire and smoke detection are highly promising, offering the potential to 
+provide immediate alerts at the earliest signs of fire. Early detection is crucial 
+for preventing the spread of fires, especially in situations where continuous 
+human surveillance is not practical.
+However, detecting stubble burning presents distinct challenges compared 
+to wildfire detection. The unique conditions in agricultural environments—
+such as the presence of car headlights, machinery, and variable lighting—
+create complexities not typically encountered in forests or open fields. These 
+differences necessitate the development of specialized algorithms that can 
+accurately detect stubble burning, addressing the specific challenges posed 
+by these settings. Stubble burning, a common agricultural practice with 
+significant environmental repercussions, has become a global concern. 
+International research efforts have explored various approaches, particularly 
+utilizing remote sensing technologies, to address this issue. 
+2.1 Critical analysis
+Table 1-4 shows the comparative analysis of the existing work. For instance, 
+Gadde et al. [13] conducted a comprehensive study on air pollutant emissions 
+from rice straw burning in India, Thailand, and the Philippines, utilizing 
+satellite data to monitor biomass burning activities. Vadrevu et al. employed 
+MODIS-derived fire characteristics and aerosol optical depth variations to 
+identify burned areas during the agricultural residue burning season in North 
+India, providing valuable insights into the temporal dynamics of stubble 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 9 ===
+burning [14]. Similarly, a study conducted in Patiala, India, used satellite data 
+to evaluate the environmental impact of stubble burning episodes associated 
+with wheat and rice crops [16].
+Despite the advancements, several critical research gaps remain. One 
+significant challenge is the impact of atmospheric conditions, particularly 
+cloudy weather, which can hinder satellite-based detection methods [15]. 
+This limitation affects the accurate monitoring and recording of fire events, 
+including stubble burning, thereby reducing the effectiveness of remote 
+sensing techniques. Additionally, the infrequent acquisition of satellite data, 
+typically occurring every 15 days, poses a substantial obstacle in the timely 
+monitoring of stubble-burning activities [17]. Given the rapid pace of 
+agricultural cycles in regions like Northern India, where crops are sown and 
+harvested within short intervals, this 15-day data capture interval proves 
+inadequate for effective monitoring and response.
+Another significant limitation is the cost-intensive nature of satellite-based 
+detection [15-16]. The high operational costs associated with the 
+procurement and maintenance of satellite imagery make widespread 
+deployment economically challenging. This underscores the need for more 
+cost-efficient alternatives to enhance monitoring capabilities.
+Moreover, while much of the existing research focuses on estimating the 
+extent of stubble-burning areas, there is a notable gap in strategies for 
+effective control and mitigation [17-18]. Identifying burnt areas is crucial for 
+understanding the magnitude of the issue, but insufficient attention has been 
+directed towards developing actionable solutions for curbing stubble-burning 
+practices. Addressing this gap requires a shift in focus toward not only 
+detection but also intervention strategies aimed at reducing the prevalence 
+of stubble burning and its associated environmental impacts.
+Digital analysis techniques applied to satellite imagery have also advanced 
+the detection and monitoring of fire events, including stubble burning. For 
+example, researchers assessed remotely sensed indices to evaluate burn 
+severity in interior Alaska using Landsat TM and ETM+, providing important 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 10 ===
+insights into the ecological impacts of such practices. In India, where stubble 
+burning poses a major environmental challenge, numerous research efforts 
+have been undertaken to understand and mitigate this issue. A study in 
+Mandi-Gobindgarh assessed the impacts of stubble burning on ambient air 
+quality, emphasizing its significant contribution to particulate matter 
+emissions [15]. Smith and his team used satellite data to estimate the area 
+affected by stubble burning, offering insights into the spatial distribution of 
+burn scars [16]. Gupta and Sahai utilized remote sensing techniques to 
+evaluate the severity of burn scars in rice-wheat cropping systems, furthering 
+our understanding of the ecological impact [17]. Gadde et al. used thermal 
+remote sensing to monitor active fire events attributed to paddy residue 
+burning in the Indo-Gangetic plains, providing crucial insights into the spatial 
+and temporal dynamics of stubble-burning activities in the region [18].
+Innovative approaches to fire and smoke detection have also been explored 
+using advanced machine learning techniques. Yin et al. [19] proposed a 
+convolutional network with 14 layers, incorporating batch normalization to 
+accelerate training and improve smoke detection accuracy. To counteract 
+overfitting due to unbalanced and insufficient data, the authors expanded the 
+training set with various data augmentation techniques [20]. Their network 
+demonstrated a low false alarm rate and high detection accuracy, 
+outperforming methods based on texture descriptors. In another innovative 
+approach, Zhang et al. [21] addressed the issue of limited data by creating 
+synthetic smoke images. These images, which combined real and simulated 
+smoke into backgrounds of forest landscapes, were used to train the Faster 
+R-CNN object detector [22]. Testing on real fire images demonstrated that 
+models trained with synthetic smoke images could be effective, even if the 
+images were not entirely realistic.
+Hu et al. [23] further improved smoke detection using convolutional networks 
+by introducing the Deep Normalization and Convolutional Neural Network 
+(DNCNN). This network, composed of 14 layers dedicated to automated 
+feature extraction and classification, replaced traditional convolutional layers 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 11 ===
+with normalized ones to speed up training and enhance smoke detection 
+performance. The DNCNN achieved an impressive smoke detection rate of 
+96.37%. These collective research efforts aim to deepen our understanding 
+of the environmental impacts of stubble burning, particularly in regions like 
+India, and to promote more sustainable agricultural practices. However, 
+addressing the existing research gaps is crucial for advancing both the 
+detection and mitigation of stubble burning's environmental impacts.
+Table 1. Comparative analysis of the papers focusing on the impact of the stubble 
+burning on air pollution in India, using the ground- based air quality monitoring 
+and satellite data
+Paper
+Region
+Data Used
+Key Contribution
+Govardhan 
+et 
+al. (2023) [1]
+Delhi and north 
+West India
+Ground based air 
+quality 
+data, 
+satellite 
+observations
+Assesses 
+stubble 
+burnings 
+contribution to Delhi’s Air 
+pollution in 2021
+Chawala 
+and 
+Sandhu (2020) 
+[2]
+Patiala, 
+Ludhiana, 
+Punjab
+Satellite 
+imagery, 
+air quality data
+Estimates SB area and its 
+impact on ambient air quality
+Singh  et al 
+(2015) [4]
+Mandi 
+Gobindgarh, 
+Punjab
+Air 
+Quality 
+Monitoring
+Examines the effects of SB on 
+air 
+quality 
+in 
+critically 
+polluted areas
+Mittal 
+et 
+al. 
+(2009) [5]
+Patiala, Punjab
+Ground Based Air 
+Quality Monitoring
+Analysis ambient Air Quality 
+during wheat and rice SB 
+episodes
+3. Object Detection models
+Object detection is a highly dynamic and influential research field that plays 
+a critical role in the semantic understanding of images and videos, with 
+applications ranging from image classification and human behavior analysis 
+to facial recognition and autonomous driving. The primary objective of object 
+detection is to accurately locate and classify objects within an image, labeling 
+them with rectangular bounding boxes to indicate their presence. This task 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 12 ===
+not only identifies the existence of objects but also provides precise 
+information about their position and size within the image, which is essential 
+for a wide range of applications. To address the limitations relevant to stubble 
+burning scenerios as discussed above, recent studies have explored the 
+computer vision and deep learning frameworks using UAV, aerial, and ground 
+based imagery. One stage detectors such as YOLO family have gained 
+particular attention due to their real time inference speed and suitability for 
+edge deployments. 
+Table 2. Comparative analysis of Remote sensing based Fire and Smoke 
+Detection Studies
+Paper
+Region
+Data Used 
+Key Contributions
+Vadrevu et al 
+(2011) [3]
+North India
+MODIS 
+satellite 
+data
+Examines fire patterns and air 
+pollution during SB
+Pradhan (2001) 
+[7]
+India
+GIS 
+, 
+Remote 
+Sensing
+Uses Satellite Imagery and 
+area sampling for crop area 
+estimation
+Godwin 
+& 
+Kobziar (2011) 
+[9]
+Florida USA
+Satellite Imagery
+Compares burn severities of 
+large scale fires using remote 
+sensing
+Table 3. Comparative analysis of Studies on emission from biomass burning
+Paper
+Region
+Data Used 
+Key Contributions
+Coao et al 
+(2008) [6]
+China
+Field data, 
+emission 
+estimates
+Estimates emissions from field 
+burning of crop straw in china
+Simmonds et al 
+(2005) [8]
+Global
+Atmospheric 
+monitoring, 
+green house gas 
+data
+Analyses biomass burning events 
+contributing to greenhouse gas 
+growth
+Generic object detection methods can be broadly classified into two main 
+categories.
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 13 ===
+1) Regression or Classification-Based Methods [25-27]: These methods 
+treat object detection as a regression or classification problem within a 
+unified framework. They directly generate the final output, including both 
+the object categories and their corresponding locations within the image. 
+This approach often involves dividing the image into a grid and predicting 
+bounding boxes and class probabilities for each grid cell. Such methods 
+are typically faster and are well-suited for real-time applications, though 
+they may trade off some accuracy for speed.
+2) Region Proposal-Based Methods [29-30,32]: This approach follows a 
+more traditional object detection pipeline, which first generates region 
+proposals and then classifies each proposal into different object 
+categories. Initially, the image is analyzed to locate probable object 
+regions, after which a learning model determines the object type and fine-
+tunes the spatial localization. This method tends to be more accurate but 
+can be computationally intensive.
+Table 4. Comparative analysis of Machine learning based smoke and Fire 
+Detection
+Paper
+Region
+Data Used 
+Key Contributions
+Yin 
+et 
+al 
+(2017) [10]
+Not Specific
+Deep 
+Learning 
+models on image 
+datasets
+Proposes a deep learning based 
+approach for smoke detection using 
+CNNs
+Yang 
+et. 
+Al 
+(2023) [29]
+Forests
+Improved 
+YOLOv5
+Develops a lightweight fire and 
+smoke detection using the optimized 
+YOLOv5Z
+Zhang 
+et 
+al 
+(2022) [30]
+Forest
+MOAM-YOLOv4
+Introduces a forest Fire smoke 
+detection method based on improved 
+YOLOv4 model
+Zhang 
+et 
+al(2018) [12]
+Wildland 
+Forests
+Faster 
+R-CNN, 
+synthetic smoke 
+images
+Uses faster RCNN and synthetic 
+smoke images to detect wildfire 
+smoke
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 14 ===
+Object detection and classification techniques have evolved to improve both 
+the accuracy and speed of detection models, particularly in real-time 
+applications. Further these techniques are categorized into two high-level 
+architectural approaches: One-step and Two-step.
+a)
+One-Step 
+Approach 
+(Single-Stage 
+Detectors): 
+Single-stage 
+detectors, such as YOLO (You Only Look Once) and SSD (Single Shot 
+MultiBox Detector), are designed for simplicity and speed. They skip the 
+region proposal step and directly predict object classes and bounding box 
+coordinates in a single evaluation of the image. These detectors divide the 
+image into a grid and simultaneously predict bounding boxes and class 
+probabilities for each cell. This approach offers a performance advantage by 
+enabling rapid object recognition, making it appropriate for time-critical 
+applications including autonomous navigation. However, this approach may 
+sacrifice some accuracy compared to two-step methods.
+b) Two-Step 
+Approach 
+(Region-Based 
+Detectors): 
+Region-based 
+detectors, such as R-CNN, Fast R-CNN, Faster R-CNN, and Mask R-CNN, 
+are more complex and typically offer higher accuracy. These methods 
+involve a two-step process: first, they generate region proposals that 
+likely contain objects, and second, they classify these regions and refine 
+their bounding boxes. The use of region proposal networks (RPNs) in 
+Faster R-CNN has been a significant advancement, bridging the gap 
+between traditional two-step methods and the faster single-stage 
+approaches. Region-based detectors are particularly effective in 
+scenarios where accuracy is more critical than speed, such as in medical 
+imaging or detailed scene analysis. Regression-based algorithms, such as 
+those employed by YOLO and SSD, are specifically designed for real-time 
+object detection. By bypassing the region proposal stage, these 
+algorithms can rapidly generate predictions for detected objects, such as 
+fires or other hazards. Although they may not match the precision of 
+region-based methods, their speed advantages make them ideal for 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 15 ===
+applications requiring quick response times, such as surveillance 
+systems, disaster response, and autonomous vehicles.
+In summary, the evolution of object detection techniques, ranging from 
+region-based methods to more recent regression-based approaches, has 
+significantly improved both the speed and accuracy of detection models. 
+These advancements are crucial for a variety of applications, from real-time 
+monitoring and autonomous systems to detailed analysis in fields like 
+healthcare and environmental monitoring. As research continues, the 
+integration of these techniques with emerging technologies, such as deep 
+learning and artificial intelligence, will further push the boundaries of what 
+is possible in object detection and classification
+3.1 You Only Look Once (YOLO)
+YOLO [35] represents a novel approach to object detection. Instead of relying 
+on multiple classifier-based stages, YOLO reframes detection as a direct 
+prediction problem, where object boundaries and labels are learned together. 
+A single network examines the full image at once, making it possible to train 
+and optimize the entire detection process as a unified system.
+YOLO training utilizes a loss function that directly corresponds to detection 
+performance, allowing the entire model to be trained jointly. Although YOLO 
+operates near real-time, it has spatial limitations in bounding box predictions 
+because each grid cell predicts only two bounding boxes and can contain only 
+one category. This limitation affects its performance on small objects and 
+objects appearing in groups. Additionally, YOLO encounters a significant 
+class imbalance problem during training.
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 16 ===
+Fig. 1 YOLOv5 Model
+YOLO has been further developed to address various issues, leading to the 
+YOLOv2 series, YOLOv3, YOLOv4, and YOLOv5. YOLOv5 as shown in Figure 
+1, the latest object detection model by Ultralytics, has a size of only 27 MB, 
+compared to YOLOv4, which uses the Darknet architecture and is 244 MB. 
+This makes YOLOv5 nearly 90% smaller than YOLOv4. In terms of accuracy, 
+YOLOv5 is on par with YOLOv4. YOLOv5 is touted for its speed, lightweight 
+model size, and comparable accuracy to the YOLOv4 benchmark.
+3.2 Models Available in YOLOv5
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 17 ===
+To begin exploring the full range of YOLOv5, let's start with the models. There 
+are five models in total, ranging from YOLOv5 nano (the smallest and fastest) 
+to YOLOv5 extra-large (the largest model). Here is a brief description of each:
+
+YOLOv5n: The nano variant is optimized for edge and IoT deployment, 
+supports OpenCV DNN, and has a very small footprint (≈2.5 MB INT8, ≈4 MB 
+FP32), making it suitable for mobile applications.
+
+YOLOv5s: A lightweight model with about 7.2M parameters, designed for 
+efficient inference on CPUs.
+
+YOLOv5m: With 21.2M parameters, this model provides a practical trade-off 
+between detection accuracy and computational speed.
+
+YOLOv5l: A larger model containing 46.5M parameters, effective for 
+scenarios requiring better detection of small objects.
+
+YOLOv5x: The most complex variant, offering the highest mAP among the 
+YOLOv5 models.
+4. System for stubble burning detection
+The proposed solution involves three major steps that include data 
+acquisition, model modification and training the data for classification. The 
+architectural design of the model used is shown in Fig. 2, with a detailed 
+explanation provided below.
+4.1
+Modifications in YOLO
+Modified Backbone:  EfficientNet [33] is a family of models that employs a 
+compound scaling technique to optimize depth, width, and resolution more 
+efficiently than traditional convolutional neural networks (CNNs). The 
+backbone of a model plays a critical role in extracting feature maps from the 
+input image, which are essential for detecting objects. It not only captures 
+contextual information but also abstracts it into useful patterns for further 
+processing by the network. In this study, we experimented with replacing 
+YOLOv5's existing backbone with EfficientNet, aiming to enhance its ability 
+to handle complex object detection tasks. The network architecture is as 
+shown in Fig. 3.
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 18 ===
+EfficientNet strikes a superior balance between accuracy and computational 
+cost compared to conventional CNN architectures. By scaling the network 
+more effectively, it delivers higher performance with fewer parameters, 
+making it a more efficient option for object detection. Unlike traditional 
+models such as ResNet [34], which focus primarily on increasing depth, 
+EfficientNet scales uniformly across depth, width, and resolution. This 
+balanced scaling improves overall performance, which is especially useful for 
+large-scale detection tasks that require a variety of feature sizes. By 
+integrating EfficientNet as the backbone, YOLOv5 can enhance its feature 
+extraction capabilities, improving detection accuracy for both small and large 
+objects. The efficient scaling approach of EfficientNet would also optimize 
+YOLOv5’s 
+performance, 
+particularly 
+in 
+environments 
+with 
+limited 
+computational resources, such as during stubble burning detection. This 
+would allow the model to efficiently process complex input images in real-
+time, delivering high-quality results without compromising performance
+Fig. 2 Conceptual model of the system
+Modified Neck: The original YOLOv5 model uses the Pan-Net architecture 
+in the neck module, which was designed to improve multi-scale feature 
+extraction through the use of a PANet (Path Aggregation Network) [35]. 
+While PANet is effective in certain use cases, its complexity can sometimes 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 19 ===
+lead to inefficiencies in both computational resources and training time, 
+particularly 
+when 
+dealing 
+with 
+real-time 
+or 
+resource-constrained 
+applications. To address this, we simplified the Pan-Net by replacing it with 
+an FPN (Feature Pyramid Network) [32]. The FPN is a more streamlined and 
+efficient architecture that still allows for the aggregation of features at 
+multiple scales, but with fewer layers and more straightforward connections. 
+The FPN consists of a top-down architecture that efficiently combines high-
+level semantic features from the deeper layers with low-level spatial features 
+from the shallower layers.
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 20 ===
+Fig 3. Network Architecture Design
+This makes it particularly effective for object detection tasks where scale 
+variation is challenging, as it helps retain fine-grained details and high-level 
+contextual information. To further enhance feature fusion and improve the 
+network's ability to detect stubble burning, we then replace the simplified 
+FPN with a biFPN [37]. The biFPN architecture, introduced in the 
+EfficientDet framework, offers several advantages over the basic FPN in 
+terms of both accuracy and computational efficiency. Unlike traditional FPNs 
+that use a one-way feature aggregation process (top-down or bottom-up), the 
+biFPN uses bidirectional fusion to propagate information more effectively 
+across different feature levels. This allows the network to merge features 
+from both the high and low levels more efficiently, resulting in better overall 
+feature representation. The biFPN introduces learnable weights for each 
+feature level, allowing the network to assign higher importance to more 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 21 ===
+relevant features. This dynamic weighting is particularly useful in the context 
+of stubble burning detection, where certain features may be more important 
+for detecting specific smoke patterns, flames, or ground-level details. One of 
+the key benefits of biFPN is its ability to maintain a balance between accuracy 
+and computational cost. The biFPN architecture allows for significant 
+improvements in performance with a relatively small increase in 
+computational overhead, making it suitable for real-time applications like 
+stubble burning detection. The stubble burning detection task presents 
+unique challenges, such as detecting small or partially occluded fire sources 
+amidst large agricultural fields. Fog and haze reduce local contrast and hide 
+high-frequency details. This especially impacts shallow, fine-scale features. 
+By simplifying the Pan-Net to an FPN and then upgrading to biFPN, the 
+modified neck architecture in YOLOv5 is better equipped to handle these 
+challenges. The efficient multi-scale feature aggregation and the enhanced 
+ability to fuse relevant features at different resolutions enable the model to 
+detect fine details, such as smoke plumes or small fire spots, which are crucial 
+for accurate stubble burning detection. The FPN and biFPN are made up for 
+degraded low-level signals. This flow of information across scales improves 
+detection stability in poor weather by combining contextual clues that stay 
+useful even when local textures are weak.
+In addition, the biFPN's dynamic feature fusion capabilities help the model 
+focus on the most informative aspects of the input images, further improving 
+the model's precision in complex scenarios like those found in real-world 
+stubble burning events. 
+Other Modifications: In object detection, higher-resolution feature maps 
+typically contain finer spatial information, which is crucial for detecting small 
+objects or objects with intricate details. In the context of YOLOv5, these maps 
+can be leveraged to improve the model's ability to detect small-scale objects, 
+as they retain more granular spatial details compared to lower-resolution 
+feature maps. However, the use of higher-resolution features comes with a 
+trade-off: the increased computational cost and potential loss of performance 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 22 ===
+in detecting larger objects, as well as an increase in inference time. This 
+trade-off is similar to the effect of increasing the input image size, which can 
+improve small object detection but can also make the network slower and less 
+efficient in handling large objects. To address this, we have explored two 
+methods for integrating higher-resolution feature maps into the YOLOv5 
+network in a way that maximizes the benefits while minimizing the 
+downsides. In the inclusive approach, the neck component of YOLOv5 is 
+expanded to accommodate an additional higher-resolution feature map. 
+Fig. 4 Modified YOLOv5 for Stubble burning detection [37]
+This allows the network to take advantage of the fine-grained details provided 
+by the higher-resolution map without losing the information captured by the 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 23 ===
+original, lower-resolution maps. By including this extra feature map, the 
+network can perform more detailed feature aggregation at the neck stage, 
+which improves the detection of smaller objects while still preserving the 
+overall balance of scale information for larger objects. The inclusion of this 
+extra feature map helps the network learn more complex relationships 
+between different levels of features and enables the neck to better handle 
+multi-scale detection. This approach is designed to strike a balance between 
+improving small object detection performance and maintaining overall 
+detection accuracy across a range of object sizes. In the exclusive approach, 
+we replace the lowest-resolution feature map in the neck with the higher-
+resolution map. By doing so, we provide the neck with higher-resolution 
+information, which directly influences the performance on smaller objects. 
+This approach is more aggressive than the inclusive method, as it eliminates 
+some of the low-level, coarse-grained information that would otherwise be 
+available for detecting larger objects. The idea behind this method is to shift 
+the focus of the network to fine-grained feature maps, prioritizing the 
+detection of smaller objects while sacrificing some performance on larger 
+objects. While this method can lead to more accurate detection of small 
+objects, it can also increase the risk of missing larger objects, as the network 
+has less information at the lower resolutions to identify them effectively. 
+Therefore, this approach requires careful balancing to ensure that the 
+benefits of improved small object detection do not come at too great a cost to 
+the overall accuracy of the model. The network used for the classifying the 
+occurrences of the biomass burning is as shown in fig. 4. The backbone is the 
+initial component of the network responsible for extracting features. It 
+processes the input image and produces a hierarchical set of feature maps. 
+The neck, specifically the Path Aggregation Network (PANet), connects the 
+backbone to the output layers. It is designed to enhance feature fusion and 
+facilitate information flow across different scales. The input layer is called 
+FOCUS, while the C3 layer is a Cross Stage Partial Network that splits data 
+into two parts: one undergoes a series of convolutions, and the other bypasses 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 24 ===
+these operations. This helps maintain a balance between model size and 
+performance. The Spatial Pyramid Pooling (SPP) layer, used at the end of the 
+backbone, applies pooling at various scales and concatenates the results, 
+allowing it to handle varying input sizes and capture multi-scale features. The 
+CONCAT layer combines features from different layers or branches, and the 
+UPSAMPLE layer increases the spatial dimensions of feature maps to upscale 
+lower resolution features.
+As described earlier, the outcome of the network is sent to the concerned 
+department. Overall, it addresses the challenges of stubble burning, 
+continuous monitoring of regions with a history of this practice is essential, 
+even in the face of governmental reforms. Automating repetitive tasks 
+significantly reduces human labor and effort, making the process more 
+efficient. This automation also minimizes the human errors and oversights 
+that are common in manual monitoring processes. By introducing an 
+innovative system, we can enhance response times for concerned 
+departments, thereby effectively mitigating air pollution.
+4. Experimental Design
+Table 5 presents the hardware and software setup used to evaluate the 
+proposed method. 
+Table 5. Experimental Setup
+S. 
+No
+Components
+Minimum 
+Specifications
+1
+Processor
+Intel 
+Core 
+i7 
+9700k
+2
+Memory (RAM)
+32 GB
+3
+Hard Disk
+256 GB SSD
+4
+Operating System
+Windows 10
+5
+Programming 
+Language
+Python
+Table 6 Statistics of Dataset used
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 25 ===
+Categories
+With Fog
+Without Fog
+Total
+No Fire
+500
+500
+1000
+After Fire
+386
+386
+752
+Fire in Progress
+1987
+1987
+3974
+4.1 Dataset
+The accuracy of stubble burning detection still requires improvement as most 
+of the experimentation was done for satellite and thermal images. The 
+acquisition of a comprehensive annotation dataset is imperative for this 
+study. However, the creation or collection of such a dataset presents several 
+challenges. Primarily, the annotation process demands a significant 
+investment of time and resources due to its labor-intensive nature. The 
+dataset was sourced from Kaggle, ensuring the availability of relevant and 
+well-annotated data. The dataset includes unannotated images of stubble 
+burning with fog and without fog. Each category contains three 
+subcategories: no fire, after fire, and fire in progress. They are carefully 
+curated rather than used as they were. The curation process involved filtering 
+for relevance, removing unclear or unrelated scenes, normalizing image 
+resolution, and keeping only images that clearly show stubble burning, post-
+burn fields, or non-fire agricultural conditions. Since the data came from 
+Kaggle platform, detailed metadata on geographic location and camera type 
+is not always available. To reduce redundancy, we manually removed visually 
+identical and very similar images during preprocessing. However, we did not 
+apply fully automated near-duplicate detection, and to prevent data leakage, 
+we performed training and testing splits at the scene level, making sure that 
+visually similar images from the same incident do not appear in both splits. 
+Table 6 below presents the statistics of the dataset used.
+5. Results and discussion
+To verify the effectiveness of the proposed method, three key goals are 
+defined: 1) to evaluate the overall performance of the developed model, 2) to 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 26 ===
+analyze the influence of the different YOLO variants, and 3) to compare the 
+proposed approach with the existing state-of-the art techniques.
+5.1 Performance metrics
+This section decribes te evaluation measures used to determine the 
+effectiveness of the proposed framework and explains how the assessment is 
+performed. The experimental performance is measured based on the model’s 
+capability to correctly identify three classes: fire, no fire, and fire in progress. 
+Th efollowing metrics are employed:
+5.1.1 Recall
+Recall represents the proportion of the actual positive instances that are 
+correctly identifies by the model. It also referred to as sensitivity and is 
+calculated using the equation (1):
+Recall = 
+TP
+TP+FN  
+                                  
+Here, TP (True Positives) indicates the cases where SB is correctly detected, 
+while FN (False negatives) refers to instances where SB exists but is not 
+identified by the model.
+5.1.2 Specificity
+Specificity measures the proportion of the actual negative cases that are 
+correctly predicted as negative (SB not detected). It is computed using the 
+Equation (2):
+Specificity = 
+TN
+FP+TN  
+In this context, TN  (True negatives) represents the cases where no SB is 
+present and the model correctly predicts its absence. FP (False positives) 
+refers to the instances where the model incorrectly predicts SB despite none 
+being present. 
+5.1.3 Precision
+Precision indicates the proportion of predicted positive instances that are 
+truly positive. It is expressed as shown in Equation (3):
+Precision = 
+TP
+FP+TP
+5.1.4 Accuracy
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 27 ===
+Accuracy reflects the overall proportion of correctly classified instancves 
+(both positive and negative) relative to the total number of the predictions. It 
+is calculated using the Equation (4): 
+Accuracy = 
+TP+TN
+TP+TN+FP+FN  
+5.1.5 F1-Score
+The F1-Score provides a balanced measure of the Precision (P)and Recall ®, 
+combining them into a single metric. It is determined using the Equation (5):
+F1 Score = 2 P. R
+P+R
+Table 7 Results of Proposed model and YOLOv5 variants 
+No Fire
+After Fire
+Fire in Progress
+P
+R
+F
+mA
+P
+Acc
+P
+R
+F
+mA
+P
+Acc
+P
+R
+F
+mA
+P
+Acc
+With Fog
+YOLOv5
+n  
+93.
+2
+93.
+7
+93.
+4
+94.
+3
+94.1
+93
+94.
+3
+93.
+6
+93.
+7
+94.
+1
+94.
+3
+93.3
+93.
+8
+93.
+3
+93.
+3
+YOLOv5s
+93.
+4
+94.
+0
+93.
+6
+95.
+2
+94.7
+94.
+3
+94.
+9
+94.
+6
+94.
+2
+94.
+6
+94.
+8
+95.3
+95.
+0
+94.
+0
+94.
+4
+YOLOv5
+m
+94.
+2
+94.
+4
+94.
+2
+95.
+8
+95.3
+94.
+0
+95.
+4
+94.
+7
+95.
+3
+95.
+0
+95.
+6
+95.0
+95.
+3
+95.
+3
+94.
+8
+YOLOv5l
+95.
+4
+94.
+2
+94.
+8
+96.
+4
+95.8
+94.
+7
+95.
+9
+95.
+3
+96.
+0
+95.
+3
+95.
+8
+96.3
+96
+96.
+3
+95.
+2
+YOLOv5x
+96.
+2
+95.
+5
+95.
+8
+97.
+1
+96.8
+95.
+1
+96.
+5
+95.
+8
+97.
+1
+95.
+4
+96
+97.3
+96.
+6
+97.
+4
+95.
+7
+Propose
+d
+96.
+1
+96.
+3
+96.
+1
+97.
+5
+97.0
+95.
+8
+96.
+7
+96.
+2
+96.
+4
+95.
+8
+96.
+1
+95.8
+96.
+0
+97.
+0
+96.
+2
+Without Fog
+YOLOv5
+n  
+96.
+1
+95.
+5
+95.
+8
+96.
+4
+95.9
+95.
+2
+94.
+8
+95
+95.
+6
+95.
+3
+96.
+9
+96.0
+96.
+4
+96.
+3
+96.
+3
+YOLOv5s
+96.
+5
+95.
+8
+96.
+1
+96.
+8
+96.2
+95.
+7
+95.
+6
+95.
+6
+96.
+2
+95.
+8
+97.
+3
+96.7
+97.
+0
+97.
+0
+96.
+9
+YOLOv5
+m
+97.
+3
+96.
+3
+96.
+8
+98.
+0
+97.2
+97.
+1
+96.
+3
+96.
+7
+96.
+8
+96.
+4
+98.
+0
+97.2
+97.
+6
+97.
+5
+97.
+6
+YOLOv5l
+98.
+0
+96.
+9
+97.
+4
+98.
+3
+97.5
+98.
+3
+96.
+8
+97.
+5
+97.
+8
+97.
+5
+98.
+8
+98.0
+98.
+4
+98.
+2
+98.
+3
+YOLOv5x
+98.
+7
+97.
+8
+98.
+2
+98.
+8
+98.5
+99.
+2
+97.
+7
+98.
+4
+98.
+9
+98.
+7
+99.
+5
+99.2
+99.
+3
+99.
+2
+99.
+4
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 28 ===
+Propose
+d
+97.
+7
+96.
+7
+97.
+2
+98.
+2
+97.0
+97.
+6
+97.
+8
+97.
+7
+97.
+8
+97.
+6
+98.
+2
+98.0
+98.
+1
+98.
+2
+98.
+4
+Under foggy conditions, the performance of YOLOv5 models improves 
+steadily with increasing model complexity from YOLOv5n to YOLOv5x, as 
+seen in the rising Precision (P), Recall (R), F1-Score (F), and mAP values. 
+YOLOv5x stands out with the highest metrics for all three categories viz. fire, 
+no fire and after fire, demonstrating its effectiveness in handling the 
+challenges of reduced visibility as depicted in Table 7. However, overall 
+performance across all models is slightly lower compared to non-foggy 
+conditions, highlighting the impact of fog on detection accuracy. The 
+proposed models demonstrate fairly good performance, with accuracy rates 
+of 97%, 97.6% and 98.4%, and F-Score 97.2%, 97.7% and 98.1% respectively 
+for three different categories. Interestingly, the proposed model surpasses 
+the accuracy, mAP and F-Score in comparison to YOLOv5 variants under 
+foggy condition. 
+Table 8 Statistical Significance and Robustness Analysis
+With Fog
+Without Fog
+Fold
+mAP (No 
+Fire)
+mAP 
+(After 
+Fire)
+mAP 
+(Fire in 
+Progress
+)
+mAP (No 
+Fire)
+mAP 
+(After 
+Fire)
+mAP 
+(Fire in 
+Progress
+)
+1
+97.3
+95.5
+95.7
+96.9
+96.7
+97.6
+2
+96.8
+96.3
+96.1
+98.9
+97.7
+97.9
+3
+98.1
+96.2
+97.4
+98.3
+97.6
+98.2
+4
+97.5
+96.7
+97.7
+98.4
+97.4
+97.8
+5
+97.7
+96.7
+96.6
+98.4
+98.7
+98.5
+6
+96.5
+95.9
+96.7
+99.4
+98.3
+98.3
+7
+98.9
+96.6
+96.9
+97.7
+97.9
+98.6
+8
+96.9
+97.3
+96.8
+97.8
+98.3
+98.5
+9
+98.4
+96.8
+97.8
+98.5
+98.6
+98.4
+10
+96.8
+96
+98.2
+98.6
+96.8
+98.2
+Average
+97.5
+96.4
+97.0
+98.3
+97.8
+98.2
+Average 
++ 
+Standar
+d 
+Deviatio
+n
+97.5 ± 
+0.79
+96.4 ± 
+0.52
+97.0 ± 
+0.78
+98.3 ± 
+0.69
+97.8± 
+0.70
+98.2 ± 
+0.33
+95% 
+Confiden
+ce 
+Interval
+[96.93, 
+98.05]
+[96.03, 
+96.77]
+[96.43, 
+97.55]
+[97.80, 
+98.78]
+[97.30, 
+98.30]
+[97.96, 
+98.44]
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 29 ===
+YOLOv5 models achieve consistently higher Precision, Recall, F1-Score, and 
+mAP compared to foggy conditions, indicating superior performance without 
+visibility constraints. YOLOv5x stands out with the highest metrics (P: 98.7, 
+R: 97.8, F: 98.2, mAP: 98.8, accuracy: 98.5), while even the smallest model, 
+YOLOv5n, delivers impressive results with an accuracy and mAP of 95.9% 
+and 96.4% respectively. Across all conditions, YOLOv5x proves to be the most 
+effective for detecting stubble burning, with performance improving 
+progressively as model size increases (n → s → m → l → x), albeit at the expense 
+of higher computational demands. Compared to the Yolov5 variants, the 
+proposed model shows notable improvements under non foggy conditions. 
+This strong performance comes from several factors. First, stubble-burning 
+events are often easy to see because of the flames and thick smoke. These 
+are still noticeable even in moderate fog, as long as the context stays clear. 
+Second, the changes made to YOLOv5, such as better multi-scale feature 
+fusion and optimized weight distribution, improve the model's ability to 
+capture both localized flame structures and spread-out smoke patterns. 
+Third, the dataset targets clearly defined agricultural burning situations, 
+making it less confusing than general fire-detection benchmarks. Table 8 
+reports the 10-fold cross-validation mAP results under fog and non-fog 
+conditions. Along with the mean performance, standard deviation and 95% 
+confidence intervals are provided to assess model robustness.
+Table 9 Result of architectural modification applied to YOLOv5 for dataset having 
+No Fire images
+n
+s
+m
+l
+x
+Fog
+YOLO v5
+94.3
+95.2
+95.8
+96.4
+97.1
+lr_02
+94.8
+95.7
+96.7
+97.2
+97.8
+lr_005
+93.8
+94.7
+94.9
+95.5
+96.4
+Mod_back1
+94
+94.2
+95.3
+95.8
+96.2
+Mod_back2
+94.9
+95.9
+96.8
+97.3
+98.5
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 30 ===
+Mod_neck
+95
+96.1
+97.2
+97.4
+98.6
+Set_FMi
+96.6
+97.1
+98.3
+98.2
+93.8
+Set_FMe
+97.4
+97.6
+98.5
+98.6
+98.6
+Without_fog
+YOLO v5
+96.4
+96.8
+98
+98.3
+98.8
+lr_02
+96.6
+96.9
+98.4
+98.6
+99
+lr_05
+95.7
+95.5
+96.7
+96.5
+96.8
+Resnet_50
+95.9
+95.2
+97.1
+97.5
+96.3
+Mod_back
+96.8
+97
+98.3
+98.7
+97.7
+Mod_neck
+97.1
+97.3
+98.8
+98.9
+97.9
+Set_FMi
+98.2
+98.2
+99.2
+99.3
+94.4
+Set_FMe
+99
+98.8
+99.4
+99.5
+99.6
+5.2 Ablation Study: A series of ablation experiments were conducted on the 
+collected dataset to examine the individual contribution of each module 
+within the proposed framework. The analysis also investigates how inference 
+time influences the mean Average Precision (Map) of the model. The findings 
+indicate that applying modifications at multiple stages of the YOLOv5 
+architecture results in a noticeable enhancement in the overall performance.
+5.2.1 Effect of Architectural Changes: Table 9, 10 and 11 presents the 
+mAP score for no_fire, after_fire and fire_in_progress under foggy and non-
+foggy conditions. These results demonstrate the effect of architectural 
+changes we have incorporated in YOLOv5. The following architectural 
+changes [29] we have made for the baseline.
+Table 10 Result of architectural modification applied to YOLOv5 for dataset having 
+Fire images
+n
+s
+m
+l
+x
+Fog
+YOLO v5
+93.7
+94.2
+95.3
+96
+97.1
+lr_02
+94.1
+95
+96.1
+97
+97.6
+lr_05
+93.2
+94
+94.2
+95.2
+96.3
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 31 ===
+Resnet_50
+93.2
+93.4
+95
+95.5
+96
+Mod_back
+94.2
+95
+96.2
+97
+98.2
+Mod_neck
+94.4
+95.9
+96.5
+97
+98.2
+Set_FMi
+96
+96
+97.5
+97.4
+93.4
+Set_FMe
+96.6
+96.6
+98
+98
+98.4
+Without_fog
+YOLO v5
+95.3
+95.8
+96.4
+97.5
+98.7
+lr_02
+95.8
+96
+96.7
+98
+98.9
+lr_05
+95
+94.6
+94.8
+95
+96.9
+Resnet_50
+95.1
+94.3
+95.6
+96.4
+96.5
+Mod_back
+95.9
+95.8
+97.9
+98
+97.5
+Mod_neck
+96
+96.1
+97.5
+98.1
+97.6
+Set_FMi
+97.1
+97
+98
+98.7
+94.7
+Set_FMe
+98
+97.8
+98.2
+98.9
+99.3
+(i) lr_02: model with learning rate:0.02 (ii) model with learning rate:0.005 (iii) 
+Mod_back1: replacing the backbone with ResNet50 (iv) Mod_back2: 
+replacing the backbone with DenseNet (v) Mod_neck: replacing the neck 
+with BiFPN (vi) Set_FMi: inclusion of extra feature map (vii) Set_FMe: 
+exclusion of extra feature map.
+5.2.2 Performance comparison by plotting inference time and mAP: 
+Fig. 5 presents the performance comparison between YOLOv5 and Proposed 
+model by plotting mAP and inference time. The performance is high during 
+No Fire condition; a little increase is observed in performance for After Fire 
+condition and performance is stable during fire condition. The proposed 
+approach achieves the 97% mAP score under No Fire, After Fire and During 
+Fire conditions.
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 32 ===
+Table 11 Result of architectural modification applied to YOLOv5 for dataset having 
+After Fire images
+n
+s
+m
+l
+x
+Fog
+YOLO v5
+93.3
+94
+95.3
+96.3
+97.4
+lr_02
+93.8
+94.9
+96.2
+97.1
+97.7
+lr_05
+92
+93.8
+94
+95.2
+96
+Resnet_50
+92.1
+93.1
+95.2
+95.7
+95.8
+Mod_back
+93.6
+95.1
+96
+97.2
+98
+Mod_neck
+93.8
+95.5
+96.1
+97.3
+98.5
+Set_FMi
+95.2
+96.2
+97.6
+97.6
+93.5
+Set_FMe
+96
+96.5
+97.8
+98.2
+98.8
+Without_fog
+YOLO v5
+96.3
+97
+97.5
+98.2
+99.2
+lr_02
+96.6
+97.1
+97.6
+98.5
+99
+lr_05
+96.1
+96.2
+95.6
+96
+98.2
+Resnet_50
+96.3
+95.6
+96.2
+97.3
+97.7
+Mod_back
+97
+96.8
+97.9
+98.6
+98.6
+Mod_neck
+97.2
+97.2
+98.4
+98.5
+98.7
+Set_FMi
+98.3
+98.1
+98.7
+99
+95
+Set_FMe
+98.8
+98.7
+99
+99.2
+99.5
+5.2.3 Performance comparison of the proposed and other lightweight 
+models: The proposed approach was compared with several existing 
+lightweight models across different datasets to evaluate its effectiveness. The 
+comparative results, summarized in Table 12, highlight the performance 
+metrics of the proposed method alongside other lightweight architectures. 
+Using the foggy conditions, the proposed model achieved an F1-Score of 
+96.1%, while in clear (non-foggy) conditions it reached 97.2 %. Compared 
+with the state- of -the-art methods, the proposed framework demonstrates an 
+improvement of approximately 4-5% in F-score. Additionally, the model 
+maintains a smaller eight size and delivers faster processing speed relative 
+to other available approaches. 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 33 ===
+(a) 
+(b) 
+(c)
+Fig. 5 Performance comparison by plotting inference time and mAP during a) No 
+Fire, b) After Fire and c) During Fire 
+94
+94.5
+95
+95.5
+96
+96.5
+97
+97.5
+0
+10
+20
+30
+40
+Proposed
+mAP
+Inference Time
+93
+94
+95
+96
+97
+98
+0
+10
+20
+30
+40
+Proposed
+YOLO
+mAP
+Inference Time
+93
+94
+95
+96
+97
+98
+0
+10
+20
+30
+40
+Proposed
+YOLO
+mAP
+Inference Time
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 34 ===
+Table 12 Comparison of Proposed Technique with other light weight Networks
+Model
+Dataset Used
+P %
+R%
+F-
+Score
+%
+mAP
+%
+Weigh
+ts (M)
+Spee
+d 
+(ms)
+YOLOv3-tiny
+83.4
+76.2
+79.6
+81.4
+17.4
+1.9
+YOLOv5n
+Dataset available at :  
+https://github.com/vi
+nchole/zzzccc/tree/m
+ain/dataset%20for%2
+0papar
+81.2
+79
+80.1
+82.3
+3.8
+1.5
+Mobilenetv1-
+YOLOv4
+91.02
+90.65
+90.8
+92.94
+6.2
+--
+YOLOv4 
++SENet
+92.63
+91.87
+92.2
+94.54
+6.3
+--
+MoAm-
+YOLOv4 [32]
+93.28
+90.24
+91.7
+93.45
+7.2
+--
+YOLOv4
+92.08
+89.84
+90.9
+93.72
+6.3
+--
+YOLOv4-tiny
+Dataset available at :  
+https://www.kaggle.c
+om/datasets/
+phylake1337/fire-
+dataset
+89.54
+86.99
+88.2
+92.96
+6
+YOLOv5s-M
+77.8
+68.8
+73
+76.2
+3.1
+1.8
+YOLOv5s-S
+77.4
+72
+74.6
+75.9
+1.9
+1.2
+YOLOv5s
+87
+82.7
+84.5
+86.3
+14.3
+3
+Lightweight 
+forest 
+smoke 
+and 
+fire 
+detection [30] 
+Dataset available at :  
+https://github.com/vi
+nchole/zzzccc/tree/m
+ain/dataset%20for%2
+0papar
+89.2
+82.7
+85.8
+87.3
+7.9
+2.7
+Ours*
+96.1
+96.3
+96.1
+97.5
+Ours#
+Self-curated
+97.7
+96.7
+97.2
+98.2
+8.7
+2.3
+* = With Fog      # = Without Fog
+5.2.4 Case Study: Initial testing involved using a simple fire to validate the 
+network's functionality, achieving a prediction accuracy of 88.9%. The 
+implementation of the code utilized the ImageAI Custom Object Detection 
+Module, leveraging the YOLOv5 algorithm for object detection. Users can 
+either click on or upload an image and run the code to detect fire within the 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 35 ===
+image. Upon execution, the code outputs the probability of fire presence in 
+the image. The Fig. 4 shows the web application which works an interface for 
+the concerned departments.
+The entire system was tested, with the software features being examined 
+first. The system was initially trained and testing using a diverse set of images 
+sourced from the internet, capturing different lighting conditions, geographic 
+locations, the presence of people, and varying intensities and spreads of fire. 
+Fig. 6-10 shows the different test cases being considered. The insights gained 
+are as follows: 
+Fig. 6: Web Application screenshot
+Fig. 7: Stubble burning Detection Test case #001
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 36 ===
+Case a: The best-case scenario involved a clear sky with no humans present, 
+just fire burning in a crop field (as shown in Fig. 7). The system performs 
+exceptionally well in these conditions, easily detecting distinct stubble 
+burnings. Thus, it demonstrates strong performance under clear weather 
+conditions. 
+Case b:  When a human is present along with heavy smoke and fire, stubble 
+burning typically produces significant smoke. As shown in Fig. 8, the system 
+effectively detects stubble burning even under dense smoke conditions. Thus, 
+heavy smoke should not pose a problem for our software.
+Fig. 8: Stubble burning Detection Test case #002
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 37 ===
+Fig. 9: Stubble burning Detection Test case #003
+Case c: When there is a person present along with heavy smoke and fire (as 
+shown in Fig. 9), the system can still effectively detect stubble burning. Since 
+stubble burning always produces a lot of smoke, the screenshot shows that 
+our software can accurately identify such scenarios even with dense smoke. 
+Therefore, heavy smoke does not pose a challenge for our software.
+Case d:  Case where expansion of stubble burning is minimal, and smoke is 
+heavy (shown in Fig. 10). It is evident that the fire could still be detected by 
+the system.
+Fig. 10: Stubble burning Detection Test case #004
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 38 ===
+The software demonstrates a high level of proficiency in detecting most 
+instances of stubble burning, particularly when they are scattered and small 
+in scale, as evidenced by the provided screenshot. However, it should be 
+noted that the system is not yet flawless and may not achieve 100% efficiency 
+in such cases.
+Test results align closely with our expectations, indicating a largely positive 
+outcome across diverse scenarios. Our system has proven highly effective in 
+fulfilling its designated objectives.
+The conducted test cases were instrumental in validating and showcasing the 
+system's effectiveness:
+a) Detection Capability: The system accomplishes its primary objective of 
+detecting stubble burning in varying weather conditions. While there is 
+room for improvement, the system exhibits a commendable ability to 
+identify the majority of fires.
+b) Performance Enhancements: Extensive testing has led to significant 
+enhancements in various system components, resulting in notable 
+reductions in overall response time. This improvement facilitates real-
+time tracking of burnings.
+c) Hardware Upgrades: To further enhance system performance and 
+coverage, upgrading the current hardware to more efficient and robust 
+alternatives is imperative. Utilizing high-end hardware enables the 
+integration of additional sensors, addressing existing limitations and 
+enhancing overall accuracy. 
+d) Versatility: The system demonstrates versatility in detecting fires under 
+diverse lighting conditions and at any time of the day, encompassing 
+various types of fire occurrences.
+e) Autonomous Operation Potential: With sufficient resources and 
+funding, the system holds substantial potential to operate autonomously, 
+providing a comprehensive solution to fire detection and monitoring.
+In summary, the system's performance in the conducted tests underscores its 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 39 ===
+effectiveness and potential for further refinement and enhancement. The 
+system was tested using a diverse set of images sourced from the internet, 
+capturing different lighting conditions, geographic locations, the presence of 
+people, and varying intensities and spreads of fire. In the next section, we'll 
+walk you through several test cases and the insights we gained from them. 
+Fig. 6- 10 presents the different test conditions. Addressing the challenges of 
+detecting stubble burning in fields by farmers requires collaboration among 
+computer vision experts, environmental scientists, data annotators, 
+policymakers, and agricultural planners. 
+6. Discussion
+6.1 Dataset Bias and Limitations
+Although the dataset was curated from publicly available Kaggle repository, 
+it may still reflect inherent biases arising from data collection practices, 
+geographic concentration, seasonal imbalance, and annotation subjectivity. 
+Such biases can influence model behavior, particularly when deployed in 
+environments that differ from the training distribution. We therefore view the 
+curated dataset as a practical but imperfect representation of real-world 
+conditions and acknowledge that further data diversification and field-
+specific validation are necessary to improve generalization and fairness.
+6.2 Ethical Implications of Automated Enforcement
+Automated computer vision systems for detecting stubble burning come with 
+ethical risks if used directly for enforcement. False positives, data bias, and 
+unclear visuals can lead to unfair penalties and damage trust among farming 
+communities. To tackle this issue, the proposed system aims to serve as a 
+decision-support tool instead of an independent enforcement method. It 
+requires human oversight for understanding the context. Ethical use also 
+demands transparency regarding model confidence and its limitations. It 
+should work alongside other data sources, such as satellite images, air quality 
+indicators, and weather information, to ensure fair and appropriate 
+regulatory actions.
+6.3 Overfitting Risk and Mitigation
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 40 ===
+There is a risk of overfitting, particularly because of the controlled nature of 
+the dataset. To reduce this risk, we used data augmentation, regularization 
+that comes with the YOLOv5 training framework, and clear separation 
+between training and testing sets at the scene level. However, we understand 
+that good performance on this dataset does not ensure that the model will 
+work well in new environments.
+6.4 Risks of Misclassification
+The proposed framework is meant to work as a decision-support system, not 
+as a fully independent enforcement tool. The human-in-the-loop validation 
+ensures that experts review flagged events before any regulatory actions 
+occur. This adds valuable context in uncertain situations. The multi-sensor 
+cross-verification, like checking against satellite observations, air-quality 
+indices, meteorological data, or consistency over time, decreases the reliance 
+on visual evidence from a single source.
+6. Conclusion
+The proposed framework utilizes YOLOv5 as the foundation for accurate and 
+efficient stubble-burning detection. To enhance feature extraction and 
+detection capability, modifications are introduced to the backbone, neck, and 
+head components of the original YOLOv5 architecture. These improvements 
+strengthen feature representation, optimize weight distribution, and enhance 
+object interpretation, resulting in a detection system that is both precise and 
+computationally efficient. 
+Model performance is assessed on a self-developed dataset using the 
+evaluation metrics such as F-score, mean Average Precision (mAP), and 
+accuracy. The experimental findings indicate that the proposed approach 
+outperforms existing state-of-the-art methods across multiple evaluation 
+criteria. Additionally, an ablation analysis is performed to examine the 
+relationship between the inference time and the mAP, along with an 
+evaluation of the model size and processing speed.
+For future improvements, the model will be extended by incorporating 
+multimodal datasets from various domains to further enhance robustness. 
+ACCEPTED MANUSCRIPT
+ARTICLE IN PRESS
+ARTICLE IN PRESS
+
+=== PAGE 41 ===
+Additional environmental conditions, including nighttime scenarios and 
+artificial illumination, will also be systematically investigated. Moreover, the 
+framework can be integrated with advanced surveillance systems to support 
+reliable fire and smoke detection, emphasizing cross location and cross-
+source validation.
+Limitations: While the proposed model detects the stubble burning with 
+high accuracy, certain limitations remain. The dataset includes images taken 
+in both foggy and non-foggy conditions. However, it does not fully capture 
+the range of climatic, regional, and seasonal variations seen in real-world 
+settings. Currently, cross-dataset evaluation is limited because there are no 
+publicly available, standardized stubble-burning datasets with similar 
+annotations. Oher challenging scenarios mentioned in the manuscript such 
+as night time conditions, artificial lighting, and the presence of agricultural 
+machinery were not explicitly included or evaluated in the present dataset. 
+Data Availability
+The datasets curated for the current study can be find here: 
+https://www.kaggle.com/datasets/dgupta18/stubble-burning
+Conflict of Interest
+The authors have no conflicts of interest to disclose.
+Funding Details:  
+We have not received any funding for research work.

@@ -1,0 +1,1299 @@
+=== PAGE 1 ===
+Suitability of Machine Learning Models and their
+Performance for PM 2.5 Estimation using high-
+resolution satellite-driven datasets over Northwest
+India
+Prity S. Pippal 
+Central University of Rajasthan
+Rajesh Kumar 
+Central University of Rajasthan
+Atar Singh 
+National Institute of Hydrology
+Ramesh Kumar 
+Marwadi University Research Center, Marwadi University
+Research Article
+Keywords: Aerosols, Particulate matter, Feature Importance, MAIAC, Air quality
+Posted Date: December 15th, 2025
+DOI: https://doi.org/10.21203/rs.3.rs-7959491/v1
+License:   This work is licensed under a Creative Commons Attribution 4.0 International License.  
+Read Full License
+Additional Declarations: No competing interests reported.
+Version of Record: A version of this preprint was published at Water, Air, & Soil Pollution on October 8th,
+2026. See the published version at https://doi.org/10.1007/s11270-026-10037-x.
+
+=== PAGE 2 ===
+Suitability of Machine Learning Models and their Performance for PM2.5 Estimation using 
+1 
+high-resolution satellite-driven datasets over Northwest India 
+2 
+Prity S. Pippal1, Rajesh Kumar1*, Atar Singh2, Ramesh Kumar3 
+3 
+1Department of Environmental Science, School of Earth Sciences, Central University of Rajasthan, 
+4 
+Ajmer, Rajasthan, India 
+5 
+2Centre for Cryosphere and Climate Change Studies, National Institute of Hydrology, Roorkee, 
+6 
+Uttrakhand, India  
+7 
+3Department of Civil Engineering, Marwadi University Research Center, Marwadi University, 
+8 
+Rajkot, Gujarat, India 
+9 
+*Corresponding Author: rajesh.kumar@curaj.ac.in   
+10 
+Abstract 
+11 
+The estimation of PM2.5 levels using high-resolution satellite-driven datasets and machine learning 
+12 
+algorithms represented a potential advancement in air quality monitoring over Northwest India 
+13 
+(NW). The traditional ground-based PM2.5 measurements, while accurate, suffer from limited 
+14 
+spatial coverage, prompting the need for satellite-based retrieval methods. The machine learning 
+15 
+(ML) algorithms convert high-resolution satellite-derived Aerosol Optical Depth (AOD) into 
+16 
+PM2.5, and enhance the accuracy of this conversion. Therefore, this study presented 1km resolution 
+17 
+of satellite-driven PM2.5 estimation framework using Multi-Angle Implementation of Atmospheric 
+18 
+Correction (MAIAC) AOD and meteorology through ML algorithms over under-covered NW 
+19 
+India. This study used XGBoost, random forest (RF), support vector machine (SVM), and 
+20 
+AdaBoost ML models to integrating the MAIAC AOD with meteorological variables. The datasets 
+21 
+have been pre-processed and optimized for better accuracy from 2022 to 2023 align with ground 
+22
+
+=== PAGE 3 ===
+observations. RF and XGBoost (R² = 0.91 and 0.91, RMSE = 29.34 µg/m³ and 32.19 µg/m³, Bias 
+23 
+= 0.30 µg/m³ and 0.48 µg/m³, respectively) outperform AdaBoost and SVM over northwest India. 
+24 
+The estimated PM2.5 values exceed National Ambient Air Quality Standards (NAAQS), with mean 
+25 
+24-hour and annual average concentrations of 74.05 µg/m³ and 70.53 µg/m³, underlining severe 
+26 
+air pollution in the region. By leveraging high-resolution satellite data and advanced ML 
+27 
+techniques, this study offers a novel and scalable solution for PM2.5 estimation in data-scarce 
+28 
+regions. These fusing approaches provided actionable insights for air quality monitoring and 
+29 
+policymaking, enhanced the ability to capture the complexity of PM2.5 variability, and facilitated 
+30 
+predictive models that contribute to efficient air quality management. 
+31 
+Keywords: Aerosols; Particulate matter; Feature Importance; MAIAC; Air quality 
+32 
+Introduction 
+33 
+Air pollution is a main threat to public health, environmental well-being, and the climate. Among 
+34 
+the pollutants, PM2.5 define as fine particulate matter (with aerodynamic diameter of < 2.5 μm) 
+35 
+significantly affect public health, weather patterns, and climate change (Bellouin et al., 2020; Chen 
+36 
+et al., 2020; Liang et al., 2020; Mishra et al., 2015). Aerosols (characterized as fine particulate 
+37 
+matter) are inhaled and deposited in alveoli as their ability of penetration deep into human 
+38 
+respiratory system, causing ailments such as cardiovascular diseases, bronchitis, and asthma (Bi 
+39 
+et al., 2019; Brauer et al., 2019; Dey et al., 2012). However, combined exposure to outdoor and 
+40 
+indoor air pollutants causes premature deaths around 6.7 million annually, out of which 4.2 million 
+41 
+are due to outdoor air pollution only (WHO, 2019; Health Effects Institute, 2020). Every 5 seconds, 
+42 
+one death is caused by the antagonistic health effects of air pollution globally (WHO, 2019). In 
+43 
+2019, 99% of the world population lived in areas that exceeded the permissible limits/WHO 
+44 
+guidelines for almost the year (WHO, 2019; Mandal et al., 2020). According to IQAir (2020), 80% 
+45
+
+=== PAGE 4 ===
+of global cities and 98% of towns in middle-income countries exceed recommended air quality 
+46 
+standards (Rautela & Goyal, 2024). Further, natural sources (volcanic eruptions and forest fires), 
+47 
+intense anthropogenic activities (industrialization, urbanization, and agricultural burning) are 
+48 
+primarily responsible for air pollution (Balakrishnan et al., 2019; Gokul et al., 2023; Jain et al., 
+49 
+2024; Sihag et al., 2019). Therefore, to alleviate the air pollution effects, we must first need to 
+50 
+predict in advance for better management (Muthukumar et al., 2021). Hereby, large-scale 
+51 
+continuous prediction of PM2.5 for pollution prevention and control is extremely significant. It is 
+52 
+vital for accurate monitoring and prediction of PM2.5 concentration for effective air quality 
+53 
+management and public health interventions (Mhawish et al., 2020; Kumar et al., 2023; Pippal et 
+54 
+al., 2024). 
+55 
+In the last few decades, several approaches like GIS-based 
+models, 
+Land 
+Use 
+Regression 
+56 
+methods, 
+atmospheric 
+dispersion 
+modeling, 
+and 
+statistical 
+approaches 
+have 
+57 
+been used worldwide to estimate air pollution and its exposure accurately (Chudnovsky et al., 
+58 
+2013; Guttikunda et al., 2019; Halder et al., 2023; Handschuh et al., 2023; Nabavi et al., 2019; 
+59 
+Ojha et al., 2020; Singh et al., 2024). In India, many ground stations have been installed by CPCB, 
+60 
+SPCBs, and other government agencies to continuously measure PM2.5 (Sharma et al., 2023; Jain 
+61 
+et al., 2024; Singh et al., 2024). Although ground stations are primarily located to urban regions, 
+62 
+leaving suburban and rural areas, particularly in arid and semi-arid zones, under-monitored 
+63 
+(limited monitoring) despite experiencing extensive air pollution problems (Li et al., 2020; Li et 
+64 
+al., 2024; Sharma et al., 2022; Sharma et al., 2023).  
+65 
+However, the historical ground-based PM2.5 monitoring networks in India (especially arid and 
+66 
+semi-arid NW India) have been sparse and have inadequate spatial coverage (Dhandapani et al., 
+67 
+2023; Goswami et al., 2023). To address such issues, scientists have gradually been relying on 
+68
+
+=== PAGE 5 ===
+satellite remote sensing data to estimate air pollution within larger areas with finer resolution 
+69 
+(Sharma et al., 2023; Pippal et al., 2023; Yang et al., 2024). Satellite remote sensing estimations 
+70 
+of particulate matter are emerging with great promise. A further hybrid approach to include PM2.5 
+71 
+mapping, based on the availability of space-based satellites, has also been recommended (Brauer 
+72 
+et al., 2019; Maheshwarkar & Sunder Raman, 2021). Satellite-derived aerosol optical depth (AOD) 
+73 
+from instruments such as Moderate Resolution Imaging Spectroradiometer (MODIS), Ozone 
+74 
+Monitoring Instrument (OMI), and Visible Infrared Imaging Radiometer Suite (VIIRS) has often 
+75 
+been used as proxy for ground-level particulate matter concentrations. It is also represented by the 
+76 
+greater loading of aerosols that usually relate to higher air pollutants, significantly influencing 
+77 
+human health and ecosystem (Wei et al., 2021; Jain et al., 2024). The MODIS sensors on Terra and 
+78 
+Aqua have been essential in aerosol research, especially in monitoring the global aerosol 
+79 
+distribution and calculating AOD for climate studies through different algorithms (Nabavi et al., 
+80 
+2019; Wei et al., 2021). Though designed for climate purposes, MODIS data has also been 
+81 
+extensively used in PM2.5 research. However, there exist limitations to PM2.5 estimation from 
+82 
+satellites, including interference through cloud cover and the unavailability of fine-scale aerosol 
+83 
+products in <100 m. Nevertheless, substantial improvement in PM2.5 estimation can be realized by 
+84 
+integrating ground observations and satellite data into numerical models to estimate the globe, 
+85 
+which is expected to improve substantially from missions like the Multi-Angle Imager for Aerosols 
+86 
+(Christopher and Gupta, 2020). Specifically, the MAIAC algorithm provides high-resolution data 
+87 
+for AOD retrievals at 1 km and 3 km resolutions over heterogeneous landscapes with global 
+88 
+coverage (Lyapustin et al., 2018).  
+89 
+In addition to satellite-derived AOD, meteorology is critical in determining air pollution levels and 
+90 
+predictions. Meteorological directly influence the formation and dispersion of aerosols (Mandal et 
+91
+
+=== PAGE 6 ===
+al., 2020; Wang et al., 2024). The ERA5, a reanalysis dataset by European Centre for Medium-
+92 
+Range Weather Forecasts (ECMWF), gives a high-resolution data for various meteorological 
+93 
+factors, which can be combined with AOD to provide a better insight into PM2.5 dynamics 
+94 
+(Hersbach et al., 2020; Muñoz-Sabater et al., 2021). Various studies have proven the fact that AOD 
+95 
+has an extremely good correlation (r > 0.6) with near-surface PM2.5 concentration values (Wang et 
+96 
+al., 2024; Wei et al., 2021). Satellite-based PM2.5 estimation typically includes the retrieval of 
+97 
+satellite data for AOD distribution products, then the estimation model of PM2.5 is established 
+98 
+based on AOD data and other auxiliary variables  (Bi et al., 2022; Yang et al., 2021; Yang et al., 
+99 
+2024). There are several statistical models and machine-learning techniques reported in the 
+100 
+literature for estimating PM2.5 from AOD since no universal method is reported for selecting the 
+101 
+best model or predictors (Kulkarni et al., 2022; Li et al., 2018; Rautela & Goyal, 2024).  
+102 
+A variety of models, from simple to complex such as linear and non-linear regression, linear mixed 
+103 
+effects (LME), generalized additive models (GAM), and geographically weighted regression 
+104 
+(GWR) were experimented (Kulkarni et al., 2022; Maheshwarkar & Sunder Raman, 2021; Salehie 
+105 
+et al., 2024; Sunder et al., 2023; Wang et al., 2024; Yu et al., 2021). Satellite-derived AOD and 
+106 
+meteorological data have emerged with some robust tools from machine learning to estimate PM2.5 
+107 
+(Wongnakae et al., 2023; Zhang et al., 2024). Such inputs can form complex non-linear relations 
+108 
+in these models, offering better predictability than a traditional statistical model (Kulkarni et al., 
+109 
+2022; Sihag et al., 2019). ML techniques and fusion models offer an option to overcome the 
+110 
+limitations of traditional statistical models in forecasting air quality. It does not require 
+111 
+assumptions regarding data distribution and can automatically find optimum models by 
+112 
+minimizing the cost function (Christopher & Gupta, 2020; Gokul et al., 2023; Halder et al., 2023). 
+113 
+Algorithms like Random Forest (RF), Gradient Boosting, Support Vector Machines (SVM), and 
+114
+
+=== PAGE 7 ===
+deep learning have been extensively applied for PM2.5 estimation in previous studies (Feng et al., 
+115 
+2024; Sunder et al., 2023; Zhang et al., 2024). The integration of MAIAC AOD and ERA5 
+116 
+meteorological data with machine learning has the potential to construct accurate and high-
+117 
+resolution maps for PM2.5, which is critical in assessing air quality in limited ground observation 
+118 
+(Goswami et al., 2023; Kulkarni et al., 2022). Furthermore, robust machine and deep learning 
+119 
+approaches using autoencoder-based residual networks has been developed to impute missing 
+120 
+AOD data and estimate PM2.5 at a high spatial and temporal resolution, achieving competitive 
+121 
+performance in validation tests (Li, 2020). Moreover, geographically and temporally weighted 
+122 
+tree-based models have been potential for enhancing the precision and interpretability of PM2.5 
+123 
+estimations by accounting for spatiotemporal variations in predictor relationships (Li et al., 2024). 
+124 
+These innovative methodologies collectively contribute to a comprehensive understanding of 
+125 
+PM2.5 distribution and its health impacts, particularly in regions where traditional monitoring is 
+126 
+limited.  
+127 
+Therefore, this study focuses on suitability of ML models for estimation of PM2.5 over northwest 
+128 
+India using MAIAC AOD and ERA5 meteorological data, validated by ground-based observations 
+129 
+for better efficiency. The study also seeks to evaluate the performance of established ML 
+130 
+algorithms for PM2.5 estimation and identify the most efficient model for the study region, as this 
+131 
+region has limited ground monitoring stations.  
+132 
+Methodology 
+133 
+Study area and ground sampling location 
+134 
+India is a pollution-prone country due to rapid development and urbanization. Northwest India 
+135 
+comprises many states and union territories (UT) like Rajasthan, Haryana, Punjab, Delhi, and 
+136
+
+=== PAGE 8 ===
+Chandigarh. In this study, we have included 3 states, 2 UTs as part of the arid and semi-arid 
+137 
+northwest India. There were 128 monitoring stations managed by Central Pollution Control Board 
+138 
+(CPCB), out of which 76 have been used (sampling sites represented by black stars), as only these 
+139 
+stations have continuous data available for the study period (Figure 1). This region experiences a 
+140 
+complex mix of climatic conditions that significantly impact air quality. It comes under the Indian 
+141 
+Thar desert and some part of the western Indian Gangetic Plan region, which is a pollution hotspot 
+142 
+of India (Goswami et al., 2023; Maheshwarkar & Sunder Raman, 2021; Masood & Ahmad, 2022). 
+143 
+The region falls under arid and semi-arid zones, with extreme temperature variations, low 
+144 
+humidity, and scarce rainfall, particularly in the Thar Desert and the Aravalli Range, with scattered 
+145 
+vegetation. These climatic factors contribute to frequent dust-storms, especially during pre-and 
+146 
+post-monsoon seasons, which can elevate aerosols (PM2.5) levels in the air (Masood & Ahmad, 
+147 
+2022). 
+148
+
+=== PAGE 9 ===
+149 
+Figure 1: The study area representing sampling sites with black stars (S1-S76) used to estimate 
+150 
+PM2.5, and the color shows the normalized differential vegetation index (NDVI) in northwest India. 
+151 
+The low vegetation region is the Thar desert region (purple box), while the moderate vegetation 
+152 
+index is the Aravalli ranges (cyan box) just below the Thar region.  
+153 
+As a developing country, rapid demographic and economic growth in NW India, linked to various 
+154 
+anthropogenic activities like industrial activities, vehicular emissions, and agricultural practices 
+155 
+like stubble burning, which further exacerbate air pollution, particularly during the post-monsoon 
+156 
+and winter season (Pippal et al., 2023; Sharma et al., 2023). This region suffers from poor 
+157 
+dispersion of pollutants due to stagnant meteorological conditions in winter, and hence, air quality 
+158 
+degrades severely, particularly in the urban centers (NCAP, MoEFCC, 2019). Particulate pollution 
+159 
+is significant even in rural regions, though they are not as industrialized because they burn biomass 
+160
+
+=== PAGE 10 ===
+for cooking and heating, and experience desert dust intrusion (Masood & Ahmad, 2022). PM2.5 
+161 
+levels in this region frequently exceed national and international air quality standards, causing 
+162 
+considerable health hazards. It is crucial to evaluate and monitor air quality in urban and rural 
+163 
+environments, considering the interplay between natural and anthropogenic factors and limited air 
+164 
+quality monitoring networks in study region. 
+165 
+Ground-based PM2.5 Data from CPCB 
+166 
+We have estimated PM2.5 for northwest India from 2022 to 2023 using ground observations from 
+167 
+the CPCB archive. The air quality parameters were monitored in real-time using the beta-
+168 
+attenuation method by CPCB. The concentration of PM2.5 derived from the ground-based-
+169 
+monitoring stations, measured by β-ray attenuation or the taped element oscillating microbalance 
+170 
+(TEOM) method (Brauer et al., 2019; Christopher & Gupta, 2020; Singh et al., 2021). After 
+171 
+thorough quality control and analysis, the data is collected at 15 minutes and archived at data 
+172 
+portal. More details of the network/archive operation and the data can be found on the official 
+173 
+portal (www.cpcb.nic.in). There were 128 total CPCB monitoring stations, out of which only 76 
+174 
+were used due to a lack of continuous data (large data gaps) at monitoring stations. We used 24-
+175 
+hour averaged PM2.5 data from the available stations for 2022-2023 to train and validate the ML 
+176 
+models. As part of the quality check for hourly PM2.5 data, unrealistic values (large negative values, 
+177 
+fill values, and outliers) were removed during pre-processing. The daily mean concentration of 
+178 
+PM2.5 computed only when at least 85 % of the hourly data (24 hours) was available for that day 
+179 
+at the station (Kulkarni et al., 2022). Therefore, this study used 76 actively working monitoring 
+180 
+stations with > 85 % data in this study to retrieve daily PM2.5 data for validation. 
+181 
+Aerosol Optical Depth from MAIAC Algorithm 
+182
+
+=== PAGE 11 ===
+The MAIAC AOD is the total extinction of sunlight by aerosol suspended in the atmosphere, an 
+183 
+important parameter in the MCD19A2 product. MCD19A2 is an abbreviation for Level 2 gridded 
+184 
+(L2G) 
+AOD 
+data 
+derived 
+using 
+the 
+MAIAC 
+algorithm. 
+185 
+(https://lpdaac.usgs.gov/products/mcd19a2v061/; https://ladsweb.modaps.eosdis.nasa.gov/). It is 
+186 
+an algorithm retrieves aerosol data and atmospheric corrections for dark vegetated regions and 
+187 
+bright deserts based on MODIS data with information on the effect in the Moderate Resolution 
+188 
+Imaging Spectroradiometer.  This MAIAC algorithm for AOD product is a recent advanced 
+189 
+method, unlike other algorithms’ AOD products based on Dark Targets (DT) (Levy et al., 2013) 
+190 
+and Deep Blue (DB) (Hsu et al., 2013) and are widely used. Further, unlike other algorithms, this 
+191 
+MAIAC algorithm combines the time-series analysis with image and pixel based processing with 
+192 
+daily temporal resolution (Lyapustin et al., 2018; Lin et al., 2022). Various atmospheric and 
+193 
+geometric parameters, calculated here and further applied to produce the land surface BRDF 
+194 
+through the MAIAC algorithm, are needed for the analysis. Terra and Aqua of MODIS Collection 
+195 
+6 daily 1 km MCD19A2 AOD data covering period of 2022-2023 were utilized in this research. 
+196 
+The AOD data, extracted from Google Earth Engine (GEE) (https://code.earthengine.google.com 
+197 
+(has accessed on 15 August 2024)) at a wavelength of 550 nm, was filtered by excluding extreme 
+198 
+values (above 4) to ensure accuracy in PM2.5 modeling.  
+199 
+Meteorological variables 
+200 
+Meteorology plays a vital role atmosphere and interaction with pollutants through convection, 
+201 
+advection, deposition, dispersion, and dilution processes. This study, the meteorological 
+202 
+parameters as dewpoint temperature at 2m (DP_Temp_2m), temperature at 2m (Temp_2m), 
+203 
+surface net solar radiation, wind components (u_component_of_wind_at 10m and 
+204 
+v_component_of_wind_10m), surface pressure, and total precipitation included to estimate PM2.5 
+205
+
+=== PAGE 12 ===
+concentration. These meteorological variables were downloaded from the European Center for 
+206 
+Medium-Range Weather Forecasts (https://cds.climate.copernicus.eu/), ERA5 reanalysis data 
+207 
+(Mandal et al., 2020; Muñoz-Sabater et al., 2021), by using the Google Earth Engine (GEE) 
+208 
+platform. These datasets are available at the spatial resolution of 0.1° x 0.1° and native resolution 
+209 
+of 9 km with hourly temporal resolution. In this study, the dataset has been resampled at 1 km 
+210 
+spatial resolution (through GEE) and daily temporal resolution for 2022-2023 (Table S1) to 
+211 
+estimate PM2.5. Daily averages of meteorological parameters were then computed to ensure 
+212 
+consistency with the AOD dataset to be further used as input for machine learning models. 
+213 
+Correlation analysis 
+214 
+This is a statistical measurement of the strength of a linear association between the variables. 
+215 
+Pearson's correlation coefficient (r) quantifies the strength and direction of the linear relationship 
+216 
+(Lu et al., 2021). The following formula is used to calculate Pearson's correlation:  
+217 
+𝑟=
+∑
+(ܺ
+௜ܻ௜)
+௡
+௜=1
+−∑ܺ
+௜∑ܻ
+௜
+√(݊∑ܺ
+௜
+2 −(∑ܺ
+௜)2) (݊∑ܻ
+௜
+2 −(∑ܻ
+௜)2) 
+     
+218 
+Where X and Y are two variables, with means ܺ
+௜ and ܻ
+௜ respectively, and n is the number of 
+219 
+observations. A positive Pearson's correlation (r > 0) means both variables increase together, a 
+220 
+negative correlation (r < 0) indicates X increases as Y decreases, and no correlation (r = 0) suggests 
+221 
+no linear relationship between them. In this study, we used this to understand the relationship of 
+222 
+selected variables with AOD and ground PM2.5 for better performance of models to predict and 
+223 
+estimate PM2.5. Additionally, to understand the relation between AOD and meteorology with 
+224 
+ground PM2.5 variabilities. 
+225 
+Data Processing and Integration for Inputs 
+226
+
+=== PAGE 13 ===
+The data collected from secondary sources usually contains outlying values and missing ones. 
+227 
+Hence, it is critical to pre-process the data to minimize and eliminate all these errors (Goswami et 
+228 
+al., 2023). AOD values from the MAIAC algorithm at 1 km resolution and the ERA5 dataset at 
+229 
+0.1° or 9 km. The computed daily averages of meteorological parameters have been resampled 
+230 
+using the GEE platform to downscale at 1 km to be consistent with the MAIAC-AOD dataset. 
+231 
+Extreme AOD values (>4) were filtered out to avoid being influenced by outliers or anomalies in 
+232 
+the data. The missing values have been processed using the imputation method via mean values 
+233 
+for each variable. The selected meteorological variables were merged with AOD data to form an 
+234 
+integrated dataset for estimating PM2.5. An integrated datasets were input for machine learning 
+235 
+algorithms, for estimation of PM2.5 at the surface level in northwest India. 
+236 
+Machine Learning (ML) Model Development 
+237 
+There are several ways of modeling and estimating PM2.5, can be characterized into two broad 
+238 
+group as statistical and machine-learning techniques. The statistical approaches have achieved 
+239 
+comparatively high model accuracy but came with firm assumptions that make them not widely 
+240 
+applicable (Kulkarni et al., 2022). In this study, random forest (RF), XGBoost, support vector 
+241 
+machine (SVM), and AdaBoost machine learning algorithms were developed to estimate PM2.5 
+242 
+values using a integrated datasets, MAIAC AOD, and ERA 5 meteorological due to their popularity 
+243 
+and better accuracy. RF is a supervised ML algorithm to constructs multiple decision trees and 
+244 
+aggregates their results to promote prediction accuracy and stability (Breiman, 2001). It uses a 
+245 
+random subset of features for node splitting, and randomness is introduced through varying 
+246 
+thresholds. The algorithm uses the bagging approach, which constructs decision trees from 
+247 
+samples without replacement (Salehie et al., 2024). SVM is a well-known ML technique widely 
+248 
+used for classification and regression tasks (Camastra et al., 2022). The classification efficacy of 
+249
+
+=== PAGE 14 ===
+SVM relies heavily on adjusting major parameters, especially the penalty factor (C) and kernel 
+250 
+parameter (σ²), which significantly affect the classification outcome. Fine-tuning is usually done 
+251 
+via empirical methods to achieve good results (Mohammadi et al., 2024). XGBoost is a gradient-
+252 
+boosting machine-learning library that handles overfitting through regularization. It optimizes 
+253 
+gradient boosting with parallel processing, tree pruning, and regularization, like Random Forest 
+254 
+(Lin et al., 2022). The performance of XGBoost model depends on multiple hyperparameters, such 
+255 
+as the number of trees, the depth of trees, the learning rate, and regularization parameters (Freund 
+256 
+& Schapire, 1997; Sunder et al., 2023), is an ensemble learning technique to increase the accuracy 
+257 
+of weak learners by updating sample weights during learning (Liu et al., 2020; Salehie et al., 2024). 
+258 
+Meteorological variables included to capture interactions between aerosols and atmospheric 
+259 
+conditions, thus enabling it to make more accurate PM2.5 predictions. The models were cross-
+260 
+validated to make them robust and reduce the overfitting effect from the ground-based PM2.5 
+261 
+observations. The flow chart for entire methodology has been described in Figure 2. Satellite-
+262 
+derived AOD data combined with meteorological parameters improved PM2.5 concentration 
+263 
+prediction significantly, especially for sites with limited ground-based infrastructure to monitor 
+264 
+them. Such a combination leverages the complementary strengths of remote sensing and reanalysis 
+265 
+datasets in describing air quality comprehensively. 
+266
+
+=== PAGE 15 ===
+267 
+Figure 2: Flow chart of methodology of the study used for estimating PM2.5 from satellite driven 
+268 
+MAIAC AOD and meteorology variables. 
+269 
+Performance assessment and validation 
+270 
+The cross-validation (CV) for the model outputs has used to evaluate the performance of models. 
+271 
+Meanwhile, GridSearchCV function of Python could ensure about variables with the best model 
+272 
+estimation accuracy. The coefficient of determination (R²), root mean square error (RMSE), mean 
+273 
+squared error (MSE), BIAS, and mean absolute error (MAE) were utilized to evaluate the accuracy 
+274 
+of the PM2.5 predictions. The performance of models assessed by comparing the error of the 
+275 
+observed and predicted values at the selected PM2.5 monitoring station during the study. The 
+276 
+statistical formulas for each statistical metric have been provided in Table 1. 
+277 
+Table 1: The formulas for each statistical metric used to validate the model output with observed 
+278 
+PM2.5. In table ܩூ = Ground PM2.5 measurements retrieved from CPCB monitoring stations; ܱ
+௜: 
+279 
+Mean of the measured PM2.5 concentrations; ܯ௜ = Model estimated PM2.5 concentrations 
+280 
+(prediction); and n = Number of observations. 
+281
+
+=== PAGE 16 ===
+Sl. No. 
+Index 
+Formula 
+Range 
+Unit 
+1 
+R2 
+1 −∑
+(ܩ௜
+௡
+௜=1
+−ܯ௜)
+∑
+(ܩ௜
+௡
+௜=1
+−ܱ
+௜) 
+0 -1 
+- 
+2 
+MSE 
+1݊∑  (ܯ௜−ܩூ)2     
+௡
+௜=1
+ 
+0 - ∞ 
+µg/m3 
+3 
+RMSE 
+√1݊∑  (ܯ௜−ܩூ)2     
+௡
+௜=1
+ 
+0 - ∞ 
+µg/m3 
+4 
+BIAS 
+∑
+(ܯ௜
+௡
+௜=1
+−ܩ௜)
+∑
+(ܩ௜
+௡
+௜=1
+)
+ 
+0 - ∞ 
+µg/m3 
+5 
+MAE 
+1݊∑  |ܯ௜−ܩூ|    
+௡
+௜=1
+ 
+0 - ∞ 
+µg/m3 
+ 
+282 
+Results  
+283 
+Descriptive statistics  
+284 
+Assessing air quality is crucial for examining the impact of human activities and climatic 
+285 
+conditions on the Earth's atmosphere. This study used the MAIAC AOD product for PM2.5 
+286 
+estimation with other auxiliary variables in northwest India. The average MAIAC AOD and PM2.5 
+287 
+have been observed between 0.25 and 2.0 and 12 µg/m3 and 160 µg/m3, respectively, on a daily 
+288 
+temporal resolution. The AOD and observed PM2.5 showed an increasing trend (positive slope) 
+289 
+over the study period with R2 of 0.0614 and 0.0037 over the Aravalli, northwest India (Figure 3). 
+290 
+This increasing trend has presented high values of AOD and PM2.5 in the past two years, a serious 
+291 
+concern regarding health and climate. There was a pollution hotspot between Delhi and Haryana 
+292 
+due to the high demographic activities compared to the rest of northwest India. However, the 
+293
+
+=== PAGE 17 ===
+average mean of 24 hours (74.05 µg/m3) and annual (70.53 µg/m3) concentration of PM2.5 
+294 
+exceeded the NAAQS (National Ambient Air Quality Standards) concentration (60 µg/m3 for 24 
+295 
+hours and 40 µg/m3 annual, respectively) over northwest India, and with almost the same condition 
+296 
+at every CPCB monitoring station used in the study region for the period 2022-2023 (Figure S1). 
+297 
+The average mean of PM2.5, AOD, DP_Temp_2m, Temp_2m, Surface_net_solar_radiation, 
+298 
+u_component_of_wind_10m, v_component_of_wind_10m, Surface_pressure, Total_precipitation 
+299 
+observed as 71.05 µg/m3, 0.51, 279.11 K, 290.45 K, 93684.78 W/m2, 0.32 m/s, -0.57 m/s, 
+300 
+1.468221e+07 Pa, and 1.414313e-03 mm/day respectively (Table S2).  
+301 
+302 
+Figure 3: The time-series of PM2.5 derived from ground observations and MAIAC AOD values in 
+303 
+northwest India for 2022-2023. The black error bars represent the standard deviation, and solid 
+304 
+lines are regression lines with slopes and equations. 
+305 
+The heatmap (Figure S2) displaying the correlation matrix provided a comprehensive view of 
+306 
+relationships between daily average PM2.5 values across the study region. The color-coded matrix, 
+307 
+along with pearson correlation coefficients, offers a detailed representation of the relation between 
+308 
+the variables MAIAC AOD, dew point temperature (DP_Temp_2m), surface temperature at 2m 
+309
+
+=== PAGE 18 ===
+(Temp_2m), surface net solar radiation (Surface_net_solar_radiation), u and v components of 
+310 
+wind, surface pressure, and total precipitation used for PM2.5 estimation (Figure S2). A positive 
+311 
+correlation between PM2.5 and AOD (r ≈ 0.601) indicated that AOD, a measure of aerosol load in 
+312 
+the atmosphere, could be a relevant predictor for PM2.5 estimation. However, the relatively low 
+313 
+correlation further suggested that other variables, particularly meteorological, played a significant 
+314 
+role in modulating PM2.5 concentrations and must be integrated into the model for accurate 
+315 
+predictions. Dew point temperature exhibited a strong correlation with surface pressure, and both 
+316 
+were poorly correlated with PM2.5 (r ≈ 0.043 and 0.042), hinting that atmospheric pressure and 
+317 
+humidity were essential drivers of aerosol behavior and PM2.5 concentrations. The temperature at 
+318 
+2m, negatively correlated with PM2.5 (r ≈ -0.512), was also a key factor affecting aerosols' 
+319 
+dispersion and atmospheric transformation. Simultaneously, total precipitation was negatively 
+320 
+correlated with AOD (r ≈ -0.221) and PM2.5 (r ≈ -0.104), implying that higher precipitation tends 
+321 
+to reduce aerosol and particulate matter concentrations through wet deposition. Wind components 
+322 
+u and v at 10 m showed weak correlations with PM2.5 and AOD that could influence the transport 
+323 
+and dispersion of aerosols and loading over time and space. In ML-based PM2.5 prediction models, 
+324 
+these correlations guided the feature selection and helped in optimizing the model's accuracy. 
+325 
+However, this correlation analysis showed that AOD alone was insufficient for robust estimations, 
+326 
+and incorporating factors like temperature, pressure, and precipitation into ML models might help 
+327 
+in capturing the multifaceted nature of PM2.5 dynamics, leading to better predictive performance 
+328 
+in areas like northwest India. 
+329 
+Prediction of PM2.5 and validation  
+330 
+In the study, we used RF, SVM, XGBoost, and AdaBoost for estimating PM2.5 from MAIAC AOD, 
+331 
+and meteorological variables, with the ground observations for the past two years (2022-2023). 
+332
+
+=== PAGE 19 ===
+The datasets have been pre-processed to prepare as input for the ML models through the Python 
+333 
+environment. Then, for better accuracy, 10-fold cross-validation was performed through statistics 
+334 
+such as R2, MSE, RMSE, and bias. However, each ML model had a range of hyperparameter 
+335 
+tuning. In this study, we hyper-tuned the parameters to get optimum parameterization for better 
+336 
+accuracy for PM2.5 prediction. After 10-fold cross-validation, the final data splited into 80 % for 
+337 
+training and 20 % for testing to train final ML models to predict PM2.5. The comparison of observed 
+338 
+(ground) and predicted (model) values of PM2.5 showed as scatterplots with fit lines and accuracy 
+339 
+scores. This final predicted PM2.5 from the machine learning models was plotted against the 
+340 
+observational (actual) PM2.5 data (Figure 4). 
+341
+
+=== PAGE 20 ===
+342 
+Figure 4: The predicted PM2.5 from the different machine learning models plotted against the 
+343 
+observational (actual) PM2.5 data. The lines represent the regression lines. 
+344 
+The models' validation, measured as the R2 score for RF, SVM, XGBoost, and AdaBoost, was 
+345 
+0.91, -0.09, 0.91, and 0.84, respectively. Higher R2 values represented the better accuracy of the 
+346 
+prediction model since RF and XGBoost were the models with higher accuracy in this study. The 
+347 
+observed MSE and RMSE values for the predicted PM2.5 concentration from final RF, SVM, 
+348 
+XGBoost, and AdaBoost models after cross-validation were 107.39 µg/m3, 1370.49 µg/m3, 108.05 
+349 
+µg/m3, 189.92 µg/m3 (MSE) and 29.34 µg/m3, 37.06 µg/m3, 32.19 µg/m3, 33.72 µg/m3 (RMSE) 
+350
+
+=== PAGE 21 ===
+respectively. Figure 5 displayed the comparison of R2 and RMSE of RF, SVM, XGBoost, and 
+351 
+AdaBoost, for accurately estimating the PM2.5 concentration for this study.  
+352 
+ 
+353 
+Figure 5: The R2 and RMSE of cross-validation of selected models for accuracy assessment for 
+354 
+PM2.5 estimation in the study region.  
+355 
+Usually, the low values of MSE and RMSE showed the better precision of the model and vice 
+356 
+versa. This study RF model observed the lowest MSE (107.39 µg/m3) and RMSE (29.34 µg/m3) 
+357 
+values and the highest accuracy of PM2.5 prediction. The Bias values for the trained final models 
+358 
+were observed as 0.30 µg/m3 for RF, -8.43 µg/m3 for SVM, 0.48 µg/m3 for XGBoost, and 6.99 
+359 
+µg/m3 for AdaBoost. The bias correction was used to validate the model results for better accuracy 
+360 
+of the predicted values. The lower bias values represented the high accuracy for the model, and 
+361 
+RF had the lowest bias value of 0.30 µg/m3. However, out of these 4 ML algorithms, the best-
+362 
+performing model was RF with the highest R2 (0.91 µg/m3) values and lowest bias (0.30 µg/m3), 
+363 
+while the SVM was the worst-performing with the lowest accuracy and negative R2 (-0.09) and 
+364 
+highest bias (37.06 µg/m3). For better prediction, hyperparameters were optimized through hyper-
+365 
+tuning using the GridSearchCV function in Python for these selected algorithms. The RF model 
+366 
+showed high estimation precision with the n_estimators set to 100, random_state set to 42, the 
+367
+
+=== PAGE 22 ===
+max_depth set to 30, and n_of_split set to 2 from the rest of the hyperparameters. The MAE and 
+368 
+MSE values after 10-fold cross-validation and hyper-parameter tuning were as for RF (22.52 
+369 
+µg/m3 and 107.39 µg/m3), SVM (27.70 µg/m3 and 1370.49 µg/m3), XGBoost (23.73 µg/m3 and 
+370 
+108.05 µg/m3), and AdaBoost (27.38 µg/m3 and 189.92 µg/m3) have been mentioned in the 
+371 
+supplementary (Figure S3) of study. Time series of the estimated PM2.5 values through these 
+372 
+selected models (RF = green, SVM = red, XGBoost = blue, and AdaBoost = orange) after cross-
+373 
+validation of the results in the study region is shown in Figure 6. Hereby, RF, XGBoost, and 
+374 
+AdaBoost showed a similar pattern of PM2.5 while SVM showed different pattern from observed 
+375 
+values as it was a poorly performed model over the study region and period. 
+376
+
+=== PAGE 23 ===
+377 
+Figure 6: The time series of estimated PM2.5 through selected models (RF = green, SVM = red, 
+378 
+XGBoost = blue, and AdaBoost = orange) after accuracy assessment through a statistical 
+379 
+evaluation of input variables.  
+380
+
+=== PAGE 24 ===
+Further, the spatial distribution of PM2.5 were ranged between 20 µg/m3 to 150 µg/m3 as minimum 
+381 
+to maximum over northwest India for the best-performed model RF (Figure 7 a). These predicted 
+382 
+values were higher than the WHO and NAAQS standards for 24 hours and annual average 
+383 
+throughout the study period. The spatial distribution of AOD with a minimum of 0.15 and 
+384 
+maximum of 1.94 was retrieved from the MAIAC algorithm and used as primary variable for 
+385 
+estimating PM2.5 over northwest India (Figure 7 b). AOD values were lower in Aravalli and higher 
+386 
+in the Indian Thar and W-IGP regions of northwest India. AOD represented the presence of coarse 
+387 
+particles while ground PM2.5 only with diameter < 2.5 size particles displayed a slightly different 
+388 
+spatial pattern. Therefore, this difference in the spatial distribution of estimated PM2.5 and AOD 
+389 
+observed over Indian Thar desert region while almost similar pattern in the rest of the northwestern 
+390 
+region.  
+391 
+ 
+392 
+Figure 7: Spatial distribution study area average for a. Estimated PM2.5 from RF model (best-
+393 
+performed accuracy) and b. Satellite retrieved AOD values for the period 2022-2023 over 
+394 
+northwest India. 
+395
+
+=== PAGE 25 ===
+Assessment of feature importance  
+396 
+Previous research reported that spatiotemporally varying variables, such as meteorological 
+397 
+parameters, significantly influence the performance of a model more than static variables 
+398 
+(Handschuh et al., 2023). In this study, some variables continuously ranked high in importance; 
+399 
+however, their order of significance changed for different models. This study performed 10-fold 
+400 
+cross-validation for hyperparameter tuning and overfitting the variables to get final model outputs. 
+401 
+Therefore, we achieved excellent performances with all our final testing models (R2 score of 0.84 
+402 
+to 0.91) except SVM (R2 score of -0.09), indicating that the selected variables were suitable as 
+403 
+PM2.5 predictors. However, the influence of AOD as predictor variable varied across the different 
+404 
+ML models. In Figure 8, within the RF model, surface net solar radiation (ranked 1st) was the most 
+405 
+significant predictor that played a critical role in influencing atmospheric photochemical reactions 
+406 
+that led to the formation of secondary pollutants, contributing to elevated PM2.5 levels. AOD, the 
+407 
+second most important factor (ranked 2nd), directly reflected aerosol loading in the atmosphere as 
+408 
+higher AOD values correspond to high PM2.5 values. The temperature at 2 meters (Temp_2m) 
+409 
+ranked 3rd, and surface pressure, another important variable that affected atmospheric stability and 
+410 
+circulation, ranked 4th. The dew point temperature (DP_Temp_2m) ranked 5th, and wind 
+411 
+components (u and v) ranked 6th. Wind has shown a less values but meaningful influence on the 
+412 
+horizontal transport and dispersion of pollutants. Lastly, total precipitation moderates by reducing 
+413 
+PM2.5 concentrations through wet deposition, as rain washed out atmospheric particles through wet 
+414 
+deposition. The AOD has a different ranking scale regarding feature importance assessment in 
+415 
+other ML algorithms, as 4th in AdaBoost and 8th in XGBoost and SVM, with varying importance 
+416 
+scores (Figure S4). These models emphasized the dominant role of radiative, temperature, and 
+417
+
+=== PAGE 26 ===
+aerosol optical properties, with wind and precipitation supporting their role in pollutant dispersion 
+418 
+and removal in estimating PM2.5 levels in northwest India. 
+419 
+ 
+420 
+Figure 8: Feature Importance analysis of variables used as input for selected ML models to 
+421 
+estimate the PM2.5 over northwest India. 
+422 
+Discussion 
+423 
+This study utilized machine learning to estimate PM2.5 in data scarce region, northwest India by 
+424 
+using satellite-derived MAIAC AOD and meteorology. The model output were validated through 
+425 
+ground-based PM2.5 retrieved from CPCB stations. The observed 24-hour and annual mean 
+426 
+average concentration of PM2.5 surpases the WHO and NAAQs’ prescribed limits which was 
+427 
+serious concern regarding air quality in northwest India (Figure 3 and S1). Previous studies in 
+428 
+India disclosed the increasing AOD and PM2.5 incentive the concerns of air pollution (Balakrishnan 
+429 
+et al., 2019; WHO, 2019; Brauer et al., 2019; Jain et al., 2024; Mondal et al., 2024). The correlation 
+430 
+matrix provided critical insights to the relation between PM2.5, AOD, and meteorological variables, 
+431
+
+=== PAGE 27 ===
+which were key for estimating PM2.5 using machine learning approaches (Figure S2). The positive 
+432 
+relation between PM2.5 and AOD with r ≈ 0.601, although indicated AOD as a relevant variable, 
+433 
+but not adequate to solely make accurate PM2.5 predictions. Therefore, other meteorological 
+434 
+variables as surface temperature, dew point temperature, net solar radiation, u and v wind, surface 
+435 
+pressure, and total precipitation were used as auxillary varibales, which showed poor to moderate 
+436 
+correlation with PM2.5. For instance, dew point temperature was strongly correlated with surface 
+437 
+pressure, and both variables moderately influenced PM2.5 concentrations (r ≈ 0.043 and 0.042), 
+438 
+suggesting that atmospheric conditions like humidity and pressure significantly affected aerosol 
+439 
+behavior. Total precipitation had a negative relation with AOD (r ≈ -0.221) and PM2.5 (r ≈ -0.104), 
+440 
+depicting the role of wet deposition in reducing aerosol load during rainfall events. This interplay 
+441 
+of meteorological variables and aerosol load has reinforced the need to incorporate them into 
+442 
+machine-learning algorithms for better predictions of PM2.5. The weak correlations with wind 
+443 
+directions showed a minor direct influence on the prediction of PM2.5. However, it is important to 
+444 
+understand the transport/dispersion of aerosols in study region (Dhandapani et al., 2023; Pippal et 
+445 
+al., 2024; Singh et al., 2021). Nevertheless, meteorological variables can make machine learning 
+446 
+techniques useful in reducing difficulties and improving accuracy for  PM2.5 forecasts (Babu & 
+447 
+Thomas, 2023; Zamani Joharestani et al., 2019).  
+448 
+During ML algorithms development, the final trained model results indicated that RF and XGBoost 
+449 
+were the better suitable with high accuracy (R² of 0.91 each), while SVM performed the worst 
+450 
+with a negative R² of -0.09 even after cross-validation for estimating the daily PM2.5 values. RF 
+451 
+has the lowest MSE (107.39 µg/m³) and RMSE (29.34 µg/m³), followed by XGBoost with MSE 
+452 
+(108.05 µg/m³) and RMSE (32.19 µg/m³). Also, RF showed the lowest bias (0.30 µg/m³), 
+453 
+indicating its accuracy in PM2.5 prediction, while SVM had the highest negative bias (-8.43 µg/m³) 
+454
+
+=== PAGE 28 ===
+and performed poorly overall over study region (Figure 4). Thereby, among the investigated 
+455 
+models, RF and XGBoost showed improved performance, as similar results were obtained by 
+456 
+earlier studies conducted in other parts of the world that utilized similar datasets (Babu & Thomas, 
+457 
+2023; Bagheri, 2022; Lin et al., 2022; Lu et al., 2021). Some previous studies used AOD from 
+458 
+MODIS MAIAC, VIRS, and MERRA-2 for PM2.5 prediction over data suffuecient region in India 
+459 
+and found high accuracies (R² score ranged between 0.75 to 0.92) for these ML models 
+460 
+(Dhandapani et al., 2023; Kumar et al., 2023; Rautela & Goyal, 2024; Singh et al., 2024). However, 
+461 
+the adaptability of RF models to changing spatiotemporal variations through geographically and 
+462 
+temporally weighted approaches also demonstrated superior performance in PM2.5 estimation, 
+463 
+surpassing traditional tree-based models (Kumar et al., 2023; Li et al., 2024). Overall, RF model 
+464 
+acted as useful tools for the management and mitigation of adverse effects of air pollution through 
+465 
+decision-making at various levels (Chen et al., 2020; Feng et al., 2024; Mhawish et al., 2020; 
+466 
+Zamani Joharestani et al., 2019). The models functioned quite effectively in this study after 
+467 
+applying the hyper-parameter tuning with the GridSearchCV function of Python improved the 
+468 
+performance of the models specially in RF. In Figure 5, the optimal values for RF parameters 
+469 
+included n_estimators = 100, random_state = 42, and max_depth = 30. The 10-fold cross-
+470 
+validation has potentially enhanced the precison and decreased the error rates in final model output, 
+471 
+making RF as the most efficient model for this study, supported by many studies carried out 
+472 
+elsewhere (Lu et al., 2021; Mohammadi et al., 2024; Mondal et al., 2024; Singh et al., 2024; Wang 
+473 
+et al., 2024; Wongnakae et al., 2023; Zaman et al., 2021; Zamani Joharestani et al., 2019; Zhang 
+474 
+et al., 2018). SVM poorly performed over the study location compared to other models, similar 
+475 
+result been observed by Zaman et al, (Zaman et al., 2021) in Malaysia for RF model (R² = 0.53–
+476 
+0.76) performs slightly better than the Support Vector Regression model for its suitability in PM2.5 
+477
+
+=== PAGE 29 ===
+estimation. Further, the feature importance analysis accentuated the dominant role of surface net 
+478 
+solar radiation and AOD in influencing PM2.5 concentrations through the formation of secondary 
+479 
+pollutants and photochemical reactions. AOD, the second most important factor, was directly 
+480 
+correlated with atmospheric aerosol concentrations (Mandal et al., 2020). The integration of 
+481 
+meteorological variables along with aerosol optical depth acquired by satellites in machine-
+482 
+learning architectures has potentially improved the accuracy of PM2.5 prediction, thus making this 
+483 
+a high-tech model for supervision and management of air quality (Li et al., 2020; Mondal et al., 
+484 
+2024; Rautela & Goyal, 2024; Singh et al., 2024; Yang et al., 2021; Zaman et al., 2021). Figure 
+485 
+7a illustrated the spatial distribution of area average PM2.5 at 1 km resolution ranging from 20 to 
+486 
+150 µg/m³, marking a pollution hotspot between Delhi and Haryana, due to high population density 
+487 
+and anthropogenic activities in northwest India (Kumar et al., 2023). Earlier studies concerning 
+488 
+this pollution hotspot region, which is part of the Indian Gangetic Plains (IGP), have described its 
+489 
+unique geographical characteristics and climatic conditions (Masood & Ahmad, 2022; Mhawish 
+490 
+et al., 2020; Ojha et al., 2020; Sharma et al., 2023; Singh et al., 2021). Though the northwestern 
+491 
+states of India (Rajasthan and Punjab) are less dense in population than IGP, they are still a concern 
+492 
+region regarding the air quality due to major source of dust (Indian Thar desert) and other 
+493 
+anthropogenic sources due to mining (in Aravalli), industries and transportation. Limited studies 
+494 
+have been conducted in this region regarding air quality and aerosol's impact on health and climate 
+495 
+(Mishra et al., 2015; Pippal et al., 2024; Sharma et al., 2023). The MAIAC AOD values ranged 
+496 
+from 0.15 to 1.94 at 1 km resolution, indicating the presence of finer to coarser particles in the 
+497 
+study location (Figure 7 b). This range of AOD (0.15-2.0) values represented the presence of fine 
+498 
+to coarser-size particles that might be sourced and transported from the Thar desert over the study 
+499 
+location (Kumar et al., 2023; Pippal et al., 2024). This research emphasized the importance of 
+500
+
+=== PAGE 30 ===
+integrating satellite data and ML for understanding the variability of PM2.5 concentrations, 
+501 
+particularly in densely populated and limited monitoring stations in northwest India (Figure 8). 
+502 
+This study contributes significantly to developing effective air quality management strategies 
+503 
+targeting a reduction of the adverse impact of particulate matter on health and climate. (Chen et 
+504 
+al., 2020; Tiwari et al., 2023).  
+505 
+However, the model was useful in simulating various situations by adjusting parameters to enable 
+506 
+the comparison of average concentrations of pollutants across different scenarios (Mandal et al., 
+507 
+2020). These findings further demonstrated flexibility of RF and XGBoost models when dealing 
+508 
+with spatiotemporal changes in PM2.5 concentration. Higher accuracy obtained by RF and 
+509 
+XGBoost emphasized the importance of ensemble-based methods in air quality prediction. 
+510 
+Meanwhile, the poor performance of SVM showed that not all ML models perform equally well 
+511 
+for such tasks (Babu & Thomas, 2023; Bagheri, 2022; Lin et al., 2022). This has provided a huge 
+512 
+benefit in air quality management, particularly in region with limited ground data. The study 
+513 
+highlighted the importance of choosing and refining machine learning algorithms to better predict 
+514 
+PM2.5, which is essential for formulating efficient air quality management. 
+515 
+Limitations and Recommendations 
+516 
+The estimation of PM2.5 from high-resolution satellite-driven datasets using machine learning 
+517 
+algorithms over Northwest India faces several limitations and offers specific recommendations for 
+518 
+improvement. One significant limitation is the spatial and temporal gaps in ground-based 
+519 
+monitoring, which are often concentrated in populated areas, leaving large regions under-
+520 
+monitored. This gap is partially addressed by satellite-derived aerosol optical properties, but these 
+521 
+are hindered by cloudy or hazy conditions and nighttime limitations, which restrict the ability to 
+522 
+accurately constrain surface PM2.5 levels using remote sensing alone. This study faces limitations 
+523
+
+=== PAGE 31 ===
+due to the lack of data at many monitoring stations and missing values in satellite observations. 
+524 
+Although these gaps were addressed through various technical pre-processing methods, they still 
+525 
+affect the precision of ML model. Further, the absence of continuous historical PM2.5 data from 
+526 
+CPCB stations in northwest India led us to use only two years of past data to train the models. This 
+527 
+study focused on evaluating established machine learning models for PM₂.₅ estimation using 
+528 
+satellite and meteorological data. While temporal dynamics and advanced interpretability analyses 
+529 
+were not included, future research will aim to incorporate time-series features and deep learning 
+530 
+architectures to further enhance predictive performance. These approaches not only improve the 
+531 
+precision of PM2.5 estimates but also provide crucial insights into air quality trends, crucial for 
+532 
+health risk assessments and atmospheric emission estimates.  
+533 
+Conclusion 
+534 
+This study estimated PM2.5 from high spatial resolution (1 km) satellite-derived aerosol optical 
+535 
+depth (MAIAC AOD) and meteorological variables over data scare northwest India. This study 
+536 
+used RF, SVM, XGBoost, and AdaBoost ML models to estimate PM2.5. The results after 
+537 
+optimizing and validating the inputs, spatial distribution with maximum and minimum 
+538 
+concentrations of area average PM2.5 ranged between 20 µg/m3 and 150 µg/m3, and MAIAC AOD 
+539 
+ranged from 0.15 and 1.94 over northwest India. The observed PM2.5 values exceeded NAAQS for 
+540 
+daily and annual averages, emphasizing air quality concerns. Ground PM2.5 and AOD showed a 
+541 
+positive correlation (r ≈ 0.601), making AOD a good variable for prediction using ML. After 
+542 
+hyperparameter tuning and cross-validation, at final testing, RF and XGBoost models showed high 
+543 
+predictive accuracy with R² scores of 0.91 for both models, low RMSE values (29.34 µg/m³ and 
+544 
+32.19 µg/m³), and minimal bias (0.30 and 0.48, respectively). Therefore,  RF and XGBoost models, 
+545 
+with optimized hyperparameters, could provide high predictive accuracy and better suitablility for 
+546
+
+=== PAGE 32 ===
+PM2.5 estimation, also be a vital tool to observing and managing air quality in under-cover regions 
+547 
+such as northwest India. The results provided crucial insights for aerosols and local meteorology 
+548 
+interactions, enhancing air quality management strategies in limited ground monitoring station 
+549 
+regions. In addition, the fusion of satellite and ground-based measurements and machine learning 
+550 
+methods provided a solid basis for addressing air quality problems and improving public health 
+551 
+and environmental policy strategies in a data-scares region. The results not only offered invaluable 
+552 
+insights into the spatial and sequential variations of PM2.5 in the northwestern Indian region but 
+553 
+also highlighted the utility of advanced modeling approaches in addressing complex environmental 
+554 
+problems. Moreover, further development and application of these approaches may offer valuable 
+555 
+insights for the policymakers and environmental agencies, contributing to improved air quality 
+556 
+management and public health strategies in India and other similarly affected regions. 
+557 
+Acknowledgment 
+ 
+558 
+The authors want to thank the Central Pollution Control Board of India for providing ground data 
+559 
+for PM2.5, Copernicus for ERA 5 reanalysis data, MODIS for AOD data, and Google Earth Engine 
+560 
+for free access to these satellite datasets for this study. We also want the Central University of 
+561 
+Rajasthan to provide access to the GIS-Remote Sensing Laboratory.

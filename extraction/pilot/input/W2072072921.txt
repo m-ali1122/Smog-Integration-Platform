@@ -1,0 +1,1725 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 6, 907–923, 2006
+www.atmos-chem-phys.net/6/907/2006/
+© Author(s) 2006. This work is licensed
+under a Creative Commons License.
+Atmospheric
+Chemistry
+and Physics
+The structure of the haze plume over the Indian Ocean during
+INDOEX: tracer simulations and LIDAR observations
+G. Forˆet1, C. Flamant2, S. Cautenet1, J. Pelon2, F. Minvielle1, M. Taghavi1, and P. Chazette3
+1Laboratoire de M´et´eorologie Physique, Universit´e Blaise Pascal, Aubi`ere, France
+2Institut Pierre-Simon Laplace/Service d’A´eronomie, Universit´e Pierre et Marie Curie, Paris, France
+3Institut Pierre-Simon Laplace/Laboratoire des Sciences du Climat et de l’Environnement, Centre de l’Energie Atomique,
+Saclay, France
+Received: 4 January 2005 – Published in Atmos. Chem. Phys. Discuss.: 24 May 2005
+Revised: 21 November 2005 – Accepted: 22 December 2005 – Published: 22 March 2006
+Abstract. Three-dimensional, nested tracer simulations of
+a pollution plume originating from the Indian sub-continent
+over the Indian Ocean, in the framework of the Indian Ocean
+Experiment (INDOEX), between 5 and 9 March 1999, were
+performed with the Regional Atmospheric Modeling System
+(RAMS), to provide insight into the transport patterns of the
+pollutants, as well as to investigate the dynamical mecha-
+nisms controlling the vertical structure of the plume and its
+evolution in the vicinity of the Maldives Islands. Airborne
+and ground-based LIDAR observations of the structure of the
+haze plume made on 7 March 1999 were used to assess the
+quality of the simulations, as well as the impact of grid res-
+olution on the vertical structure of the simulated plume. It is
+shown that, over the Arabian Sea, in the vicinity of the Mal-
+dives Islands, the pollutants composing the plume observed
+by the airborne LIDAR essentially originated from the city of
+Madras and that the vertical structure of the plume was con-
+trolled by the diurnal cycle of the continental boundary layer
+depth. A combination of tracer simulations and remote sens-
+ing observations (airborne LIDAR, ship-borne photometer,
+ground-based LIDAR in Goa) was used to analyse the diurnal
+evolution of the haze plume over the sea. We ﬁnd evidence
+that the sea breeze circulation and orographic lifting taking
+place in the southern part of the Indian sub-continent dur-
+ing the daytime play a crucial role in the modulation of the
+continental boundary layer depth, and in turn, the haze plume
+depth. The eastward shift of the subtropical high from central
+India to the Bay of Bengal after 6 March lead to an increase in
+the tracer concentrations simulated over the Arabian Sea, in
+the region of intensive observations north of the Maldives, as
+transport pathways form Hyderabad and Madras were modi-
+ﬁed signiﬁcantly. The nesting of a high horizontal resolution
+Correspondence to: G. Forˆet
+(foret@lisa.univ-paris12.fr)
+domain (5 km, with 39 vertical levels below 4000 m above
+mean seal level) allows for a better representation of local
+dynamics, the circulation of sea and mountains breezes, and
+therefore a noticeable improvement in the representation of
+the pollutants’ plume in the simulation.
+1
+Introduction
+Aerosols are an important factor of climate change due to
+their radiative impact on the Earth’s energy budget and the
+substantial increase in their global mean burden from pre-
+industrial times to the present day. Except in remote oceanic
+locations, the atmospheric aerosol burden is generally com-
+posed of a wide variety of natural aerosols (e.g. mineral dust,
+sea salts) and anthropogenic aerosols (e.g. sulfate, nitrate,
+carbonaceous aerosols). All aerosols have the ability to inter-
+cept short and long wave radiation and reﬂect back incident
+solar radiation into space (direct effect). Some aerosols act as
+cloud condensation nuclei and thereby determine the cloud
+droplet number concentration and efﬁciency. They modify
+cloud optical properties by increasing cloud albedo (ﬁrst in-
+direct effect) or cloud lifetime and precipitation (second in-
+direct effect). Both effects result in a cooling, which partially
+offsets the greenhouse gas warming. Aerosols absorbing so-
+lar radiation may be conducive to warming in the lower at-
+mosphere and induce (locally) a reduction of the cloud cover
+(semi-direct effect).
+The magnitude of all these competing effects is difﬁcult to
+assess because of (i) the highly variable three-dimensional
+distribution of aerosols with time, due to ﬂuctuations in
+source strength and location; (ii) the paramount diversity
+of aerosols with highly variable physico-chemical proper-
+ties, which interact differently with hydrological cycle. For
+Published by Copernicus GmbH on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+908
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+instance, using a global circulation model, Lohmann and Fe-
+ichter (2001) compared the magnitude of all these competing
+effects and found that, even though the indirect effects dom-
+inated globally, the semi-direct effect could be important lo-
+cally.
+Several experiments, such as the Transport of Aerosols
+and Radiative Forcing Experiment (TARFOX) (Russell et
+al., 1999), the second Aerosol Characterization Experiment
+(ACE-2) (Raes et al., 2000), the Indian Ocean Experiment
+(INDOEX) (Ramanathan et al., 2001) and the Asian Aerosol
+Characterization Experiment (ACE-Asia) (Huebert et al.,
+2003), have been conducted to reduce the uncertainties asso-
+ciated with the diverse aerosol effects. In the framework of
+these experiments, an impressive amount of ground-based,
+ship-borne and airborne in situ, as well as remote sensing
+instruments, have been deployed to better understand and to
+characterize the aerosol optical and radiative properties in the
+regions of interest. Such experiments also aimed at improv-
+ing the quality of satellite aerosol retrievals and contribute
+to the assessment of aerosol radiative forcing at the regional
+scale.
+Models are valuable tools to bridge the gap between in-situ
+and satellite measurements in such integrated analyses. They
+offer large spatial and temporal coverage, which provides op-
+portunities to study the formation of pollution plumes, the
+transport patterns of aerosols, as well as their radiative im-
+pact based on their composition. Nevertheless, such mod-
+eling studies are still not fully reliable due to uncertainties
+associated with the characterization of aerosols: emission,
+deposition and transport, as well as aerosol microphysics,
+composition and optical properties.
+Such studies are generally undertaken in the vicinity of
+coastal areas since, to this day, aerosol radiative forcing can-
+not be assessed over continents. In addition, coastal zones
+are known to have an important role on pollutants’ redistri-
+bution at regional or even on a continental scale (Lyons et al.,
+1995; Angevine et al., 1996). As a consequence, the com-
+plex dynamics occurring in these regions (including the diur-
+nal cycle of convection over land) needs to be well simulated.
+This is crucial as the knowledge of the vertical distribution of
+aerosols within a pollution plume is key for properly assess-
+ing the associated radiative forcing, as well as for air quality
+concerns. As underlined by Lyons et al. (1995), mesoscale
+meteorological and transport models are approriate tools for
+such studies and the rapid improvement of computational
+skills now allows the handling of complex processes at ﬁne
+horizontal and vertical scales, which is of great importance
+for pollutants transports (Wang et al., 2004).
+In the framework of the INDOEX experiment, Ra-
+manathan et al. (2001) and Reddy et al. (2004) have shown
+that the pollution plume expelled from the continent over the
+Indian Ocean during the winter had an important radiative
+impact at the regional scale. It has also been shown that
+the pollution plume generally resulted from the mixing of
+air masses transported over long distances and whose aerosol
+characteristics were quite diverse (Rajeev et al., 2000; Lobert
+et al., 2002). Minvielle et al. (2004a, b) have shown that the
+regional transport model could account for the long range
+transport and horizontal mixing. However, they could not re-
+produce the complex vertical structure of the pollution plume
+over the ocean because of the coarse resolution. On the other
+hand, the effects of local circulations associated with the
+Western Ghats range on the vertical distribution of pollutants
+was investigated with a short 6-km resolution simulation by
+L´eon et al. (2001) between the cities Goa and Dharwhar (sep-
+arated by approximately 150 km). However, their simulation
+was not designed to analyze the interactions between the long
+range transport and the small-scale dynamics near the Ara-
+bian Sea coastline. Consequently, the objective of the present
+study was to conduct a series of simulations with increased
+resolution, to better represent the regional dynamics and to
+be able to assess the impact of small-scale dynamics on the
+aerosol transport at the scale of the Indian sub-continent. To
+do so, nested, two-way simulations have been designed to be
+able to focus on speciﬁc areas with complex dynamics having
+an impact on pollutants’ redistributions at larger scales (i.e.
+formations of layered plumes). This has been made possible
+because of a new model version with enhanced computation
+efﬁciency (parallel version of the RAMS model).
+In this paper, we analyse the three-dimensional (3-D)
+structure of the Indo-Asian pollution plume transported from
+the Indian sub-continent in early March of 1999 over the In-
+dian Ocean using a combination of mesoscale simulations
+(made with the model Regional Atmospheric Modeling Sys-
+tem -RAMS) and airborne LIDAR measurements (LIDARs
+being one of the few instruments able to provide high res-
+olution vertical distribution of aerosols). LIDAR observa-
+tions were acquired in the course of the INDOEX Intensive
+Field Phase (IFP), held during the 1999 winter monsoon pe-
+riod. We focus our study on LIDAR measurements made on
+7 March 1999 during a Myst`ere-20 (M-20) mission north of
+the Maldives Islands (Pelon et al., 2002). The region investi-
+gated is shown in Fig. 1.
+The focus of this paper is (i) to assess whether the trans-
+port patterns leading to the simulated 3-D structure of the
+plume made with the RAMS over the Indian Ocean in the
+vicinity of the Maldives Islands are consistent with observa-
+tions made by LIDAR on board the M20, and (ii) to better
+understand the role of local circulations in the transport of
+trace constituents on a regional scale. A two-way grid nest-
+ing approach has been chosen to address these issues. At this
+point we have only considered passive tracers as a proxy for
+anthropogenic aerosols. We also have not considered the en-
+tire Indian sub-continent as a source region, but rather have
+selected 4 cities (Bombay, Madras, Hyderabad and Calcutta)
+as the major emission sources. This exercise is nearly im-
+possible to do based on realistic emissions of “real aerosols”
+because sources are numerous and aerosols cannot be tagged
+to their sources. Our objective is to determine the origin of
+the aerosol composing the plume observed by LIDAR on 7
+Atmos. Chem. Phys., 6, 907–923, 2006
+www.atmos-chem-phys.net/6/907/2006/
+
+=== PAGE 3 ===
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+909
+March 1999 (Pelon et al., 2002) and to assess whether the
+transport patterns leading to the simulated vertical structure
+of the plume are consistent with observations.
+In Sect. 2, we present brieﬂy the INDOEX experiment,
+the synoptic conditions during the ﬁrst week of March 1999
+as well as the observations made on 7 March 1999, during
+the IFP. In Sect. 3, the RAMS model and the simulation de-
+signed for INDOEX are presented. In Sect. 4, using the tracer
+simulations, we discuss the origin of the aerosol composing
+the plume near the Maldives Islands and the vertical struc-
+ture of the plume. We also discuss the diurnal evolution of
+the structure of the monsoon plume, as well as its propaga-
+tion over the Indian Ocean, in light of simulations, as well as
+ship-borne and ground-based remote sensing observations.
+Finally, we discuss the sensitivity of the plume structure to
+the grid resolution, as well as the vertical structure of the
+plume simulated with RAMS. In Sect. 5, we summarize and
+conclude.
+2
+The Indian Ocean experiment
+2.1
+Background
+The INDOEX IFP (February–March 1999) highlighted the
+formation of an important pollutant haze over India, Bay of
+Bengal and Arabian Sea, spreading as far south as the In-
+tertropical Convergence Zone (ITCZ) (Lelieveld et al., 2001)
+during the winter monsoon. The main mechanisms responsi-
+ble for the formation of this huge plume have been described
+in Ramanathan et al. (2001) and Verver et al. (2001) and are
+only brieﬂy recalled here.
+India is an important source region of anthropogenic
+aerosols (Lelieveld et al., 2001). Gaseous pollution emis-
+sions in India are essentially related to domestic biofuel
+and agricultural waste burning (Streets and Waldhoff, 1999;
+Sinha et al., 1998; Mahapatra and Michel, 1999). Sources are
+located both in the large cities of India, as well as through-
+out the country. During the winter monsoon period (January
+to April), anticyclonic conditions dominate the Indian con-
+tinent, allowing for the accumulation of pollutants caused
+by suppressed precipitations and upward dispersion. At the
+same time, the prevailing northerly/northeasterly trade winds
+from the Asian continent transport the highly polluted air
+masses over the Indian Ocean to the ITCZ. Two separate lay-
+ers within the trade-wind layer (i.e. the marine ABL and the
+“haze layer” from the continent) are generally observed over
+the ocean, together with a strong subsidence aloft. Under
+such meteorological conditions, pollutants may undergo long
+range transport and can be spread over the Arabian Sea, Gulf
+of Bengal and Indian Ocean.
+During the second half of the INDOEX IFP (mid Febuary
+to late March), a high pressure area was located over the
+northwestern part of the Indian continent and a low pressure
+system was over western Indonesia (Rasch et al., 2001). A
+Fig. 1. Location of the sounding stations network over continental
+India (lozenges), as well as Kaashidhoo, Maldives (square). The
+Myst`ere 20 ﬂight track, along which LIDAR data shown in Fig. 2
+were acquired, is shown by the thick dashed line. The position of the
+dropsondes released from the Met Ofﬁce C-130 Hercules aircraft
+on 7 March 1999 over the Arabian Sea are shown as triangles. The
+position of the Research Vessel Sagar Kanya (R/V SK) between 6
+and 9 March 1999 (number corresponding to the day of March) is
+shown as asterisks.
+study of tagged radon transport (Rasch et al., 2001) demon-
+strated that, in the region of interest for this study – i.e. the
+part of the Indian Ocean between the Maldives and the Indian
+sub-continent (delimited by the smallest box in Fig. 1), syn-
+optic conditions favored long-range transport of pollutants
+from India exclusively for the beginning of March. The main
+circulation patterns for this period are displayed in Fig. 4.
+The dry monsoon initiated the buildup of the haze over the
+Indian sub-continent, as shown by the seasonal cycle of the
+Aerosol Optical Depth (AOD) and an aerosol burden over the
+western coast of India, observed at Goa and Dharwad (L´eon
+et al., 2001). During the INDOEX IFP, ground-based, ship-
+borne and airborne measurements revealed very high con-
+centrations of aerosols and trace gases over the Arabian Sea,
+with the pollution levels sometimes reaching those observed
+in the North America suburbs (Lelieveld et al., 2001). The
+Maldives Islands are the focus point of air mass from dif-
+ferent origins in the Marine Atmospheric Boundary Layer
+(MABL) and aloft during the winter monsoon (e.g. Reiner et
+al., 2001; Pelon et al., 2002). Meteosat 5 exhibited aerosol
+optical depths as high as 0.5 in the vicinity of the Maldives
+during the ﬁrst half of March (L´eon et al., 2001; Pelon et al.,
+2002). According to Ramanathan et al. (2001), emissions re-
+sponsible for those high levels of pollution are mainly from
+anthropogenic origins (80%±10%).
+www.atmos-chem-phys.net/6/907/2006/
+Atmos. Chem. Phys., 6, 907–923, 2006
+
+=== PAGE 4 ===
+910
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+Fig. 2. Lidar derived attenuated backscatter coefﬁcient obtained
+at 532 nm by the Leandre 1 Lidar on 7 March 1999 (03:44–
+04:39 UTC).
+2.2
+Synoptic conditions during the ﬁrst week of March
+1999
+Two near-equatorial convergence zones were observed in the
+Indian Ocean region: one along 2◦–5◦N and one around the
+equator, which was more intense (Verver et al., 2001). The
+northern convergence zone was more active during Febru-
+ary while the southern convergence zone became dominant
+in March, thereby favoring cross-equatorial ﬂow and pollu-
+tion transport from the Northern Hemisphere into the South-
+ern Hemisphere.
+On 7 March 1999, a northerly ﬂow dominated over most
+of the Arabian Sea while offshore ﬂow prevailed over coastal
+northeast India. The air parcels then curled anticyclonically
+over the western Bay of Bengal around a weak high pressure
+(Fig. 4). No signiﬁcant precipitations were observed on the
+southern tip of India and southern Arabian Sea for the begin-
+ning of March.
+2.3
+INDOEX-related operations on 7 March 1999
+Besides the M-20, many other platforms have been specif-
+ically deployed in the framework of the INDOEX IFP, op-
+erated on 7 March 1999. The Met Ofﬁce C-130 Hercules
+aircraft ﬂew to the west of the M-20 track, while the Indian
+Research Vessel Sagar Kanya (R/V SK) cruised along the
+western India coast line (see Fig. 1). In addition, a ground-
+based backscatter lidar was also operating at the site of Goa
+(L´eon et al., 2002; Chazette, 2003).
+On 7 March 1999, the Met Ofﬁce C-130 released 12 drop-
+sondes, and 12 soundings were also available.
+The posi-
+tion of the dropsondes and balloon releases are shown in
+Fig. 1. These shall be used to depict the thermodynamics
+of the monsoon layer over the Arabian Sea. Also shown in
+Fig. 1 are the locations of ﬁfteen sounding stations of the
+dense Indian network, as data from the 00:00 and 12:00 UTC
+(UTC=LT-5.5 h) soundings shall be used (when available) for
+RAMS simulations validation purposes.
+Finally, airborne
+and ground-based backscatter lidar measurements made on
+board the M-20 and at Goa, respectively, as well as ship-
+borne Sun-photometer measurements made on the R/V SK,
+shall be used to analyse the vertical structure and the diurnal
+evolution of the monsoon layer.
+2.4
+Airborne backscatter LIDAR measurements on 7
+March 1999
+The LIDAR observations of interest were acquired along one
+leg of the 7 March 1999 mission (the leg is referred to as
+FT1 in the following). FT1 was designed to be roughly ori-
+ented north-south.
+The position of this leg, along which
+model ﬁelds have been extracted to compare with LIDAR
+measurements, is shown in Fig. 1. LIDAR observations be-
+tween 03:44 and 04:39 UTC (09:14–10:09 LT) are displayed
+in Fig. 2 in the form of the attenuated backscatter coefﬁ-
+cient (ABC) (Pelon et al., 2002). Note that Fig. 2 has been
+previously published as Fig. 5 in Pelon et al. (2002) and as
+Fig. 8 in Minvielle et al. (2004a). This ﬁgure appears cour-
+tesy of the American Geophysical Union and Elsevier Ltd.
+The ABC, the product of the total (molecules and particles)
+backscatter coefﬁcient of a given atmospheric layer and the
+two-way transmission between the aircraft and that layer, can
+be used to depict the horizontal and vertical structure of the
+aerosol plume over the Indian Ocean. The decrease in ABC
+near the surface, north of 8◦N or in the presence of clouds at
+the top of the MABL, is related to lower two-way transmis-
+sion values above these regions (i.e. aerosol or cloud scatter-
+ing).
+On this day, the vertical structure of the monsoon consisted
+of two layers: the MABL and the haze plume aloft. As il-
+lustrated in Angevine et al. (1996), such vertical structure is
+characteristic of coastal areas where the MABL is topped by
+a continental polluted layer when continental winds are ori-
+ented toward the sea. The cumulus clouds (characterized by
+ABC values larger than 5 km−1 sr−1) were observed at the
+top of the MABL, as well as embedded in the land plume.
+Such clouds may be considered as mixing elements between
+the MABL and the haze layer. These clouds eventually feed
+deeper clouds at the ITCZ (Manghnani et al., 2000). The
+depth of the MABL was relatively constant and varied be-
+tween 400 and 500 m along the leg. On the other hand, the
+depth of the land plume exhibited larger ﬂuctuations as a
+function of latitude. On 7 March, LIDAR observations of the
+haze plume above the MABL evidenced 3 regions (Fig. 2):
+– a deep plume region: the land plume was observed to be
+deepest north of 8◦N. The height of the top of the land
+plume was located at 2.7–3 km above mean sea level
+(msl). In this region, the height of the land plume top
+did vary by as much as 300 m,
+Atmos. Chem. Phys., 6, 907–923, 2006
+www.atmos-chem-phys.net/6/907/2006/
+
+=== PAGE 5 ===
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+911
+– a shallow plume region: the land plume was observed
+to be most shallow south of 7◦N. The height of the land
+plume top varied between 1.4- and 1.8-km msl,
+– a transition region: between 8◦N and 7◦N, the land
+plume top height decreased drastically with latitude
+from 3-km msl to 1.4-km msl.
+According to back trajectory analyses performed by Pelon
+et al. (2002; see their Figs. 2 and 3), the air masses com-
+posing the elevated plume south of 7◦N were coming from
+the Gulf of Bengal, whereas the air masses composing the
+deeper part of the plume (north of 8◦N) were coming from
+the Indian sub-continent.
+In Fig. 3a, we have plotted sequentially the potential tem-
+perature proﬁles obtained from the twelve dropsondes re-
+leased between 05:19 and 07:34 UTC on 7 March 1999
+(i.e. north of 8◦N, in the region where the plume was ob-
+served to be the deepest).
+Except for the ﬁrst one, pro-
+ﬁles are being offet by +5 K with respect to the previous
+one. A marked potential temperature gradient is visible at
+an altitude varying between 2.9 and 3.3 km a.s.l. over the
+Arabian Sea (Fig. 3a), which corresponds to the depth of
+the aerosol plume observed by LIDAR. Back trajectories
+computed using the NOAA HYSPLIT4 (National Oceanic
+and Atmospheric Administration Hybrid Single-Particle La-
+grangian Integrated Trajectory) Model (Draxler and Hess,
+1998) revealed that the air mass sampled with the drop-
+sondes (below 4-km msl) was originating from the Indian
+sub-continent (not shown). The temperature inversion was
+observed to be the highest in altitude for the proﬁle clos-
+est to the coast (i.e. Proﬁle 5).
+Along the east-west ori-
+ented leg, there was evidence of subsidence, as illustrated
+by the general trend of the elevated temperature inversion to
+be lower and the associated potential temperature gradient
+to increase away from the coast. The depth of the MABL
+along the south-north oriented dropsonde leg (Proﬁles 1–5)
+was also found to be in good agreement with LIDAR ob-
+servations. The MABL was deepest at the beginning of the
+east-west oriented leg (Proﬁles 6–8), its top reaching 1 km
+msl. The weekly Reynolds Sea Surface Temperature (SST)
+analyis available from the NCEP NOMADS Meteorological
+data server (http://nomad2.ncep.noaa.gov/ncep data/) for the
+week of the 6–11 March 1999 evidences the existence of a
+SST gradient, on the order of 2◦C, at 12◦N between 64◦E
+and 72◦E (i.e. along the track where the C130 released the
+dropsondes 5 through 12). Hence, both the subsidence over
+the ocean and the SST gradient are likely to explain the west-
+ward decrease in MABL height. The MABL was observed
+to be well mixed on all proﬁles. The upper half of the haze
+layer was also found to be well mixed, at least on the east-
+west oriented leg.
+South of 6◦N, the LIDAR-derived MABL and land plume
+height top were found to be in agreement with the two tem-
+perature inversions evidenced in the 06:11 UTC sounding
+made in Kashidhoo, Maldives (Fig. 3b). The MABL was
+Fig. 3. (a) Potential temperature proﬁles obtained from dropsondes
+released from the Met Ofﬁce C-130 Hercules aircraft on 7 March
+1999 over the Arabian Sea between 05:19 and 07:34 UTC. (b) Po-
+tential temperature (solid line) and relative humidity (dotted line)
+proﬁles obtained with the 06:11 UTC balloon sounding launched in
+Kaashidhoo, Maldives.
+observed to be slightly deeper (700 m) than the one observed
+by LIDAR. This is believed to be caused by the inﬂuence of
+the land and related surface heating (recall that the sounding
+was made 3 h after the M20 overpass of Kashidhoo). Above
+the MABL, the lapse rate is about 5 K km−1 and the relative
+humidity decreases drastically from 90% to 20%. The base
+of the dry layer was observed at about 2-km msl, an altitude
+where the lapse rate increased signiﬁcantly. This is in fair
+agreement with the top of the pollution plume observed by
+LIDAR near 5◦N.
+3
+Nested simulations using RAMS
+RAMS version 4.3 (http://www.atmet.com) is a primitive
+equation prognostic, non-hydrostatic model developed for
+the simulation and forecasting of weather systems (Cotton et
+www.atmos-chem-phys.net/6/907/2006/
+Atmos. Chem. Phys., 6, 907–923, 2006
+
+=== PAGE 6 ===
+912
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+10°N
+0°
+20°N
+90°N
+70°N
+80°N
+60°N
+Male
+Bombay
+(R2)
+Calcutta
+(R1)
+Hyderabad
+(R4)
+H
+Grid 1
+Grid2
+Grid3
+FT1
+Madras
+(R3)
+23°N
+4°S
+62°E
+92°E
+Fig. 4. Simulation domain with the position of the 3 nested grids
+and the 4 emission areas: Calcutta (R1), Bombay (R2), Madras (R3)
+and Hyderabad (R4). The squares materialize the emission areas
+prescribed in the model. The arrows represent the dominant cir-
+culation patterns during the period under scrutiny. All arrows are
+representative of the 850 hPa level, except the arrow offshore from
+Bombay, which is representative of the 1000 hPa level.
+al, 2003). For this study, the turbulent closure scheme used is
+the scheme of Smagorinski (1963), modiﬁed following stud-
+ies of Lilly (1962) and Hill (1974). The cloud convection
+is represented after an adjustment scheme from Kuo (1965)
+modiﬁed by Tremback (1990), for grids with higher horizon-
+tal resolutions (up to 10 km), while a single-moment bulk
+scheme by Walko et al. (1995) and Feingold et al. (1998) is
+used to represent microphysics for ﬁner grids. The model
+predicts soil temperature and moisture from the prognostic
+soil model, which takes into account the vegetation cover
+and the type of soil (Walko et al., 2000). Many studies on
+regional pollution have used RAMS (e.g. Lyons et al., 1995;
+Millan et al., 1997; Edy and Cautenet, 1998; Cautenet et al.,
+1999; Audiffren et al., 2004; Taghavi et al., 2004, 2005).
+Three simulations were performed: the one-grid simula-
+tion (run A), the two-grid reference simulation involves two
+nested domains (run B) while the sensitivity simulation (run
+C) has three nested domains. The location of the two or three
+nested grids is shown in Fig. 4. Information between the
+domains is exchanged in two directions, using the scheme
+described in Clark et al. (1984) and Walko et al. (1995).
+The largest domain, (grid 1) is bounded by meridians 58◦E
+and 96◦E, and by parallels 25◦N and 8◦S. This horizontal
+domain consists of 42×38 grid points, with the mesh size
+being 100 km×100 km, and 35 sigma-z levels. The interme-
+diate domain (hereafter referred to as grid 2) is centered on
+77.5◦E and 10◦N. It is composed of 152×152 points with
+a horizontal mesh size of 20 km×20 km. The smallest do-
+main (grid 3) has a horizontal resolution of 5 km×5 km and
+it is centered on 76◦E and 8.5◦N. The time steps are 30,
+6 and 1.5 s for grid 1, grid 2 and grid 3, respectively. The
+choice of the vertical resolution has been a critical point of
+the simulation. Indeed, preliminary simulations have shown
+that the vertical resolution should be high enough to correctly
+capture the ongoing dynamical processes along the western
+coastline, due to the presence of orography. Hence, we have
+chosen 35 vertical levels for the grid 1 and 62 levels for grids
+2 and 3 between the ground and 22-km msl. Vertical levels
+are designed in (σ, p) coordinates. With such a conﬁguration
+we have 39 levels below 4000-m msl for grids 2 and 3, with a
+resolution ranging from 30 m for the ﬁrst level to about 300-
+m at 4000-m msl (intervals follow a geometric progression
+with a ratio of 1.15).
+The grid 1 simulation was driven by ECMWF (European
+Center for Medium-Range Weather Forecasts) re-analyses
+(available every 6 h). The simulation begins at 00:00 UTC
+on 26 February and ends at 12:00 UTC on 9 March 1999.
+The 1-km resolution soil vegetation model (important
+to capture the breeze circulations over land) from USGS
+(United States Geophysical Survey) is used to described
+land use in the simulation. In the model, the topography
+is obtained by interpolating the available 1-km resolution
+database to the mesh size of the nested domains. The sea
+surface temperature used in the model is based upon monthly
+climatologically data at 1◦×1◦resolution available from the
+ATMET database.
+For this study, it is crucial that the dynamics in the sim-
+ulation are as realistic as possible, in order for the model to
+reproduce the monsoon haze plume. The horizontal wind
+ﬁelds (wind barbs) simulated on the intermediate domain
+(grid 2) at 00:00 and 12:00 UTC on 7 March and at two levels
+(850 hPa and 500 hPa) are shown in Fig. 5. In this graph, the
+wind barbs are also shown which were extracted at these lev-
+els from the upper air soundings of the Indian network (see
+Fig. 1 for locations) when available. It can be seen that the
+agreement between the wind ﬁelds from RAMS simulations
+at 00:00 and 12:00 UTC are in very good agreement with the
+observations at 500 hPa (Figs. 5a, b). The agreement is also
+good at the 850 hPa (Figs. 5c, d), except maybe in some lo-
+cations along the western coast, where the inﬂuence of the
+Ghats (a mountain ridge of moderate height running along
+the western coast of India) has generate local circulation that
+cannot necessarily be reproduced with the simulation. Nev-
+ertheless, the worse agreement is found over central India,
+in a region located near the center of the continental anticy-
+clone, where winds are generally weak (e.g. in Aurangabad at
+00:00 UTC or Nagpur at 12:00 UTC). The general agreement
+between observations and simulations in terms of dynamics
+was found to be good throughout the period of the simula-
+tion (not shown). This is crucial since the structure of tracer
+plume observed on 7 March 1999 is conditioned by the his-
+tory of the airmasses for as long as 10 days (preliminary work
+demonstrated that beyond 10 days, the spin-up time allowed
+the ﬁnal aerosol distribution did not change signiﬁcantly).
+Atmos. Chem. Phys., 6, 907–923, 2006
+www.atmos-chem-phys.net/6/907/2006/
+
+=== PAGE 7 ===
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+913
+70°E
+80°E
+90°E
+10°N
+20°N
+(c)
+850 hpa
+March, 07 00 utc
+850 hpa
+March, 07 00 utc
+10°N
+20°N
+(a)
+500 hpa
+March, 07 00 utc
+500 hpa
+March, 07 00 utc
+(b)
+500 hpa
+March, 07 12 utc
+500 hpa
+March, 07 12 utc
+80°E
+90°E
+70°E
+(d)
+850 hpa
+March, 07 12 utc
+850 hpa
+March, 07 12 utc
+Fig. 5. Horizontal wind ﬁelds (black wind barbs) simulated on the intermediate domain (grid 2) at 00:00 UTC for the 500 hPa (a) and 850 hPa
+(c) levels on 7 March. Also shown are the wind ﬁelds at 12:00 UTC for the 500 hPa (b) and 850 hPa (d) levels on 7 March 1999. Also shown
+are the wind barbs extracted at the 500 and 850 hPa levels from the upper air soundings of the Indian network (see Fig. 1 for locations), when
+available (red wind barbs). Long (short) ticks associated with the wind barbs correspond to 2 m s−1 (1 m s−1), while triangles correspond to
+10 m s−1.
+4
+Tracer simulations
+To analyse the 3-D structure of the Indo-Asian haze plume
+over the Arabian Sea, north of the Maldives, passive tracer
+sources, corresponding to 4 important emission areas, have
+been introduced.
+They have been selected based on the
+back-trajectory analyses performed by Pelon et al. (2002) for
+the 7 March 1999 case. The 4 emission regions are cen-
+tered on Calcutta (88.45◦E; 22.65◦N), Bombay (72.85◦E;
+19.11◦N), Hyderabad (78.46◦E; 17.45◦N), and Madras
+(80.18◦E; 13◦N), respectively and are hereafter referenced
+as R1, R2, R3, R4 (see Fig. 4).
+Emission rates are pre-
+scribed to be steady with time and to be consistent with the
+EDGAR 2.0 CO database (Olivier et al., 1996): emission
+rates in R1 and R2 are prescribed to be the same and equal
+to 10−6 ppb m−2 s−1, whereas emission rates in R3 and R4
+are prescribed to be 75% of those in R1 and R2. Tracer
+concentrations are unitless (e.g. molecules of tracer/molecule
+of air).
+The objective is to assess whether the structure
+of the haze plume observed by LIDAR to the north and to
+the west of the Maldives Islands on 7 March 1999 can be
+reconstructed based on tracer simulations from the above-
+mentioned sources. Finally, we must note that no deposition
+processes are taken into account for inert tracers, for exam-
+ple no rain-out and wash-out processes and no dry deposi-
+tion. The zone (latitude up to 5◦N) and the period of inter-
+est (early March 1999) are dry enough to state that wet pro-
+cesses can be neglected. Moreover, aerosols observed over
+the ocean during INDOEX mainly exhibit a diameter smaller
+than 2 µm (De Reus et al., 2001), characterized by weak sed-
+imentation velocities (Slinn and Slinn, 1980) Finally, since
+we mainly study the transport of tracers over stable oceanic
+areas or in altitude, turbulent dry deposition at the surface is
+considered to be negligible, as well.
+4.1
+Origin of pollutants composing the haze plume sam-
+pled by LIDAR
+Based on LIDAR observations on 7 March 1999, we have
+selected 2 altitude levels to look at the circulation patterns
+and the transport of aerosols from the continental sources:
+100-m msl (in the MABL) and 2-km msl (at this level, haze
+was observed in both the shallow and deep plume regions).
+Figure 6 shows the horizontal distribution of tracer con-
+centration (at 03:00 UTC) associated with individual plumes
+emitted from R1, R2, R3, R4 after 9 days of simulation, at
+100-m msl, on grid 2 of the reference numerical experiment
+(run B) with superimposed horizontal wind vectors.
+The
+www.atmos-chem-phys.net/6/907/2006/
+Atmos. Chem. Phys., 6, 907–923, 2006
+
+=== PAGE 8 ===
+914
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+FT1
+a
+(a)
+FT1
+FT1
+(
+b
+FT1
+20°N
+b
+FT1
+(b
+FT1
+b
+FT1
+(b)
+FT1
+c
+FT1
+()
+FT1
+c
+FT1
+(c)
+FT1
+67.5°N
+d
+FT1
+d
+FT1
+d
+FT1
+(d)
+FT1
+(ppb)
+35
+15
+55
+75
+95
+< 05
+> 100
+15°N
+10°N
+05°N
+0°
+05°S
+20°N
+15°N
+10°N
+05°N
+0°
+05°S
+77.5°E
+87.5°E
+67.5°N
+77.5°E
+87.5°E
+(a)
+Fig. 6. Horizontal distribution of tracer concentrations (ppb) at 100-
+m msl on 7 March 1999 at 03:00 UTC associated with sources lo-
+cated in (a) Calcutta, (b) Bombay, (c) Madras, and (d) Hyderabad
+for the reference simulation (run B) on grid 2.
+northern convergence zone is clearly seen along 0–5◦N, be-
+tween 65◦E and 90◦E, associated with the strong northeast-
+erly and northerly outﬂows over the Arabian Sea and Gulf of
+Bengal, respectively. Tracers are simulated to be transported
+to the southwest of the Indian sub-continent as far as 2000 km
+from their emission sources after 9 days. The plume of pol-
+lutants can be visualized as the region where the tracer con-
+centrations are larger than 5 ppb (the value of 5 ppb enabled
+the best description of the vertical structure of the plume in
+the simulation, as discussed later). The plumes from Cal-
+cutta and Bombay were simulated to travel over the ocean for
+the most part (Gulf of Bengal and Arabian Sea, respectively)
+(Figs. 6a and b), whereas plumes from Madras and Hyder-
+abad (Figs. 6c and d) were simulated to travel over the Indian
+sub-continent prior to being advected over the Arabian Sea.
+It is worth noting that, even though most of the plume from
+Calcutta traveled over the Gulf of Bengal, the northern por-
+tion of it (i.e. the portion arriving over the M-20 track) had
+traveled partly over the continent. As discussed later, the ver-
+tical distribution of tracer concentration in the plumes orig-
+inating from Madras and Hyderabad (and to a lesser extent
+the northern portion of the Calcutta plume) were impacted
+by the diurnal cycle of convection over land. At this height,
+it appears from the simulations that the aerosols sampled by
+LIDAR along FT1 in the MABL were associated with the
+plume from Madras and Calcutta.
+< 01
+> 10
+09
+07
+05
+03
+(ppb)
+a
+FT1
+FT1
+a
+FT1
+(a)
+FT1
+EQ
+b
+FT1
+EQ
+FT1
+EQ
+b
+FT1
+EQ
+(b)
+FT1
+c
+FT1
+c
+FT1
+c
+FT1
+(c)
+FT1
+FT1
+d
+FT1
+d
+FT1
+d
+FT1
+(d)
+20°N
+15°N
+10°N
+05°N
+0°
+05°S
+20°N
+15°N
+10°N
+05°N
+0°
+05°S
+67.5°E
+77.5°E
+87.5°E
+67.5°E
+77.5°E
+87.5°E
+Fig. 7.
+Horizontal distribution of tracer concentrations (ppb) at
+2000-m msl on 7 March 1999 at 03:00 UTC associated with sources
+located in (a) Calcutta, (b) Bombay, (c) Madras, and (d) Hyderabad
+for the reference simulation (run B) on grid 2.
+Figure 7 shows the horizontal distribution of tracer con-
+centration (at 03:00 UTC) associated with individual plumes
+emitted from R1, R2, R3, R4, after 9 days of simulation,
+at 2000-m msl. Here also the northern convergence zone is
+clearly seen along 0–5◦N, between 65◦E and 77.5◦E, over
+the Arabian Sea. The subtropical high is seen over north-
+eastern Indian, while another anticyclonic feature is seen off-
+shore from the Indian west coast over the Arabian Sea (the
+same features are also simulated at 3500-m msl, not shown).
+The high concentrations of tracers simulated along the In-
+dian western coastline in Figs. 7c and d are connected to the
+explosive combination of breeze and orographic lifting (cf.
+Sect. 2.2). As discussed later, on the basis of the simulations,
+this effect is maximum at 12:00 UTC on the continent. It ap-
+pears from the simulations that the aerosols sampled by LI-
+DAR along FT1, above the MABL, were mainly associated
+with plumes from Madras and Hyderabad, and to a lesser ex-
+tend with the plume from Calcutta.
+More south, between 5◦N and 5◦S, high tracer concentra-
+tions are also simulated around 2000-m msl. Such a feature
+is observed for all sources (Fig. 7) but it is more important
+for the tracer issued from Calcutta (Fig. 7a). This area corre-
+spond to the intertropical convergence zone, where important
+convective clouds are simulated, as seen on Fig. 8, display-
+ing simulated liquid water mixing ratio integrated from the
+ground to the top of the grid.
+Atmos. Chem. Phys., 6, 907–923, 2006
+www.atmos-chem-phys.net/6/907/2006/
+
+=== PAGE 9 ===
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+915
+FT1
+FT1
+FT1
+FT1
+20°N
+10
+8
+6
+4
+2
+0
+(g/kg)
+FT1
+FT1
+FT1
+FT1
+15°N
+10°N
+05°N
+0°
+05°S
+67.5°E
+77.5°E
+87.5°E
+Fig. 8. Horizontal distribution of liquid water mixing ratio (g/kg)
+vertically integrated from the ground to the top on 7 March 1999 at
+03:00 for the reference simulation (run B) ion grid 2.
+4.2
+Vertical structure of the simulated plume
+The vertical distribution of tracer concentration (a proxy of
+the structure of the plume) along the M-20 ﬂight track (FT1)
+obtained from the 2-grid reference simulation (run B) on
+grid 2 is shown in Fig. 9a. This tracer concentration ﬁeld
+is obtained by summing the individual tracer ﬁelds from all
+4 emission sources. In order to ensure a meaningful com-
+parison of the tracer concentration cross section with the
+LIDAR-derived ABC cross section, one must be aware that
+careful analysis of the relative humidity (RH) ﬁeld is es-
+sential (Fig. 9b). For hydrophilic aerosols (such as MABL
+aerosols), it is generally considered that above RH values of
+75%, aerosol size swells by absorption of water vapor, which
+leads to a drastic modiﬁcation of the aerosol optical proper-
+ties. For such aerosols, LIDAR ABC is generally observed to
+increase with RH for a well-mixed concentration proﬁle. For
+hydrophobic aerosols (such as the pollution aerosols trans-
+ported from the Indian sub-continent (Cantrell et al., 2000,
+2001; Twohy et al., 2001; Chazette, 2003), RH has little im-
+pact on the aerosol scattering properties. Hence, maximum
+values in the LIDAR ABC ﬁeld can be interpreted as max-
+imum values in aerosol concentration (which is not a sound
+hypothesis in the MABL).
+In the simulation, the MABL is identiﬁed as the layer char-
+acterized by high RH (90% or more) and large tracer con-
+centration (the highest tracer concentrations are found in the
+MABL). The depth of the MABL decreases with increas-
+ing latitude, from 1500 m to the south, to 600 m to the north
+(Fig. 9b). Dropsonde measurements presented in Fig. 3a ev-
+idence a deeper MABL in the southern part of the track over
+the Arabian sea. This is believed to be caused by higher SSTs
+to the south. A 2◦C decrease is seen in the weekly Reynolds
+(ppb)
+a 
+b
+3.5
+3
+2.5
+2
+1.5
+1
+0.5
+0
+Altitude (km)
+(a)
+100
+90
+80
+70
+60
+50
+40
+00
+30
+20
+10
+(%)
+(b)
+20
+16
+12
+08
+04
+00
+5°N
+6°N
+7°N
+8°N
+9°N
+5°N
+6°N
+7°N
+8°N
+9°N
+Fig. 9. Vertical distribution of the tracer concentration (ppb) (a) and
+relative humidity (b) along FT1 obtained with the reference simu-
+lation (run B) ion grid 2 at 03:00 UTC on 7 March 1999. The tracer
+ﬁeld in (a) is the sum of the tracer ﬁelds from the four emission
+sources.
+SST ﬁeld along the east-west C-130 track (dropsondes 5 to
+12). The decrease in temperature between 8 and 12◦N is not
+as important, on the order of 0.5◦C, but is consistent with
+the observed decrease in the MABL top height. Aloft, in the
+haze plume, the RH is less than 40% around 2-km msl. In
+the southern part of the transect (FT1), RH increases near the
+top of the plume where higher clouds are simulated. This
+is in good agreement with the RH measurements made over
+Male with the M-20, which showed that RH varied between
+60 and 80% near the surface, reaching values of 95% or more
+at the MABL top. Aircraft measurements in the plume aloft
+revealed that RH was on the order of 40%, except near the
+top of this layer where RH increased sharply to 80%, as gen-
+erally observed in the winter monsoon ﬂows (Mohanty et al.,
+2001; Manghnani et al., 2000).
+In the following, we deﬁne the altitude of the top of the
+plume as the altitude of iso-contour 5 ppb (5 ppb has been
+chosen as the best ﬁt between simulated plume and Lidar
+observations). North of 6◦N, the general structure of the
+plume is reasonably simulated, even though the altitude of
+the top of the plume is approximately 400 m too low for
+the northern part of the transect (where the observed plume
+is thicker). Furthermore, the maximum of LIDAR-derived
+ABC (related to a maximum of aerosol concentration and/or
+RH), observed between 8◦N and 9◦N around 2.25-km msl,
+is not simulated. This could be due to the coarse represen-
+tation (i.e. a mesh size of 20 km) of the coastal dynamics,
+resulting in a weaker vertical development of the continental
+boundary layer (CBL), as discussed in the next section. How-
+ever, the top of the land plume deﬁned by the RH increase
+(40% to 80%) is consistent with LIDAR observations. As
+RH has a non negligible effect on LIDAR ABC, one has to
+be careful when comparing simulation-derived tracer ﬁelds
+with LIDAR-derived ABC ﬁelds.
+South of 6◦N, the tracer plume is deeper than observed
+by LIDAR. However, the interpretation of the concentrations
+www.atmos-chem-phys.net/6/907/2006/
+Atmos. Chem. Phys., 6, 907–923, 2006
+
+=== PAGE 10 ===
+916
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+00
+0
+4
+3
+2
+1
+Altitude (km)
+77.5°E
+73.5°E
+75.5°E
+(a)
+March, 06  00 utc
+50
+60
+40
+30
+20
+10
+00
+ppb
+(b)
+utc
+March, 06  06 
+(c)
+March, 06  12 utc
+(d)
+March, 06  18 utc
+(e)
+March, 07  00 utc
+(f)
+March, 07  06 utc
+(g)
+March, 07  12 utc
+(h)
+March, 07  18 utc
+77.5°E
+73.5°E
+75.5°E
+0
+4
+3
+2
+1
+Altitude (km)
+0
+4
+3
+2
+1
+Altitude (km)
+0
+4
+3
+2
+1
+Altitude (km)
+Fig. 10. Vertical distribution of the tracer concentration (ppb) at
+10◦N latitude and between 73◦E and 78.5◦E, obtained with the 2-
+grid reference simulation (run B) at (a) 00:00, (b) 06:00, (c) 12:00,
+(d) 18:00 UTC on 6 March and at (e) 00:00, (b) 06:00, (c) 12:00,
+(d) 18:00 UTC on 7 March 1999.
+simulated in the southern part of the transect is difﬁcult. As
+shown in Fig. 7, the southern part of FT1 is embedded in the
+northern convergence zone. Hence, in the simulation, strong
+convective towers transport the tracers in altitude. The pres-
+ence of the northern convergence zone in this region also ex-
+plains the deeper MABL and the poor agreement between
+the observed structure and the simulated one. LIDAR obser-
+vations (Fig. 2) do not suggest the presence of the northern
+convergence zone as far north as 5–6◦N. Hence, it is not be-
+lieved that in this region the comparison of simulated and
+observed ABC will be in agreement.
+4.3
+Tracer plume diurnal evolution and propagation over
+the ocean
+During the daytime, the combination of sea breeze circula-
+tion and orographic lifting induced by the presence of the
+Western Ghats has a profound inﬂuence on the structure of
+the land plume (Mohanty et al., 2000; Roswintiarti et al.,
+2001; L´eon et al., 2001; Eth´e et al., 2002). Krishnamurti
+et al. (1998) have suggested that the depth of the elevated
+pollution plume transported over the ocean was controlled
+by the diurnal variability of the CBL and the height of the
+trade wind inversion layer. This was conﬁrmed by LIDAR
+measurements made in Goa during the IFP (Chazette, 2003),
+which evidenced the diurnal cycle of the AOD and the ex-
+tinction coefﬁcient proﬁles. Along the Indian west coast,
+the altitude of the top of the pollution plume varied between
+3- and 4-km msl, with the deeper plume depths being ob-
+served at 12:00 UTC (Chazette, 2003). Continental aerosols
+are generally observed to be mixed on the vertical through-
+out the depth of this land plume (L´eon et al., 2001; Raman
+et al., 2002). Temperature proﬁles obtained from synoptic
+balloon soundings in Goa during the period running from
+6 to 9 March 1999 show the presence of an elevated tem-
+perature inversion at this level, ﬂuctuating between 3- and
+4-km msl (not shown). This is also seen on dropsonde mea-
+surements performed west of the continent by the Met Ofﬁce
+C-130 (Fig. 3a). A maximum height of the inversion is ob-
+served on proﬁle 5, which is the closest to the shoreline (see
+Fig. 2). Other proﬁles show a lower inversion altitude, which
+can be attributed to large-scale subsidence. Such an explo-
+sive combination of breeze and orographic lifting cannot oc-
+cur at night, so that the CBL is much shallower.
+During the period from 12:00 UTC on 5 March to
+12:00 UTC on 9 March 1999, the impact of coastal dynam-
+ics on the aerosol plume spatio-temporal structure is well
+marked. This is illustrated in Fig. 10, where we show a ver-
+tical cross section of the tracer concentration (ppb) at 10◦N
+latitude and between 73◦E and 78.5◦E, obtained with the 2-
+grid reference simulation (run B) every 6 h from 00:00 UTC
+on 6 March 1999 to 18:00 UTC on 7 March 1999. A 24-
+h periodic cycle takes place, of which the main phases can
+be describe as: (i) a strong vertical development of the CBL
+during the day (as deep as 3–4 km), in which aerosols are
+well mixed vertically, with a maximum vertical development
+of the layer between 12:00 and 15:00 UTC; (ii) a horizon-
+tal advection of the haze plume corresponding to the upper
+part of the CBL over the ocean by the winter monsoon ﬂow
+(15:00-00:00 UTC), and (iii) a subsidence of the plume over
+the ocean (00:00-12:00 UTC).
+Unfortunately, very little observations were available dur-
+ing INDOEX to verify the validity of this proposed scheme
+Atmos. Chem. Phys., 6, 907–923, 2006
+www.atmos-chem-phys.net/6/907/2006/
+
+=== PAGE 11 ===
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+917
+500
+1000
+1500
+2000
+Hyderabad
+Madras
+P1
+P2
+P3
+P4
+Altitude (m)
+Madras
+P1
+P2
+P3
+P4
+Madras
+1
+2
+3
+4
+18°N
+16°N
+14°N
+12°N
+10°N
+8°N
+6°N
+4°N
+69.5°E
+73.5°E
+77.5°E
+81.5°E
+Fig. 11. Map of south India (with terrain elevation) and position
+of the 4 locations used to inspect the spatial and temporal structure
+of pollutants plume over the ocean: P1 (76.5 E; 10 N), P2 (74.3 E;
+9.3 N), P3 (72.7 E; 8.6 N), P4 (69.9 E; 7.6 N). Dotted (solid) ar-
+rows represent the main wind direction before (after) 6 March 1999.
+over the Arabian Sea.
+Although the inﬂuence of this di-
+urnal variability on the optical properties of the continental
+plume has been highlighted on Meteosat images in the form
+of frontal discontinuities in the brightness surface tempera-
+ture ﬁelds oriented parallel to and propagating away from the
+coastline (D´esalmand et al., 2003), little relevant information
+on the vertical structure of the pollution plume and its evolu-
+tion over the sea was available. A three-day Sun-photometer
+AOD sequence acquired from the R/V SK, close to the west
+Indian coast (see Fig. 1), proved to be more reliable for ob-
+serving of the diurnal cycle of the optical properties of the
+pollution plume (the R/V SK was cruising slowly along the
+coast). We also have used the LIDAR measurements made in
+Goa (Chazette, 2003) for validation purposes in the coastal
+region of India.
+For
+comparison
+with
+available
+LIDAR
+and
+Sun-
+photometer data sets, we display the temporal variations
+of simulated concentrations at 2000-m msl (upper part
+of the plume) at four locations (P1 through P4) along a
+transect approximately perpendicular to the west Indian
+coast and roughly parallel to the mean wind direction at
+2000-m msl (see Fig. 11) for this period. The four locations
+are equidistant.
+The tracer concentration at 2000-m msl at the coastal site
+(P1, 76.5◦E/10◦N) exhibits a well established diurnal cy-
+cle with maximum values at about 12:00–15:00 UTC and
+minimum values at 06:00 UTC, consistent with the ﬁrst two
+phases described above (Fig. 12).
+Furthermore, maxima
+0
+2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+Concentration (ppb)
+76.5°E ; 10°N
+74.3°E ; 9.3°N
+72.7°E ; 8.6°N
+69.9°E ; 7.6°N
+03/06/1999
+03/07/1999
+12
+18
+12
+12
+12
+12
+00
+06
+18
+18
+18
+06
+06
+06
+00
+00
+00
+(UTC)
+03/09/1999
+03/08/1999
+76.5°E ; 10°N
+74.3°E ; 9.3°N
+72.7°E ; 8.6°N
+69.9°E ; 7.6°N
+00
+76.5°E ; 10°N
+74.3°E ; 9.3°N
+72.7°E ; 8.6°N
+69.9°E ; 7.6°N
+76.5°E ; 10°N
+74.3°E ; 9.3°N
+72.7°E ; 8.6°N
+69.9°E ; 7.6°N
+Fig. 12.
+Diurnal evolution of the top of the tracer plume
+(ppb, at 2000 m msl) between 5 March (12:00 UTC) and 9 March
+(12:00 UTC), along the mean winds line for (P1, blue), (P2, red),
+(P3, green) and (P4, black) from the high resolution simulation (run
+C) on grid 2.
+Fig. 13. LIDAR extinction coefﬁcient (at 532 nm) measured in Goa
+at 2000-m msl between 1 and 8 March 1999.
+(minima) of the LIDAR-derived aerosol extinction coefﬁ-
+cient observed at this height in Goa occur at the same time
+as in the simulation, i.e. around 12:00 (06:00) UTC (Fig. 13).
+For a given day, the concentration build-up phase (06:00–
+15:00 UTC) is always shorter than the concentration decay
+phase (15:00–06:00 UTC). This is also in remarkable agree-
+ment with the extinction coefﬁcient at 2000-m msl (Fig. 13)
+for a period running from 1 to 8 March 1999. The extinc-
+tion coefﬁcient is observed to increase more rapidly than it
+decreases in the course of the diurnal cycle. Hence, the di-
+urnal evolution of the observed extinction coefﬁcient and the
+simulated tracer concentration are strikingly similar. Recall
+that the pollution aerosols produced by India were shown to
+be hydrophobic, and hence both quantities can be compared
+directly. In Fig. 12, it is also worth noting the increase in
+concentration in P1 (P2) from 6 to 8 March, on the order
+www.atmos-chem-phys.net/6/907/2006/
+Atmos. Chem. Phys., 6, 907–923, 2006
+
+=== PAGE 12 ===
+918
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+Fig. 14. Sun-photometer aerosol optical depth (at 497 nm) mea-
+sured on board the R/V SK between 6 and 10 March 1999. The
+position at which the measurements were made is shown in Fig. 1.
+of 40% (25%). This is not caused by enhanced emissions
+over the continent, since in the simulation the emissions are
+constant. This signiﬁcant increase is also believed not to be
+due to accumulation (caused by the lack of dry deposition in
+the simulation), as dry deposition at this level (2000-m msl,
+above the MABL) is likely to be insigniﬁcant. Furthermore,
+the strength of the ﬂow at this level (10 m s−1 or more) is
+likely to act against accumulation, leading to rapid disper-
+sion of the pollutants.
+To obtain further insight into this concentration increase,
+we have computed a spatially averaged daily mass budget,
+for a region windward of the southern west coast of In-
+dia between 15◦N and 5◦N and 70◦E and 78◦E (Fig. 11)
+and between the surface and 5-km msl, for the time period
+running from 5 March 1999 (12:00 UTC) to 9 March 1999
+(12:00 UTC). The total mass of tracers (sum of the 4 trac-
+ers) was found to increase by a factor of 2.5 between 5 and
+9 March. While considering separate sources, the increase
+reached 2.5 and 4 for tracers from Madras and Hyderabad,
+respectively. This increase is due to enhanced horizontal ad-
+vection from the southern Indian continent towards the Ara-
+bian Sea. In Madras, the dominant winds (850 hPa) are shift-
+ing from north-northeasterly to northeasterly between 5 and 6
+March (Fig. 11). In Hyderabad winds are shifting from east-
+erly to northeasterly during the same period. The increase
+in tracer concentration simulated in P1, P2 and P3 is asso-
+ciated with these wind shifts, as a result of enhanced tracer
+transport in the region of interest. Likewise, the contribu-
+tion from Calcutta is decreasing (by a factor of 3) but rep-
+resents a weaker part of the total mass (17%) with respect
+to the contribution by Hyderabad and Madras (63%). The
+contribution from Bombay is increasing by a factor of nearly
+10 (i.e. Bombay contributed nearly nothing on 5 March), as
+the wind direction at 850 hPa shifts from westerly to north-
+northwesterly (i.e. parallel to the coastline) between 5 and
+6 March. Nevertheless, the contribution from Bombay re-
+mains mainly below 1 km a.s.l. These changes in pathways
+are likely related to the eastward shift of the subtropical high
+from central India to the Bay of Bengal after 6 March 1999,
+as the Indian sub-continent began to heat up.
+For the ﬁrst cycle (6–7 March), the tracer concentration
+at the P2 (74.3◦E/9.3◦N) and P3 (72.7◦E/8.6◦N) exhibits
+the same diurnal cycle as P1, with a shift of 6 h and 12 h,
+respectively. Interestingly, over the ocean, the tracer concen-
+tration evolution is reminiscent of a propagating front. The
+propagation speed between P1 and P3 is relatively constant
+and on the order of 13 m s−1, consistent with the propaga-
+tion speed of cloud bands traveling westward over the Ara-
+bian Sea ahead of the Indian pollution plume assessed us-
+ing Meteosat-5 imagery (D´esalmand et al., 2003).
+In P4
+(69.9◦E/7.6◦N), a slight increase in tracer concentration is
+seen at 06:00 UTC on 7 March, which is not necessarily as-
+sociated with the propagating tracer plume. During the sec-
+ond cycle (7–8 March), the tracer concentrations in P1, P2
+and P3 exhibit the same general trend as during the ﬁrst cy-
+cle, with the propagation speed of the tracer plume also being
+on the order of 13 m s−1 between P1 and P3. The third cycle
+(8–9 March) resembles that of the other two, except that the
+signature of the arrival of the tracer plume in P3 is weaker.
+During the period under scrutiny, there is also a signiﬁcant
+correlation between what is simulated in P4 and in the other
+locations, suggesting long range transport of tracers in the
+simulation.
+In Fig. 14, we show the AOD derived from a photome-
+ter installed on the R/V SK for a period ranging from 5 to 8
+March 1999, close to the coastline (see Fig. 1). During this
+period, the R/V SK equivalent distance to the coast is com-
+prised between P2 and P3. The strong AOD diurnal cycle is
+evident, suggesting large diurnal ﬂuctuations of the aerosol
+content in the monsoon layer over the Arabian Sea, in agree-
+ment with tracer concentration variations in P2 and P3.
+Further insight into the vertical transport of pollutants in
+the CBL was also obtained by analyzing the mass budgets
+performed windward of the southwestern Indian coast (inner
+box in Fig. 11) in run B. Mean tracer concentrations, nor-
+malized by the total mass concentration (i.e. sum of the 4
+tracers mass concentrations), associated with the four cities
+under scrutiny are given in Table 1. Between the surface and
+5-km msl, the largest contributions are simulated from the
+Madras (33%) and Hyderabad (28%) areas, with a non negli-
+gible contribution from Bombay (21% mainly in the western
+part of the domain) and Calcutta (18% mostly in the southern
+part of the domain). The fraction of the total tracer concen-
+tration above 1-km msl is approximately 30% of the total
+amount of tracers between the surface and 5-km msl. The
+contribution from Bombay (1% of the total) is insigniﬁcant
+above 1-km msl, since the plume issued from R2 is mostly
+advected in the MABL. The contributions from Madras (13%
+of the total mass) are nearly twice that from Calcutta (7% of
+the total mass) and 1.5 times that from Hyderabad (9% of the
+total mass).
+Atmos. Chem. Phys., 6, 907–923, 2006
+www.atmos-chem-phys.net/6/907/2006/
+
+=== PAGE 13 ===
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+919
+Table 1. Mean mass concentrations averaged on the (6) horizontal area (cf. Fig. 11) between 0 and 5 km a.s.l. and between the 5 March 1999,
+12:00 UTC and 9 March 1999, 12:00 UTC for the 4 emission regions (R1, R2, R3, R4). All values are normalized by the total mean mass
+concentration. Results are presented in terms of total normalized mass for run B (i.e. horizontal resolution of 20 km×20 km), normalized
+mass up to 1-km a.s.l. for run B and normalized mass up to 1-km a.s.l. for run C (i.e. horizontal resolution of 5 km×5 km).
+Norm. mass (total)
+Norm. mass (>1 km a.s.l.)
+Norm. mass (>1 km a.s.l.)
+Run B (20 km×20 km)
+run B (20 km×20 km)
+run C (5 km×5 km)
+Calcutta (R1)
+0.18
+0.07
+0.07
+Bombay (R2)
+0.21
+0.01
+0.01
+Madras (R3)
+0.33
+0.13
+0.20
+Hyderabad (R4)
+0.28
+0.09
+0.10
+Total
+1
+0.3
+0.38
+4.4
+Sensitivity experiment
+Wang et al. (2004) have shown the importance of high hori-
+zontal resolution to correctly handle vertical transport of pol-
+lutants at larger scales. Similarly, Lyons et al. (1995) evi-
+denced that in complex coastal areas, accurate modeling of
+dynamic, and particularly vertical ﬂuxes, strongly depends
+on the horizontal resolution used in models. Furthermore,
+numerical diffusion can have important effects on the ver-
+tical transport of tracers. However, the effect of numerical
+diffusion is beyond the scope of this paper and has not been
+investigated. Nevertheless, it worth noting that increasing
+horizontal resolution reduces numerical diffusion, thereby al-
+lowing for more realistic vertical distribution of tracers.
+To investigate the impact of grid resolution on the vertical
+structure of the simulated plume, we compare vertical winds
+and the structure of the tracer plume on a transect running
+along latitude 10◦N on the Indian sub-continent, between
+73◦E and 79◦E, resulting: (i) from run A on grid 1 (referred
+to as S1, Figs. 15a and b), (ii) from run B on grid 2 (referred
+to as S2, Figs. 15c and d), and (iii) from run C on grid 2
+(referred to as S3, Figs. 15e and f). The simulation results
+shown in Fig. 15 are obtained for the sum of the 4 emis-
+sion sources and correspond to 6 March 1999 at 12:00 UTC,
+where the vertical development of continental plume is max-
+imum.
+The explosive combination of sea breeze, orographic lift-
+ing and CBL development over the Indian west coast is more
+efﬁcient for S3 than for S1. This is likely related to the fact
+that over land, vertical motion resulting from the combina-
+tion of sea breeze, orographic lifting and turbulent mixing is
+enhanced in S3 due to higher resolution, less smooth dynam-
+ics and orography, and more realistic wind ﬁelds. Indeed,
+where vertical velocities never exceed values of 5 cm s−1
+in S1 (characteristic of GCM resolutions; Fig. 15a), they
+can reach values of 15 cm s−1 in S2 (conﬁguration used in
+Sects. 4.1 and 4.2; Fig. 15b) and values of 30 cm s−1 in
+S3 along the western ridges of the Ghats.
+As a conse-
+quence, tracers are injected higher in the troposphere over
+4
+Altitude (km)
+3
+2
+1
+0
+4
+Altitude (km)
+3
+2
+1
+0
+4
+Altitude (km)
+3
+2
+1
+0
+73.5°E
+30
+(cm/s)
+20
+10
+00
+-10
+-20
+60
+(ppb)
+50
+40
+30
+20
+10
+00(
+(a)
+(b)
+(c)                           (d)
+(e)
+(f)
+75.5°E
+77.5°E
+73.5°E
+75.5°E
+77.5°E
+Fig. 15. Vertical distribution of the tracer concentration (ppb) and
+vertical velocity (cm s−1) at 10◦N latitude and between 73◦E and
+78.5◦E, respectively, obtained with the 1-grid simulation (run A)
+referred to as S1 (a) and (b), with the 2-grid reference simulation
+(run B), referred to as S2 (c) and (d) and with the high resolution
+simulation (run C), referred to as S3 (e) and (f) at 12:00 UTC on 7
+March 1999.
+www.atmos-chem-phys.net/6/907/2006/
+Atmos. Chem. Phys., 6, 907–923, 2006
+
+=== PAGE 14 ===
+920
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+0
+5
+10
+15
+20
+25
+30
+20km*20km
+5km*5km
+(% of the total mass concentration)
+00 
+00 
+00 
+00 
+12
+12
+12
+12
+12
+03/06
+03/07
+03/08
+03/09
+(UTC)
+Fig. 16. Diurnal evolution of the mean mass concentrations (nor-
+malized by the total mass concentration) of the Madras tracer above
+1 km a.s.l. as a function of time for run B (open squares) and run C
+(ﬁlled circles).
+the Western Ghats, with the top of the tracer plume reach-
+ing 3.5-km msl (Fig. 15f). Over the ocean, the depth of the
+plume decreases (slightly) with increasing resolution.
+Tracer mass concentration budgets made in the case of run
+C (i.e 5-km horizontal resolution) indicate (Table 1) an in-
+crease of 8% in the total mass transported above 1-km msl
+with respect to run B (20-km horizontal resolution). This in-
+crease is mainly due to the Madras tracer, which undergoes
+the longest transport over the continent and therefore is the
+most sensitive to the vertical ﬂux increase associated with the
+increased horizontal resolution. This is illustrated in Fig. 16,
+showing mean mass concentrations (normalized by the total
+mass concentration) of the Madras tracer above 1-km a.s.l.
+as a function of time for a “run B” case and a “run C” case.
+In both cases the diurnal cycle associated with the daily de-
+velopment of the continental layer is present but the vertical
+transport is clearly more efﬁcient in the case of the simula-
+tion with ﬁner horizontal resolution.
+In Fig. 17, we show the vertical distribution of tracer con-
+centration along FT1 obtained from the high resolution sim-
+ulation in grid 3 (run C) on 7 March 1999 at 03:00 UTC.
+The tracer concentration ﬁeld in Fig. 16 is obtained by sum-
+ming the individual tracer ﬁelds from all 4 emission sources.
+Comparing the distribution from S2 (Fig. 9a) to the obser-
+vation (Fig. 2), the structure of the plume is better retrieved,
+with the exception of the southern part due to the presence of
+the northern convergence zone in the simulation, as discussed
+earlier. On the other hand, the tracer concentration maximum
+simulated at 2000-m msl between 8◦N and 9◦N and the as-
+sociated minimum below is reminiscent of the LIDAR ABC
+structure observed in this region, which is a consequence of
+the better representation of coastal dynamics in run C.
+5°N
+3
+Altitude (km)
+24
+(ppb)
+2.5
+2
+1.5
+1
+0.5
+0
+3.5
+6°N
+7°N
+8°N
+9°N
+20
+16
+12
+08
+04
+00
+Fig. 17. Vertical distribution of the tracer concentration (ppb, all
+sources) along FT1 obtained with the sensitivity high resolution
+simulation ion grid 3 (run C) at 03:00 UTC on 7 March 1999. The
+contours are obtained by summing the tracer ﬁelds from the four
+emission sources.
+5
+Summary and conclusion
+Three-dimensional, nested tracer simulations of a pollution
+plume transported from the Indian sub-continent over the In-
+dian Ocean, in the framework of INDOEX, between 5 and 9
+March 1999, were performed with RAMS. These simulations
+provide insight into the transport patterns of the pollutants,
+as well as investigate the dynamical mechanisms controlling
+the vertical structure of the plume and its evolution in the
+vicinity of the Maldives Islands. Airborne and ground-based
+LIDAR observations of the structure of the haze plume made
+on 7 March 1999 were used to assess the quality of the sim-
+ulations, as well as the impact of grid resolution on the ver-
+tical structure of the simulated plume. Twelve dropsondes
+released by the Met Ofﬁce C-130, ground-based backscatter
+LIDAR measurements made at Goa, respectively, as well as
+ship-borne Sun-photometer measurements made on the R/V
+SK, were also used in this study.
+The focus of this paper is to assess whether the transport
+patterns leading to the simulated 3-D structure of the plume
+made with the RAMS over the Indian Ocean in the vicinity of
+the Maldives Islands are consistent with observations made
+by LIDAR on board the M20. At this point we have only con-
+sidered passive tracers as a proxy for anthropogenic aerosols.
+We also have not considered the whole Indian sub-continent
+as a source region, but rather we have selected 4 cities (Bom-
+bay, Madras, Hyderabad and Calcutta) as the major emission
+sources. This exercise is nearly impossible to do based on
+realistic emissions of “real aerosols”, because sources are
+numerous and aerosols cannot be tagged to their sources.
+Our objective is to determine the origin of the aerosol which
+makes up the plume observed by LIDAR on 7 March 1999
+Atmos. Chem. Phys., 6, 907–923, 2006
+www.atmos-chem-phys.net/6/907/2006/
+
+=== PAGE 15 ===
+G. Forˆet et al.: Structure of the haze plume observed during INDOEX
+921
+(Pelon et al., 2002) and to assess whether the transport pat-
+terns leading to the simulated vertical structure of the plume
+are consistent with observations.
+The main results can be summarized as follow:
+– Downwind to the Western Ghats, over the Arabian Sea,
+a strong two-layered structure composed by the MABL
+and the land plume aloft, observed by LIDAR mea-
+surements, was realistically simulated with RAMS. Ac-
+cording to tracer simulations, the aerosols observed in
+the land plume came from the southern Indian sub-
+continent. Within the MABL, pollutants came mainly
+from the southern Indian continent and Calcutta (below
+6◦N), and to a lesser extent from Bombay and the north-
+ern Indian sub-continent (above 10◦N),
+– As far as 600 km from the Indian coast, the vertical
+structure of the plume exhibits a sharp diurnal cycle,
+as shown with the tracer simulations.
+Closer to the
+coastline, ground-based LIDAR (aerosol extinction co-
+efﬁcient) and ship-borne Sun-photometer (AOD) mea-
+surements also evidenced a well marked diurnal cycle
+of aerosol optical properties. The observed and simu-
+lated diurnal cycles are in excellent agreement,
+– The eastward shift of the subtropical high from cen-
+tral India to the Bay of Bengal leads to an increase
+in the tracer concentrations simulated over the Arabian
+Sea, in the region of intensive observations north of the
+Maldives, as transport pathways from Hyderabad and
+Madras were modiﬁed signiﬁcantly,
+– The nesting of a high horizontal resolution domain
+(5 km, with 39 vertical levels below 4000 m msl) allows
+for a better representation of local dynamics, sea breeze
+circulation, and therefore a noticeable improvement in
+the representation of the pollutants plume.
+Future work will be focused on realistic simulations of
+the haze plume to compute (using Mie theory) the extinc-
+tion and backscatter coefﬁcient proﬁles based on simulated
+aerosol concentrations and distributions, and compare them
+with their LIDAR-derived counterparts. This shall be done
+on the high horizontal resolution domain (5-km) rather than
+the 20-km resolution domain.
+Acknowledgements. This work was supported by funding of
+the Centre National de la Recherche Scientiﬁque through the
+Programme National de Chimie Atmosph´erique (PNCA) and the
+Programme Atmosph`ere et Oc´ean `a Moyenne Echelle (PATOM).
+Mystere 20 operations were supported by the European Space
+Agency (ESA). This work makes a large use of the RAMS model,
+which was developed under the support of the National Science
+Foundation (NSF) and the Army Research Ofﬁce (ARO). Com-
+puter ressources were provided by CINES (Centre Informatique
+National de l’Enseignement Sup´erieur) project amp2107.
+The
+authors also wish to thank the computer team of the Laboratoire
+de M´et´eorologie Physique de l’Universit´e Blaise Pascal (France):
+A. M. Lanquette, P. Cacault and F. Besserve.
+Finally, A. Ja-
+yaraman is acknowledged for permission to use the ship-borne
+sun-photometer data. The authors would also like to thank the three
+referees for their numerous and fruitfull comments that lead to a
+signiﬁcant improvement of the paper.
+Edited by: A. Stohl

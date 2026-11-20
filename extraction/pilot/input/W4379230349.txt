@@ -1,0 +1,2106 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+© Author(s) 2023. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Global sensitivities of reactive N and S gas and particle
+concentrations and deposition to precursor
+emissions reductions
+Yao Ge1,2,a, Massimo Vieno2, David S. Stevenson3, Peter Wind4, and Mathew R. Heal1
+1School of Chemistry, University of Edinburgh, Joseph Black Building,
+David Brewster Road, Edinburgh, EH9 3FJ, UK
+2UK Centre for Ecology & Hydrology, Bush Estate, Penicuik, Midlothian, EH26 0QB, UK
+3School of GeoSciences, University of Edinburgh, Crew Building,
+Alexander Crum Brown Road, Edinburgh, EH9 3FF, UK
+4The Norwegian Meteorological Institute, Henrik Mohns Plass 1, 0313, Oslo, Norway
+anow at: The Norwegian Meteorological Institute, Henrik Mohns Plass 1, 0313, Oslo, Norway
+Correspondence: Yao Ge (y.ge-7@sms.ed.ac.uk) and Mathew R. Heal (m.heal@ed.ac.uk)
+Received: 16 September 2022 – Discussion started: 25 October 2022
+Revised: 1 February 2023 – Accepted: 8 May 2023 – Published: 2 June 2023
+Abstract. The reduction of ﬁne particles (PM2.5) and reactive N (Nr) and S (Sr) species is a key objective for
+air pollution control policies because of their major adverse effects on human health, ecosystem diversity, and
+climate. The sensitivity of global and regional Nr, Sr, and PM2.5 to 20 % and 40 % individual and collective
+reductions in anthropogenic emissions of NH3, NOx, and SOx (with respect to a 2015 baseline) is investigated
+using the EMEP MSC-W (European Monitoring and Evaluation Programme Meteorological Synthesizing Cen-
+tre – West) atmospheric chemistry transport model with WRF (Weather Research and Forecasting) meteorology.
+Regional comparisons reveal that the individual emissions reduction has multiple co-beneﬁts and small disben-
+eﬁts on different species, and those effects are highly geographically variable. A 40 % NH3 emission reduction
+decreases regional average NH3 concentrations by 47 %–49 % but only decreases NH+
+4 by 18 % in Euro_Medi,
+15 % in East Asia, 12 % in North America, and 4 % in South Asia. This order follows the regional ammonia
+richness. A disbeneﬁt is the increased SO2 concentrations in these regions (10 %–16 % for 40 % reductions) be-
+cause reduced NH3 levels decrease SO2 deposition through altering atmospheric acidity. A 40 % NOx emission
+reduction reduces NOx concentrations in East Asia by 45 %, Euro_Medi and North America by ∼38 %, and
+South Asia by 22 %, whilst the regional order is reversed for ﬁne NO−
+3 , which is related to enhanced O3 levels in
+East Asia (and also, but by less, in Euro_Medi) and decreased O3 levels in South Asia (and also, but by less, in
+North America). Consequently, the oxidation of NOx to NO−
+3 and of SO2 to SO2−
+4
+is enhanced in East Asia but
+decreased in South Asia, which causes a less effective decrease in NO−
+3 and even an increase in SO2−
+4
+in East
+Asia but quite the opposite in South Asia. For regional policy making, it is thus vital to reduce three precursors
+together to minimize such adverse effects. A 40 % SOx emission reduction is slightly more effective in reducing
+SO2 (42 %–45 %) than SO2−
+4
+(34 %–38 %), whilst the disbeneﬁt is that it yields a ∼12 % increase in total NH3
+deposition in the four regions, which further threatens ecosystem diversity. This work also highlights important
+messages for policy makers concerning the mitigation of PM2.5. More emissions controls focusing on NH3 and
+NOx are necessary for regions with better air quality, such as northern Europe and eastern North America. In East
+Asia, the three individual reductions are equally effective, whilst in South Asia only SOx reduction is currently
+effective. The geographically varying non-one-to-one proportionality of chemical responses of Nr, Sr, and PM2.5
+to emissions reductions revealed by this work show the importance of both prioritizing emissions strategies in
+different regions and combining several precursor reductions together to maximize the policy effectiveness.
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+6084
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+1
+Introduction
+Reactive N (Nr) and S (Sr) species are critical determinants
+of air quality. A substantial proportion of ambient PM2.5
+(particulate matter with aerodynamic diameter ≤2.5 µm) is
+secondary inorganic aerosol (SIA) formed from chemical re-
+actions of emissions of the precursor gases NH3, NOx (NO
+and NO2), and SOx (sulfur oxides, mainly SO2) (Behera et
+al., 2013; Weber et al., 2016; Vasilakos et al., 2018; Nenes
+et al., 2020). PM2.5 is consistently associated with elevated
+risk of all-cause mortality and other adverse health impacts
+(Hart et al., 2015; Chen et al., 2017; C. Chen et al., 2018;
+Karimi et al., 2019; Stieb et al., 2020). The gases NO2 and
+SO2 are also direct health pollutants. In addition, oxidized
+N (e.g. NOx, HNO3, and NO−
+3 , collectively abbreviated as
+OXN) and reduced N (e.g. NH3 and NH+
+4 , collectively ab-
+breviated as RDN) species are powerful nutrients for plants
+and microorganisms, whose deposition leads to eutrophica-
+tion and loss of ecosystem biodiversity (Erisman et al., 2005;
+Bergström and Jansson, 2006; Sun et al., 2017; Kharol et al.,
+2018). The severity of the adverse effects of N deposition is
+determined not only by the total quantity but also by its form.
+Many studies show different N deposition components have
+varying toxicity to different plants; dry deposition of NH3 is
+particularly deleterious, for example (Van Herk et al., 2003;
+Sheppard et al., 2011; Sutton et al., 2014, 2020; Pescott et
+al., 2015). Deposition of oxidized S (i.e. SO2 and SO2−
+4 , col-
+lectively abbreviated as OXS) also greatly inﬂuences precip-
+itation acidity (Lu et al., 2010; Aas et al., 2019; McHale et
+al., 2021). These observations put greater emphasis on miti-
+gation of certain deposition components.
+The East Asia, South Asia, Euro_Medi (Europe and
+Mediterranean), and North America regions have high pop-
+ulation density and high Nr and Sr pollution. Historically,
+Europe and North America were the dominant emissions re-
+gions, suffering severe air pollution until the late 20th cen-
+tury. As reductions in SOx and NOx emissions took effect
+in Europe and North America, emissions in East and South
+Asia increased dramatically due to rapid industrialization and
+dominated global Nr and Sr emissions by the early 21st cen-
+tury (Weber et al., 2016; NEC, 2019; Fowler et al., 2020),
+although China, in particular, is now implementing effective
+SOx and NOx emissions controls (Liu et al., 2016; Hoesly et
+al., 2018; Zheng et al., 2018; Meng et al., 2022). In contrast,
+a lack of action on NH3 emissions in most countries, cou-
+pled with the growth in agriculture to feed a rising global
+population, means that global NH3 emissions continue to
+grow (Heald et al., 2012; Fowler et al., 2015; Aksoyoglu et
+al., 2020). As a result, ambient Nr and Sr pollution remains
+a major health and environmental concern in most regions.
+The European Environmental Agency reported that 97 % of
+the urban population in the European Union in 2019 was
+exposed to annual mean concentrations of PM2.5 above the
+latest World Health Organization (WHO) air quality guide-
+line of 5 µg m−3 (EEA, 2021; WHO, 2021), whilst the United
+States Environmental Protection Agency reported that for the
+period 2014–2016 only 10 % of its 429 monitoring sites had
+PM2.5 concentrations < 6.0 µg m−3 (USEPA, 2017). Com-
+bining satellite retrievals, chemistry model simulations, and
+ground level measurements, Ma et al. (2014) and Brauer et
+al. (2016) showed that in 2013 the majority of the East and
+South Asia populations lived in areas where annual mean
+PM2.5 concentrations exceeded the WHO Interim Target 1
+of 35 µg m−3 (WHO, 2021). Furthermore, as mitigation of
+NOx emissions in recent years has been more effective than
+for NH3, deposition of RDN is now increasingly responsible
+for the exceedances of N critical loads for eutrophication in
+many regions (Jovan et al., 2012; X. Chen et al., 2018; Simp-
+son et al., 2020a; Yi et al., 2021; Jonson et al., 2022).
+Understanding the sensitivities of PM2.5, Nr, and Sr pollu-
+tion to emissions reductions is complicated not only by the
+substantial regional heterogeneity in relative emissions but
+also by the substantial meteorological heterogeneity inﬂu-
+encing the chemistry and deposition. This necessitates use of
+atmospheric chemistry transport models (ACTMs) designed
+to simulate the underlying physical–chemical processes link-
+ing emissions, dispersion, chemical reactions, and deposition
+of atmospheric components. Previous ACTM studies have
+provided insight into the complexities of the sensitivity of
+PM2.5 and its SIA components to changes in emissions in
+different regions that measurements cannot reveal. For ex-
+ample, using the GEOS-Chem model, Wang et al. (2013)
+showed that SIA concentrations in 2015 decreased in South
+China and the Sichuan Basin but increased in North China
+compared to their 2006 levels in response to −16 % SO2 and
++16 % NOx emissions changes (no change in NH3 emis-
+sions) from 2006 to 2015 according to China’s 12th 5-year
+plan, but if NH3 emissions increase by +16 % (based on their
+growth rate from 2006 to 2015), the SIA reduction due to
+SO2 reduction will be totally offset in all regions because of
+the elevated NH3NO3 formation, demonstrating the impor-
+tance of NH3 control on China’s SIA mitigation. Pommier
+et al. (2018) reported substantial projected growth in emis-
+sions in India between 2011 and 2050, amounting to 304 %
+for SOx, 287 % for NMVOCs (non-methane volatile organic
+compounds), 162 % for NOx, 100 % for primary PM2.5, and
+60 % for CO and NH3, leading to increases in annual mean
+PM2.5 and O3 concentrations of 67 % and 13 %, respectively.
+In the UK, results from EMEP4UK model simulations for
+2010 emissions and meteorology indicated that NH3 emis-
+sions reductions are the most effective single-component
+control (compared to individual reductions in NOx, SOx, and
+primary PM2.5) on area-weighted PM2.5, whilst weighting by
+population placed greater emphasis on reductions in emis-
+sions of primary PM2.5 (Vieno et al., 2016). Holt et al. (2015)
+used GEOS-Chem to investigate PM2.5 sensitivities in the
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 3 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6085
+United States to emissions reductions between two sets of
+scenarios representing a 2005 baseline (high emissions) and
+a 2012 analogue (low emissions). They found larger sensitiv-
+ities of PM2.5 to SOx and NOx controls in the low emissions
+case, since lower NOx emissions in 2012 enhance the relative
+importance of aqueous-phase SO2 oxidation.
+These studies analysed Nr and Sr responses to precursor
+emissions reductions in the early 2000s and in speciﬁc re-
+gions but do not provide a global view of sensitivities to the
+same reductions everywhere. Given the considerable emis-
+sions changes in global and regional NH3, NOx, and SOx
+in recent years (Hoesly et al., 2018; Kurokawa and Ohara,
+2020), our understanding of the current chemical climate for
+Nr and Sr reactions on the global and regional scale and how
+it affects responses of PM2.5, Nr and Sr species to various
+emissions reductions should be updated. This is the motiva-
+tion for the work presented here, which provides a global
+picture of the effectiveness of NH3, NOx, and SOx emis-
+sions reductions for mitigating both concentration and de-
+position of Nr and Sr pollutants. We used the EMEP MSC-
+W (European Monitoring and Evaluation Programme Mete-
+orological Synthesizing Centre – West) ACTM to simulate
+the global domain based on global emissions and meteo-
+rology in 2015, which enables a regional comparison to be
+conducted with inherently consistent simulations. The focus
+here is on annual means, as these are the long-term metric
+within global and regional air quality standards. We ﬁrst de-
+scribe the model set-up and performance and the sensitivity
+experiments used to simulate responses of PM2.5, Nr, and
+Sr species to 20 % and 40 % reductions in gaseous precur-
+sor emissions (Sect. 2). Section 3 details the global and re-
+gional concentration and deposition changes in components
+of RDN, OXN, OXS, and PM2.5 between baseline and emis-
+sions reduction scenarios. Section 4 discusses key processes
+that determine the beneﬁts and disbeneﬁts of emissions re-
+ductions and how they vary geographically, as well as the
+implications of our ﬁndings for policy making.
+2
+Methods
+2.1
+Model set-up and performance
+The EMEP MSC-W open-source atmospheric chemistry
+transport model (https://www.emep.int, last access: 8 Au-
+gust 2022) is a three-dimensional Eulerian model, widely
+used for both scientiﬁc research and policy development
+(Bergström et al., 2014; Jonson et al., 2017; Pommier et
+al., 2018; McFiggans et al., 2019; Karl et al., 2019; Pom-
+mier et al., 2020; Jonson et al., 2022). Version rv4.34 was
+used here. A detailed technical description of EMEP MSC-
+W rv4.0 is documented in Simpson et al. (2012). A se-
+ries of overviews of model updates from version rv4.0
+to rv4.34 is documented in annual EMEP status reports
+(Simpson et al., 2013; Tsyro et al., 2014; Simpson et al.,
+2015, 2016, 2017, 2018, 2019, 2020b). Meteorology for
+2015 was derived from the Weather Research and Forecast-
+ing model (WRF, https://www.mmm.ucar.edu/models/wrf;
+https://github.com/wrf-model/WRF/releases/tag/v4.2.2, last
+access: 8 August 2022) version 4.2.2. The coupled EMEP–
+WRF system has been tested and applied to many regional
+and global studies (Vieno et al., 2010, 2014, 2016; Werner et
+al., 2018; Chang et al., 2020; Gu et al., 2021).
+Detailed global EMEP–WRF conﬁgurations used in this
+work are presented in Y. Ge et al. (2021, 2022). In brief,
+the global domain has a horizontal resolution of 1◦× 1◦and
+21 terrain-following vertical layers from the surface up to
+100 hPa. The height of the lowest model layer is around 45 m.
+The model outputs of surface concentrations are adjusted to
+correspond to 3 m above ground level in order to provide con-
+centrations at heights more typical of ambient measurements
+and human exposure (Simpson et al., 2012). The aerosol
+module is the EQuilibrium Simpliﬁed Aerosol Model V4
+(EQSAM4clim), which parameterizes a full gas–liquid–solid
+partitioning scheme for semi-volatile and non-volatile mix-
+tures. Details are described in Metzger et al. (2016, 2018).
+Dry deposition of gaseous species and aerosol components to
+the ground surface is simulated, utilizing deposition velocity
+as described in Simpson et al. (2012, 2020a). The parame-
+terization of wet deposition incorporates both in-cloud and
+below-cloud scavenging of gases and particles (Berge and
+Jakobsen, 1998; Simpson et al., 2012).
+The global model evaluation of Nr and Sr concentrations
+and wet deposition from this model conﬁguration for 2010
+and 2015 against measurements from 10 ambient monitoring
+networks is documented in Y. Ge et al. (2021) and demon-
+strates the model’s capability for capturing the spatial and
+seasonal variations of NH3, NH+
+4 , NO2, HNO3, NO−
+3 , SO2,
+and SO2−
+4
+in East Asia, South East Asia, Europe, and North
+America. For instance, the correlation coefﬁcients between
+global model and measurement annual mean concentrations
+for most species in 2015 are ≥0.78 and for annual wet depo-
+sition of RDN and OXN are 0.78 and 0.63, respectively. This
+is in spite of inherent uncertainty in both model and measure-
+ments and differences in their spatial representativeness. Sec-
+tion S1 in the Supplement also gives a brief introduction of
+the model performance compared to measurements for RDN
+species, as an example.
+2.2
+Emissions and model experiments
+Baseline emissions for 2015 were from the ECLIPSE
+V6
+(Evaluating
+the
+Climate
+and
+Air
+Quality
+Im-
+pacts
+of
+Short-Lived
+Pollutants)
+inventory,
+avail-
+able
+at
+https://previous.iiasa.ac.at/web/home/research/
+researchPrograms/air/ECLIPSEv6b.html
+(last
+access:
+8
+August
+2022).
+Monthly
+emissions
+proﬁles
+derived
+from
+EDGAR
+(Emission
+Database
+for
+Global
+At-
+mospheric
+Research,
+v4.3.2
+datasets,
+available
+at
+https://edgar.jrc.ec.europa.eu/dataset_temp_proﬁle,
+last
+access: 31 May 2023) time series (Crippa et al., 2020)
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 4 ===
+6086
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+were applied to the ECLIPSE annual emissions of SO2,
+NO2, NH3, CO, CH4, NMVOC, primary PM2.5, and coarse
+particles. Detailed implementation procedures including
+the re-assignment of ECLIPSE emissions sectors to EMEP
+sectors and the calculation of temporal proﬁles at a given
+country for a given pollutant are described in Y. Ge et
+al. (2021).
+A baseline simulation and a set of eight sensitivity exper-
+iments were conducted for emissions and meteorology for
+2015. Limited by available computational resources and stor-
+age space and taking the achievability of real-world emis-
+sions controls into account, the model experiments applied
+20 % and 40 % reductions to global anthropogenic emissions
+of NH3, NOx, and SOx from all sectors both individually and
+collectively (i.e. reductions applied to all three species simul-
+taneously). All other emissions, including natural emissions
+such as dimethyl sulﬁde from oceans, lightning NOx,, and
+soil NOx, were left unchanged.
+The sensitivity (Sensitivityi) of the concentration/deposi-
+tion of a species i is calculated as the absolute difference
+between the value in baseline (Baselinei) and in an emission
+reduction scenario (Scenarioi). Taking NH3 concentration as
+an example
+SensitivityNH3
+
+µgm−3
+= BaselineNH3 −ScenarioNH3. (1)
+For the relative sensitivity (Relative Sensitivityi)
+Relative SensitivityNH3 (%) = SensitivityNH3
+BaselineNH3
+× 100%.
+(2)
+The sensitivities of different species are calculated for all
+emissions reduction scenarios. The PM2.5 sensitivities de-
+rived from individual reductions in emissions of NH3, NOx,
+or SOx are used to deﬁne the sensitivity regimes for differ-
+ent regions in Sect. 3.2. For each model grid, the regime is
+decided by the precursor that yields the greatest decrease in
+grid PM2.5 concentration: NH3 sensitive, NOx sensitive, or
+SOx sensitive.
+2.3
+Deﬁnition of world regions
+We compared the sensitivities to the emissions reductions of
+PM2.5, Nr, and Sr species concentrations and depositions in
+the four world regions of East Asia, South Asia, Euro_Medi,
+and North America, deﬁned in Fig. 1 (and listed in Table S1
+in the Supplement). These are based on regions used by the
+Intergovernmental Panel on Climate Change and as rational-
+ized in Iturbide et al. (2020). All four regions are densely
+populated and have high Nr and Sr pollution. Besides, due
+to limitations in the number of publicly available measure-
+ments, our model outputs are evaluated against measure-
+ments in East Asia, Europe, and North America, and there-
+fore we have greater conﬁdence in sensitivity results in these
+three regions. South Asia is chosen because of its extreme
+ammonia richness, as revealed by Ge et al. (2022), which
+makes it an interesting comparison with other regions.
+3
+Results
+3.1
+Sensitivities of Nr and Sr gas and aerosol
+concentrations
+The simulated global baseline 2015 annual mean surface
+concentrations of Nr and Sr have been discussed in detail
+in Ge et al. (2022). Here we analyse the sensitivities of the
+modelled surface concentrations to SIA precursor emissions
+reductions for RDN, OXN, and OXS components. Sensitivi-
+ties differ according to consideration of primary or secondary
+components and show great geographical variation.
+3.1.1
+RDN
+Figure 2 shows the spatial variations in the sensitivities of
+NH3 and NH+
+4 annual mean surface concentrations to 20 %
+and 40 % emissions reductions in NH3, NOx, and SOx, in-
+dividually and collectively. Regional average sensitivities in
+East Asia, South Asia, Euro_Medi, and North America are
+summarized in Fig. 3 and Table S2. Steeper gradients in
+Fig. 3 correspond to greater concentration changes (sensitiv-
+ities).
+From these ﬁgures, it is clear that whilst reducing emis-
+sions of NH3 (and all three precursors together) decrease
+NH3 concentrations efﬁciently, reducing emissions of NOx
+or SOx lead to increases in NH3 concentrations, particu-
+larly over densely populated areas. The maximum reduc-
+tion in model grid NH3 concentration across all scenarios
+reaches 16.6 µg m−3 (44 % change relative to baseline; ex-
+pressed similarly hereafter) and occurs over East Asia in re-
+sponse to a 40 % reduction in NH3 emissions. The largest
+increase in NH3 concentration (1.51 µg m−3, 22 %) arises in
+South East Asia under the 40 % SOx emissions reduction sce-
+nario. Lower NOx and SOx emissions decrease the concen-
+tration of acidic species available to react with NH3 to form
+NH+
+4 aerosol, so more of the emitted NH3 stays in the gas
+phase. Other studies have likewise shown that reductions in
+SO2 or NOx emissions are an important contributor to the
+growth in tropospheric NH3 concentrations globally and re-
+gionally (Saylor et al., 2015; Warner et al., 2017; Liu et al.,
+2018; Yu et al., 2018).
+In East Asia and North America, NH3 concentrations in-
+crease similarly for either NOx or SOx reductions (Fig. 3),
+but in South Asia and Euro_Medi, NH3 concentrations in-
+crease more with SOx reductions than with NOx reductions,
+which reﬂects the larger contribution of (NH4)2SO4 than
+NH4NO3 to SIA in the latter two regions. However, the in-
+crease in NH3 concentrations is relatively small compared
+to the extent of NOx and SOx emissions reductions: 40 %
+reductions in emissions of NOx or SOx only increase NH3
+concentrations in the four regions by 2 %–6 % or 6 %–9 %,
+respectively (Fig. 3, Table S2). The globally averaged in-
+creases in NH3 concentrations for 40 % reductions in NOx or
+SOx emissions are 3 % and 9 %, respectively. Nevertheless,
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 5 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6087
+Figure 1. The boundaries of the four world regions used in this study, which are based on the IPCC reference regions described in Iturbide
+et al. (2020).
+Figure 2. Changes in NH3 and NH+
+4 annual surface concentrations for 20 % and 40 % emissions reductions in NH3, NOx, and SOx,
+individually and collectively. Red and green dots in each map locate the minimum and maximum difference, respectively.
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 6 ===
+6088
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+Figure 3. The absolute and relative sensitivities of regionally averaged annual mean surface concentrations of NH3 (upper row) and NH+
+4
+(lower row) to 20 % and 40 % emissions reductions in NH3 (blue), NOx (orange), and SOx (green), individually and collectively (red), for
+the four regions deﬁned in Fig. 1. The solid grey line in each panel illustrates the one-to-one relative response to emissions reductions, whilst
+the dashed coloured lines are the linear regressions through each set of three model simulations, and they illustrate the actual responses to
+emissions reductions of a given precursor. The numbers show the corresponding relative responses to each emissions reduction (with respect
+to baseline).
+the NH3 concentration decrease resulting from reductions in
+NH3 emissions is offset by simultaneous effects of NOx and
+SOx emissions reductions when all three precursors are re-
+duced together, as the sensitivities of regional average NH3
+concentrations to 40 % reductions in all three precursor emis-
+sions (38 %–39 % across the four regions) are smaller than
+their sensitivities to 40 % reductions in NH3 emissions on its
+own (47 %–49 %). It is also noteworthy that the sensitivities
+of regional average NH3 concentrations are essentially linear
+through 20 % and 40 % emissions reductions, irrespective of
+precursor, although the sensitivities are different between re-
+gions.
+In contrast to NH3, concentrations of NH+
+4 always de-
+crease when an SIA precursor emission is reduced. Figure 2
+shows that NH+
+4 concentrations in the most densely popu-
+lated continents (e.g. eastern China, India, Europe, eastern
+America) respond strongly to emissions reductions in each
+SIA precursor, whilst they only respond to SOx emissions re-
+ductions over oceans. This is related to the production of ma-
+rine sulfate aerosol from dimethyl sulﬁde (DMS) and the lack
+of signiﬁcant oceanic NOx emissions sources, which means
+only (NH4)2SO4 formation is important in marine SIA chem-
+istry.
+In addition, the impacts of NH3 and SOx emissions re-
+ductions on NH+
+4 concentrations over North Africa are sig-
+niﬁcantly greater than from NOx emissions reductions, in-
+dicating a dominance of (NH4)2SO4 within SIA in this re-
+gion. This is consistent with the results reported by Ge et
+al. (2022). They showed that large areas in North Africa are
+characterized by the SO2−
+4 -rich chemical domain for SIA for-
+mation, which means that NH3 is predominantly taken up
+by SO2−
+4 , leaving no free NH3 to react with HNO3 to form
+NH4NO3. Given that emissions reductions in all three precur-
+sors individually lead to reductions in NH+
+4 concentrations,
+it is not surprising that the greatest simulated NH+
+4 reduction
+(5.87 µg m−3 (43 %) in East Asia) arises for the scenario with
+40 % reductions in all three precursors collectively.
+Figure 3 also shows that NH+
+4 sensitivities are essentially
+linear for emissions reductions up to 40 %, although re-
+sponses again vary slightly with region. Among individual
+precursor reduction scenarios, regional average NH+
+4 con-
+centrations in East Asia and Euro_Medi are most sensitive
+to SOx emissions reductions and least sensitive to NOx re-
+ductions, while NH+
+4 concentrations in North America are
+most sensitive to SOx reductions and least sensitive to NH3
+reductions. In South Asia, NH+
+4 is characterized by strong
+sensitivity to SOx emissions reductions but only relatively
+small sensitivities to NOx and NH3 emissions reductions.
+In the scenario of all three species reductions, all regions
+show relative sensitivities close to the one-to-one line. An-
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 7 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6089
+Figure 4. Changes in NOx and ﬁne NO−
+3 annual surface concentrations for 20 % and 40 % emissions reductions in NH3, NOx, and SOx,
+individually and collectively. Red and green dots in each map locate the minimum and maximum difference, respectively.
+other important observation from Fig. 3 is that reductions
+in NH+
+4 (4 %–18 %) in response to a 40 % NH3 emissions
+reduction are much smaller than reductions of NH3 concen-
+trations (47 %–49 %) in these regions, which reﬂects the fact
+that these regions are so ammonia rich that reducing NH3
+emissions only has limited effects on NH+
+4 concentrations.
+3.1.2
+OXN
+Figure 4 shows the spatial variations in the sensitivities of
+NOx and ﬁne nitrate annual mean surface concentrations to
+20 % and 40 % emissions reductions in NH3, NOx, and SOx,
+individually and collectively. Regional average sensitivities
+in East Asia, South Asia, Euro_Medi, and North America are
+summarized in Fig. 5 and Table S3. Equivalent global maps
+and regional sensitivity plots for the responses of HNO3 and
+coarse nitrate to the same emissions reductions are presented
+in Figs. S2 and S3 and Table S3.
+In contrast to surface NH3, whose concentrations are sen-
+sitive to reductions in emissions of each of NH3, NOx, and
+SOx, surface NOx concentrations only respond to NOx emis-
+sions reductions and have negligible sensitivity to NH3 and
+SOx emissions reductions. The 20 % and 40 % reductions
+in NOx emissions yield a global maximum of 25.6 µg m−3
+(22 %) and 51.3 µg m−3 (44 %) reductions in surface NOx
+concentrations over East Asia. The globally averaged reduc-
+tions in NOx concentrations for 20 % and 40 % reductions in
+NOx emissions are 15 % and 30 %, respectively (same values
+for simultaneous reductions in all three precursors), whereas
+the sensitivities for NH3 and SOx emissions reduction are all
+0 % (Table S3).
+Regionally (Fig. 5), East Asia shows the largest decreases
+in NOx concentrations (45 %) in response to 40 % NOx emis-
+sions reductions, followed by Euro_Medi and North America
+(36 %–38 %), and South Asia (23 %). These regional differ-
+ences in sensitivities to NOx emissions are due to regional
+differences in oxidation chemistry climate. Figure S4 shows
+the changes in annual mean surface concentrations of O3 for
+the eight emissions reduction scenarios. Concentrations of
+O3 in eastern China, western and central Europe, and the
+north-eastern US increase as NOx emissions reduce, while
+O3 in the rest of the world decreases as NOx emissions re-
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 8 ===
+6090
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+Figure 5. The absolute and relative sensitivities of regionally averaged annual mean surface concentrations of NOx (upper row) and ﬁne NO−
+3
+(lower row) to 20 % and 40 % emissions reductions in NH3 (blue), NOx (orange), and SOx (green), individually and collectively (red), for
+the four regions deﬁned in Fig. 1. The solid grey line in each panel illustrates the one-to-one relative response to emissions reductions, whilst
+the dashed coloured lines are the linear regressions through each set of three model simulations, and they illustrate the actual responses to
+emissions reductions of a given precursor. The numbers show the corresponding relative responses to each emissions reduction (with respect
+to baseline).
+duce. In East Asia, the increased oxidant levels enhance NOx
+chemical removal and result in a greater than one-to-one rel-
+ative decrease in NOx concentrations with NOx emissions
+reductions. Consequently, the decrease in ﬁne nitrate in East
+Asia is offset by enhanced chemical production, which leads
+to a lower than one-to-one sensitivity (e.g. a 40 % reduc-
+tion in NOx emissions gives a 33 % decrease in ﬁne NO−
+3 ).
+In contrast, decreased oxidant levels in South Asia decrease
+the oxidation of NOx, which partially offsets the decrease in
+NOx concentrations induced by emissions reductions, caus-
+ing a more efﬁcient reduction in ﬁne NO−
+3 concentrations
+than in NOx in this region. The variation in regional atmo-
+spheric oxidizing capacity also alters the SO2−
+4
+formation
+processes; discussions of this are presented in Sects. 3.1.3
+and 4. The situation is more complex for Euro_Medi and
+North America, as these regions include both positive and
+negative changes in O3 concentrations with NOx emissions
+reductions (Fig. S4), and they are not as NOx rich as East
+Asia and South Asia. The effects of changes in oxidant lev-
+els on NOx and ﬁne NO−
+3 concentrations are therefore more
+localized and less apparent in regional averages. Clappier
+et al. (2021) reported this effect to be most distinct in the
+Po basin (Italy), western Germany, and the Netherlands in
+Europe, whilst for the United States, Tsimpidi et al. (2008)
+showed it only becomes pronounced in the north-east, both
+of which are consistent with our results.
+For secondary OXN species, the sensitivities of HNO3 and
+ﬁne and coarse NO−
+3 to individual reductions in emissions of
+NH3, NOx, and SOx are closely associated with SIA forma-
+tion chemistry. The principal observation from Fig. 4 is that
+concentrations of ﬁne NO−
+3 in all four regions decrease with
+reduced NH3 and NOx emissions but increase with reduced
+SOx emissions. This is because H2SO4 and HNO3 com-
+pete in their reactions with NH3, and (NH4)2SO4 is prefer-
+ably formed over NH4NO3. Reductions in NH3 emissions
+cause the equilibrium between HNO3 and NH3 to shift away
+from NH4NO3 production and therefore free more HNO3
+molecules. As a result, more HNO3 is available to produce
+coarse nitrate aerosol, leading to a decrease in ﬁne NO−
+3 but
+an increase in coarse NO−
+3 concentrations (Fig. S2). Reduc-
+tions in NOx emissions decrease HNO3 and ﬁne and coarse
+NO−
+3 concentrations globally. Although the increased oxi-
+dant levels that arise in some regions following NOx emis-
+sions reductions enhance the chemical formation of these
+secondary species (as discussed above), NOx emissions re-
+ductions of 20 % and 40 % are substantial enough to mean
+that the lower availability of NOx to form NO−
+3 dominates
+the impact on NO−
+3 concentrations compared with the en-
+hancement in oxidizing capacity. Reduced SOx emissions
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 9 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6091
+leave more NH3 to equilibrate with HNO3 to form NH4NO3,
+leading to an increase in ﬁne NO−
+3 concentrations but a de-
+crease in coarse NO−
+3 concentrations, as the former takes
+more HNO3. It is notable that the increase in ﬁne NO−
+3 con-
+centrations is relatively small compared to the extent of SOx
+emissions reductions. For example, the maximum increase in
+ﬁne NO−
+3 resulting from 40 % reductions in SOx emissions
+is 1.71 µg m−3 (16 %), in East Asia. The regional average in-
+creases in ﬁne NO−
+3 concentrations for 40 % SOx emissions
+reductions are 8 % in East Asia, South Asia, and Euro_Medi
+and 4 % in North America.
+The differences in regional average sensitivities of HNO3
+and ﬁne and coarse NO−
+3 are highlighted more clearly in
+Figs. 5 and S2. Fine NO−
+3 in East Asia is equally sensitive
+to NOx and NH3 emissions reductions (33 % and 32 % de-
+creases for 40 % NOx and NH3 emissions reductions, re-
+spectively), while it is more sensitive to NOx emissions re-
+ductions than to NH3 emissions reductions in South Asia
+(45 % and 39 %), Euro_Medi (41 % and 33 %), and North
+America (42 % and 26 %). In terms of absolute concentra-
+tion changes, the reductions in ﬁne NO−
+3 over East Asia in
+response to 40 % NH3 and NOx emissions reductions (1.62–
+1.65 µg m−3) are more than 3 times larger than reductions
+in other regions (0.23–0.47 µg m−3). On the other hand, if
+NH3 emissions are reduced, then the increases in HNO3 and
+coarse NO−
+3 concentrations in East Asia (15 % increases for
+40 % NH3 reductions) are much larger than the increases in
+the other three regions (2 %–6 %). All these differences be-
+tween East Asia and the other three regions reﬂect the larger
+abundance of NH4NO3 in SIA over East Asia. This is demon-
+strated in Fig. S8, which shows that the contribution of ﬁne
+NO−
+3 to PM2.5 in the baseline is greatest in East Asia (19 %,
+5.21 µg m−3), followed by Euro_Medi (12 %, 1.22 µg m−3),
+North America (11 %, 0.86 µg m−3), and South Asia (3 %,
+0.93 µg m−3). Detailed discussion on regional SIA composi-
+tion is presented in Sect. 3.2.
+3.1.3
+OXS
+Figure 6 shows the global variation in the sensitivities of
+SO2 and SO2−
+4
+annual mean surface concentrations to 20 %
+and 40 % emissions reductions in NH3, NOx, and SOx, indi-
+vidually and collectively. Figure 7 and Table S4 summarize
+the sensitivities of the regionally averaged SO2 and SO2−
+4
+concentrations to the emissions reductions for the four re-
+gional domains. Concentrations of SO2 increase in response
+to reduced NH3 emissions particularly over East Asia, South
+Asia, Europe, and North America. The largest increases in
+SO2 resulting from 20 % and 40 % NH3 emissions reduc-
+tions are, respectively, in South East Asia (3.62 µg m−3, 9 %)
+and East Asia (8.11 µg m−3, 20 %) (Fig. 6). The response
+of secondary SO2−
+4
+concentrations to NH3 emissions reduc-
+tions varies substantially across the world. In north-eastern
+China and Europe, SO2−
+4
+concentrations increase, whilst
+in southern China, India, and United States they decrease.
+However, the magnitudes of SO2−
+4
+concentration changes
+are much smaller than for SO2. The maximum increases in
+SO2−
+4
+concentrations (located in southern China) are only
+0.37 µg m−3 (2 %) and 0.89 µg m−3 (5 %) for 20 % and 40 %
+NH3 emissions reductions, respectively. The maximum de-
+creases in SO2−
+4
+concentrations, in north-eastern China, are
+0.62 µg m−3 (6 %) and 1.30 µg m−3 (12 %), respectively. Re-
+gionally averaged, East Asia exhibits the largest increase in
+SO2 for 40 % NH3 emissions reductions (16 %) (Fig. 7), fol-
+lowed by North America (14 %), South Asia (14 %), and
+Euro_Medi (10 %), whereas increases in regional average
+SO2−
+4
+concentrations are only in the range of 0 %–2 %.
+Figures S5 and 13 show the global variation in the sensi-
+tivities to precursor emissions reductions of total deposition
+of SO2 and of the wet and dry deposition of all OXS compo-
+nents, respectively. When NH3 emissions are reduced, SO2
+total deposition decreases over all of East Asia, South Asia,
+Europe, and North America (Fig. S5); Fig. 13 shows that the
+decrease is driven by reduced SO2 dry deposition. Several
+studies have shown that the non-stomatal canopy uptake re-
+sistance of SO2 (the inverse of the SO2 dry deposition ve-
+locity) is positively correlated to the molar “acidity ratio”
+aSN = [SO2]
+[NH3] (Smith et al., 2000; Erisman et al., 2001; Fowler
+et al., 2009; Massad et al., 2010), a process that is included in
+the EMEP MSC-W model (Simpson et al., 2012). Reduced
+NH3 concentrations therefore increase the acidity ratio and
+hence decrease the rate of SO2 dry deposition and increase
+the SO2 surface concentrations in those regions where this
+effect is signiﬁcant. The SO2−
+4
+responses to NH3 emissions
+reductions are related to changes in atmospheric acidity as
+well. The aqueous-phase oxidation of SO2 by O3, which is
+one of the major pathways for SO2−
+4
+production, is signiﬁ-
+cantly pH dependent. In general, the oxidation rate decreases
+with decreased pH (Penkett et al., 1979; Maahs, 1983; Liang
+and Jacobson, 1999; Hattori et al., 2021), a process that is
+incorporated into the EMEP MSC-W model (Simpson et al.,
+2012). As pointed out by Ge et al. (2022), Europe and north-
+eastern China are much less ammonia rich than India, which
+means that 20 % and 40 % NH3 emissions reductions are sub-
+stantial enough to decrease the pH in the former two regions,
+leading to decreases in SO2−
+4
+production. However, given
+that SO2 levels increase and that there are still other effec-
+tive oxidation pathways (e.g. OH, H2O2) which are indepen-
+dent of pH (McArdle and Hoffmann, 1983; Hoffmann, 1986;
+Seinfeld and Pandis, 2016), the decreases in SO2−
+4
+concen-
+trations in Europe and north-eastern China due to NH3 emis-
+sions reductions are very small anyway. In contrast, since In-
+dia is so ammonia rich, even 40 % reductions in NH3 emis-
+sions do not signiﬁcantly alter the pH in this region. As a
+result, SO2−
+4
+concentrations in India increase slightly due to
+the higher availability of its precursor SO2.
+The impacts of NOx emissions reductions on SO2 con-
+centrations show inverse trends in different regions (Fig. 7),
+which reﬂects regional differences in atmospheric oxidation
+chemistry. The decreased SO2 concentrations (maximum re-
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 10 ===
+6092
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+Figure 6. Changes in SO2 and SO2−
+4
+annual surface concentrations for 20 % and 40 % emissions reductions in NH3, NOx, and SOx,
+individually and collectively. Red and green dots in each map locate the minimum and maximum difference, respectively.
+duction: 1.72 µg m−3, 6 %) in eastern China, Europe, and
+the north-eastern United States (Fig. 6) can be explained
+by the enhanced O3 concentrations in these regions arising
+from the reduced NO + O3 reaction in these high NOx re-
+gions (Fig. S4). As a result, SO2 is more readily oxidized to
+SO2−
+4 , leading to increased SO2−
+4
+concentrations (maximum
+increase for 40 % NOx emissions reductions: 1.59 µg m−3
+(10 %)) in these regions. This positive response of SO2−
+4
+to
+NOx emissions reductions is also reported in regional studies
+(Botha et al., 1994; Li et al., 2006; Sheng et al., 2018; Fang et
+al., 2019; W. Ge et al., 2021). In contrast, India, north-eastern
+Africa, and southern Africa show increased SO2 (maximum
+increase: 0.29 µg m−3, 1 %) but decreased SO2−
+4
+concentra-
+tions (maximum decrease: 0.73 µg m−3, 9 %) as NOx emis-
+sions reduce, which can be explained by the parallel decrease
+in O3 concentrations in these regions (Fig. S4). However,
+these concentration changes are very localized and, from a
+regional average perspective, are relatively small compared
+to the extent of emissions reductions applied. For example, in
+East Asia, the region with the largest response, there is only a
+5 % decrease in regional average SO2 concentration (Fig. 7),
+and 3 % increase in SO2−
+4
+concentration, for a 40 % reduction
+in NOx emissions. For other regions, the SO2 and SO2−
+4
+re-
+gional average concentration changes are even smaller (from
+−4 % to 2 %). The global average sensitivities of SO2 and
+SO2−
+4
+annual mean concentrations to 20 % and 40 % NOx
+emissions reductions are only in the range of 0 %–2 % (Ta-
+ble S4).
+Under reductions of SOx emissions (and of all three pre-
+cursors together), both SO2 and SO2−
+4
+show almost one-
+to-one reductions, indicating that SOx emissions reductions
+are crucial for reducing both primary and secondary OXS
+pollutants and, in the case of reductions of all three pre-
+cursors simultaneously, readily sufﬁcient to dominate over
+any tendency for NH3 and NOx emissions reductions to in-
+crease OXS species concentrations. A 40 % reduction in SOx
+emissions leads to a maximum SO2 decrease of 39.8 µg m−3
+(40 %) in northern Russia and a maximum SO2−
+4
+decrease
+of 7.70 µg m−3 (39 %) in south-eastern China (Fig. 6). For
+the four regions, average SO2 concentrations decrease by
+22 %–24 % and 42 %–45 %, and SO2−
+4
+concentrations de-
+crease by 17 %–19 % and 34 %–38 %, in response to 20 %
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 11 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6093
+Figure 7. The absolute and relative sensitivities of regionally averaged annual mean surface concentrations of SO2 (upper row) and SO2−
+4
+(lower row) to 20 % and 40 % emissions reductions in NH3 (blue), NOx (orange), and SOx (green), individually and collectively (red), for
+the four regions deﬁned in Fig. 1. The solid grey line in each panel illustrates the one-to-one relative response to emissions reductions, whilst
+the dashed coloured lines are the linear regressions through each set of three model simulations, and they illustrate the actual responses to
+emissions reductions of a given precursor. The numbers show the corresponding relative responses to each emissions reduction (with respect
+to baseline).
+and 40 % SOx emissions reductions, respectively (Fig. 7).
+For the 20 % and 40 % reductions in all three precursors to-
+gether, regionally averaged SO2 decreases by 19 %–20 % and
+38 %–41 %, respectively, and regionally averaged SO2−
+4
+de-
+creases by 17 %–20 % and 35 %–40 %, respectively.
+3.2
+Sensitivity of PM2.5 concentrations
+Figure 8 shows the global distribution of the dominant sen-
+sitivity of PM2.5 towards a 40 % reduction in NH3, NOx, or
+SOx emissions individually. An annual mean PM2.5 concen-
+tration threshold of 5 µg m−3 has been applied in order to
+focus attention on more polluted areas where PM2.5 concen-
+trations in the baseline simulation are above the latest WHO
+PM2.5 air quality guideline (AQG) (WHO, 2021). Section S2
+and Fig. S7 in the Supplement present seasonal variations in
+global PM2.5 sensitivity regimes.
+The principal observation from Fig. 8 is that the sensitiv-
+ity of PM2.5 to reductions in emissions of individual precur-
+sors is highly geographically variable. SOx-sensitive regimes
+are found in South East Asia, South Asia, Africa, and Cen-
+tral America. NOx-sensitive regimes are observed in south-
+eastern China, France, Germany, most eastern European
+countries, the central and eastern United States, and north-
+ern and central parts of South America. Only a few small
+regions are NH3 sensitive: these include eastern coastal ar-
+eas around China, the UK and its surrounding seas, southern
+Scandinavia, and western Russia. The difference in PM2.5
+sensitivity between northern Europe and the rest of Eu-
+rope demonstrates that NH3 has become the limiting factor
+for SIA formation in northern Europe. This greater lever-
+age of NH3 emissions on PM2.5 mitigation in this region is
+due to the effective emissions controls on all SIA precursor
+emissions here (see also Sect. 4 discussion) (Tørseth et al.,
+2012; AQEG, 2015; Vieno et al., 2016; Ciarelli et al., 2019;
+Theobald et al., 2019). In contrast, South Asia is so ammo-
+nia rich that reducing NH3 concentrations has little impact
+on PM2.5 (Ge et al., 2022). The situation in northern Europe
+exempliﬁes what to expect in terms of future policy making
+for the rest of the world. Furthermore, many marine areas are
+characterized as SOx sensitive but for a different reason than
+the SOx-sensitive regime in South Asia. In the marine ar-
+eas, ﬁne nitrate and ammonium aerosols are relatively small
+compared to sulfate aerosols; therefore, reductions in NOx
+and NH3 emissions hardly affect SIA formation. In fact, sul-
+fate aerosol derived from oceanic emissions of DMS rather
+than from anthropogenic emissions is the major contributor
+to marine PM2.5 (Quinn and Bates, 2011; Hoffmann et al.,
+2016; Novak et al., 2022).
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 12 ===
+6094
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+Figure 8. Spatial variation in sensitivity regime of PM2.5 mitigation based on data from 40 % individual reductions in emissions of NH3,
+NOx, or SOx. The regime is deﬁned according to the precursor that yields the greatest decreases in grid PM2.5 concentration: NH3 sensitive
+(yellow), NOx sensitive (blue), and SOx sensitive (green). Model grids with baseline annual mean PM2.5 concentrations < 5 µg m−3 are
+masked out.
+Detailed examination of the magnitudes of the PM2.5 sen-
+sitivities in each location to each precursor (rather than just
+their ranking) reveals more complicated regional character-
+istics. Figure 9 shows the spatial variabilities in PM2.5 sensi-
+tivities to 40 % reductions in emissions of NH3, NOx, and
+SOx, individually and collectively, for the four world re-
+gions. The regionally averaged PM2.5 sensitivities are sum-
+marized in Fig. 10 and Table S5. PM2.5 concentrations in
+East Asia show comparable sensitivities to individual emis-
+sions reductions in NH3, NOx, and SOx, with the impacts
+of NH3 and NOx emissions reductions being more concen-
+trated in continental areas than those for SOx emissions re-
+ductions (Fig. 9). A 40 % reduction in NOx emissions yields
+a maximum decrease in PM2.5 of 11.5 µg m−3 (12 %) over
+southern China, while 40 % reductions in NH3 and SOx yield
+slightly smaller maximum PM2.5 decreases of 8.51 µg m−3
+(10 %) and 8.78 µg m−3 (9 %), respectively. The regional av-
+erage sensitivities of PM2.5 concentrations in East Asia to
+40 % reductions in individual precursors are ∼8 % (Fig. 10).
+In contrast, PM2.5 concentrations in South Asia only show
+signiﬁcant responses to SOx emissions reductions, whilst
+NH3 emissions reductions have little effect, which is consis-
+tent with our previous ﬁnding that South Asia has the most
+ammonia-rich chemical climate for SIA formation (Ge et al.,
+2022). The dominant proportion of (NH4)2SO4 in SIA com-
+pared to NH4NO3 in South Asia (Fig. S8) also explains the
+small sensitivity of PM2.5 in this region to NOx emissions re-
+ductions. The maximum PM2.5 decrease (7.02 µg m−3, 9 %)
+for 40 % SOx emissions reductions is more than 3 times
+larger than the maximum PM2.5 decrease (2.20 µg m−3, 4 %)
+for 40 % NH3 emissions reductions. The decreases in region-
+ally averaged PM2.5 concentrations in South Asia in response
+to 40 % reductions in emissions of individual precursors are
+in the order of 10 % for SOx, 3 % for NOx, and 1 % for NH3.
+In the Euro_Medi region, PM2.5 sensitivities vary from
+north to south. Northern and central Europe are most sen-
+sitive to NH3 and NOx emissions reductions, for which the
+maximum decrease in PM2.5 is ∼2.6 µg m−3 (16 %) for 40 %
+reductions, while the Mediterranean is more sensitive to SOx
+emissions reductions, for which the maximum decrease in
+PM2.5 is 2.98 µg m−3 (12 %) for 40 % reductions. Regionally
+averaged, however, the PM2.5 concentrations in Euro_Medi
+show comparable sensitivities to the three precursors, with
+decreases in the range 5 %–8 % for 40 % emissions reduc-
+tions in individual precursors.
+Over North America, the eastern US shows larger sensi-
+tivities of PM2.5 to all emissions reduction scenarios than the
+western US, and reductions in NOx emissions yield larger
+decreases in PM2.5 than reductions in SOx and NH3 emis-
+sions. The maximum decrease in PM2.5 derived from 40 %
+reductions in NOx emissions is 3.10 µg m−3 (16 %); for 40 %
+reductions in NH3 and SOx emissions the maximum PM2.5
+decreases are 2.37 µg m−3 (14 %) and 1.35 µg m−3 (10 %),
+respectively. The regional average sensitivities of PM2.5 con-
+centrations in North America to 40 % reductions in emissions
+of individual precursors decreases in a slightly different or-
+der: NOx (8 %), SOx (7 %), and NH3 (4 %).
+Figure 10 shows that 20 % emissions reductions in any
+precursor lead to decreases in regionally averaged PM2.5
+concentrations, although the PM2.5 sensitivities vary sub-
+stantially with precursor and region. Given the non-one-to-
+one chemical responses of SIA components to reductions
+in emissions in individual precursors discussed in Sect. 3.1,
+even 20 % reductions appear substantial enough to ensure
+that decreased SIA formation due to decreased precursor
+emissions dominates over any disbeneﬁts to SIA formation
+from, for example, increases in oxidant levels induced by
+NOx emissions reductions. For instance, 20 % reductions in
+NOx emissions still cause a decrease of 0.77 µg m−3 (3 %)
+in regional average PM2.5 in East Asia, despite increas-
+ing regional average SO2−
+4
+by 0.10 µg m−3 (2 %), because
+it decreases regional average NH+
+4 and ﬁne NO−
+3 by greater
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 13 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6095
+Figure 9. Changes in PM2.5 annual mean surface concentrations for 40 % emissions reductions in NH3, NOx, and SOx, individually and
+collectively. The blue star in each map locates the minimum difference within each region.
+amounts (0.17 µg m−3 (5 %) and 0.72 µg m−3 (14 %), respec-
+tively). Similarly, 20 % reductions in SOx emissions decrease
+regional average PM2.5 in East Asia by 1.15 µg m−3 (4 %) be-
+cause the decreases in SO2−
+4
+(1.06 µg m−3, 19 %) and NH+
+4
+(0.32 µg m−3, 9 %) caused by reduced (NH4)2SO4 formation
+are larger than the increase in ﬁne NO−
+3 (0.20 µg m−3, 4 %)
+due to elevated NH4NO3 formation. On the other hand, the
+mitigation of PM2.5 by reducing emissions of all three pre-
+cursors together is impacted by these non-one-to-one chemi-
+cal responses as well, which causes the net decrease in re-
+gional average PM2.5 derived from reductions in all three
+precursors to be smaller than the sum of individual PM2.5
+decreases derived from reductions in emissions of precur-
+sors individually. For example, 40 % reductions in NH3,
+NOx, and SOx emissions individually decrease regional av-
+erage PM2.5 in East Asia by 2.03 µg m−3 (7 %), 1.89 µg m−3
+(7 %), and 2.33 µg m−3 (8 %), respectively (sum of the three:
+6.25 µg m−3), while the decrease in regional average PM2.5
+derived from 40 % reduction in all three precursors simulta-
+neously is 5.59 µg m−3 (20 %).
+The 40 % reduction in emissions of all three species yields
+a maximum decrease in PM2.5 of 23.9 µg m−3 (25 %) over
+East Asia, followed by 10.4 µg m−3 (17 %) in South Asia,
+5.57 µg m−3 (22 %) in Euro_Medi, and 5.05 µg m−3 (28 %)
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 14 ===
+6096
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+Figure 10. The absolute and relative sensitivities of regionally av-
+eraged annual mean surface concentrations of PM2.5 to 20 % and
+40 % emissions reductions in NH3 (blue), NOx (orange), and SOx
+(green), individually and collectively (red), for the four regions de-
+ﬁned in Fig. 1. The solid grey line in each panel illustrates the one-
+to-one relative response to emissions reductions, whilst the dashed
+coloured lines are the linear regressions through each set of three
+model simulations, and they illustrate the actual responses to emis-
+sions reductions of a given precursor. The numbers show the cor-
+responding relative responses to each emissions reduction (with re-
+spect to baseline).
+in North America. The regional average sensitivity of PM2.5
+concentrations to 20 % and 40 % reductions in emissions
+of all three species decreases in the order of East Asia
+(10 % and 20 % for 20 % and 40 % reductions, respectively),
+Euro_Medi (9 % and 17 %), North America (8 % and 17 %),
+and South Asia (7 % and 13 %). This trend is related to dif-
+ferences in the contribution of SIA to PM2.5 in the different
+regions. Figure S8 shows the mass contributions of individ-
+ual PM2.5 components to the regional average concentration
+of PM2.5 in the baseline and the 40 % emissions reductions
+scenarios. SIA components in the baseline account for over
+half of PM2.5 in East Asia (52 %), followed by Euro_Medi
+(42 %), North America (35 %), and South Asia (31 %), which
+explains why reductions in emissions of all three SIA pre-
+cursors are most efﬁcient for the mitigation of PM2.5 in East
+Asia but least efﬁcient in South Asia. In fact, primary PM2.5
+is the largest contributor to PM2.5 in South Asia, so reduc-
+ing these emissions will be the most efﬁcient way of abating
+PM2.5 pollution in this region. It is noteworthy that in the
+scenario of 40 % reductions in all three species, SIA is still
+the largest contributor to PM2.5 in East Asia, while primary
+PM2.5 and Rest (mainly secondary organic aerosol) become
+the dominant contributors in other regions. Even with 40 %
+reductions in all three SIA precursors, none of the four re-
+gions has its regional average PM2.5 concentration decreased
+to below 5 µg m−3. Euro_Medi (8.4 µg m−3 after 40 % reduc-
+tions) and North America (6.5 µg m−3) are the closest, whilst
+East Asia (21.8 µg m−3) and South Asia (27.0 µg m−3) are
+still far away from achieving the latest WHO AQG for PM2.5.
+Therefore, reductions in emissions of primary PM2.5 and in
+VOCs are also required to achieve further PM2.5 reductions
+in all regions or even greater reductions in SIA precursors
+than simulated here.
+3.3
+Sensitivity of Nr and Sr deposition
+The impacts of reductions in emissions of NH3, NOx, and
+SOx on total amounts of N and S deposition are straightfor-
+ward because these must match the emissions mass changes
+in N and S. However, the relative amounts and spatial pat-
+tern of the individual components of N and S deposition are
+impacted.
+Figure 11 shows the spatial variations in the sensitivities of
+the wet and dry deposition of the RDN components NH3 and
+NH+
+4 to 40 % reductions in global emissions of NH3, NOx,
+and SOx, individually and collectively. Figure 12 shows sim-
+ilar for deposition of the OXN components NOx, HNO3,
+TNO−
+3 (total NO−
+3 , the sum of ﬁne and coarse NO−
+3 ), and
+Rest (the sum of other oxidized species). Both wet and dry
+deposition of NH3 show negative responses to emissions re-
+ductions in NH3 and all three precursors together but positive
+responses to emissions reductions in NOx and SOx, which is
+consistent with the responses of surface NH3 concentrations
+to these emissions reductions (Sect. 3.1.1). This is because
+reduced NOx and SOx emissions lead to decreased concen-
+trations of acidic species in the atmosphere, resulting in more
+NH3 remaining in the gas phase and greater NH3 deposition
+over continents. In contrast, global NH+
+4 wet and dry depo-
+sition decreases in all emissions reduction scenarios, which
+is also in line with the decreased NH+
+4 concentrations in all
+scenarios.
+The changes in deposition of the OXN components to
+emissions reductions are more complicated (Fig. 12). The
+two species with the largest variation in deposition across the
+emissions reduction scenarios are HNO3 and TNO−
+3 , which
+is due to their large contributions to total OXN deposition
+in most world regions (Ge et al., 2022). For reductions in
+emissions of NOx and all three species, all OXN deposition
+components show clear decreasing trends due to the strong
+reduction in their precursor emissions.
+In response to NH3 emissions reductions, Fig. 12 shows
+that HNO3 wet and dry deposition increases in eastern China,
+northern India, Europe, and eastern North America, whereas
+the wet and dry deposition of TNO−
+3 decreases in these re-
+gions. Further examination of ﬁne and coarse NO−
+3 deposi-
+tion differences in Fig. S9 shows that the decrease in TNO−
+3
+deposition is driven by the decrease in ﬁne NO−
+3 wet and dry
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 15 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6097
+Figure 11. Changes in wet (WDEP) and dry deposition (DDEP) of NH3 and NH+
+4 for 40 % emissions reductions in NH3, NOx, and SOx,
+individually and collectively. Red and green dots in each map locate the minimum and maximum difference, respectively.
+deposition, while coarse NO−
+3 wet and dry deposition in the
+four regions actually increases. The reduction in NH3 emis-
+sions decreases NH4NO3 formation and therefore liberates
+more HNO3; as a result, more OXN deposits in the form of
+HNO3 rather than NO−
+3 in these regions. In contrast, impacts
+of SOx emissions reductions on HNO3 and TNO−
+3 deposition
+are the opposite of impacts of NH3 emissions reductions. As
+discussed in Sect. 3.1.2, decreased SO2−
+4
+concentrations pro-
+mote the formation of NH4NO3, which results in decreased
+wet and dry deposition of HNO3 and consequently increased
+TNO−
+3 deposition (driven by increased ﬁne NO−
+3 deposition,
+Fig. S9) in eastern China, northern India, Europe, and eastern
+North America.
+Compared to HNO3 and TNO−
+3 , the responses of NOx
+and Rest OXN deposition to reductions in NH3 and SOx
+emissions are considerably smaller. For instance, the maxi-
+mum increases in HNO3 wet and dry deposition in response
+to 40 % NH3 emissions reductions are 328 mgN m−2 (85 %)
+and 248 mgN m−2 (48 %), respectively, whereas the max-
+imum increases in Rest OXN wet and dry deposition are
+only 1.35 mgN m−2 (4 %) and 1.64 mgN m−2 (4 %), respec-
+tively. Also, in the 40 % NH3 emissions reduction scenario,
+the maximum decreases in TNO−
+3 wet and dry deposition
+are 359 mgN m−2 (25 %) and 175 mgN m−2 (28 %), respec-
+tively, whereas the maximum decreases in NOx dry deposi-
+tion are only 4.22 mgN m−2 (1 %).
+The spatial variations in the sensitivities of SO2 and SO2−
+4
+wet and dry deposition to the precursor emissions reductions
+are shown in Fig. 13. Increased SO2 wet deposition is ob-
+served globally in response to NH3 emissions reductions,
+whilst SO2 dry deposition decreases over the continents but
+increases over the oceans. The non-stomatal canopy resis-
+tance of SO2 is positively correlated to the molar acidity ra-
+tio aSN (Smith et al., 2000; Erisman et al., 2001; Fowler et
+al., 2009; Massad et al., 2010; Simpson et al., 2012). Reduc-
+tions in NH3 emissions increase the aSN, which therefore in-
+creases the canopy resistance of SO2 and decreases SO2 dry
+deposition over the continents. The 40 % reduction in NH3
+emissions yields a global maximum increase in SO2 wet de-
+position of 131 mgS m−2 (44 %) and a maximum decrease in
+SO2 dry deposition of 600 mgS m−2 (24 %). The overall ef-
+fect of increased SO2 wet deposition and decreased SO2 dry
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 16 ===
+6098
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+Figure 12. Changes in wet (WDEP) and dry deposition (DDEP) of NOx, HNO3, TNO−
+3 (ﬁne + coarse NO−
+3 ), and Rest OXN species for
+40 % emissions reductions in NH3, NOx, and SOx, individually and collectively. Red and green dots in each map locate the minimum and
+maximum difference, respectively.
+deposition is a decreased SO2 total deposition over populated
+continents (where NH3 emissions are high) and increased
+SO2 total deposition over oceans (Fig. S5). The maximum
+decrease of SO2 total deposition located in southern China is
+586 mgS m−2 (18 %) for 40 % NH3 reduction.
+The sensitivity of total deposition of SO2−
+4
+to NH3 emis-
+sions reductions (Fig. S6) follows the trend in the sensitiv-
+ity of SO2−
+4
+concentrations (Sect. 3.1.3). The responses of
+wet and dry deposition of SO2−
+4
+to NH3 emissions reduc-
+tions are similar (Fig. 13). In general, decreased wet and dry
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 17 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6099
+Figure 13. Changes in wet (WDEP) and dry deposition (DDEP) of SO2 and SO2−
+4
+for 40 % emissions reductions in NH3, NOx, and SOx,
+individually and collectively. Red and green dots in each map locate the minimum and maximum difference, respectively.
+SO2−
+4
+deposition appears over Europe, north-eastern China,
+and the north-eastern US, while increased wet and dry de-
+position occurs in the rest of the world. As also for their
+concentration sensitivities, the magnitudes of the SO2−
+4
+de-
+position responses are much smaller than for SO2. For 40 %
+NH3 emissions reduction, the maximum decrease of SO2−
+4
+total deposition is 42 mgS m−2 (9 %), which is an order of
+magnitude smaller than that of SO2 total deposition.
+For NOx emissions reductions, both wet and dry deposi-
+tion of SO2 generally show decreases in eastern China, Eu-
+rope, and the north-eastern US but increases in the rest of the
+world, which is contrary to the responses of SO2−
+4
+wet and
+dry deposition. This is related to enhanced chemical conver-
+sion of SO2 to SO2−
+4
+due to increased atmospheric oxidizing
+capacity over eastern China, Europe, and the north-eastern
+US (details in Sect. 3.1.3). The maximum decrease in SO2
+wet and dry deposition in response to 40 % reductions in
+NOx emissions is ∼65 mgS m−2, while the maximum in-
+crease in SO2−
+4
+wet and dry deposition is ∼50 mgS m−2.
+For reductions in SOx and in all three precursors collec-
+tively, decreased wet and dry deposition of SO2 and SO2−
+4
+is
+observed globally, and the 40 % reductions in these two sce-
+narios yield similar global maximum decreases in SO2 de-
+position (wet: ∼937 mgS m−2, 41 %; dry: ∼1338 mgS m−2,
+43 %) and SO2−
+4
+deposition (wet: ∼828 mgS m−2, 38 %; dry:
+∼150 mgS m−2, 39 %).
+Figure 14 shows the differences of regional total de-
+position of individual species between baseline and the
+40 % emissions reduction scenarios. The regional total RDN,
+OXN, and OXS deposition and the contributions of individ-
+ual components are listed in Tables S6 and S7. As expected,
+the responses of regional total RDN, OXN, and OXS deposi-
+tion are essentially linear through 20 % and 40 % reductions
+in their corresponding precursor and largely insensitive to
+reductions in the other precursors, although there are slight
+differences between regions. For example, 20 % and 40 %
+reductions in NH3 emissions, respectively, yield 20 %–21 %
+and 39 %–41 % decreases in total deposition of RDN in the
+four regions, whilst having no effect on regional total OXN
+and OXS deposition. The contributions of different deposi-
+tion components do, however, vary with emission changes,
+and the different lifetimes of the deposition components con-
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 18 ===
+6100
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+Figure 14. The absolute sensitivities (emission reduction – baseline) of regional total deposition (wet and dry) of NH3, NH+
+4 , NOx, HNO3,
+TNO−
+3 (ﬁne and coarse NO−
+3 ), SO2, and SO2−
+4
+to 40 % emissions reductions in NH3 (top row), NOx (second row), and SOx (third row),
+individually and collectively (bottom row), for the four regions deﬁned in Fig. 1. The left-hand y axis in each panel is for RDN and OXN
+species, while the right-hand y axis is for OXS species.
+tribute to the small variabilities in responses of total RDN,
+OXN, and OXS deposition to emissions reductions via dif-
+ferences in the transport through the regional boundaries.
+A 40 % reduction in NH3 emissions produces a decrease
+of 3.58 TgN yr−1 (51 % of regional total deposition of the
+same species in baseline; similarly, hereinafter) in NH3 to-
+tal deposition and 1.16 TgN yr−1 (24 %) in NH+
+4 total de-
+position over East Asia (Fig. 14), which causes the contri-
+bution of NH3 to RDN deposition to decrease from 59 %
+(baseline) to 47 % (after 40 % NH3 reduction). In other
+regions, reductions in NH3 emissions also decrease NH3
+deposition more effectively than NH+
+4 deposition. Also in
+East Asia, a 40 % NH3 emissions reduction increases HNO3
+deposition by 0.61 TgN yr−1 (20 %) and SO2−
+4
+deposition
+by 0.06 TgS yr−1 (2 %) but decreases TNO−
+3 deposition by
+0.55 TgN yr−1 (14 %) and SO2 deposition by 0.12 TgS yr−1
+(3 %). As a result, the contribution of HNO3 deposition to
+total OXN deposition increases from 30 % to 37 %, corre-
+sponding to a decrease in TNO−
+3 contribution from 54 % to
+47 %, whereas changes in contributions of SO2 and SO2−
+4
+to OXS deposition are very small (Table S7). In other world
+regions, such changes in total deposition of HNO3, TNO−
+3 ,
+SO2, and SO2−
+4
+derived from NH3 emissions reductions are
+similar but of a smaller magnitude.
+For 40 % NOx emissions reductions, TNO−
+3 deposition
+shows the largest decrease in East Asia (1.57 TgN yr−1,
+35 %), South Asia (0.44 TgN yr−1, 26 %), and Euro_Medi
+(0.71 TgN yr−1, 37 %), whilst HNO3 deposition shows the
+largest decrease in North America (0.56 TgN yr−1, 40 %).
+In contrast, the sensitivities of NOx dry deposition to NOx
+emissions reductions are very small. The contributions of in-
+dividual OXN deposition components remain fairly constant
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 19 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6101
+in all regions. Furthermore, East Asia, Euro_Medi, and North
+America show a 5 % increase in the contribution of NH3 de-
+position to total RDN deposition and a corresponding 5 %
+decrease in NH+
+4 contribution for 40 % NOx emissions re-
+ductions, which reﬂects a small shifting of gas–aerosol par-
+titioning for RDN as well. This kind of change in RDN de-
+position contribution is 2 % for South Asia. The impacts of
+NOx emissions reductions on OXS deposition compositions
+are very small.
+The 40 % reductions in SOx emissions yield 3.24 TgS yr−1
+(39 %), 1.07 TgS yr−1 (38 %), 1.17 TgS yr−1 (33 %), and
+0.78 (37 %) TgS yr−1 decreases in OXS deposition over East
+Asia, South Asia, Euro_Medi, and North America, respec-
+tively. SOx emissions reductions cause larger decreases in
+SO2 deposition than in SO2−
+4
+deposition in East Asia and
+Euro_Medi, while SO2 and SO2−
+4
+deposition in South Asia
+and North America show similar sensitivities. This is associ-
+ated with slightly greater proportions of SO2 (56 %–58 %)
+to OXS deposition in the former regions than in the lat-
+ter regions, and these proportions are not affected by SOx
+emissions reductions (Table S7). NH3 and NH+
+4 deposition
+is moderately sensitive to SOx emissions reductions in the
+four regions. An increase of 0.75 TgN yr−1 (11 %) in NH3
+total deposition and a decrease of 0.71 TgN yr−1 (14 %) in
+NH+
+4 total deposition for 40 % reductions in SOx emissions
+is observed over East Asia. For South Asia, Euro_Medi,
+and North America, the increases in NH3 total deposi-
+tion due to 40 % SOx reductions are 0.51 TgN yr−1 (12 %),
+0.25 TgN yr−1 (11 %), and 0.23 TgN yr−1 (12 %), respec-
+tively. This is because reduced SOx emissions lead to reduc-
+tions in (NH4)2SO4 formation, which then cause increased
+NH3 but decreased NH+
+4 concentrations. Another side effect
+of SOx emissions reductions in East Asia is a slight decrease
+in HNO3 deposition (0.25 TgN yr−1, 10 %) and an equiva-
+lent increase in TNO−
+3 deposition (0.21 TgN yr−1, 5 %). The
+equivalent deposition changes are considerably smaller in the
+other three regions, which again indicates a larger amount of
+NH4NO3 pollution in East Asia than other regions.
+For collective reductions in emissions of all precursors, the
+changes in deposition of each species reﬂect net effects of in-
+dividual reductions in emissions of NH3, NOx, and SOx. For
+instance, Fig. 14 shows that the decrease in NH3 deposition
+in East Asia derived from 40 % reduction in emissions of all
+three species (2.58 TgN yr−1, 36 %) is smaller than that from
+individual NH3 emissions reductions (3.58 TgN yr−1, 51 %)
+due to the compensating effects of simultaneous NOx and
+SOx emissions reductions in the former scenario. In contrast,
+the decrease in NH+
+4 deposition in East Asia for 40 % emis-
+sions reductions in all three species (2.11 TgN yr−1, 43 %)
+is almost double that from individual NH3 emissions re-
+duction scenarios (1.16 TgN yr−1, 24 %). The variations in
+chemical forms of RDN, OXN, and OXS deposition affect
+where they deposit as well, since Nr and Sr species have
+different lifetimes, and a shorter lifetime causes a more lo-
+calized deposition. Many studies show that NH3 and HNO3
+have shorter lifetimes than NH+
+4 and NO−
+3 (Xu and Penner,
+2012; Hauglustaine et al., 2014; Bian et al., 2017; Ge et al.,
+2022). The abatement of total N (TN = RDN + OXN) and
+S deposition within a certain region is partially offset by this
+more localized deposition pattern, especially in South Asia
+and Euro_Medi. The 40 % reductions in all three species
+emissions yield a 34 % (2.93 TgN yr−1) decrease in regional
+TN deposition in South Asia and a 34 % (1.18 TgS yr−1)
+decrease in regional OXS deposition in Euro_Medi, which
+means that less Nr and Sr pollution is transported outside
+these regions and more is deposited locally.
+4
+Discussions
+4.1
+Model uncertainty
+This study uses global model simulations for eight emissions
+reduction scenarios to investigate the geographical variation
+in the sensitivities of Nr, Sr, and PM2.5 to emissions re-
+ductions in inorganic precursor gases. Although the EMEP
+MSC-W ACTM is state of the art and widely used in sci-
+entiﬁc research and policy development, the analyses pre-
+sented in this study are based on data from a single modelling
+system, and their accuracy is therefore subject to any uncer-
+tainties in the EMEP MSC-W ACTM’s speciﬁc parameteri-
+zation of atmospheric processes, as well as uncertainties in
+the chosen emission inventory and meteorology input. How-
+ever, the evaluation of surface concentrations and wet depo-
+sition of Nr and Sr species from this model conﬁguration for
+the same year against global measurements from 10 mon-
+itoring networks (Y. Ge et al., 2021) has demonstrated the
+model’s capability to capture the overall spatial variations in
+annual concentrations of NH3, NH+
+4 , NO2, HNO3, ﬁne NO−
+3 ,
+SO2, and SO2−
+4
+and their wet deposition in East Asia, South
+East Asia, Europe, and North America. No nationally com-
+piled data for these species are publicly available in Oceania,
+South Asia, Africa, and Latin America, which inhibits model
+evaluation in these regions. Similarly, the lack of dry deposi-
+tion comparison is due to the lack of measurements.
+Y. Ge et al. (2021) also evaluate model outputs derived
+from two global emission inventories and ﬁnd large localized
+discrepancies in NH3, NO2, and SO2 emissions in certain
+world regions between the two inventories. The impact of
+these discrepancies on modelled concentrations varies with
+regard to primary or secondary species and differs region-
+ally. Meanwhile, Y. Ge et al. (2021) indicate that the model
+shows generally better linear correlations with measurement
+networks in South East Asia ( ¯R = 0.73 over seven species),
+Europe ( ¯R = 0.67 over seven species), and North America
+( ¯R = 0.63 over 7 species) than in China ( ¯R = 0.35 over 5
+species), which implies potential discrepancies among differ-
+ent measurements or regional emissions rather than system-
+atic issues with the model parameterization. The uncertain-
+ties in both model and measurement constrain the extent to
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 20 ===
+6102
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+which the agreement between model and measurement can
+be used to evaluate a model’s performance. The values of
+statistical metrics for this EMEP–WRF system are at least
+as good as other global modelling studies (Bian et al., 2017;
+Hauglustaine et al., 2014). As already indicated, a detailed
+discussion of model and measurement uncertainties is pre-
+sented in Y. Ge et al. (2021).
+Additionally, the sensitivities of global and regional Nr,
+Sr, and PM2.5 to various emissions reductions can only be
+investigated through modelling experiments, and since most
+model uncertainties will be similar across a set of simulations
+with the same model conﬁguration, the modelled changes in
+concentrations between baseline and an emissions reduction
+scenario should be robust. Nevertheless, considering the fun-
+damental uncertainties in emissions and model parameteriza-
+tions, all numbers reported in this work should be considered
+as having underlying uncertainty, albeit that the latest avail-
+able global emissions inventory and model version were used
+to minimize the impacts of these uncertainties.
+4.2
+Regional co-beneﬁts and disbeneﬁts of
+single-precursor emissions controls
+The Results section shows that the reduction in emissions
+of one individual precursor has multiple co-beneﬁts and
+sometimes small disbeneﬁts on mitigating Nr, Sr, and PM2.5
+pollution, and these effects are geographically variable. In
+this work, our discussion focuses on East Asia, South Asia,
+Euro_Medi, and North America on account of both the thor-
+oughly evaluated model results and the high population den-
+sity plus high Nr and Sr pollution in these regions. The com-
+parison of regional responses to emissions reductions reveals
+differences in regional oxidation regime, SIA chemistry, and
+deposition pattern, which are important processes to consider
+when designing emissions control policies, since transitory
+increases in PM2.5 and some Nr and Sr pollutants could oc-
+cur as emissions reduction measures are gradually applied.
+Globally, reductions in NH3 emissions are effective at re-
+ducing NH3 concentrations and its wet and dry deposition
+but considerably less effective at reducing NH+
+4 . This is be-
+cause most world regions are in an ammonia-rich chemical
+domain, in which reducing NH3 emissions only has limited
+effects on mitigating SIA formation (Ge et al., 2022). Other
+co-beneﬁts of NH3 emissions reductions include reductions
+in ﬁne NO−
+3 surface concentrations and deposition in East
+Asia, South Asia, Euro_Medi, and North America because
+of reduced NH4NO3 formation. A notable disbeneﬁt is the
+increased SO2 surface concentration and human exposure in
+these regions, which is caused by reduced SO2 dry deposi-
+tion. The dry deposition velocity of SO2 is negatively corre-
+lated with the molar acidity ratio aSN, which is a model pa-
+rameterization derived from long-term deposition measure-
+ments (Erisman et al., 2001; Simpson et al., 2012). Reduced
+NH3 emissions therefore increase the acidity, leading to de-
+creased SO2 dry deposition.
+Similarly, whilst reducing NOx emissions is of course an
+effective way of decreasing global concentrations and depo-
+sition of OXN species, the degree to which different OXN
+species are decreased varies across regions. A 40 % reduc-
+tion in NOx emissions decreases NOx and ﬁne NO−
+3 surface
+concentrations in East Asia by 45 % and 33 %, respectively,
+whereas in South Asia this measure has a greater effect on
+ﬁne NO−
+3 (45 % decrease) than on NOx (22 % decrease).
+In Euro_Medi and North America, the 40 % NOx emis-
+sions reductions produce similar decreases in regional aver-
+age NOx (36 %–38 %) and ﬁne NO−
+3 (41 %–42 %) concen-
+trations. These varying regional responses are consequent to
+different regional NOx oxidation regime and SIA chemistry.
+The NOx emissions reductions decrease NOx surface con-
+centrations, which increases O3 concentrations in the high
+NOx areas of eastern China and western and central Europe
+and therefore increases the atmospheric oxidizing capacity
+in these regions. As a result, more SO2 is oxidized to SO2−
+4 ,
+which leads to decreased SO2 concentrations and deposition
+and, consequently, increased SO2−
+4
+concentrations and de-
+position in these areas. The enhanced SO2−
+4
+production can
+partially (or even totally) offset the mass reduction in PM2.5
+caused by reduced NH4NO3 formation when reductions in
+NOx emissions are not sufﬁciently high. The increased ox-
+idant levels will also enhance HNO3 and NO−
+3 production
+in these regions, but this effect does not compensate for the
+reduction in HNO3 and NO−
+3 concentrations due to the re-
+ductions in their precursors (at least for 20 % and 40 % NOx
+reductions), so the net effect is globally decreased HNO3 and
+NO−
+3 . Consequently, reduced HNO3 and NO−
+3 levels caused
+by NOx emissions reductions lead to less NH4NO3 forma-
+tion, which then results in globally increased NH3 concen-
+tration and deposition and decreased NH+
+4 concentration and
+deposition. In contrast, decreased O3 concentrations in South
+Asia and North America in response to NOx emissions re-
+ductions result in less chemical conversion of SO2 to SO2−
+4 ,
+which then causes increased SO2 and decreased SO2−
+4
+con-
+centrations and deposition. Clappier et al. (2021) and Thu-
+nis et al. (2021) showed that the increased atmospheric ox-
+idizing capacity induced by reductions in NOx emissions is
+the reason for increased PM2.5 levels in the Po basin (Italy),
+especially during wintertime, with increased nitrate, sulfate,
+and secondary organic aerosol (SOA) concentrations all be-
+ing closely related to increased O3 levels. Balamurugan et
+al. (2022) reported that reductions in SIA were much smaller
+than NO2 emissions reductions during COVID lockdown
+in Germany, which is because the increased oxidant levels
+(OH, NO3, and O3) enhanced the formation of sulfate and
+nighttime nitrate, which then partially offset the lockdown-
+induced PM2.5 decreases. Fu et al. (2020) noted that the in-
+creased oxidation of NOx to HNO3 due to increased O3 lev-
+els makes winter haze NO−
+3 in the North China Plain (NCP)
+almost insensitive to 30 % reductions in emissions of NOx,
+while Le et al. (2020) also revealed an unexpected PM exac-
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 21 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6103
+erbation caused by unfavourable meteorological conditions
+and intensiﬁed SIA formation due to elevated O3 levels in-
+duced by NOx emissions reductions during COVID lock-
+down in China.
+The greatest effect of SOx emissions reductions is the di-
+rect decrease in global concentrations and deposition of SO2
+and SO2
+4, which then induces changes in gas–aerosol parti-
+tioning of NH3-NH+
+4 and HNO3-NO−
+3 . As discussed above,
+the reduction in (NH4)2SO4 formation frees more gaseous
+NH3 and promotes NH4NO3 formation, leading to increased
+concentrations and deposition of NH3 and ﬁne NO−
+3 in all
+world regions. Considering that one SO2−
+4
+takes up two NH3
+molecules under ammonia-rich conditions, but NO−
+3 only
+takes one, the net effect of SOx emissions reductions still
+causes globally decreased NH+
+4 concentrations and deposi-
+tion. Liu et al. (2018) noted a signiﬁcant increase in an-
+nual NH3 concentrations caused by rapid SO2 emissions re-
+ductions in the NCP. In addition, the shifting of RDN from
+aerosol-phase NH+
+4 to gaseous NH3 in response to reduced
+SOx emissions also means that RDN pollution becomes more
+localized because NH3 has a much shorter lifetime (1.6 d)
+than NH+
+4 (8.9 d), as it deposits more quickly to land rather
+than being transported to other regions (Ge et al., 2022).
+Utilizing combined measurements and modelling, Leung et
+al. (2020) found that the reduction in wintertime PM2.5 in
+the NCP is buffered by enhanced NH4NO3 formation due
+to decreased SO2−
+4
+concentration, liberating free NH3, and
+increased oxidant levels, promoting HNO3 production, de-
+spite SO2 and NOx emissions reductions in China. However,
+it is important to note that (NH4)2SO4 has greater molec-
+ular mass than NH4NO3 and hence has larger leverage on
+PM2.5 mass concentration, which ensures that the reduc-
+tions in PM2.5 mass concentrations derived from reduced
+(NH4)2SO4 are less readily offset by increases in NH4NO3
+concentrations. This also means that relative changes in the
+SO2−
+4
+component cause greater mass changes with respect
+to PM2.5 air quality objectives (which must be expressed as
+mass concentration) than do the same relative changes in the
+NO−
+3 component. The relative changes in the SIA compo-
+nents of PM2.5 expressed as molar concentrations would be
+different.
+Additionally, it is noteworthy that changes in SOx emis-
+sions have some subtle effects on NOx concentrations as
+well. According to Fig. 4, small increases in NOx concen-
+trations are observed in southern China, western Europe, and
+the eastern US, while India and north-eastern China show
+decreased NOx levels in response to SOx emissions reduc-
+tions. These impacts can be attributed to the role of SO2−
+4
+in
+the hydrolysis of N2O5 (which can undergo photolysis and
+produce NO2). Many measurement studies, both laboratory
+and based on ambient samples, have revealed varying rates
+with different dependencies for this reaction, such as the rel-
+ative humidity, available aerosol surface area, the size and
+composition of the aerosol particles, and the ratio of sulfate
+to organic matter (Bertram et al., 2009; Bertram and Thorn-
+ton, 2009; Chang et al., 2011; Wagner et al., 2013; McDufﬁe
+et al., 2018). The parameterization used in the EMEP MSC-
+W model, based on the work of Riemer et al. (2003), incor-
+porates SO2−
+4
+concentrations (via the parameter of aerosol
+surface area and reaction probability) into the calculation of
+the hydrolysis rate of N2O5 (Simpson et al., 2012). Con-
+sequently, reductions in SOx emissions affect SO2−
+4
+levels,
+which in turn affect N2O5 and NOx levels. While the changes
+in NOx concentrations are small when viewed at a regional
+average level (0 %–1 %, as depicted in Fig. 5), they may be
+signiﬁcant in very local areas in the regions mentioned above.
+This part of the chemistry is one of the most uncertain aspects
+of the atmospheric science ﬁeld. As a result, more laboratory
+and ambient measurement studies are needed to improve and
+test this type of model parametrization.
+4.3
+PM2.5 sensitivities
+This study highlights important messages for policy makers
+with respect to regional PM2.5 mitigation. The most effec-
+tive emissions control for decreasing regional average PM2.5
+concentrations, via an individual component, differs between
+world regions, as follows.
+More emissions controls focusing on NH3 and NOx are
+necessary for regions with better air quality, such as Europe
+and North America, to decrease the annual PM2.5 concentra-
+tions below the latest WHO guideline of 5 µg m−3 (WHO,
+2021). More speciﬁcally, PM2.5 sensitivities in Euro_Medi
+are complex and vary from the north to south. The UK and
+Scandinavia are more sensitive to NH3 emissions reductions,
+central Europe is more sensitive to NOx, while the Mediter-
+ranean region is more sensitive to SOx, which is consistent
+with conclusions from other European studies (Megaritis et
+al., 2013; Vieno et al., 2016; Aksoyoglu et al., 2020; Jiang
+et al., 2020; Clappier et al., 2021). From a perspective of
+Europe-wide policy making, it is important to reduce NH3
+and NOx emissions together and/or go for stronger reduc-
+tions to minimize adverse effects caused by enhanced oxida-
+tion efﬁciency. In North America, the most effective measure
+to decrease annual mean PM2.5 is reducing NOx emissions.
+Similar conclusions are reported by other studies. Liao et
+al. (2008) reported that the reduction in NOx emissions was
+most effective for decreasing 24 h mean PM2.5 levels for ﬁve
+cities in the US, while Kelly et al. (2021) reported that reduc-
+ing NOx emissions was more effective for reducing PM2.5
+concentrations in the eastern US than SO2, NH3, and VOC
+emissions reductions in both January and July. Tsimpidi et
+al. (2007, 2008) showed that NOx emissions reductions were
+the most effective measure for controlling PM2.5 in the east-
+ern US in summer due to the combined effects of lower at-
+mospheric oxidant levels and smaller precursor emissions.
+Unfortunately, no conclusion on annual mean PM2.5 sensi-
+tivities was drawn from these studies.
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 22 ===
+6104
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+PM2.5 in South Asia is most sensitive to SOx emissions
+reductions and least sensitive to NH3 emissions reductions,
+which is because South Asia is extremely ammonia rich (Ge
+et al., 2022), so reducing NH3 has little impact on mitigat-
+ing SIA. In this study, 40 % reductions in SOx and NH3
+emissions, respectively, produce 10 % and 1 % decreases in
+the South Asia regional average PM2.5. Pozzer et al. (2017)
+also showed that NH3 emissions control has negligible im-
+pacts on PM2.5 levels in South Asia, with a 50 % reduction
+in NH3 emissions only reducing annual mean PM2.5 by 2 %.
+Given the continuing strong growth of SO2 emissions in In-
+dia now and in future projections (Sadavarte and Venkatara-
+man, 2014; Hoesly et al., 2018; Aas et al., 2019; Szopa et al.,
+2021), it is anticipated that PM2.5 levels in this region will
+continue to rise.
+For East Asia, although considerable emissions reductions
+in SO2 have been taking place in China, and to a lesser ex-
+tent reductions in NOx (Liu et al., 2016; Hoesly et al., 2018;
+Zheng et al., 2018), continuous efforts need to be put into
+reducing not only SO2 and NOx but also NH3, as reduc-
+tions in the three precursors are equally effective for miti-
+gating PM2.5. Studies focusing on East Asia also highlight
+the importance of NH3 emissions control for reducing an-
+nual PM2.5 pollution, especially in central and eastern China
+(Wang et al., 2011; Pozzer et al., 2017; Cheng et al., 2021). In
+addition, due to the high proportion of SIA in PM2.5 in East
+Asia, reducing all three precursors together also produces
+the greatest reduction in regional average PM2.5 compared
+to South Asia, Europe, and North America. Another bene-
+ﬁt of collective emissions reductions is that it minimizes the
+adverse side effects from individual reductions, since these
+disbeneﬁts can cause transitory increases in PM2.5 and depo-
+sition of certain Nr and Sr species when emission reduction
+measures are gradually applied.
+In short, considering the evolution of the chemical state
+of the atmosphere in Europe and North America since the
+industrial revolution, the measures to combat PM2.5 pollution
+in the two regions may be a good reference for countries in
+East and South Asia.
+4.4
+Non-one-to-one linearity
+Analyses of both 20 % and 40 % emissions reductions reveal
+different kinds of linearity and non-linearity. There is con-
+siderable non-linearity in the sense of a lack of one-to-one
+proportionality between an emission reduction and a species
+concentration or deposition change. Precursor emissions re-
+ductions sometimes even increases other pollutant concen-
+trations. This is consequent on interactions in SIA formation,
+atmospheric oxidizing capacity, and N and S deposition, as
+discussed earlier, and is highly geographically variable. Such
+non-one-to-one proportionality may be more signiﬁcant in a
+certain area during a certain season due to the inter-annual
+variability in local meteorology and emissions proﬁles. How-
+ever, whilst the sensitivity of an annual quantity of a pollu-
+tant to emissions reductions is subject to seasonality, we are
+conﬁdent that the broad conclusions of this study will hold,
+and from a global and regional policymaking perspective, it
+is more practical to develop policies of reductions in emis-
+sions from different sectors and countries on an annual level.
+Studies focusing on non-proportional responses of European
+PM2.5 to emissions reductions showed that signiﬁcant sea-
+sonality only occurs in a few speciﬁc areas (Thunis et al.,
+2015, 2021; Clappier et al., 2021).
+On the other hand, a linearity in response to emissions re-
+ductions is apparent via the observation that the responses
+of PM2.5, Nr, and Sr annual concentrations and deposition
+components remain essentially proportional to the precursor
+emissions reductions (20 % and 40 %) for a given precursor
+in a given region, albeit that the magnitude of the slope varies
+substantially with different precursors and regions. Even if
+the net concentration changes of one species (e.g. PM2.5)
+induced by reductions in emissions of all three precursors
+are smaller (or greater) than the sum of changes from re-
+ductions in individual precursors due to different chemical
+interactions as discussed earlier, these net changes still fol-
+low a very similar gradient when emissions reductions in all
+three precursors change from 20 % to 40 %. However, where
+the gradient in the response is not one-to-one, the linearity
+in the response that is observed up to the 40 % emissions
+reductions simulated here clearly cannot continue to extrap-
+olate linearly all the way to 100 % emissions reductions. The
+gradient of the response must be ﬂatter or steeper (depend-
+ing on atmospheric component) at the beginning or end of
+the span from 0 to 100 % emissions reduction. For instance,
+20 % and 40 % reductions in NH3 emissions give 24 % and
+48 % decreases in global annual mean NH3 concentrations,
+respectively (i.e. gradients exceeding one to one), whereas
+these emissions reductions only produce 6 % and 14 % de-
+creases in global NH+
+4 concentrations, respectively (i.e. gra-
+dients less than one to one). When NH3 emissions are com-
+pletely switched off, both NH3 and NH+
+4 concentrations will
+be zero, so the NH3 concentration sensitivity must become
+smaller, and the NH+
+4 concentration sensitivity must become
+larger as NH3 emissions reductions approach 100 %. Addi-
+tional serial sensitivity experiments are required to acquire
+the full spectrum of NH3 and NH+
+4 (and all other species)
+sensitivities. It is therefore important for policy makers in dif-
+ferent regions to know the emissions reductions required to
+obtain the mitigation responses needed for speciﬁc air quality
+targets.
+4.5
+Implications and limitations
+The parameterization of atmospheric processes in ACTMs is
+in continuous interplay with the experimental evidence. The
+responses of Nr and Sr species to emissions reductions in
+NH3, NOx, and SOx as discussed in previous sections re-
+veal several complex processes incorporated into the EMEP
+MSC-W model. The extent to which these parameterized
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+https://doi.org/10.5194/acp-23-6083-2023
+
+=== PAGE 23 ===
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+6105
+processes accurately represent the reality of the atmosphere
+calls for more experimental evidence (ﬁeld and/or laboratory
+measurements).
+For instance, the synergistic interaction between NH3 and
+SO2 dry deposition to leaf surfaces is well known and has
+been termed “co-deposition”. The idea is that the existence
+of both NH3 and SO2 acts to reduce the canopy resistances
+and increase the dry deposition rate for both gases (Sutton et
+al., 1994; Fowler et al., 2001; Nemitz et al., 2004; Fowler et
+al., 2009; Massad et al., 2010). This co-deposition effect is
+incorporated into the EMEP MSC-W model, making use of
+empirical parameters derived from European ﬁeld measure-
+ments (Erisman et al., 2001) which may not be completely
+applicable to other world regions (e.g. South America). In
+addition, for regional variations in atmospheric oxidizing ca-
+pacity caused by NOx emissions reductions, there are several
+studies reporting measurement evidence in East Asia, Eu-
+rope, and North America, while no such measurements are
+found in South Asia. Long-term standardized measurements
+for both surface concentrations and wet and dry deposition
+with a sufﬁcient amount of sampling sites in each geographi-
+cal region are required for corroborating globally modelled
+results. The quantitative results reported in this study can
+serve as a reference for future modelling and measurement
+studies, albeit ﬁrmer ﬁeld evidence worldwide is required
+to develop a reliable and robust chemistry and deposition
+scheme for global models.
+Finally, it is also important to remember that reductions in
+anthropogenic emissions of SIA precursors will have many
+co-beneﬁts on forest health, ecosystem biodiversity, and cli-
+mate, not just in populated areas but elsewhere. For instance,
+NH3 has become a major air pollution driver of lichen dis-
+tributions in many European forests in recent years. In Scot-
+land, Sutton et al. (2009) showed how lichens were gradu-
+ally eradicated in areas near a poultry farm which is a large
+emitter of NH3. Similarly, van Herk (2001) reported that in-
+creased ambient NH3 concentrations in the Netherlands ap-
+pear to be the primary cause of the disappearance of acido-
+phytic lichen species (i.e. species that prefer naturally acidic
+bark) over the last decade. Moreover, although the effects on
+the availability of nutrients in terrestrial and aquatic ecosys-
+tems are broadly assumed to be decided by total N inputs,
+Sutton et al. (2020) placed a stronger emphasis on the form
+in which the N was deposited. In their experiments, dry de-
+position of NH3 showed a larger toxicity than wet deposi-
+tion of NH+
+4 and NO−
+3 . In this case, policy makers should be
+more cautious about emissions controls with side effects of
+increased NH3 dry deposition. Meanwhile, since most NH3
+is emitted via volatilization, a warmer atmosphere will pro-
+mote its global emissions (Johnson et al., 2008; Sutton et
+al., 2013; Riddick et al., 2018). NH3 emission controls thus
+need to include both direct reductions and indirect measures
+to abate climate warming as well.
+5
+Conclusions
+The sensitivities of global and regional annual mean surface
+concentrations and deposition of gaseous and particle Nr and
+Sr to 20 % and 40 % reductions in anthropogenic emissions
+of NH3, NOx, and SOx, both individually and collectively,
+has been investigated using the EMEP MSC-W model cou-
+pled with WRF meteorology for 2015. East Asia, South Asia,
+Euro_Medi, and North America are selected for regional dis-
+cussions because of their high population densities and Nr
+and Sr pollution, and because the model outputs are evalu-
+ated and agree reasonably well with measurements in most
+of these areas. The comparison in regional responses reveals
+that the emissions reduction in one precursor has multiple
+co-beneﬁts and sometimes small disbeneﬁts on mitigating
+Nr, Sr, and PM2.5 pollution, and these effects are highly ge-
+ographically variable.
+Whilst reductions in NH3 emissions are effective for de-
+creasing annual NH3 concentrations and deposition, they are
+considerably less effective at decreasing NH+
+4 . This is be-
+cause all densely populated continents are ammonia rich, so
+reducing NH3 emissions only has limited effects on miti-
+gating SIA formation. A 40 % reduction in NH3 emissions
+decreases regional average NH3 concentrations in the four
+regions by 47 %–49 %, while NH+
+4 concentrations decrease
+in the order of Euro_Medi (18 %), East Asia (15 %), North
+America (12 %), and South Asia (4 %), the order of increas-
+ing regional ammonia richness. A notable disbeneﬁt is in-
+creased SO2 concentrations because reduced NH3 levels af-
+fect the pH-dependent SO2 dry deposition. A 40 % reduction
+in NH3 emissions increases SO2 concentrations in East Asia
+by 16 %, in South Asia and North America by 14 %, and in
+Euro_Medi by 10 %.
+Large regional differences are observed in NOx emissions
+reduction scenarios. In East Asia, NOx concentrations are
+very effectively decreased (by 45 %) with 40 % NOx emis-
+sions reductions, but they are less effectively decreased in
+Euro_Medi (38 %) and North America (36 %), and to the
+least extent in South Asia (22 %). By contrast, the regional
+sensitivities of ﬁne NO−
+3 are reversed: South Asia shows the
+largest decrease (45 %), whilst East Asia shows the small-
+est decrease (33 %). This phenomenon is related to different
+regional oxidation regimes and SIA chemistry. NOx emis-
+sions reductions increase O3 levels in East Asia (and also, but
+by less, in Euro_Medi) but decrease O3 levels in South Asia
+(and also, but by less, in North America), which causes an
+enhanced NOx and SOx oxidation in former regions but a de-
+creased one in latter regions. Consequently, increased SO2−
+4
+and SO2 concentrations appear in East Asia and South Asia,
+respectively.
+Reductions in SOx emissions have globally consistent im-
+pacts on SO2 and SO2−
+4
+concentrations. A 40 % reduction in
+SOx emissions decreases SO2 and SO2−
+4
+concentrations in
+the four regions by 42 %–45 % and 34 %–38 %, respectively,
+https://doi.org/10.5194/acp-23-6083-2023
+Atmos. Chem. Phys., 23, 6083–6112, 2023
+
+=== PAGE 24 ===
+6106
+Y. Ge et al.: Global sensitivities of reactive N and S concentrations and deposition
+while the disbeneﬁt is that decreased (NH4)2SO4 formation
+yields ∼12 % growth in NH3 total deposition.
+This work also highlights important messages for policy
+makers concerning the mitigation of PM2.5. More emissions
+controls focusing on NH3 and NOx are necessary for regions
+with better air quality, such as Europe and North America.
+In Euro_Medi, PM2.5 sensitivities vary from the north to
+south, with NH3 reductions being more effective for the UK
+and Scandinavia, NOx for central Europe, and SOx for the
+Mediterranean. In South Asia, PM2.5 is most sensitive to SOx
+and least sensitive to NH3, which is consistent with the fact
+that South Asia is so ammonia rich that reducing NH3 hardly
+has any impacts. Given the continuing strong growth of SO2
+emissions in India now and in future projections, it is antic-
+ipated that PM2.5 levels in this region will continue to rise.
+In East Asia, although considerable emissions reductions in
+SO2 have been taking place in China, and to a lesser extent
+reductions in NOx also, continuing efforts need to be put into
+reducing not only SO2 and NOx but also NH3, as reductions
+in the three precursors are equally effective for mitigating
+PM2.5.
+This work reveals some geographically varying and non-
+one-to-one proportionality of chemical responses of Nr, Sr,
+and PM2.5 to emissions reductions. It is thus important not
+only to prioritize different emission controls in different re-
+gions but also to reduce several emissions together in order
+to minimize the potential disbeneﬁts.
+Code and data availability. As described and referenced in
+Sect.
+2
+of
+this
+paper,
+this
+study
+used
+two
+open-source
+global models: the European Monitoring and Evaluation Pro-
+gramme Meteorological Synthesizing Centre – West atmospheric
+chemistry transport model (version 4.34, source code avail-
+able at https://doi.org/10.5281/Zenodo.3647990; EMEP MSC-
+W, 2020) and the Weather Research and Forecasting meteo-
+rological model (WRF, version 3.9.1.1, https://www.wrf-model.
+org, last access: 8 August 2022; Skamarock et al., 2008).
+The model outputs presented in the ﬁgures and tables in this
+paper and the corresponding Python scripts are available at
+https://doi.org/10.5281/Zenodo.7082661 (Ge, 2022).
+Supplement. The supplement related to this article is available
+online at: https://doi.org/10.5194/acp-23-6083-2023-supplement.
+Author contributions. MRH, DS, and MV conceptualized and
+supervised the study. MV and PW contributed to model develop-
+ment and set-up and provided modelling support. MV provided
+computing resources. YG contributed to the study design and un-
+dertook all model simulations, formal data analyses, visualization
+of the results, and data curation, with discussion and reﬁnement
+by all authors. The original draft of the paper was written by YG,
+with contributions and editing by MRH. All authors provided re-
+view comments and approval of the ﬁnal version.
+Competing interests. The contact author has declared that none
+of the authors has any competing interests.
+Disclaimer. Publisher’s note: Copernicus Publications remains
+neutral with regard to jurisdictional claims in published maps and
+institutional afﬁliations.
+Acknowledgements. Yao
+Ge
+gratefully
+acknowledges
+stu-
+dentship funding from the University of Edinburgh and its School of
+Chemistry. This work was in part supported by the European Mon-
+itoring and Evaluation Programme under the United Nations Eco-
+nomic Commission for Europe Convention on Long-range Trans-
+boundary Air Pollution.
+Financial support. This research has been supported by the UK
+Natural Environment Research Council (grant nos. NE/R016429/1
+and NE/R000131/1); the Department for Environment, Food and
+Rural Affairs, UK Government contract (Research & Develop-
+ment Support for National Air Pollution Control Strategies (ECM:
+62041) 2021 to 2024); the UK Research and Innovation Natural
+Environment Research Council as part of the NC-International pro-
+gramme (NE/X006247/1); and the University of Edinburgh (PhD
+studentship).
+Review statement. This paper was edited by Aijun Ding and re-
+viewed by three anonymous referees.

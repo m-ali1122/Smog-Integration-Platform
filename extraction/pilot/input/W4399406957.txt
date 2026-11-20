@@ -1,0 +1,1888 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+© Author(s) 2024. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Role of atmospheric aerosols in severe winter fog over
+the Indo-Gangetic Plain of India: a case study
+Chandrakala Bharali1, Mary Barth2, Rajesh Kumar2, Sachin D. Ghude3, Vinayak Sinha4, and
+Baerbel Sinha4
+1Department of Physics, Dibrugarh University, Dibrugarh, Assam, India
+2NSF National Center for Atmospheric Research, Boulder, CO, US
+3Indian Institute of Tropical Meteorology, Ministry of Earth Sciences, Pune, India
+4Department of Earth and Environmental Sciences, Indian Institute of Science Education and Research,
+Mohali, Punjab, India
+Correspondence: Chandrakala Bharali (chandrakalabharali@gmail.com) and Mary Barth (barthm@ucar.edu)
+Received: 29 July 2023 – Discussion started: 28 August 2023
+Revised: 28 March 2024 – Accepted: 3 April 2024 – Published: 6 June 2024
+Abstract. Winter fog and severe aerosol loading in the boundary layer over northern India, particularly in the
+Indo-Gangetic Plain (IGP), disrupt the daily lives of millions of people in the region. To better understand the
+role of aerosol–radiation (AR) feedback on the occurrence, spatial extent, and persistence of winter fog, as well
+as the associated aqueous chemistry in fog in the IGP, several model simulations have been performed using
+the Weather Research and Forecasting model coupled with Chemistry (WRF-Chem). While WRF-Chem was
+able to represent the fog formation for the 23–24 December 2017 fog event over the central IGP in comparison
+to station and satellite observations, the model underestimated PM2.5 concentrations compared to the Central
+Pollution Control Board (CPCB) of India monitoring network. While evaluating aerosol composition for fog
+events in the IGP, we found that the WRF-Chem aerosol composition was quite different from measurements
+obtained during the Winter Fog Experiment (WiFEX) in Delhi, with secondary aerosols, particularly the chlo-
+ride aerosol fraction, being strongly underpredicted (∼66.6 %). Missing emission sources (e.g., industry and
+residential burning of cow dung and trash) and aerosol and chemistry processes need to be investigated to im-
+prove model–observation agreement. By investigating a fog event on 23–24 December 2017 over the central
+IGP, we found that the aerosol–radiation feedback weakens turbulence, lowers the boundary layer height, and
+increases PM2.5 concentrations and relative humidity (RH) within the boundary layer. Factors affecting the feed-
+back include loss of aerosols through deposition of cloud droplets and internal mixing of absorbing and scattering
+aerosols. Aqueous-phase chemistry increases the PM2.5 concentrations, which subsequently affect the aerosol–
+radiation feedback by both increased mass concentrations and aerosol sizes. With aerosol–radiation interaction
+and aqueous-phase chemistry, fog formation began 1–2 h earlier and caused a longer fog duration than when
+these processes were not included in the WRF-Chem simulation. The increase in RH in both experiments was
+found to be important for fog formation as it promoted the growth of aerosol size through water uptake, increas-
+ing the fog water content over the IGP. The results from this study suggest that the aerosol–radiation feedback
+and secondary aerosol formation play an important role in the air quality and the intensity and lifetime of fog
+over the IGP, yet other feedbacks, such as aerosol–cloud interactions, need to be quantiﬁed.
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+6636
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+1
+Introduction
+The Indo-Gangetic Plain (IGP; 21°35′–32°28′ N latitude and
+73°50′–89°49′ E longitude) in the northern part of the Indian
+subcontinent is one of the most densely populated and heav-
+ily polluted regions in southern Asia. The rapid population
+and economic growth in the IGP region over the last decade
+have increased air pollution over this region. This is evident
+from the increasing trend in aerosol optical depth (AOD)
+and NO2 column concentration over India reported in recent
+studies (Dey and Di Girolamo, 2011; Ghude et al., 2013; Kr-
+ishna Moorthy et al., 2013), which has slowed and reversed
+only recently (Sarkar et al., 2019). The high concentration
+of aerosols along the IGP and their adverse effects on hu-
+man health and the environment are increasing (Ghude et
+al., 2016). Consequently, more than 500 million people liv-
+ing in the IGP breathe air that exceeds the National Ambient
+Air Quality Standards (NAAQS), which has reduced the life
+expectancy of these people (Debnath et al., 2022; Lelieveld
+et al., 2015). Lelieveld et al. (2015) estimated a very high
+number of premature deaths (0.716 million yr−1) linked to
+aerosols (PM2.5), thus making southeastern Asia one of the
+largest regions affected by premature mortality globally.
+One of the major environmental concerns in the IGP is the
+urban air quality during winter, especially over the megaci-
+ties, e.g., Delhi, located in the northwestern part of the IGP
+(Ghude et al., 2020; Jena et al., 2021; Sengupta et al., 2022).
+Several urban air pollution hotspots along the IGP extend
+from northwest to east with monthly average PM2.5 greater
+than 200 µgm−3 (NAAQS = 60 µgm−3, 24 h average) in the
+winter season (Bharali et al., 2019; Krishna et al., 2019).
+The IGP is dominated mainly by ﬁne-mode particulates, es-
+pecially over the central to eastern IGP, during the post-
+monsoon season and winter (Kumar et al., 2018). Biomass
+burning (agricultural waste burning, domestic heating, etc.)
+is an important contributor to the observed high PM2.5 load-
+ing over the IGP during these seasons (Kulkarni et al., 2020;
+Pant et al., 2015; Pawar and Sinha, 2022; Anu Rani Sharma
+et al., 2010; Yadav et al., 2020). Delhi is affected substan-
+tially by the emissions from agricultural waste burning in
+the northwestern states of Punjab and Haryana during the
+post-monsoon (October–November) season (Badarinath et
+al., 2009; Jethva et al., 2018; Kumar et al., 2021). Studies
+showed that PM2.5 increased from ∼50 µgm−3 to as high as
+300 µgm−3 (Ojha et al., 2020) and that AOD reached 0.98
+with the presence of absorbing aerosols (Singh et al., 2018)
+during the peak biomass burning in the post-monsoon sea-
+son.
+The IGP experiences fog (both radiation and advection
+fog) every winter after the passage of the synoptic wind sys-
+tem called the “western disturbances”. The majority of fog
+events in the IGP during December–January are radiation fog
+(Deshpande et al., 2023; Ghude et al., 2023), formed due to
+radiative cooling of the surface. The number of low-visibility
+days due to haze and/or fog formation has been increasing
+signiﬁcantly (Ghude et al., 2017; Jenamani, 2007; Singh and
+Dey, 2012), impacting socioeconomic activities, e.g., avia-
+tion (Kulkarni et al., 2019). The increase in the intensity and
+regional extent of fog over the IGP is consistent with the in-
+creasing trend in aerosol concentration due to increasing an-
+thropogenic emissions (Sarkar et al., 2006; Syed et al., 2012).
+Several factors control the formation and persistence of
+fog in the IGP, e.g., stable boundary layer, low temperature,
+availability of moisture (supplied by the western disturbances
+and irrigation activities), and the aerosol number and compo-
+sition (Acharja et al., 2022; Dhangar et al., 2021). It has also
+been suggested that the atmospheric rivers (moisture incur-
+sion from the Arabian Sea) act as a source of water vapor
+over the IGP, which fuels the intensiﬁcation of fog and haze
+(Verma et al., 2022) during winter. The high aerosol concen-
+tration in the boundary layer inﬂuences fog formation (Gau-
+tam et al., 2007; Safai et al., 2019) over the IGP by providing
+the needed cloud condensation nuclei (CCN) for activation
+into fog droplets. In addition, aerosols induce surface cool-
+ing by reducing solar radiation at the surface while warm-
+ing the lower troposphere by absorption (Ding et al., 2016;
+Yu et al., 2002). A reduction in surface-reaching solar radi-
+ation by ∼19 % has been reported during winter over Kan-
+pur in the IGP (Dey and Tripathi, 2007). The reduced solar
+ﬂux affects the boundary layer stability and depth by sup-
+pressing the thermals and thus further increasing the surface
+aerosol concentration via aerosol–radiation (AR) feedback,
+which is very strong over the IGP (Bharali et al., 2019). Ku-
+mar et al. (2020) showed that aerosol–radiation feedback sig-
+niﬁcantly improves the accuracy of PM2.5 and temperature
+forecasts in Delhi. Srivastava et al. (2018) reported that the
+direct aerosol forcing over polluted regions is very large with
+values up to −80.0 ± 7.2 W m−2 over the IGP in winter.
+Aerosol–radiation interaction determines that the aerosol
+distribution is critical for the evolution of fog (Bodaballa et
+al., 2022; Steeneveld et al., 2015), while microphysics is im-
+portant for fog formation and dispersal (Boutle et al., 2018;
+Maalick et al., 2016). Although the relationship between the
+aerosol chemical composition and aerosol activation to CCN
+has not been fully understood yet, studies have found that
+the chemical composition and mixing state of aerosols affect
+the hygroscopicity (κ) of aerosols (Bodaballa et al., 2022;
+Ma et al., 2013; Moore et al., 2012; F. Zhang et al., 2014).
+Fog processes involve a complex interplay between local
+meteorology, radiation, microphysics, and aerosol chemistry,
+making it difﬁcult to understand the fog lifecycle (Acharja
+et al., 2022; Maalick et al., 2016; X. Zhang et al., 2014).
+There is considerable heterogeneity in the spatial and tem-
+poral aerosol properties over the IGP and the poor estimates
+of their mixing state. Therefore, prediction of fog by weather
+models is still challenging with biases in the onset of fog and
+its dispersal timings.
+Previous studies have focused on the impacts of meteoro-
+logical conditions, topography, or anthropogenic emissions
+on the poor air quality and intensiﬁcation of fog during win-
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 3 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6637
+ter over the IGP (e.g., Hakkim et al., 2019). However, studies
+on the effect of feedback induced by the aerosols on the me-
+teorological conditions and thus on aerosol concentration are
+very limited over this region, except for a few abovemen-
+tioned studies which discuss how the aerosol–radiation feed-
+back favors haze and fog during winter. Moreover, fog can
+provide a medium for aqueous-phase reactions. While sev-
+eral earlier studies have reported an increase in secondary
+aerosols during fog over the IGP, a sensitivity study exam-
+ining the impact of fog on aqueous-phase chemistry has not
+yet been done over the IGP.
+In the present work, we aim to ﬁnd the suitable chemistry/-
+physics and the meteorology initial/boundary conditions that
+lead to improved simulations of fog events in the Weather
+Research and Forecasting model coupled with Chemistry
+(WRF-Chem; Fast et al., 2006; Grell et al., 2005; Powers
+et al., 2017). We also explore the role of aerosol–radiation
+feedback on fog properties as the high aerosol loadings in
+northern India can impact the heating rates, temperature in-
+versions, and boundary layer height. The role of aqueous
+chemistry in fog properties and vice versa is also investi-
+gated.
+2
+Methodology
+Fog formed due to radiative cooling, based on the on-
+set time of fog and low wind speeds (WSs; Deshpande et
+al., 2023, and references therein), at the surface on both
+23 and 24 December 2017 over a widespread region of the
+IGP (Fig. 1a, b). The fog region is located over an area
+with high PM2.5 anthropogenic emissions (Fig. 1c). The
+IGP is a large region with varying meteorology and aerosol
+characteristics; therefore, it is divided into three areas,
+northwest (NWIGP: latitude–longitude range 27–32° N, 75–
+79° E), central (CIGP: latitude–longitude range 25–28° N,
+79–83° E), and east (EIGP: latitude–longitude range 24–
+27° N, 83–87° E), which are marked by the black rectan-
+gles in Fig. 1c. Although biomass burning and anthropogenic
+emissions dominate throughout the IGP during the post-
+monsoon season and winter, the northwesterly wind system
+results in the gradient distribution of AOD over this region.
+The downwind regions, CIGP and EIGP, are inﬂuenced by
+the long-range transport from the NWIGP, resulting in high
+AOD with dominant ﬁne particulates over the CIGP and
+EIGP, especially during the post-monsoon season and win-
+ter (Kedia et al., 2014; Kumar et al., 2018). Therefore, rep-
+resentative stations from each region listed in Sect. 2.2 are
+considered for the sensitivity analyses.
+2.1
+Modeling
+WRF-Chem version 4.0.3 is used for this study. Earlier stud-
+ies successfully used WRF-Chem to predict fog (Pithani et
+al., 2019) and in the study of aerosol–radiation feedback on
+air quality (Kumar et al., 2020; Bharali et al., 2019) and
+fog (Shao et al., 2023). The model domain is centered at
+Delhi (28.7° N, 77.1° E) with 300 grid points in the east–
+west direction, 170 grid points in the south–north direction
+(Fig. 1c), and 50 vertical eta levels with the model top at
+50 hPa. The horizontal grid spacing of the domain is 10 km,
+while the vertical grid spacing varies from higher resolu-
+tion (∼200 m) in the boundary layer to coarser resolution
+(∼1200 m) near the model top. We conduct three model con-
+ﬁgurations (Table 1) for 20–24 December 2017 to identify
+the best conﬁguration for meteorological simulations. The
+three experiments have been designed with different com-
+binations of meteorological initial/lateral boundary condi-
+tions and planetary boundary layer (PBL) physics. Experi-
+ment 1 (EXP1) uses the National Centers for Environmen-
+tal Predictions (NCEP) Final Analysis (GFS-FNL; 1° × 1°,
+6-hourly) meteorology data for initial and boundary condi-
+tions and the YSU (Yonsei University; Hong et al., 2006)
+PBL scheme. Experiments 2 and 3 (EXP2 and EXP3) use
+ERA-Interim Project (1.125° × 0.703°, 6-hourly) for meteo-
+rology initial and boundary conditions. EXP2 uses the YSU
+PBL scheme, while EXP3 uses the ACM2 (Asymmetric Con-
+vective Model version 2) PBL scheme. ACM2 is a hybrid of
+the original non-local closure (Pleim and Chang, 1992) and
+a local closure eddy diffusion scheme (Pleim, 2007a, b). The
+YSU PBL option was coupled with the Noah LSM, while
+ACM2 was coupled with the Pleim–Xiu LSM. While YSU
+permits investigations of both aerosol–radiation (AR) and
+aerosol–cloud interactions (ACIs), ACI is not possible when
+using the ACM2 PBL scheme because in WRF the ACM2
+PBL scheme does not provide the exchange coefﬁcient for
+heat, which is required to calculate the maximum supersatu-
+rations and therefore the activation fraction for aerosol mass
+and number for each bin/mode, which is based on the Abdul-
+Razzak and Ghan (2002) scheme. However, ACM2 has been
+shown to perform well for air quality in the polluted regions
+(Mohan and Gupta, 2018; Gunwani and Mohan, 2017; Xie
+et al., 2012; Mohan and Bhati, 2011). Mohan and Gupta
+(2018) tested the YSU and ACM2 schemes during the sum-
+mertime (1–15 June 2010) and focused on the evaluation of
+temperature, wind speed, PBL height, ozone, and PM10. Al-
+though these studies recommend using the non-local ACM2
+PBL scheme for air quality prediction for the IGP, there
+are still seasonal, day–night, and regional biases in the PBL
+schemes. Gunwani and Mohan (2017) showed that ACM2,
+QNSE (quasi-normal scale elimination), and MYJ (Mellor–
+Yamada–Janji´c) schemes work well in predicting tempera-
+ture, humidity, and wind speed in different regions of India.
+Mohan and Bhati (2011) found that using the ACM2 PBL
+scheme with Pleim–Xiu surface physics improved winter-
+time meteorology estimates in Delhi, indicating its potential
+in fog predictions, whereas Pithani et al. (2019) recommend
+using the local PBL scheme MYNN2.5 (Mellor–Yamada–
+Nakanishi–Niino level 2.5). Shin and Hong (2011) found that
+a non-local scheme (e.g., ACM2, YSU) is favorable in unsta-
+ble conditions and that a local scheme (e.g., MYJ, Boulac)
+https://doi.org/10.5194/acp-24-6635-2024
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+
+=== PAGE 4 ===
+6638
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+Figure 1. The MODIS reﬂectance (true color) map, representing low cloud over the Indo-Gangetic Plain, India (study region), indicative
+of likely fog and haze on 23 December (a) and 24 December (b) 2017. The maps are sourced from NASA Worldview (https://worldview.
+earthdata.nasa.gov/, last access: 19 April 2024). (c) Anthropogenic emissions of PM2.5 over the IGP for December 2017 obtained from
+EDGAR–HTAP. The boxes represent the regions northwest IGP (NWIGP), central IGP (CIGP), and east IGP (EIGP).
+is favorable in stable conditions. All these studies suggest
+the need for careful consideration of the abovementioned bi-
+ases while selecting a PBL scheme. Therefore, to ensure that
+WRF captures all the relevant meteorological parameters in-
+cluding relative humidity (RH) reasonably well during fog
+events in winter, we designed EXP1, EXP2, and EXP3.
+The advantage of the Pleim–Xiu LSM (PX-LSM) is that it
+allows nudging of soil moisture and temperature to improve
+the prediction of meteorology near the surface (Pleim and
+Gilliam, 2009; Pleim and Xiu, 2003; Xiu and Pleim, 2001),
+which the Noah LSM does not include. The PX-LSM in-
+cludes a two-layer soil model (0–1 and 1–100 cm), canopy
+moisture, and aerodynamic and stomatal resistance. Ground
+surface (1 cm) temperature is calculated from the surface
+energy balance using a force-restore algorithm for heat ex-
+change within the soil. Although the two-layer approach in
+the PX-LSM is less detailed than the multilayer soil models
+such as the Noah LSM (four soil layers; Chen and Dudhia,
+2001), it performs well with realistic initialization for soil
+moisture and through dynamic adjustment in the model sim-
+ulation where soil moisture is indirectly nudged according to
+differences in 2 m temperature (T2 m) and 2 m relative humid-
+ity (RH2 m) between the model and observation (Pleim and
+Xiu, 2003). Soil moisture nudging adjusts the surface evapo-
+ration (direct soil surface evaporation, vegetative evapotran-
+spiration, and evaporation from wet canopies) which then af-
+fects the partitioning of available surface energy into latent
+and sensible heat ﬂux and thus reduces errors in T2 m and
+RH2 m.
+For EXP2, meteorological initial conditions were re-
+freshed every 24 h, while EXP3 was a continuous run, but
+soil moisture was nudged to the ERA-Interim dataset to im-
+prove the prediction of surface ﬂuxes. All other physics and
+chemistry options are the same for all the experiments ex-
+cept the surface physics option, which changes with the PBL
+scheme used. The deposition of cloud droplets is an impor-
+tant moisture and aerosol sink during fog events. For all these
+simulations, the deposition velocity of cloud droplets was re-
+duced to 0.01 m s−1 based on Stokes’ law and previous stud-
+ies (Katata et al., 2015; Tav et al., 2018) because its default
+value (0.1 m s−1) is large.
+To
+examine
+the
+radiative
+effects
+of
+aerosols
+and
+aqueous-phase chemistry, additional simulations were done
+using the meteorological conﬁguration in EXP3, with
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 5 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6639
+Table 1. Experiment setup for the study. Numbers in parentheses for the physics options denote the namelist settings of the WRF-Chem
+model.
+EXP 1
+EXP 2
+EXP 3
+Meteorology initial/lateral
+NCEP Final Analysis (GFS-FNL),
+ERA-Interim Project,
+ERA-Interim Project,
+boundary condition:
+1° × 1°, 6-hourly
+1.125° × 0.703°, 6-hourly
+1.125° × 0.703°, 6-hourly
+Physics options
+Cloud physics
+Morrison 2-mom (10)
+Morrison 2-mom (10)
+Morrison 2-mom (10)
+Longwave radiation
+RRTMG scheme (4)
+RRTMG scheme (4)
+RRTMG scheme (4)
+Shortwave radiation
+Goddard shortwave (2)
+RRTMG scheme (4)
+RRTMG scheme (4)
+Surface-layer physics
+Revised MM5 Monin–Obukhov
+Revised MM5 Monin–Obukhov
+Pleim–Xiu (7)
+scheme (1)
+scheme (1)
+Surface model
+Uniﬁed Noah land surface model (2)
+NoahMP (4)
+Pleim–Xiu (7)
+PBL scheme
+YSU scheme (1)
+YSU (1)
+ACM2 (7)
+Convective
+Grell–Freitas (3)
+Grell–Freitas (3)
+Grell–Freitas (3)
+parameterization
+Continuous simulation
+Meteorology refreshed
+Continuous simulation:
+every 24 h
+soil nudging included
+aerosol–radiation (wFB) feedback plus aqueous chemistry
+(wAq.chem), without aerosol–radiation feedback (nFB) but
+with aqueous chemistry, and without aqueous chemistry
+(noAq.chem) but with aerosol–radiation feedback. The anal-
+ysis was done for the fog events on 23 and 24 December 2017
+as
+FARF = P (wFB −nFB)
+FAq.chem = P (wAq.chem-noAq.chem),
+where FARF is the impact due to aerosol–radiation feedback
+on the meteorological parameters/chemical species (P ) and
+FAq.chem is the impact due to the inclusion of aqueous-phase
+chemistry.
+Emissions used in the WRF-Chem simulations are from
+the EDGAR–HTAP v2 (Emissions Database for Global At-
+mospheric Research–Hemispheric Transport of Air Pollu-
+tion; 0.1° x 0.1°) inventory for anthropogenic emissions and
+FINN v2.2 (Fire INventory from NCAR; 1 km x 1 km) ﬁre
+emission inventory (Wiedinmyer et al., 2011). Trash-burning
+emissions (Chaudhary et al., 2021) are also included in the
+simulations. The model calculates the biogenic emissions
+online using MEGAN v2.04 (Model of Emissions of Gases
+and Aerosols from Nature) (Guenther et al., 2006). The ini-
+tial and lateral boundary conditions for chemical constituents
+are from the global chemistry transport model, CAM-Chem
+(Community Atmosphere Model with Chemistry) (Emmons
+et al., 2020).
+The MOZART (Model for OZone and Related chemi-
+cal Tracers) chemical mechanism (Emmons et al., 2010) is
+used for gas-phase chemistry, which includes 85 gas-phase
+species, 39 photolysis, and 157 gas-phase reactions. It has
+been updated to include an explicit treatment of aromatic
+compounds, HONO, C2H2, and isoprene oxidation scheme
+(Knote et al., 2014). The lumped toluene used by Emmons
+et al. (2010) has been speciated into benzene, toluene, and
+lumped isomers of xylenes (Knote et al., 2014). For this
+study, HCl emissions, transport, and dry and wet deposition
+are represented. However, HCl gas-phase reaction is not in-
+cluded in MOZART.
+The Model for Simulating Aerosol Interactions and Chem-
+istry (MOSAIC) with four size bins (0.039–0.156, 0.156–
+0.625, 0.625–2.500, and 2.5–10.0 µm dry diameters) cou-
+pled with MOZART gas-phase chemistry is used (Fast et
+al., 2006; Zaveri et al., 2008). The bin sizes are deﬁned by
+their lower and upper dry particle diameters, so there is no
+transfer of particles between bins during water uptake or loss.
+It is assumed that aerosols in each bin are internally mixed
+with the same chemical composition, while they are exter-
+nally mixed in different bins.
+The aerosol composition includes sulfate (SO2−
+4 ), ammo-
+nium (NH−
+4 ), nitrate (NO−
+3 ), aerosol water, sea salt (Na+,
+Cl−), methanesulfonate (CH3SO3), carbonate (CO2−
+3 ), cal-
+cium (Ca+), black carbon (BC), organic mass (OC), and un-
+speciﬁed inorganic species such as silica, inert minerals, and
+trace metals lumped together as other inorganic mass (OIN).
+For OC, primary OC and secondary OC are represented sep-
+arately, where the latter is simulated using the volatility ba-
+sis set (VBS) approach. Reactive inorganic species such as
+potassium (K+) and magnesium (Mg+) are usually present
+in much smaller amounts and are equivalent to Na+ since
+https://doi.org/10.5194/acp-24-6635-2024
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+
+=== PAGE 6 ===
+6640
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+their sulfate, nitrate, and chloride salts are similar in terms of
+their solubility in water.
+MOSAIC treats condensation and evaporation of trace
+gases to/from particles, nucleation (new particle formation),
+and coagulation. Aerosol coagulation (Brownian) is based on
+Jacobson et al. (1994), and nucleation is based on the pa-
+rameterization of H2SO4–H2O homogeneous nucleation by
+Wexler et al. (1994). Sulfate, nitrate, chloride, and ammo-
+nium aerosols are mainly formed through oxidation and neu-
+tralization/condensation of gas precursors. Gas-phase sulfu-
+ric acid (H2SO4) is produced by the gas-phase oxidation of
+SO2 by OH, and nitric acid (HNO3) formation is via the ox-
+idation of NO2 by OH. HCl is a primary emission product.
+The neutralization/condensation of H2SO4, HCl, and HNO3
+with NH3 produces ammonium, such as ammonium sulfate
+((NH4)2SO4), ammonium bisulfate (NH4HSO4), ammonium
+chloride (NH4Cl), and ammonium nitrate (NH4NO3), re-
+spectively. The thermodynamic modules in MOSAIC for the
+dynamic gas–particle partitioning of aerosols MTEM (Mul-
+ticomponent Taylor Expansion Method) and MESA (Mul-
+ticomponent Equilibrium Solver for Aerosols) calculate the
+activity coefﬁcient in aqueous-phase aerosols and compute
+the intraparticle solid–liquid-phase equilibrium, respectively
+(Zaveri et al., 2005, 2008). The Adaptive Step Time-split Eu-
+ler Method (ASTEM) coupled with MESA–MTEM dynam-
+ically integrates the mass transfer equations.
+Aqueous-phase chemistry uses a bulk water approach em-
+ploying the Fahey and Pandis (2001) mechanism. It calcu-
+lates sulfate formation, formaldehyde oxidation, and non-
+reactive uptake of nitric acid, hydrochloric acid, ammonia,
+and other trace gases (Chapman et al., 2009; Pye et al., 2020).
+Aqueous-phase sulfate is produced via oxidation of SO2 by
+H2O2, O3, TMIs (transition metal ions: Fe(III) and Mn(II)),
+catalyzed O2, and NO2. TMI concentrations are prescribed
+in the model to 0.01 µgm−3 for Fe(III) and 0.005 µgm−3
+for Mn(II) (Martin and Good, 1991). The Fe(III) values
+are within the range of water-soluble iron in wintertime
+aerosols reported in India (Kumar and Sarin, 2010). Wet re-
+moval (scavenging) is represented by the Neu and Prather
+(2012) scheme for trace gases and by Easter et al. (2004) for
+aerosols.
+2.2
+Observations
+To evaluate the model output, observations of aerosols
+and meteorology have been obtained from several satellites
+and ground-based measurement platforms. To examine the
+aerosol loading and the spatial and temporal distribution,
+daily Level 2 aerosol optical depth (AOD) retrievals from the
+Moderate Resolution Imaging Spectroradiometer (MODIS)
+aboard the Terra and Aqua satellites are obtained at the spa-
+tial resolution of 10 km × 10 km (at nadir) pixel array. It pro-
+vides aerosol properties from the Dark Target (DT) algorithm
+applied over the ocean and dark land (e.g., vegetation) and
+from Deep Blue (DB) algorithms over the entire land areas,
+including both dark and bright surfaces. Each MOD04_L2
+(Terra)/MYD04_L2 (Aqua) product is available at a 5 min
+time interval with an output grid of 135 px in width by 203 px
+in length.
+The Indian National Satellite System (INSAT-3D) in the
+geostationary orbit at inclinations of 82° longitude provides
+an imager fog product (3DIMG_L2C_FOG) with a spatial
+resolution of 4 km every 30 min (https://www.mosdac.gov.
+in/, last access: 23 December 2021). For daytime, the visible
+channel observation is used to detect fog, whereas thermal
+infrared is used to reduce false alarms such as medium/high
+clouds and snow areas. INSAT-3D’s “day microphysics” data
+component analyzes solar reﬂectance at three wavelengths:
+0.5 µm (visible), 1.6 µm (shortwave infrared), and 10.8 µm
+(thermal infrared). Nighttime fog is derived from TIR-1 (12.0
+and 10.0 µm) and MIR (10.8 and 3.9 µm) channel bright-
+ness temperature over the Indian region. INSAT-3D pro-
+vides fog intensity varying from 1 to 4, indicating SHAL-
+LOW for visibility > 600 m and MODERATE, DENSE, and
+VERY_DENSE, respectively, for visibility varying from 0
+to 500 m (Banerjee and Padmakumari, 2020). If the visi-
+bility is greater than 700 m it indicates no fog, while vis-
+ibility > 1000 m represents very clear skies. Validation of
+INSAT-3D fog products over the IGP shows a 66 %–68 %
+probability of detection and a 10 % false alarm rate. It also
+captures the entire life cycle of fog from formation to dis-
+sipation. However, detecting fog during multilayer clouds is
+still challenging with INSAT-3D (Arun et al., 2018; Chaura-
+sia and Gohil, 2015; Chaurasia and Jenamani, 2017).
+Ground-based monitoring sites provide hourly data of rel-
+ative humidity, surface temperature, and wind speed mea-
+sured by the Central Pollution Control Board (CPCB; https:
+//cpcb.nic.in/, last access: 27 March 2024). Given the data
+availability from CPCB stations, nine stations have been con-
+sidered, representing each region of the IGP: Amritsar, IGI
+Airport (Indira Gandhi International Airport, Delhi), IHBAS
+(Institute of Human Behaviour and Allied Sciences, Delhi),
+Dwarka (Delhi), and RKP (Ramakrishna Puram, Delhi) in
+the northwest IGP; Kanpur and Lucknow in the central IGP;
+and Patna and Muzaffarpur in the east IGP.
+In addition, measurements of several aerosols, trace gases,
+and meteorology at Delhi (IGI Airport) from the Winter
+Fog Experiment (WiFEX) for the period 10–31 December
+2017 have also been used to validate the model output.
+The WiFEX, an initiative of the Ministry of Earth Sciences
+(MoES), India, is a ground-based measurement campaign at
+the IGI Airport, Delhi, to understand the physical and chem-
+ical features of fog. Additional details of the WiFEX and re-
+lated publications can be found in Ghude et al. (2017).
+3
+Meteorology evaluation
+Previous studies simulating fog highlight the importance of
+high model vertical resolution (Pithani et al., 2019; Van Der
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 7 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6641
+Velde et al., 2010) for representing the fog formation and
+the growth of the fog layer, model initialization (Yadav et
+al., 2022), initial relative humidity (Bergot and Guedalia,
+1994; Pithani et al., 2020), and PBL schemes (Chen et
+al., 2020; Pithani et al., 2019). In the present study, 2 m rel-
+ative humidity (RH2 m), 2 m temperature (T2 m), and 10 m
+wind speed (WS) from WRF-Chem have been evaluated us-
+ing ground-based measurements from the CPCB monitoring
+network and WiFEX campaign for nine stations across the
+IGP. The comparison of WRF-Chem results with observa-
+tions shows that RH2 m and T2 m are sensitive to the choice of
+the meteorological initial and boundary conditions as illus-
+trated by six stations in major cities (Fig. S1 in the Supple-
+ment). WRF-Chem compares better with the observations for
+simulations driven by the ERA-Interim reanalysis than with
+GFS-FNL reanalysis, since ERA-Interim provides more real-
+istic RH2 m than GFS-FNL (Fig. S2a–f). For example, RH2 m
+from EXP1 (GFS) varies from 10 % to 50 %, while RH2 m
+from EXP2 and EXP3 varies from 30 % to 100 %, which is
+closer to observation, especially for the NWIGP and CIGP.
+For the EIGP, RH2 m from EXP1 (GFS) compares better
+than ERA-Interim, which overestimates the observed RH2 m.
+ERA-Interim and the YSU PBL scheme showed damping of
+RH2 m continuously increasing the bias in RH2 m with time
+(not shown), which was corrected in EXP2 by refreshing me-
+teorology every day at 00:00 UT during the model simula-
+tion. In addition, maps of surface RH2 m and T2 m (Fig. S2g–j)
+show that the GFS-FNL dataset has lower relative humidity
+throughout the domain as compared to ERA-Interim. There
+are differences in simulated 2 m temperature between these
+two datasets which are of smaller relative magnitude com-
+pared to the RH2 m.
+The GFS-FNL-driven meteorology EXP1 has a warm bias
+in the NWIGP and CIGP, especially during the nighttime,
+while over the EIGP, the model prediction agrees well with
+observations. EXP2 with the ERA-Interim-driven meteorol-
+ogy and YSU PBL scheme also shows good agreement be-
+tween modeled and observed T2 m in the EIGP. The ERA-
+Interim-driven meteorology with the ACM2 PBL scheme in
+EXP3 has a cold bias of up to 7 °C over the EIGP during the
+daytime from 22 to 24 December. The wind speed evaluation
+shows that WRF-Chem is over-predicting wind speed. How-
+ever, it is also possible that some CPCB stations (e.g., Amrit-
+sar and RK Puram) have a low wind speed bias due to the low
+measurement height and obstructions such as tall trees near
+the monitoring station, as shown in Fig. S3. WRF-Chem in
+general overestimates wind speed, and several earlier stud-
+ies have reported this bias in wind speed (e.g., Mohan and
+Gupta, 2018; Pithani et al., 2019). Moreover, WRF-Chem
+does not have the capability to represent building meteorol-
+ogy and parameterizes the effects of urban areas on meteo-
+rology through roughness length, which likely leads to over-
+estimation of wind speed. Note that at other sites (e.g., over
+IGI Delhi and Kanpur) the model measurement agreement is
+better.
+The WRF-Chem performance has been statistically as-
+sessed against observations using the Taylor diagram (Tay-
+lor, 2001), which provides a statistical summary of how well
+the model output agrees with the observation in terms of the
+Pearson correlation, their centered root-mean-square error
+(RMSE) difference, and the ratios of their variances (Fig. 2).
+The centered RMS difference is proportional to the distance
+to point “OBS” in the x axis which measures the extent to
+which the simulated and observed datasets match. The cen-
+tered RMS difference (E′); the correlation (R); and the stan-
+dard deviations, σ 2
+m (simulated) and σ 2
+o (observed), are cal-
+culated as
+R =
+1
+N
+PMn −M
+On −O
+
+σmσo
+(1)
+E′2 = 1
+N
+XMn −M
+
+−
+On −O
+2
+(2)
+σ 2
+m = 1
+N
+XMn −M
+2
+(3)
+σ 2
+o = 1
+N
+XOn −O
+2,
+(4)
+where the overall mean of a ﬁeld is indicated by an overbar.
+Each point in the two-dimensional space of the Taylor di-
+agram represents the abovementioned three different statisti-
+cal metrics simultaneously, as they are related by the follow-
+ing equation:
+E′2 = σ 2
+o + σ 2
+m −2σoσmR .
+(5)
+The diagram is constructed based on the similarity of the
+above equation and the law of cosines:
+c2 = a2 + b2 −2abcos8.
+(6)
+The percentage bias has also been included to further eval-
+uate the WRF-Chem results. In Fig. 2, better agreement
+of WRF-Chem results with observations is shown by the
+marker’s proximity to the “OBS” dashed black line. The
+WRF-Chem RH has a good correlation for all three exper-
+iments with r > 0.75 at all the locations in the IGP for all
+the experiments. However, the RMSE (shown by dashed red
+contours) and the standard deviations are larger for EXP1
+compared to EXP2 and EXP3, which lie closer to the dashed
+black line, indicating that the simulated RH2 m variations are
+similar to observations. The mean bias is also large (> 20 %)
+for EXP1 (GFS-FNL) for all the stations, marked by red tri-
+angles. For example, simulated RH2 m at Dwarka (4) and
+Lucknow (7) for EXP2 and IGI Airport (2), IHBAS (3),
+Lucknow (7), and Patna (8) for EXP3 show good agree-
+ment with observations, with r > 0.7, the standard deviation
+within ±0.25, and the mean bias within 10 %. Among these
+stations, the model performs better for Dwarka (4) and Luc-
+know (7) for EXP2 and for IGI Airport (2) and IHBAS (3)
+for EXP3 with a smaller centered RMSE (< 0.75).
+For all the experiments, WRF-Chem T2 m agrees well with
+observations with a correlation between 0.8 and 0.95. The
+https://doi.org/10.5194/acp-24-6635-2024
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+
+=== PAGE 8 ===
+6642
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+Figure 2. Taylor diagram of simulated (WRF-Chem) and observed (CPCB) relative humidity (a) and 2 m temperature (b) over the IGP.
+The colors indicate the experiments. The dotted red contours represent RMS values. The marker (triangles) size varies with a mean bias
+between the experiments and observations. Upside-down triangles represent positive bias (exp-obs) and vice versa. The stations over the IGP
+are denoted by number. 1: Amritsar. 2: IGI Airport (Delhi). 3: IHBAS (Delhi). 4: Dwarka (Delhi). 5: RKP (Delhi). 6: Kanpur. 7: Lucknow.
+8: Patna. 9: Muzaffarpur. The locations are marked in Fig. 1a.
+points are concentrated near the dashed line, showing a low
+RMSE and standard deviation for T2 m, signifying a good
+agreement of simulated T2 m with observations in terms of
+temporal variation, but the T2 m relative bias is large for EXP1
+(> 20 %). The RMSE and relative bias for EXP1 are larger
+for several of the stations. For example, simulated T2 m agrees
+best with observations at IHBAS (3) for EXP1 and IGI Air-
+port (2) for EXP2, with smaller centered RMSE and stan-
+dard deviation and with bias < 5 %. The temporal variability
+in T2 m and RH2 m is predicted well for all the combinations
+of inputs (Fig. S1); however, the accuracy of simulated T2 m
+and RH2 m is sensitive to the choice of meteorological ini-
+tial/boundary conditions. WRF-Chem predicted that RH2 m
+and T2 m agree better with observations when initialized with
+ERA-Interim meteorology than with GFS-FNL.
+The WRF-Chem runs driven by ERA-Interim with the
+YSU (EXP2) and ACM2 PBL (EXP3) schemes predicted the
+surface meteorology better over the IGP than the WRF-Chem
+run driven by GFS (EXP1). By examining the modeled cloud
+water content (averaged over all the grids in the analysis re-
+gion) in the lowest model level with the INSAT-3D satellite
+fog intensity for 23 and 24 December 2017 (Fig. 3), it is ap-
+parent that WRF-Chem with the ACM2 PBL scheme com-
+pared qualitatively well with observations obtained from the
+INSAT-3D satellite in terms of fog coverage over the CIGP,
+while the WRF-Chem run with the YSU PBL scheme did
+not produce widespread fog. However, there is also fog over
+the EIGP in WRF-Chem with the ACM2 PBL scheme, al-
+though it is not observed by the satellite. This is because the
+model has a cold bias in T2 m and a high RH2 m over the east
+IGP with ACM2 PBL and the Pleim–Xiu surface scheme, as
+discussed earlier, which favors the formation of fog in this
+region. The time series in Fig. 4 shows that EXP3 is capa-
+ble of predicting the duration of fog on 23 and 24 December.
+There is a data gap from INSAT-3D observations because the
+satellite is unable to capture fog during the daytime in the
+presence of mid- and high-level clouds. Although fog liquid
+water content (LWC) data are available for Delhi from the
+WiFEX campaign, the WRF-Chem simulation does not pro-
+duce fog in the NWIGP; therefore, the WiFEX observations
+are not included in this evaluation.
+In conclusion, EXP3 is the best conﬁguration for predict-
+ing fog formation where the ERA-Interim meteorology, the
+ACM2 PBL and surface schemes, and soil moisture nudging
+are used in the WRF-Chem simulation. Therefore, the eval-
+uation of predicting AOD, surface aerosol concentrations,
+and aerosol composition, as well as analysis of the impact
+of aerosols on fog formation, uses the EXP3 conﬁguration.
+4
+Aerosol evaluation
+Aerosols are an important factor in the correct prediction
+of fog (Maalick et al., 2016; Stolaki et al., 2015) as the
+number of fog droplets depends on the aerosol size distri-
+bution and concentration. Aerosols as CCN can affect the
+liquid water content in fog; therefore, an increase in aerosol
+concentration can signiﬁcantly affect fog lifetime (Stolaki
+et al., 2015; X. Zhang et al., 2014). AOD retrievals from
+the MODIS satellite have been used to validate the modeled
+AOD (Fig. 5). It is observed that the model captures several
+important features of the MODIS-retrieved AOD spatial dis-
+tribution but at the same time somewhat struggles to repro-
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 9 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6643
+Figure 3. Average WRF-Chem surface-layer cloud water mixing ratios (g m−3) for EXP2 and EXP3 (a, b, c, d) and INSAT-3D satellite
+fog intensity (e, f) on 23 and 24 December 2017. INSAT-3D satellite fog intensity varies from 0 to 4 indicating SHALLOW, MODERATE,
+DENSE, and VERY_DENSE, respectively. The rectangle in the central IGP is the region for the time series analysis.
+duce the observed AOD magnitude in some parts of the do-
+main. One possible reason for the underestimation would be
+the EDGAR–HTAP emission inventory, which has a low bias
+for residential-sector PM2.5 emissions in India (Sharma et
+al., 2022). For instance, the model successfully predicts high
+aerosol loading seen by MODIS on 20 and 21 December over
+the CIGP and EIGP. This is the region with dense fog both
+in the model and the observations. Higher AOD (> 0.5) over
+the CIGP and EIGP can be attributed to the accumulation of
+aerosols that are transported by northwesterly winds to these
+regions from the NWIGP (Dey and Di Girolamo, 2011; Jain
+et al., 2020; Jethva et al., 2018; Kumar et al., 2018; Yadav et
+al., 2020). However, WRF-Chem underestimates AOD over
+the NWIGP (AOD < 0.3) throughout the simulation period
+and during 23–24 December over the CIGP and EIGP, where
+the latter may be related to enhanced scavenging of aerosols
+by fog droplets.
+https://doi.org/10.5194/acp-24-6635-2024
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+
+=== PAGE 10 ===
+6644
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+Figure 4. Average hourly variation in fog on 23 and 24 Decem-
+ber 2017 from the WRF-Chem EXP3 simulation and the INSAT-3D
+satellite between 26–28° N and 79–83° E (region shown in Fig. 3).
+The time is in IST (Indian Standard Time; IST is 5.5 h ahead of
+Coordinated Universal Time (UTC)).
+The west-to-east gradient in aerosol loading over the
+IGP is consistent with surface PM2.5 distribution (Fig. 6a).
+Surface PM2.5
+concentration is highest in the EIGP
+(> 100 µgm−3), and it decreases gradually towards the
+NWIGP (∼60–80 µgm−3). The time series of PM2.5 from
+CPCB measurements and the model at stations representative
+of each region in the IGP show that simulated PM2.5 com-
+pares well with observations in terms of day-to-day variation
+over most of the locations in the IGP (Fig. 6b–e). The com-
+parison is good over Amritsar (an NWIGP location), where
+PM2.5 is mostly primary aerosols from local emissions,
+e.g., residential-heating-related biomass burning. Agricul-
+tural waste burning is at its peak during post-monsoon
+months (October–November), whereas, during winter, burn-
+ing for residential heating increases, and the stable bound-
+ary layer conﬁnes these emissions near the surface (Ku-
+mar et al., 2021; Pawar and Sinha, 2022). PM2.5 at Amrit-
+sar shows a bimodal distribution with morning and evening
+peaks, whereas it is absent in the model, likely due to the ab-
+sence of diurnal variations in the WRF-Chem anthropogenic
+emissions.
+At Delhi, the daily variations are predicted well, although
+WRF-Chem underestimates PM2.5 observations during the
+ﬁrst 4 d. Delhi experiences severe air pollution and haze with
+high PM loading (> 500 µgm−3) (Bharali et al., 2019). The
+model is successful in predicting the high-PM2.5 episode
+on 24 December, but WRF-Chem underpredicts the SO2−
+4 ,
+NH+
+4 , NO−
+3 , and Cl−concentrations (Fig. 7). Although sim-
+ulated SO2 and NH3 are comparable with the observations,
+sulfate and ammonium are underestimated in the model.
+SO2−
+4
+is underestimated by ∼9 µgm−3, while NH+
+4 , NO−
+3 ,
+and Cl−are underestimated by ∼30, ∼19, and ∼40 µgm−3
+on average, respectively. In addition, the WRF-Chem model
+results show that a large percentage of PM2.5 is classiﬁed
+as “other inorganics”, which is usually dominated by PM2.5
+other than BC and OC. The WiFEX observations show that
+secondary aerosols contribute ∼50 % of the PM2.5 concen-
+tration, which is in line with other studies which found
+that secondary aerosols contribute 15 %–50 % to PM2.5 mass
+(Sharma and Mandal, 2017; Behera and Sharma, 2010; Na-
+gar et al., 2017) and that NO−
+3 constitutes 9 %–13 % of PM2.5
+mass (Lalchandani et al., 2021; Sharma and Mandal, 2017).
+This leads to the underestimation of PM2.5 over Delhi. Stud-
+ies report very high chloride over the IGP, with values ex-
+ceeding 100 µgm−3 (Lalchandani et al., 2021) during winter
+from increased trash-burning and industrial emissions (Pant
+et al., 2015; Patil et al., 2013). WRF-Chem incorporates
+trash-burning emissions which include HCl emissions from
+Chaudhury et al. (2021) for this study; however, the inventory
+contains annual emissions and fails to resolve the seasonal-
+ity of trash-burning emissions as identiﬁed by Nagpure et
+al. (2015). They suggested that almost all the waste-burning
+emissions in neighborhoods with higher socioeconomic sta-
+tus in Delhi occur due to the use of waste as cheap heat-
+ing fuel by individuals such as night guards and pavement
+dwellers. Chaudhary et al. (2021) considers waste burning
+that occurs due to the lack of collection infrastructure and
+landﬁlls, showing a concentration of waste-burning emis-
+sions around the periphery of Delhi but low waste-burning
+emissions in the relatively prosperous city center. In addi-
+tion, emissions from other sources (e.g., industries) are un-
+accounted for in the model, which likely leads to the under-
+estimation of modeled chloride.
+Over the CIGP and EIGP, the underestimation of PM2.5 is
+mostly observed during the dense fog. It is well-known that
+the hygroscopic aerosols grow in size and are deposited to
+the surface during fog (Gupta and Mandariya, 2013; Kaul et
+al., 2011). PM2.5 shows an increase initially with the onset
+of fog, and then it decreases as the aerosols grow and get
+deposited through fog droplets. A 2-order-higher deposition
+rate (Fig. 6f, g) during fog compared to the deposition rate
+of dry aerosols results in the lower PM2.5 over the CIGP and
+EICP during fog events.
+A statistical analysis (Table S1 in the Supplement) shows
+a minimum normalized mean bias (NMB) for PM2.5 at Am-
+ritsar (2.2 %), while in other stations the normalized mean
+bias ranges from 48 % to 53 %, similar to the reported range
+of model bias (underestimated by 40 %–60 %) in winter over
+the IGP by earlier studies (Bran and Srivastava, 2017; Ojha
+et al., 2020). This was accomplished by incorporating trash-
+burning emissions in the model simulation, which improved
+the PM2.5 prediction, increasing the NMB by ∼4 %–8 % in
+the IGP. RMSE values range from 41 to 138 µgm−3 (normal-
+ized RMSE ∼0.4 to 0.7), comparable to the reported values
+by these studies. The Pearson correlation coefﬁcient (r) for
+the simulated and observed day-to-day variation in PM2.5 lies
+between 0.4 and 0.7 for all the stations in Fig. 6 except at
+Patna and Muzaffarpur, which lies within the range in these
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 11 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6645
+Figure 5. Comparison of WRF-Chem AOD with MODIS observations over the model domain on 20, 21, 22, 23, and 24 December 2017.
+studies. The poor correlation at Patna and Muzaffarpur is due
+to the low modeled PM2.5 concentrations which are caused
+by the increased dry deposition of aerosol particles activated
+as fog droplets during fog periods, as discussed earlier. Fur-
+thermore, the fog events in WRF and in the observations have
+somewhat different time periods, causing the WRF-predicted
+and observed PM2.5 concentrations to decrease at different
+times.
+Previous studies have reported that models tend to un-
+derestimate the AOD observations (David et al., 2018; Pan
+et al., 2015) during the post-monsoon season and winter
+when agricultural waste-burning and anthropogenic emis-
+sions dominate. While anthropogenic emissions include a
+contribution from the residential sector, the emissions from
+small-scale burning for residential heating over the IGP, es-
+pecially during winter, are likely underestimated in the cur-
+rent emission inventory (Sharma et al., 2022). This leads to
+an underestimation of aerosol concentration in the model.
+Other possible causes for the underestimation are the biases
+in the simulated meteorology (Govardhan et al., 2015; Ku-
+mar et al., 2015; Pan et al., 2015) which affect the aerosol
+concentration. We corrected some of the biases in meteo-
+rology as discussed earlier; however, there are still residual
+biases in the simulated meteorology, e.g., overestimation of
+wind speed by WRF-Chem. We also observe underestima-
+tion of secondary aerosols over the NWIGP which contribute
+signiﬁcantly to the aerosol loading over the IGP. Secondary
+aerosol formation is substantial over the CIGP and EIGP in
+the model compared to the NWIGP, which will be discussed
+in a later section. The underestimation of PM2.5 could also
+be linked to the uncertainty in the model’s chemistry scheme
+to simulate the secondary aerosols due to missing chemical
+processes or due to the underestimation of sulfur oxidation at
+different RH levels (Acharja et al., 2022; Pawar et al., 2023;
+Ruan et al., 2022). Moreover, several modeling studies have
+shown signiﬁcant improvements in forecasting surface PM2.5
+by the assimilation of satellite AOD and PM2.5 (Ghude et
+al., 2020; Jena et al., 2020; Kumar et al., 2020), suggesting
+the importance of correct initialization of the model in simu-
+lating aerosols over the IGP.
+https://doi.org/10.5194/acp-24-6635-2024
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+
+=== PAGE 12 ===
+6646
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+Figure 6. WRF-Chem-simulated surface PM2.5 map over the IGP (a). Comparison of WRF-Chem PM2.5 with CPCB observation for the
+period 20–24 December 2017 for (b) Amritsar, (c) Delhi, (d) Kanpur, and (e) Patna. Dry deposition rate of PM2.5 for (f) Kanpur and (g) Patna.
+The dotted gray line in (d) Kanpur and (e) Patna is fog (QCloud) present during the study period.
+5
+Effect of aerosol–radiation feedback
+Interactions of aerosols with radiation affect temperature and
+surface heat ﬂuxes, thereby weakening the turbulence in the
+PBL and stabilizing the boundary layer height (Fig. 8b) com-
+pared to the clean environment (Fig. 8a). In the presence of
+well-mixed aerosols within the PBL, the radiative effect of
+aerosols lowers the noontime PBL height (Fig. 8b). However,
+the presence of absorbing aerosols in the PBL warms the air
+and changes the thermodynamics. Three cases are shown in
+Fig. 8c–e, where increases in scattering aerosol concentra-
+tions at the top of PBL (Fig. 8c) increase scattering of ra-
+diation by the aerosol layer and reduce the surface-reaching
+solar radiation similar to Fig. 8b. Higher concentrations of
+absorbing aerosols at the top of the PBL (Fig. 8d) warm the
+air above the boundary layer and strengthen the capping in-
+version, stabilizing the PBL and suppressing its growth. The
+shallow PBL and weakened daytime vertical mixing conﬁne
+aerosols and water vapor near the surface and worsen the
+air quality of a region. The aerosols trapped in the stagnant
+PBL further affect the radiation ﬂux at the surface and cre-
+ate a positive feedback loop wherein the PBL is continually
+suppressed until interrupted by some synoptic weather phe-
+nomenon, such as the western disturbances in the IGP. On
+the other hand, a higher concentration of absorbing aerosols
+within the PBL (Fig. 8e) warms the air in the PBL, and this
+results in the greater PBL height. The raised PBL decreases
+the aerosol concentration near the surface, which is termed a
+negative feedback effect.
+The aerosol–radiation feedback can affect shortwave heat-
+ing rates (SWHRs). The high aerosol loading over the IGP
+(Figs. 6 and 7) allows the AR feedback to reduce the PBL
+height by more than 140 m throughout the IGP compared
+to the surrounding region with AR feedback (Fig. 9a). The
+difference in PBL height with and without aerosol–radiation
+feedback is largest during noontime. The suppressed PBL is
+due to the decrease in the surface heating ﬂux and the conse-
+quent weakening of turbulence in the PBL. The surface solar
+radiation ﬂux (SWF) decreases by 5 %–35 %, while the sur-
+face latent heat (LH) and sensible heat (HFX) ﬂuxes decrease
+by 5 %–35 % and 10 %–60 %, respectively (Fig. S3). The sta-
+ble, shallow PBL reduces the vertical mixing of aerosols and
+moisture and conﬁnes them near the surface, resulting in in-
+creased PM2.5 concentrations and RH near the surface with
+AR feedback (Fig. 9). Although T2 m should decrease with
+the reduction in surface SWF, T2 m shows mixed signals with
+both cooling and warming over the IGP. While surface cool-
+ing is observed over the NWIGP and EIGP, T2 m increases
+with AR feedback over most of the CIGP. The response of
+AR feedback to T2 m varies in these three regions probably
+due to differences in the distribution and types of aerosols
+and the presence of fog. An increase in surface concentra-
+tion of PM2.5 occurs more over the NWIGP and EIGP with
+an increase in BC and OIN over the NWIGP and an in-
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 13 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6647
+Figure 7. Comparison of WRF-Chem-simulated ions (SO2−
+4 ,
+NH+
+4 , NO−
+3 , and Cl−) and trace gases (SO2, NH3, and HCl) with
+the observations from the WiFEX campaign at Delhi.
+crease in sulfate aerosol over the EIGP, which results in the
+surface cooling due to positive AR feedback in these two
+regions. Over the CIGP, the AR feedback causes a deple-
+tion of surface PM2.5 (Fig. 9d), which is likely due to hy-
+groscopic growth, and then dry deposition (average PM2.5
+dry deposition ﬂux of 331 µgm−2 h−1 with AR feedback and
+282 µgm−2 h−1 without AR feedback) in dense fog. The in-
+crease in RH with AR feedback favors the growth of aerosols
+in size by the uptake of water.
+A further examination of the time variation in the changes
+in PBL height, T2 m, and RH between the simulations with
+and without aerosol–radiation feedback (Fig. 9g) shows an
+increase in T2 m, while the surface ﬂuxes, sensible heat ﬂux,
+latent heat ﬂux, and downward shortwave radiation ﬂux de-
+crease over the CIGP (Fig. 9h). AR feedback affects mostly
+the lower atmosphere at multiple levels; however, our ﬁnd-
+ing suggests that the decreased shortwave radiation ﬂux de-
+creases the surface ﬂuxes and thus the turbulence in the
+boundary layer, resulting in a reduced PBL height on both
+days. Figure 9g and h clearly show a decrease in HFX and
+LH following the decrease in SWF. Moreover, we observe
+that the PBL height is sensitive to latent heat ﬂux likely due
+to its strong dependence on moisture availability (Xiu and
+Pleim, 2001; Zhang and Anthes, 1982).
+The impact of AR feedback on T2 m depends on factors
+such as the presence of absorbing aerosols and their verti-
+cal distribution via heating or increased SWF (as observed
+in the CIGP; Fig. S4). Absorbing aerosols in WRF-Chem
+include BC and OIN (other inorganic aerosols), which both
+increase near the surface (Figs. 9e, S5) due to their conﬁne-
+ment in the stable PBL. Some areas in the fog-affected region
+show a decrease in BC and SO2−
+4 , likely due to increased dry
+deposition in fog water, as discussed earlier in this section
+for PM2.5. As a result, AR feedback changes the absorbing-
+to-scattering ratio of aerosols over the IGP indicated by the
+decrease in single-scattering albedo (SSA; Fig. S6). In the
+EIGP, sulfate concentrations are larger with AR feedback
+than without AR feedback in time periods where the differ-
+ence is > 1 µgm−3 (Fig. 11). The BC concentration changes
+are small (< 0.5 µgm−3) in the EIGP, resulting in a higher
+SSA near the surface with AR feedback in the EIGP. In the
+CIGP, BC concentrations increase, while sulfate aerosols de-
+crease within the PBL with AR feedback (Fig. 11) compared
+to the simulation without AR feedback. A decrease in SSA
+is seen for the CIGP throughout the boundary layer, while in
+the EIGP the decrease occurs near the top of the PBL; the
+difference in SSA due to AR feedback is negligible in the
+NWIGP. Also contributing to the higher SSA in the EIGP
+is the increase in RH (Fig. 9) due to AR feedback favoring
+the growth of aerosols in size by the uptake of water and the
+production of secondary aerosols such as SO2−
+4
+and NH+
+4 .
+A similar observation has been made by Ramachandran
+et al. (2020), where SSA decreases with increasing alti-
+tude due to absorbing carbonaceous aerosols at higher ele-
+vations, which contributes ≥75 % to the aerosol absorption
+over the IGP. Increased shortwave heating (Fig. 10) is proba-
+bly caused by the increased absorbing aerosols near the sur-
+face, which overwhelms the surface cooling due to reduced
+shortwave radiation at the surface.
+The increase in 2 m RH is substantial over the CIGP on
+24 December (Fig. 9g) compared to the previous day follow-
+ing the decrease in PBL height, which constrains the mois-
+ture near the surface. The decrease in RH by 2 % or more
+when aerosol–radiation feedback is included compared to no
+aerosol–radiation feedback is likely due to the increase in
+T2 m. However, the increase in RH in the afternoon associ-
+ated with a decrease in LH and PBL height is important for
+the air to saturate, which then favors the formation of fog in
+a polluted environment. Note that the increase in T2 m with
+AR feedback is very small (< 0.5 °C), which reduces further
+after noon (∼12:30 IST) on both days.
+Another important factor that can affect the extent of
+change in PBL height is the distribution of aerosols in
+the vertical (illustrated in Fig. 8). The pressure–time cross-
+sections of differences in T , PM2.5, BC, and SO2−
+4
+between
+aerosol–radiation (AR) feedback (wFB) and no aerosol–
+radiation feedback (nFB) for three regions, the NWIGP,
+CIGP, and EIGP, are shown in Fig. 11. The difference in the
+PBL height reaches a maximum with the AR feedback dur-
+ing midday (12:30–15:30 IST). An increase in temperature in
+the boundary layer is observed with AR feedback particularly
+at the upper PBL in all the regions of the IGP. This induces
+https://doi.org/10.5194/acp-24-6635-2024
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+
+=== PAGE 14 ===
+6648
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+Figure 8. Schematic diagram of aerosol–radiation feedback.
+a temperature inversion resulting in a stable and suppressed
+PBL. In all the regions the decrease in PBL height (100–
+200 m) is larger on 24 December compared to 23 December.
+The difference in the PBL height on 23 and 24 December
+with AR feedback on these days is possibly controlled by the
+aerosol distribution during the previous day or early morning
+on the same day. For example, in all the regions, an increase
+in PM2.5 is observed the previous night (23:30 IST onwards)
+until ∼11:30 IST of 24 December with increased BC over
+the NWIGP and CIGP, whereas both BC and SO2−
+4
+increased
+over the EIGP. The increased PM2.5 concentrations suppress
+the development of the PBL after sunrise with AR feedback
+on 24 December compared to on 23 December, leading to
+the observed differences in 1PBL height on these 2 d. An
+increase in BC concentrations in the NWIGP and CIGP is
+found above the PBL on 24 December, whereas BC concen-
+trations decrease within the PBL. This BC concentration gra-
+dient creates a temperature inversion, for example between
+10:30 and 14:30 IST. The increase in BC warms the air in the
+PBL; however, the warming is not strong enough to cause
+negative feedback over the CIGP. On 23 December a small
+increase in BC is uniform throughout the PBL, while there
+is a decrease in SO2−
+4
+concentrations, resulting in a warmer
+PBL (Fig. 11) with AR feedback.
+In the EIGP, BC distribution is similar to that in the CIGP
+with AR feedback, while there is a substantial increase in
+sulfate aerosols in the PBL. This results in the strongest ex-
+tinction in the EIGP, as evidenced by the largest difference in
+PBL height and surface cooling with AR feedback among the
+three regions. Although 1PBL is small on 23 December, it
+still results in the accumulation of aerosols during the night-
+time (∼23:30 onwards), which further strengthens the AR
+feedback effect the next day in the NWIGP and CIGP. Thus,
+AR feedback stabilizes the PBL and increases PM2.5 and RH
+in the PBL, making conditions favorable for the persistence
+of fog over the IGP.
+6
+Effect of aqueous-phase chemistry
+In this section we discuss the impact of aqueous-phase chem-
+istry on aerosol composition and its interaction with meteo-
+rology. There is a considerable difference in the surface con-
+centration of PM2.5 (> 16 µgm−3) in the absence of aque-
+ous chemistry over the CIGP and EIGP where fog occurs
+(Fig. 12a), while the difference is negligible over the NWIGP
+where fog does not occur. This is due to the formation of sec-
+ondary aerosols through aqueous-phase chemistry and the
+hygroscopic growth of aerosols during fog in these regions
+with the inclusion of aqueous chemistry in the model. In the
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 15 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6649
+Figure 9. Effect of aerosol–radiation feedback (wFB–nFB) on (a) PBL height, (b) 2 m temperature, (c) 2 m relative humidity, (d) surface
+PM2.5, (e) surface BC, and (f) surface SO4 for 24 December at local noon (13:30–15:30 IST). (g) The time series of 1PBL, 1T2, and 1RH.
+(h) 1HFX (sensible heat ﬂux), 1LH (latent heat ﬂux), and 1SWF (downward shortwave ﬂux) over the CIGP for 23 and 24 December. 1
+denotes the difference between simulations with and without AR feedback (wFB–nFB).
+region between the CIGP and EIGP (83–84° E; marked by
+the box in Fig. 12a), PM2.5 concentration is less in the sim-
+ulation with aqueous-phase chemistry than without aqueous-
+phase chemistry because deposition of fog water aerosols
+to the surface increases as the fog thickens (Figs. 13, S7).
+Figure 13 shows the relation between the formation of sec-
+ondary aerosols, deposition ﬂux of PM2.5, and fog with and
+without aqueous-phase chemistry. During the fog event, the
+secondary aerosols (SO2−
+4
+and NH+
+4 ) increase signiﬁcantly
+by 4–10 µgm−3 due to aqueous-phase chemistry adding to
+the PM2.5 burden over the IGP. The intensity of fog is high
+around midnight on 24–25 December compared to on 23–24
+December (01:30–11:30 IST), which increases the dry depo-
+sition ﬂux of PM2.5, causing a sharp drop in the PM2.5 con-
+centration on 24 December compared to the previous night’s
+fog event. The observed change in PM2.5 over a region is
+the net result of the formation of secondary aerosols and its
+deposition with fog droplets.
+The composition distribution of PM2.5 (Fig. 12b) has a
+similar distribution for the simulations with and without
+aqueous-phase chemistry over the NWIGP where fog did not
+occur. The primary aerosols (BC > 9 %, OC ∼16 %–30 %,
+and OIN > 50 %) are higher than the secondary aerosols
+(< 5 %). While the model requires fog for the accelerated
+formation of secondary inorganic aerosols, experimental data
+(Fig. 7) support signiﬁcant formation of secondary inorganic
+aerosols at elevated RH levels even in haze aerosols (Acharja
+et al., 2022). On the other hand, the central and east IGP
+stations are fog-covered, and, therefore, there is an increase
+in secondary aerosols, especially SO2−
+4
+and NH+
+4 , when
+https://doi.org/10.5194/acp-24-6635-2024
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+
+=== PAGE 16 ===
+6650
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+Figure 10. Differences in shortwave heating rates (K h−1) between simulations with and without aerosol–radiation feedback (a) at the
+surface and for pressure–time cross-sections over the (b) NWIGP, (c) CIGP, and (d) EIGP for 23 and 24 December. The solid and dashed
+lines are the PBL height with and without AR feedback, respectively. The time is in IST.
+aqueous-phase chemistry is included in the simulation. SO2−
+4
+is chemically produced via aqueous-phase chemistry in cloud
+water, hence the abrupt increase, whereas NH+
+4 maintains a
+gas–aerosol and gas–cloud equilibrium with NH3 and SO2−
+4
+via neutralizing the drop or aerosol. NO−
+3 is high in the model
+compared to SO2−
+4
+and NH+
+4 , and it decreases by ∼1 %–2 %
+with aqueous-phase chemistry. We observe a small increase
+in NO−
+3 during fog; however, it drops as fog intensiﬁes, more
+rapidly than without aqueous-phase chemistry, likely due to
+an increase in dry deposition. This results in a lower average
+NO−
+3 -to-PM2.5 ratio with aqueous-phase chemistry. More-
+over, NO−
+3 is high over the fog covering the CIGP and EIGP
+compared to the NWIGP, suggesting that transport and chem-
+istry of NOx in the CIGP and EIGP produce more HNO3.
+Aerosol NO−
+3 is also in equilibrium with HNO3, and it is
+formed only if excess NH3 is available beyond the sulfate
+neutralization. Thus, NH+
+4 and NO−
+3 changes are likely due
+to the change in partitioning between gas and liquid based on
+the production of sulfate.
+PM2.5 is mostly composed of organic aerosols (OAs) over
+the CIGP and EIGP (Lalchandani et al., 2021; Srinivas and
+Sarin, 2014), whereas it is composed of OIN (dust) and
+OAs over the NWIGP (Ram et al., 2012a; Sharma and Man-
+dal, 2023). Although observational studies report Cl−as one
+of the largest contributors (12 %–17 %) to PM2.5 after the
+organics (Lalchandani et al., 2021; Pant et al., 2015) dur-
+ing winter, Cl−is largely underestimated by the model as
+discussed in Sect. 4 and contributes only ∼3 %. A small
+increase (2 %–4 %) in secondary organic aerosols (SOAs)
+from glyoxal production in aerosols occurs for the simula-
+tion with aqueous-phase chemistry included during intense
+fog, suggesting there are feedbacks between cloud chemistry
+(without glyoxal aqueous chemistry) and aerosol chemistry.
+However, similarly to NO−
+3 , average SOAs (ASOA (anthro-
+pogenic) + BSOA (biogenic) + GlySOA) show a decrease
+when aqueous-phase chemistry is included. SOA contributes
+signiﬁcantly to organic aerosol loading over the IGP (Kaul et
+al., 2011; Mandariya et al., 2019).
+The WRF-Chem results on aerosol composition during
+fog behave similarly to those of previous observational stud-
+ies. For example, Ram et al. (2012a) reported an increase
+in EC, OC, and WSOC concentrations by ∼30 % during
+fog and haze events at Allahabad, a location in the cen-
+tral IGP, and a marginal increase in these constituents at
+Hisar (NWIGP). Several studies report an increase in in-
+organic ions (NH+
+4 , NO−
+3 , and SO2−
+4 ) during fog over the
+IGP and elsewhere (Gundel et al., 1994; Ram et al., 2012a).
+Recent studies suggest that a signiﬁcant fraction of atmo-
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 17 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6651
+Figure 11. Pressure–time cross-section of the differences in T , PM2.5, BC, and SO2−
+4
+between simulations with and without the AR feedback
+for 23 and 24 December. The solid and dashed lines are the PBL height with and without AR feedback, respectively. The time is in IST.
+https://doi.org/10.5194/acp-24-6635-2024
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+
+=== PAGE 18 ===
+6652
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+Figure 12. Surface 1PM2.5 (wAq.chem-noAq.chem) (a) and pie charts of PM2.5 composition distribution (b) for the two cases, with and
+without aqueous-phase chemistry, for 24 December 2017. The stations Delhi, Lucknow (LKN), and Patna are representative of the NWIGP,
+CIGP, and EIGP regions, respectively.
+spheric particulate matter in the IGP is composed of car-
+bonaceous aerosol (∼30 %–35 % of the PM) and water-
+soluble inorganic species (∼10 %–20 % of the PM) during
+October–January when emissions from biomass burning (in-
+cluding residential heating) are dominant over the IGP (Ram
+et al., 2012b; Rengarajan et al., 2007; Tare et al., 2006).
+Both the simulations with and without aqueous-phase
+chemistry include the AR feedback. The aqueous chemistry
+increases the mass of PM2.5 and the size of the aerosols, both
+of which contribute to AR feedback, thus increasing RH and
+PBL stability. The increase in RH also saturates the air, pro-
+motes aerosol growth by water uptake, and thus favors fog
+formation. Since the secondary inorganic aerosols are scat-
+tering aerosols, the increased scattering of radiation further
+reduces the solar radiation reaching the surface (Fig. 14a).
+Over the CIGP the presence of higher aerosol loading re-
+duces the T2 m during the daytime, particularly on 24 De-
+cember, which then reduces the PBL height and increases
+RH near the surface (Fig. 14b). These conditions favor fog
+formation over the CIGP. Furthermore, the fog water con-
+tent with aqueous-phase chemistry is higher than that with-
+out aqueous-phase chemistry on 24 December post-midnight
+(Fig. 13b). This is likely due to the saturation of air due to an
+increase in RH and lower T2 m, induced by the AR feedback
+caused by the increase in PM2.5. Although the difference in
+T2 m is small (< 0.4), favorable conditions mentioned above
+are conducive to fog formation. Because aqueous chemistry
+increases sulfate concentrations, the size of the aerosols also
+increases. The increased aerosol size, which can grow further
+by water uptake, also impacts the solar radiation reaching the
+surface, affecting fog formation and dissipation.
+7
+Effect of AR feedback and aqueous chemistry on
+the duration of fog
+Aerosols and their radiative effects impact fog characteris-
+tics, including the fog liquid water content (LWC), the fog
+lifetime over a region, and hence its spatial and temporal dis-
+tribution. Variations in fog LWC in WRF-Chem contrast the
+fog in the CIGP and EIGP (Fig. 15) and among the three ex-
+periments (with aqueous chemistry plus AR feedback, with
+aqueous chemistry without AR feedback, and without aque-
+ous chemistry but with AR feedback). WRF-Chem does not
+simulate fog over the NWIGP in the model for the study pe-
+riod. In Fig. 15, only foggy grid points are considered for
+the ﬁrst fog event on 23–24 December. The LWC is 5 %–
+15 % higher with AR feedback than without AR feedback
+and without aqueous-phase chemistry for both the CIGP and
+EIGP. The interquartile range is larger for the simulation with
+and without AR feedback than without aqueous-phase chem-
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 19 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6653
+Figure 13. Time series of PM2.5 and its dry deposition (ddmass)
+ﬂux change (a). SO2−
+4 , NH+
+4 , and LWC (QCloud) with and with-
+out aqueous-phase chemistry included in the model (b), averaged
+over the region bounded by a black rectangle in Fig. 12, for 23 and
+24 December 2017.
+istry in the CIGP, showing large variability in the LWC. On
+the other hand, in the EIGP the variability in LWC is greater
+in the simulation with AR feedback compared to the other
+two experiments.
+The formation and dissipation times of the two fog events
+for the three experiments are listed in Tables 2 and 3 for the
+CIGP and EIGP. The 23–24 December fog starts forming 2 h
+earlier, and the 24–25 December fog forms 1 h earlier, in both
+the CIGP and EIGP with AR feedback than without AR feed-
+back. In the simulation without aqueous-phase chemistry, fog
+formation is delayed by 1–2 h compared to the simulation
+with aqueous chemistry plus AR feedback in the CIGP. In the
+EIGP the 23–24 December fog forms at the same time with
+AR feedback and without aqueous-phase chemistry, while
+the 24–25 December fog is delayed by 1 h without aqueous-
+phase chemistry. Fog dissipation usually occurs after sunrise
+when the shortwave radiative warming at the surface warms
+the air, which results in PBL mixing. In addition, absorb-
+ing aerosols like BC affect fog dissipation by increasing the
+radiative heating in and above the fog. We ﬁnd an increase
+in BC and shortwave heating in the PBL with AR feedback
+(Figs. 10, 11) and warming over the CIGP with AR feedback.
+Fog intensity starts to decrease after 01:00 UTC (06:30 IST);
+Figure 14. Time series of (a) 1HFX (sensible heat ﬂux), 1LH
+(latent heat ﬂux), and 1SWF (downward shortwave ﬂux). (b) 1T2,
+1RH, and 1PBL over the CIGP (26–28° N, 79–83° E), for 23 and
+24 December 2017. 1 denotes the difference between simulations
+with and without aqueous-phase chemistry.
+Figure 15. Averages (stars), medians (horizontal lines), quartiles
+(boxes), maxima, and minima for LWC (QCloud) averaged over the
+CIGP (a) and the EIGP (b) for the fog event on 23–24 December
+2017. Gold is for the simulation with AR feedback and aqueous
+chemistry, magenta is for the simulation with no AR feedback but
+includes aqueous chemistry, and blue is for the simulation with AR
+feedback but no aqueous chemistry. WRF-Chem does not produce
+fog in the NWIGP during the study period.
+https://doi.org/10.5194/acp-24-6635-2024
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+
+=== PAGE 20 ===
+6654
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+however, in our study, we ﬁnd that the fog dissipates com-
+pletely in the afternoon (∼10:00 UTC or 15:30 IST) for both
+the simulations with AR feedback and no aqueous chemistry
+and 1 h later without AR feedback in the CIGP. Fog dissipa-
+tion is delayed in the EIGP with AR feedback compared to
+without AR feedback and without aqueous-phase chemistry.
+In both regions, fog lifetime increases with AR feedback. Not
+all stations, however, show the same pattern. For example,
+the 23–24 December fog in Lucknow forms and dissipates at
+the same time for simulations with AR feedback and with-
+out aqueous-phase chemistry, and the 24–25 December fog
+forms later with AR feedback than without AR feedback.
+Patna shows no difference in the 24–25 December fog forma-
+tion in all three experiments. To gain better insights into the
+fog timing, we recommend that simulations at higher spatial
+and temporal resolutions be performed to better represent the
+fog dynamics at point locations. Furthermore, there are other
+important factors to consider, e.g., improved emissions, bet-
+ter simulations of aerosol chemical composition, and evalua-
+tion of aerosol deposition.
+The AR feedback and aqueous-phase chemistry have the
+potential to impact aerosol–fog interactions. We can learn
+about the effect of the aerosol–radiation interactions on CCN
+concentrations because the WRF-Chem model calculates the
+CCN concentrations at different supersaturations as a di-
+agnostic output. We compare CCN at 0.02 % supersatura-
+tions, a value typical of fog, among the three experiments.
+For the 23–24 December fog in the CIGP, hourly CCN con-
+centrations are ∼10 % higher for the simulations with AR
+feedback with or without aqueous chemistry than with no
+AR feedback (Fig. S8) during the ﬁrst 8 h of the fog event
+(16:00–24:00 IST, 23 December). Surprisingly, the simula-
+tion with no aqueous chemistry has higher CCN concentra-
+tions than the simulation with aqueous chemistry, as more
+CCN are expected with aqueous chemistry, because aque-
+ous chemistry adds sulfate to the aerosol mass, increasing
+the mass of PM2.5. Increased PM2.5 further contributes to
+AR feedback, increasing RH, which favors the growth of the
+aerosol size, categorizing more aerosols as CCN. However,
+the dry deposition ﬂux (ddmass) also increases in dense fog,
+which causes rapid loss in CCN and activated aerosols dur-
+ing fog events with the AR feedback (Fig. S7) and more so
+without aqueous-phase chemistry. Shao et al. (2023) exam-
+ined aerosol–fog interactions for two consecutive fog events
+by comparing WRF-Chem results with current emission
+strengths to those with low emission strengths. They show
+that the ﬁrst fog event promotes formation of the second fog
+event, leading to wider fog distribution and longer fog life-
+time favored by multiple feedbacks, including AR feedback,
+i.e., low temperature, high humidity, and high stability, sim-
+ilar to our study. While Shao et al. (2023) observe a delay
+in dissipation of the ﬁrst fog event and early formation of
+the second fog event, we ﬁnd an early dissipation and early
+formation of fog with AR feedback as discussed earlier in
+this section. In summary, aqueous-phase chemistry together
+with AR feedback promotes early formation of fog, while AR
+feedback alone promotes early dissipation of fog and plays a
+critical role in the formation and evolution of the fog over the
+IGP.
+8
+Conclusions
+The effects of aerosol–radiation (AR) feedback and aqueous
+chemistry in air quality and fog have been assessed over the
+IGP. We carried out three experiments using WRF-Chem,
+testing different combinations of PBL schemes and meteo-
+rology initial and boundary conditions. The best representa-
+tion of surface meteorology for the IGP region for the case
+study (20–24 December 2017) used ERA-Interim reanalysis
+to drive the meteorology and the ACM2 PBL scheme with
+soil moisture nudging to ERA-Interim. With this meteorol-
+ogy conﬁguration for WRF-Chem, evaluation of aerosol con-
+centrations with measurements and the impact of aerosols
+on atmospheric processes during fog were examined. Fur-
+thermore, we included trash-burning emissions to represent
+anthropogenic chloride aerosols in our conﬁguration. Incor-
+poration of trash-burning emissions did improve the model
+simulations of PM2.5 and better captured the day-to-day vari-
+ability in PM2.5 in the IGP, yet it underestimated its magni-
+tude compared to CPCB observations. Moreover, secondary
+aerosols, particularly chloride aerosols, are underestimated
+in the model. This underestimation is likely caused by a
+low bias in the residential burning emission inventory and
+a failure of the emission inventory to properly represent
+residential-sector emissions from the use of trash as cheap
+heating fuel. AOD regional distribution is predicted well by
+the model for most of the IGP. However, AOD is underesti-
+mated over the NWIGP likely due to an underestimation of
+fugitive emissions during wintertime cold spells.
+The AR interactions showed a signiﬁcant impact on mete-
+orology and air quality over the IGP. A WRF-Chem simula-
+tion with AR interactions resulted in a lower PBL height by
+∼50–270 m compared to a simulation without AR interac-
+tions, leading to the accumulation of aerosols and moisture
+near the surface. Reduced surface shortwave radiation ﬂux
+and the surface-sensible and latent heat ﬂuxes due to aerosol
+radiative effect suppressed the turbulence, resulting in a sta-
+ble PBL. The shallow PBL further increased surface PM2.5
+(> 8 µgm−3) and RH (2 %–8 %) over the IGP, and this pos-
+itive feedback mechanism promoted thickening of fog over
+the IGP. However, an increase in absorbing aerosols in the
+PBL gave negative feedback, increasing the shortwave heat-
+ing and temperature particularly over the CIGP. Fog forms
+when air is saturated, which occurs when the surface tem-
+perature is reduced or the moisture content increases, caus-
+ing saturation of air. This study suggests that an increase in
+RH saturated the air and that the increase in aerosols favored
+fog formation as depicted by the thickening of fog intensity.
+Aqueous-phase chemistry, on the other hand, contributed sig-
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 21 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6655
+Table 2. Table showing the start and end time of fog 1 on 23–24 December 2017 with LWC for the sensitivity experiments, with AR
+feedback, no AR feedback, and no aqueous-phase chemistry.
+Fog 1 (23–24 December 2017)
+Start time
+LWC
+End time
+LWC
+Duration of fog
+(IST)
+(g m−3)
+(IST)
+(g m−3)
+(h)
+EXP-wFB
+CIGP
+16:30
+0.034
+15:30
+0.036 ± 0.03
+23
+Kanpur
+05:30
+0.334 ± 0.49
+13:30
+0.017
+8
+Lucknow
+23:30
+0.269 ± 0.15
+14:30
+0.087 ± 0.04
+15
+EIGP
+21:30
+0.099 ± 0.09
+12:30
+0.007
+15
+Patna
+00:30
+0.100 ± 0.09
+12:30
+0.007
+12
+Muzaffarpur
+05:30
+0.112 ± 0.15
+11:30
+0.043 ± 0.06
+6
+EXP-nFB
+CIGP
+18:30
+0.141 ± 0.15
+17:30
+0.068 ± 0.01
+23
+Kanpur
+05:30
+0.458 ± 0.36
+12:30
+0.173 ± 0.07
+7
+Lucknow
+00:30
+0.232 ± 0.13
+14:30
+0.029 ± 0.02
+14
+EIGP
+23:30
+0.198 ± 0.19
+10:30
+0.084 ± 0.06
+11
+Patna
+04:30
+0.009 ± 0.01
+10:30
+0.038 ± 0.04
+6
+Muzaffarpur
+06:30
+0.051 ± 0.04
+10:30
+0.003
+4
+EXP-nAq.Chem
+CIGP
+18:30
+0.184 ± 0.14
+15:30
+0.034 ± 0.02
+21
+Kanpur
+05:30
+0.533
+12:30
+0.025 ± 0.01
+7
+Lucknow
+23:30
+0.139 ± 0.08
+14:30
+0.025 ± 0.01
+15
+EIGP
+21:30
+0.026 ± 0.01
+10:30
+0.153 ± 0.12
+13
+Patna
+02:30
+0.196 ± 0.20
+10:30
+0.166 ± 0.13
+8
+Muzaffarpur
+06:30
+0.142 ± 0.15
+09:30
+0.157 ± 0.06
+3
+Table 3. Table showing the start time of fog 2 on 24 December 2017 with LWC for the sensitivity experiments, with AR feedback, no AR
+feedback, and no aqueous-phase chemistry. Fog 2 end time could not be noted as the simulation ended on 25 December 2017, 00:00 UT
+(05:30 IST), before fog 2 dissipated.
+Fog 2 (24 December 2017)
+EXP-wFB
+EXP-nFB
+EXP-nAq.Chem
+Start time
+LWC
+Start time
+LWC
+Start time
+LWC
+(IST)
+(g m−3)
+(IST)
+(g m−3)
+(IST)
+(g m−3)
+CIGP
+19:30
+0.025
+20:30
+0.008 ± 0.01
+21:30
+0.025
+Kanpur
+21:30
+0.041 ± 0.01
+22:30
+0.298 ± 0.21
+23:30
+0.482 ± 0.40
+Lucknow
+21:30
+0.203 ± 0.17
+20:30
+0.005
+00:30
+0.229 ± 0.21
+EIGP
+00:30
+0.024 ± 0.03
+01:30
+0.072 ± 0.09
+01:30
+0.014 ± 0.01
+Patna
+03:30
+0.030 ± 0.05
+03:30
+0.018
+03:30
+0.06
+Muzaffarpur
+04:30
+0.159 ± 0.038
+No fog
+No fog
+No fog
+No fog
+niﬁcantly to secondary aerosols in the fog, especially sul-
+fate aerosols, indicating substantial formation of secondary
+aerosols in the cloud. The underpredicted secondary aerosols
+over the NWIGP where no fog occurred imply underestima-
+tion of the formation of aerosols through gas and aerosol
+chemistry in the model. This underestimation could also
+be linked to an underestimation of pH in the default MO-
+SAIC scheme (Ruan et al., 2022) which slows the secondary
+aerosol formation, an underestimation of the aqueous sulfur
+oxidation in haze aerosol at > 80 % RH before the onset of
+fog (Acharja et al., 2022), or missing multiphase oxidation
+processes (Wang et al., 2022). Nevertheless, we ﬁnd that the
+model successfully simulates the same changes in the inor-
+ganic composition during fog in the IGP as those reported by
+https://doi.org/10.5194/acp-24-6635-2024
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+
+=== PAGE 22 ===
+6656
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+observational studies referred to earlier in Sect. 6. We also
+observed that AR feedback with aqueous chemistry initiated
+the fog formation 1–2 h earlier than the initiation time in the
+simulation without AR feedback and without aqueous-phase
+chemistry, whereas AR feedback alone led to early dissipa-
+tion of fog. In addition, fog acted as an important sink of
+aerosols in a polluted environment with increased dry de-
+position with cloud water. Thus, AR feedback and aqueous
+chemistry play a signiﬁcant role in modulating the distribu-
+tion and concentration of aerosols and evolution of fog in
+the PBL. Aerosol–cloud interactions were not investigated in
+this study due to the limitation of the ACM2 PBL scheme in
+providing necessary information with other modules in WRF.
+Previous studies of aerosol–fog interactions have found that
+ACI also promotes early onset of fog formation and increases
+fog duration (Maalick et al., 2016; Yan et al., 2021). While
+these previous studies were applied to midlatitude fog events,
+it is likely that ACI also plays a dominant role in the IGP
+fogs, suggesting that future studies are needed to fully un-
+derstand aerosol effects on IGP fog events.
+The large emission of aerosols and trace gases in the IGP
+makes the atmospheric dynamics and chemistry complex,
+suggesting the need for more studies using both models and
+ground-based measurements to better understand the pro-
+cesses. While all aerosol types interact with solar radiation
+and reduce the surface-reaching ﬂux, the presence of absorb-
+ing aerosols in the boundary layer and its vertical distribu-
+tion play an important role in modulating the meteorology
+over the IGP. It is therefore crucial to improve the simula-
+tion of absorbing aerosols, e.g., BC, in the vertical and at the
+surface to increase the accuracy in predicting the formation
+and dissipation of fog in this region. Emissions from burning
+for residential heating are an important source of aerosols in
+the IGP during the post-monsoon season and winter, and the
+inclusion of these sources in the emission inventory would
+improve the prediction of wintertime aerosols. For example,
+the underestimation of chloride aerosols in the model indi-
+cates unaccounted emission sources over the IGP and the
+need for more work on better quantifying trash-burning emis-
+sions, which may not only improve particulate chloride in the
+model but also improve simulations of other aerosol chemi-
+cal components through aerosol thermodynamics. Addition-
+ally, more detailed modeling studies are required to under-
+stand the missing chemical processes, if any, in the model
+leading to biases in sulfate, nitrate, and ammonium partition-
+ing between gas and aerosol phases. We ﬁnd that the change
+in PBL height with AR feedback is sensitive to changes
+in LH, signifying the role of soil moisture in PBL dynam-
+ics. Several studies have reported cooling over the IGP due
+to an increase in irrigation (Kumar et al., 2017; Mishra et
+al., 2020). Further investigations into the role of irrigation in
+the increasing fog events over the NWIGP would help in bet-
+ter understanding the formation and persistence of fog over
+this region. It can be concluded that fog forecasting is a com-
+plex process due to the multiple factors involved, and this
+work suggests that AR feedback is important in fog forecast-
+ing, while aqueous-phase chemistry plays an important role
+in deﬁning the composition of aerosols over the IGP.
+Data availability. All
+model
+simulations
+are
+archived
+in
+the
+NCAR
+campaign
+storage
+(/glade/campaign/acom/acom-
+weather/chandrakala) and can be accessed by contacting the
+corresponding author. WiFEX data can be made available by
+contacting
+Sachin
+D.
+Ghude
+(sachinghude@tropmet.res.in).
+Trash-burning
+emissions
+data
+are
+available
+on
+Mende-
+ley
+Data
+(https://doi.org/10.17632/t2tn4t9473.1;
+Sinha
+et
+al., 2021). MODIS AOD retrievals can be downloaded from
+https://doi.org/10.5067/MODIS/MOD04_L2.061
+(Levy
+et
+al., 2015a) and https://doi.org/10.5067/MODIS/MYD04_L2.061
+(Levy et al., 2015b). Meteorology and aerosol data from the Central
+Pollution Control Board (CPCB, 2014) are available at https:
+//airquality.cpcb.gov.in/ccr/#/caaqm-dashboard-all/caaqm-landing.
+Supplement. The supplement related to this article is available
+online at: https://doi.org/10.5194/acp-24-6635-2024-supplement.
+Author contributions. CB: conceptualization, formal Analysis,
+and writing. MB: conceptualization, supervision, writing (review
+and editing), funding acquisition. RK: conceptualization, supervi-
+sion, writing (review and editing). SDG: provision of ground-based
+observation data and writing (review and editing). VS and BS: pro-
+vision of trash-burning emissions data and writing (review and edit-
+ing).
+Competing interests. The contact author has declared that none
+of the authors has any competing interests.
+Disclaimer. Publisher’s note: Copernicus Publications remains
+neutral with regard to jurisdictional claims made in the text, pub-
+lished maps, institutional afﬁliations, or any other geographical rep-
+resentation in this paper. While Copernicus Publications makes ev-
+ery effort to include appropriate place names, the ﬁnal responsibility
+lies with the authors.
+Acknowledgements. Chandrakala Bharali is grateful to the
+Fulbright–Kalam Climate Fellowship program and to the Women
+Scientist program under Department of Science and Technol-
+ogy, Government of India. The NSF National Center for Atmo-
+spheric Research (NCAR) is sponsored by the U.S. National Sci-
+ence Foundation. The authors acknowledge the use of MODIS
+data from NASA’s Land, Atmosphere Near-real-time Capability
+for EOS (LANCE) system (https://earthdata.nasa.gov/lance, last ac-
+cess: 21 February 2023), part of NASA’s Earth Observing System
+Data and Information System (EOSDIS). We also acknowledge the
+Meteorological and Oceanographic Satellite Data Archival Centre
+(MOSDAC, https://www.mosdac.gov.in/, last access: 23 December
+2021), Space Applications Centre, Indian Space Research Organ-
+Atmos. Chem. Phys., 24, 6635–6662, 2024
+https://doi.org/10.5194/acp-24-6635-2024
+
+=== PAGE 23 ===
+C. Bharali et al.: Role of atmospheric aerosols in severe winter fog over the IGP of India
+6657
+isation, and the Government of India for INSAT-3D fog data and
+the Central Pollution Board of India (CPCB, https://app.cpcbccr.
+com/ccr/#/login, last access: 27 March 2024) for meteorology data.
+We would like to acknowledge the high-performance computing
+support from Cheyenne (https://doi.org/10.5065/D6RX99HX) pro-
+vided by NCAR’s Computational and Information Systems Labo-
+ratory (2019). We thank Duseong Jo, Behrooz Roozitalab, and the
+two anonymous reviewers for their constructive comments on the
+paper.
+Financial support. This research has been supported by the
+Fulbright–Kalam Climate Fellowship program under USIEF
+(United States–India Educational Foundation), the Women Scientist
+(WOS-A) program, Department of Science and Technology (DST),
+Government of India, and the U.S. National Science Foundation
+(cooperative agreement no. 1852977).
+Review statement. This paper was edited by Hailong Wang and
+reviewed by two anonymous referees.

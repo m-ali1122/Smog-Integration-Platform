@@ -1,0 +1,1553 @@
+=== PAGE 1 ===
+Halogens Enhance Haze Pollution in China
+Qinyi Li,∞Xiao Fu,∞Xiang Peng, Weihao Wang, Alba Badia, Rafael P. Fernandez, Carlos A. Cuevas,
+Yujing Mu, Jianmin Chen, Jose L. Jimenez, Tao Wang,* and Alfonso Saiz-Lopez*
+Cite This: Environ. Sci. Technol. 2021, 55, 13625−13637
+Read Online
+ACCESS
+Metrics & More
+Article Recommendations
+*
+sı
+Supporting Information
+ABSTRACT: Severe and persistent haze events in northern China, characterized
+by high loading of ﬁne aerosol especially of secondary origin, negatively impact
+human health and the welfare of ecosystems. However, current knowledge cannot
+fully explain the formation of this haze pollution. Despite ﬁeld observations of
+elevated levels of reactive halogen species (e.g., BrCl, ClNO2, Cl2, HBr) at several
+sites in China, the inﬂuence of halogens (particularly bromine) on haze pollution
+is largely unknown. Here, for the ﬁrst time, we compile an emission inventory of
+anthropogenic bromine and quantify the collective impact of halogens on haze
+pollution in northern China. We utilize a regional model (WRF-Chem), revised to
+incorporate updated halogen chemistry and anthropogenic chlorine and bromine
+emissions and validated by measurements of atmospheric pollutants and halogens,
+to show that halogens enhance the loading of ﬁne aerosol in northern China (on
+average by 21%) and especially its secondary components (∼130% for secondary
+organic aerosol and ∼20% for sulfate, nitrate, and ammonium aerosols). Such a
+signiﬁcant increase is attributed to the enhancement of atmospheric oxidants (OH, HO2, O3, NO3, Cl, and Br) by halogen chemistry,
+with a signiﬁcant contribution from previously unconsidered bromine. These results show that higher recognition of the impact of
+anthropogenic halogens shall be given in haze pollution research and air quality regulation.
+KEYWORDS: Reactive halogen species, Secondary aerosol, Haze pollution, Anthropogenic bromine emission, WRF-Chem
+1. INTRODUCTION
+Haze pollution has been threatening the health of millions of
+people in China for the past two decades. Haze pollution is
+characterized by an extremely high loading of ﬁne aerosol (also
+known as PM2.5, particulate matter with aerodynamic diameter
+≤2.5 μm), and especially that of secondary aerosol (formed
+from gases in the atmosphere as opposed to the primary
+aerosols that are particles directly emitted from sources).1
+Secondary aerosols are mainly secondary organic aerosol
+(SOA), sulfate, nitrate, and ammonium. SOA comprises many
+oxidation products of various volatile organic compounds
+(VOCs) by oxidants, that is, OH, O3, and NO3.2 Sulfate is
+formed from the gaseous oxidation of SO2 by OH, aqueous
+reactions by H2O2, O3, and O2 catalyzed by transition metal
+ions (TMIs) in cloud droplets, and heterogeneous reactions on
+aerosol.3−5 Nitrate is produced from NOx chemical processes
+involving OH and O3.6 Ammonium aerosol (in the form of
+ammonium sulfate and ammonium nitrate) is determined by
+the availability of sulfuric acid, nitric acid (HNO3), ammonia
+(NH3), and aerosol pH. Details of traditional formation
+channels of secondary aerosols are summarized in Supporting
+Information (SI) Text S1. The current aerosol mechanisms are
+not able to fully explain the observed secondary aerosols in
+haze pollution in China calling for a better understanding of
+their formation processes.7
+In addition to the well-known role of ocean-emitted
+halogens in photochemistry in the polar and marine tropo-
+sphere,8,9 anthropogenic halogens are increasingly recognized
+to play a role in continental air pollution,10−17 by perturbing
+the levels of oxidants and atmospheric pollutants, including
+HOx (OH and HO2), NOx (NO and NO2), VOCs, O3, sulfur
+species, etc. Brieﬂy, halogens enhance the production of
+oxidants (OH, O3, and NO3) by igniting photochemistry
+(R1−R7). Halogens also directly destroy O3 via reactions of
+halogen atoms with O3 (R8) and indirectly destroy O3 via
+reducing the level of NO2 (R9−R10, R5). The presence of
+abundant VOCs and NOx species in the polluted region
+facilitates the reactions R1−R7 leading to an enhancement
+eﬀect of halogens on oxidants; meanwhile, in the clean
+environment, reactions R8−R9 directly destroy O3 (the main
+source of OH radicals) and dominate the eﬀect of halogens on
+oxidants, decreasing oxidation capacity.
+Received:
+March 25, 2021
+Revised:
+September 14, 2021
+Accepted:
+September 15, 2021
+Published: September 30, 2021
+Article
+pubs.acs.org/est
+© 2021 The Authors. Published by
+American Chemical Society
+13625
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+
+=== PAGE 2 ===
++
+→
++
+=
+X
+X
+VOC
+RO
+HX(
+Cl, Br)
+2
+(R1)
++
+→
++
+RO
+NO
+NO
+RO
+2
+2
+(R2)
++
+→
++
+RO
+O
+HO
+carbonyls
+2
+2
+(R3)
++
+→
++
+HO
+NO
+NO
+OH
+2
+2
+(R4)
++
+→
++
+NO
+hv
+NO
+O( P)
+2
+3
+(R5)
++
+→
+O( P)
+O
+O
+3
+2
+3
+(R6)
++
+→
+NO
+O
+NO
+2
+3
+3
+(R7)
++
+→
+X
+X
+O
+O
+3
+(R8)
++
+→
+X
+X
+O
+NO
+NO
+2
+3
+(R9)
++
+→
++
+=
+X
+X
+Y
+X X
+XY
+Y
+NO
+H O/H /H
+HO /
+/
+HNO (
+Cl, Br)
+3
+2
+2
+3
+(R10)
+In the past few years, observational studies have reported
+elevated levels of halogen species in China. The majority of
+these reports focused on ClNO2
+18−22 and a few on Cl2
+23,24 and
+bromine species (BrCl, HOBr, Br2, and HBr).25,26 A few
+modeling studies evaluated the impacts of chlorine chemistry
+on O3 and PM2.5.11,14 However, the overall impact of
+anthropogenic halogens (particularly bromine) on aerosols
+and haze pollution in China remains poorly understood.
+In this study, for the ﬁrst time, we quantify the collective role
+of halogens in haze pollution with a regional model, Weather
+Research and Forecasting model coupled with Chemistry
+(WRF-Chem), updated to include comprehensive reactive
+halogen chemistry and natural halogen sources,27 as well as
+anthropogenic chlorine28 and bromine emissions. The bromine
+emission presented in this work is the ﬁrst compilation of
+anthropogenic inorganic bromine sources in the world. The
+bromine emission compilation method, the WRF-Chem
+model, and WRF-Chem simulations are summarized in Section
+2. The simulation results of the halogen impacts on secondary
+aerosols are discussed in Section 3.
+2. MATERIAL AND METHOD
+2.1. Anthropogenic Bromine Emission Inventory. A
+bottom-up emission inventory of reactive bromine species
+from coal combustion activities, including power plants,
+industrial processes (e.g., cement, iron and steel, brick, lime
+production), industrial boiler, and residential burning, in China
+in the year 2017 is proposed in this study. An emission factor
+method was applied to estimate total bromine emissions, based
+on the following equations:
+∑
+=
+E
+A
+EF
+Br
+i j k
+i j k
+i j k
+, ,
+, ,
+, ,
+(1)
+Figure 1. Average emissions of Cl, Br, and I species (mol km−2 hr−1). The blue rectangle represents the region of interest, northern China. The
+green star stands for the location of the Wangdu campaign (used in model evaluation in SI Text S4). The black line (longitude = 116.3°) is the
+location of the vertical cross-section shown in Figure 4.
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13626
+
+=== PAGE 3 ===
+∑
+∑
+η
+η
+=
+−
+−
+EF
+CR
+f
+f
+(1
+)
+(1
+)
+i j k
+i
+j k
+l
+SO
+i j k l
+SO
+i j k l
+m
+PM i j k m
+PM i j k m
+, ,
+,
+(
+) , , ,
+(
+) , , ,
+(
+) , , ,
+(
+) , , ,
+2
+2
+(2)
+where A is coal consumption, which was obtained from
+Chinese oﬃcial energy statistics29 or calculated as the products
+of industrial outputs and the corresponding coal intensities, as
+described in Fu et al.28 Residential coal consumptions have
+been revised based on previous surveys,30 due to high
+uncertainties in statistic data for this sector. EF is the emission
+factor. C is Br content in coal. Peng et al.31 reported values
+ranging from 0.12 to 69.66 μg/g in 305 coal samples from 27
+provinces in China. The highest value, 69.66 μg/g, was used
+for raw coal in this study, to account for other potential
+unknown Br sources which are not included in this study. Even
+though the current estimation represent an upper limit for Br
+emission from coal combustion, the total bromine emission
+over China is not overestimated, as indicated by the validation
+results of reactive bromine species in our study (Section 2.3).
+Br contents in cleaned coal and briquette coal were calculated
+as described in Fu et al.28 The Br release rates (R) for diﬀerent
+combustion technology and processes were derived from
+previous measurements and studies, as listed in SI Table S1.
+f(SO2) and f(PM) are application rates of conventional SO2 and
+PM emission control technologies, obtained from the emission
+database established in previous studies.32,33 The Br removal
+eﬃciencies (η(SO2) and η(PM)) were set as 13.4% for
+electrostatic precipitator and fabric ﬁlter, 50% for wet scrubber,
+and 92.5% for ﬂue gas desulfurization, based on the previous
+measurements for diﬀerent control devices.34−40 i, j, k, l, m
+represent the province, sector, technology type, SO2 emission
+control technology and PM emission control technology,
+respectively. HBr and Br2 were reported to be the two
+dominant emitted Br species,37,41 whose proportions were set
+as 70% and 30%, respectively, in this study. The annual
+emissions were distributed into each month based on the
+factors in Wang et al.42 for residential burning and equally for
+other sectors.
+The overall emission intensity of halogen species during the
+simulation period is shown in Figure 1, in which anthropogenic
+inorganic chlorine (>0.2 mol km−2 hr−1 in polluted areas) and
+bromine species (>0.02 mol km−2 hr−1) dominate the halogen
+emission over China. The bromine emission inventory
+compiled in the current work is the ﬁrst anthropogenic
+inorganic bromine source and there is no relevant emission
+data set to compare. We evaluate this newly proposed emission
+data set by comparing the WRF-Chem simulated bromine
+species, BrCl, HOBr, and Br2, with the respective observed
+values, as shown in SI Text S4.
+2.2. WRF-Chem Model. WRF-Chem is a regional air
+quality model commonly used to investigate air pollution and
+its formation mechanism.43 The SI spreadsheet ﬁle shows the
+chemical mechanism (photolysis, gas-phase reactions, and
+multiphase reactions) used in the present study.27,44−48 As to
+the aerosol phase mechanism, there are three main processes,
+including nucleation, coagulation, and gas-particle partitioning.
+The details of the chemical processes in the standard WRF-
+Chem model that are relevant to the secondary aerosol
+formation can be found in SI Text S1. Here we describe the
+new reactions and chemical processes that we added in WRF-
+Chem in the present study.
+a. SOA. We followed the volatility basis set (VBS)
+framework49−51 and utilized the Cl-initiated SOA yield
+data reported in previous chamber studies52−57 to
+propose a new set of Cl-initiated SOA yield para-
+metrizations for their use in chemical transport models
+(SI Text S2; Figure S1; Table S2). Two Br-initiated
+VOCs oxidations (R17−R18) are also considered to
+result in SOA formation using the same yield of Cl-
+initiated reactions for the lack of Br-initiated SOA yield
+data. In the following reactions, BIGALK, ISOP, APIN,
+BPIN, and LIMON represent alkanes with more than 3
+carbon atoms, isoprene, α-pinene, β-pinene, and
+limonene, respectively.
++
+→
+Cl
+BIGALK
+SOA
+(R11)
++
+→
+Cl
+ISOP
+SOA
+(R12)
++
+→
+Cl
+TOLUENE
+SOA
+(R13)
++
+→
+Cl
+APIN
+SOA
+(R14)
++
+→
+Cl
+BPIN
+SOA
+(R15)
++
+→
+Cl
+LIMON
+SOA
+(R16)
++
+→
+Br
+APIN
+SOA
+(R17)
++
+→
+Br
+BPIN
+SOA
+(R18)
+b. Sulfate. The formation of sulfate aerosol through the
+uptake of HOBr on the aqueous phase S(IV)-containing
+aerosol.58−61 We followed Chen et al.60 and the
+references therein to adopt a rate of 5.0 × 109 M−1 s−1
+for HOBr+SO3
+2−reaction, and we used the recently
+proposed rate of 2.6 × 107 M−1 s−1 by Liu and Abbatt61
+for HOBr+HSO3
+−reaction.
++
+→
++
+HOBr
+S(IV)
+HBr
+sulfate
+(R19)
+c. We added a few heterogeneous reactions of chlorine and
+bromine species on the aerosol surface. According to
+Abbatt et al.,62 the solubility and reactivity of BrNO2 are
+substantially higher than that of ClNO2, which
+potentially enables BrNO2 to be taken up on the aerosol
+surface. In a polluted environment during winter as in
+northern China (∼10 ppbv O3 and ∼30 ppbv NO2),
+BrNO2 is the dominant form of gaseous bromine if its
+uptake reaction is not activated. Two multiphase
+channels of BrCl formation from HOCl and BrNO3
+are also added.
+→
++
+BrNO
+HOBr
+HONO
+2
+(R20)
++
+→
++
+BrNO
+HCl
+BrCl
+HONO
+2
+(R21)
++
+→
++
+HOCl
+HBr
+BrCl
+H O
+2
+(R22)
++
+→
++
+BrNO
+HCl
+BrCl
+HNO
+3
+3
+(R23)
+d. We also introduced a photoenhanced uptake coeﬃcient
+for the heterogeneous bromine reactions to mimic the
+good correlation between the photolysis rate and the
+level of bromine species (see SI Text S4).
+γ
+→
++
+=
+<
+<
+<
+*
+>
+BrNO
+HOBr
+HONO:
+0.001(rad
+0.01W/m ); 0.1
+(0.01W/m
+rad
+400W/m ); 0.1 rad/400(rad
+400W/m )
+2
+2
+2
+2
+2
+e. Several Br atom initiated VOC oxidation channels. MVK
+and MACR represent methyl vinyl ketone and
+methacrolein, respectively. Note that the reactions of
+Br atom with ISOP and LIMON are not included in the
+current study and should be considered in future works
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13627
+
+=== PAGE 4 ===
+which will further enhance the halogen eﬀects on VOC
+oxidation and SOA formation.
++
+→
++
++
+Br
+CH OH
+HBr
+CH O
+HO
+3
+2
+2
+(R24)
++
+→
++
++
+Br
+C H OH
+HBr
+CH CHO
+HO
+2
+5
+3
+2
+(R25)
++
+→
++
++
+Br
+C H
+HBr
+CO
+HO
+2
+2
+2
+(R26)
++
+→
++
+Br
+MVK
+HBr
+MACRO2
+(R27)
++
+→
++
++
+Br
+MACR
+HBr
+.5MACRO
+.5MCO
+2
+3
+(R28)
++
+→
++
+Br
+APIN
+HBr
+TERPO2
+(R29)
++
+→
++
+Br
+BPIN
+HBr
+TERPO2
+(R30)
+Here we acknowledge that a few previously reported potential
+pathways of secondary aerosols are not included in our
+chemical scheme. For instance, Cheng et al.4 proposed an
+aqueous pathway of sulfate formation from NO2 oxidation but
+we expect such a pathway would not have a large eﬀect in
+northern China during our simulated period due to the low
+RH (SI Figure S2). Recent works5,63 also suggested that the
+pH level in northern China might be too low for the NO2
+oxidation pathway to occur. The research on SOA formation
+from various chemical pathways (e.g., oxidation of primary
+organic aerosol) has received attention in the past few
+years64,65 but these new channels are not considered in the
+present work. The omission of these very recent developments
+of SOA could be the cause of the underestimated SOA in our
+study (see Section 2.3). However, we note that current
+chemical transport models are subject to large uncertainty in
+secondary aerosol simulation particularly under polluted
+conditions. The purposes of this study are (1) to implement
+the most up-to-date halogen sources and chemistry, (2) to
+quantify the relative impact of halogens in the formation of ﬁne
+aerosol, and (3) to motivate further research oriented to
+reproduce the observed high levels of secondary aerosols
+during haze pollution in China.
+2.3. WRF-Chem Simulations. The domain of the WRF-
+Chem simulation covers the major city clusters in China with a
+grid size of 27 km. The simulation period is the same as the
+Wangdu campaign, during which comprehensive reactive
+halogen species were measured,25 i.e. December 9 to 31,
+2017, with an extra spin-up period of 20 days (November 20 to
+December 8, 2017). The physical and chemical parametriza-
+tions adopted in this study are listed in SI Table S3.
+Several data sets were used to initiate and drive the WRF-
+Chem model. Data set ds083.2 provided by Nation Centres for
+Environmental Prediction (NCEP) was used as the meteoro-
+logical input. Data sets ds351.0 and ds461.0 were used for the
+data assimilation of meteorological simulation in the WRF
+model. The output from the CAM-Chem model, a global
+chemistry and climate model, was used as chemical initial and
+boundary conditions following Li et al.15 As to the
+anthropogenic emissions, a widely used emission inventory,
+MEIC (www.meicmodel.org), is adopted for the routine air
+pollutants (NOx, SO2, CO, VOC, NH3, PM2.5, PM10). We also
+applied an open ﬁre emission inventory, the Fire Inventory
+from NCAR (FINN).66 Natural halogen emissions were
+estimated online using the mechanism described in Badia et
+al.27 Anthropogenic chlorine emissions from the burning
+activities of coal, biomass, and municipal solid waste compiled
+by Fu et al.28 are adopted. The anthropogenic bromine
+emission inventory developed for this work (Section 2.1) is
+also employed.
+We conducted two major simulations, BASE and HAL,
+whose results are discussed in detail. BASE case includes no
+halogen sources nor chemistry and only the reactions in the
+standard WRF-Chem conﬁguration.44−47 The HAL case
+includes a full set of comprehensive halogen sources and
+chemistry (Archer-Nicholls;48 Badia et al.;27 this work)
+described in Section 2.2 and SI Text S1. The diﬀerence in
+atmospheric compositions between BASE and HAL is the
+impact of the overall halogen sources and chemistry. We also
+ran ﬁve additional sensitivity cases, namely, no_Cl_emi,
+no_Br_emi, no_BrNO2_uptake, ﬁxed_gamma, no_ClBr_-
+SOA, to identify the key factors determining the overall
+halogen eﬀect on secondary aerosol production. The diﬀerence
+between these scenarios is shown in SI Table S4 and Text S3.
+We use the observational data reported in Peng et al.25 to
+evaluate the model performance. The average observed
+bromine species (BrCl+HOBr+2 × Br2) during the campaign
+is 105 pptv; our WRF-Chem model generally simulated the
+magnitude and temporal variation with an average of 71 pptv
+(SI Figure S8; Text S4). The simulated ClNO2 reproduces well
+the level and temporal trend of the observation, although with
+a mean underestimation of 25%. Our modeling results present
+some discrepancies on the hourly concentration proﬁle due to
+the omission of local sources, which are a common issue of
+regional modeling studies. However, the general under-
+estimation in chlorine and bromine abundances in WRF-
+Chem suggests that the halogen eﬀects reported in this study
+should be considered as a lower limit in this region. Note that
+our model setup provides a good representation of the gas
+phase chemistry (SI Figure S9) because the simulated gaseous
+pollutants (NO2, SO2, and O3), total reactive nitrogen (NOy),
+and oxidant precursors (HONO and H2O2) are very close to
+the observations, although the simulated NH3 is moderately
+lower than the measurement. As to the ﬁne aerosol and its
+composition (SI Figure S10), the simulated PM2.5, sulfate, and
+black carbon are in line with the observation, and the modeled
+SOA is underestimated, and the simulated nitrate and
+ammonium aerosols are signiﬁcantly overestimated. The
+underestimation of SOA could be due to the omission of
+local sources and other chemical formation channels which are
+not included in this study. The good simulation of NO2 and
+NOy, the underestimation of NH3, and the overestimation of
+nitrate and ammonium suggest that the gas-particle partition-
+ing between ammonium nitrate aerosol and HNO3 and NH3
+might be the cause for the overestimated nitrate and
+ammonium aerosol. We explore this issue in more detail in
+SI Text S4.
+Overall, this updated WRF-Chem model reasonably
+simulates the level and temporal variation of the reactive
+halogen species, oxidants, and air pollutants. The over-
+estimation of nitrate and ammonium and underestimation of
+SOA is not related to halogens and will not aﬀect the aim of
+the present work, that is, the halogen impacts on haze
+pollution. Therefore, the current setup is suitable to quantify
+the relative impact of reactive halogen chemistry on secondary
+aerosol production and haze pollution in China.
+3. RESULTS AND DISCUSSION
+3.1. Simulated Halogens in China. The simulated spatial
+(horizontal and vertical) distribution and partitioning of
+halogens in the HAL scenario are depicted in Figure 2. The
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13628
+
+=== PAGE 5 ===
+modeled Cly (total gaseous inorganic chlorine = BrCl
++ClNO2+2*Cl2+HOCl+ClNO3+ICl+ClO+Cl+HCl) is ele-
+vated (>300 pptv) in northern China, along the coast, and
+in southwestern China; whereas the estimated Bry (total
+gaseous inorganic bromine = BrCl+BrNO2+2*Br2+HOBr
++BrNO3+IBr+BrO+Br+HBr) shows large mixing ratios (>60
+pptv) in northern and central China and much lower in other
+regions. The average partitioning of Cly in northern China
+shows that ClNO2 is the dominant species (∼50%), whereas
+HCl, Cl2, BrCl, and HOCl contribute about 50%. A large scale
+observation campaign of reactive halogen species was
+conducted at Wangdu site (location shown in Figure 1) in
+northern China,25 reporting the ﬁrst set of inorganic bromine
+species in China. During the Wangdu campaign, BrCl is the
+predominant chlorine species,25 and our simulation (in the
+same period) also predicted higher BrCl levels than other
+chlorine species on most days (SI Text S4). As to Bry, BrCl is
+also the most abundant species which contributes ∼60%,
+whereas HOBr and Br2 take up ∼20%. Our simulated halogen
+species are in line with the available observational reports of
+reactive bromine species in China by Peng et al.25 and Fan et
+al.26 and also within the ranges in previous studies of chlorine
+species in China.19,23,24
+3.2. Halogen Impact on Oxidants. The spatial
+distribution of oxidants and their changes due to halogens
+are shown in SI Figure S3. The addition of halogens induces
+large increases of OH (+54% or +0.01 pptv) and HO2 (+160%
+or +0.56 pptv) in northern China (R1−R4). Similar increases
+(+26% to +73% in OH, HO2, and RO2 radicals) due to
+halogens were reported at Wangdu site in northern China
+during the same period using a box model constrained with the
+observed halogen species.25 Note that the enhancement of
+HOx by halogens helps to close the gap between observed and
+the under-predicted HOx radicals by many models.67 O3 is
+enhanced by halogens in northern China (+27% or +5.4 ppbv)
+suggesting that the O3 enhancing pathways (R1−R6) exceed
+those that destroy O3 (R8-R10, R5). The large increase of O3
+due to the reactive halogen chemistry presented here, which is
+not fully considered in models, could partially explain the “fast
+photochemistry” observed in winter in northern China.68 NO3
+is also signiﬁcantly increased due to halogens by 23% or 0.41
+pptv in northern China (R7). The enhancement in these
+oxidants is mostly caused by the Cl and Br-initiated VOCs
+oxidation (R1) leading to additional production of OH and
+HO2 (R2−R4) and subsequently O3 (R5−R6) and NO3 (R7).
+The presence of halogen species transforms a fraction of NOx
+into halogen nitrates (R9) which also contributes to the
+increase in O3 in this polluted region due to the nonlinear O3
+chemistry. A previous modeling study15 provided a more
+detailed analysis of the halogen impacts on oxidants in China.
+3.3. Halogen Impact on Secondary Aerosol. Figure 3
+shows the simulated halogen impacts (in percentage) on ﬁne
+aerosol and its secondary components (SOA, sulfate, nitrate,
+and ammonium) over China. The simulated levels of aerosols
+Figure 2. Average simulated Cly (pptv; a, surface; b, cross-section) and Bry (pptv; d; e) in the HAL scenario. Partitioning of Cly (c) and Bry (f) in
+the HAL scenario in northern China and the mixing ratios of Cly and Bry shown in the brackets are the average values in northern China (location
+shown in Figure 1). The black shaded area in insets b and e is the mountainous region.
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13629
+
+=== PAGE 6 ===
+in BASE and HAL cases and their diﬀerence (in μg m−3) are
+shown in SI Figure S4. The average increase due to halogen
+chemistry in northern China (the area shown as the blue
+rectangle in Figure 1) is 21% (21.7 μg m−3) for the total ﬁne
+aerosol, including 136% (8.7 μg m−3) for SOA, 21% (2.2 μg
+m−3) for sulfate, 19% (6.4 μg m−3) for nitrate, and 23% (3.2 μg
+m−3) for ammonium. Of particular interest is the modeled
+SOA. Although our simulated SOA in the HAL case is still
+lower than the observation (see SI Text S4), the addition of
+halogens brings the simulated SOA concentration closer to the
+observations. Indeed, the halogen-mediated SOA formation
+helps with the current model under predictions of urban
+SOA.64
+We ﬁnd that halogens inﬂuence the formation of ﬁne
+aerosols throughout the planetary boundary layer (PBL) and
+extending well into the free troposphere (see Figure 4 for
+Figure 3. Average simulated impact (in percentage) of reactive halogen chemistry on (a) ﬁne aerosol and its major components (b SOA; c sulfate;
+d nitrate; e ammonium) at the surface in China from December 9 to December 31, 2017. Note the diﬀerence in the color scales of SOA changes.
+Results for the BASE and HAL simulations and their diﬀerence (in μg m−3) are shown in SI Figure S4. The change (%) in the total ﬁne aerosol is
+smaller than those (%) in the secondary aerosol because some parts of the ﬁne aerosol are primary aerosol which remains constant in the BASE and
+HAL cases.
+Figure 4. Average simulated impact (%) of reactive halogen chemistry on (a) ﬁne aerosol and its major components (b SOA; c sulfate; d nitrate; e
+ammonium) in the south-north vertical cross-section (see location in Figure 1). The black shaded area is the mountainous region. Note the
+diﬀerence in the color scale of SOA changes. Results for the BASE and HAL simulations and their diﬀerence (in μg m−3) are shown in SI Figure S5.
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13630
+
+=== PAGE 7 ===
+percentage changes and SI Figure S5 for absolute changes and
+the levels of aerosols in the BASE and HAL cases). Thereby,
+the halogen eﬀect on secondary aerosol formation is not
+restricted to the emission region and boundary layer because
+chemical recycling processes (both gaseous and multiphase)
+occurring during the transport extend the area and altitude of
+inﬂuence. While halogen chemistry induces the largest absolute
+changes near the surface in northern China (SI Figure S5), the
+higher percentage diﬀerence is observed in the upper parts of
+the PBL (Figure 4). This is because northern China is
+“ﬂooded” of air pollutants (e.g., NOx) which suppress the
+surface levels of O3, NO3, N2O5, and hence X(=Cl, Br) and XO
+radicals; whereas in the upper PBL and the free troposphere,
+the lower NOx and increased O3 allows for the more eﬃcient
+recycling of gas-phase halogens, thereby further enhancing
+secondary aerosol production. In the cleaner environment
+(open ocean and free troposphere), halogens reduce O3 and
+OH, therefore, decreasing nitrate aerosol production; halogens
+also redirect some of the N2O5 heterogeneous reactions to
+form ClNO2/BrNO2 (N2O5+Cl−(aq) →NO3
+−(aq)+ClNO2;
+RS11 in the SI Text S1) instead of HNO3 when no halogens
+are present (N2O5+H2O(aq) →2HNO3(aq); RS7), and hence
+reduce the production of nitrate aerosol within the HAL case.
+Such a decrease of nitrate aerosol due to chlorine reactions
+with N2O5 has been reported recently.69
+Halogens also modify the diurnal variation of the aerosols
+and their fractions in PM2.5 at the surface in northern China
+(SI Figure S6). In particular, the fraction of SOA in the ﬁne
+aerosol increases from 7.6% in the BASE case to 14.3% in the
+HAL case. The relative contributions of primary aerosols to the
+total ﬁne aerosol, on the other hand, are decreased (from
+14.7% to 11.7% for primary OA and 7.3% to 5.8% for BC).
+The addition of halogen chemistry also substantially increases
+the fraction of chloride in the ﬁne aerosol (from 0.1% to 1.1%).
+The increased chloride has recently been reported to sustain
+aerosol growth by enhancing ammonium aerosol and water
+uptake in a polluted area in India.16
+3.4. Chemical Pathways for Halogen Impact on
+Secondary Aerosol Formation. Halogens impact the
+concentrations of the conventional oxidants (OH, O3, and
+NO3) and thus the rates of the reactions of these oxidants with
+gas-phase pollutants (e.g., VOC, SO2, NOx) ultimately altering
+the formation of the secondary aerosols. In addition to this
+dominant indirect eﬀect, halogens also participate in the direct
+production processes of all secondary aerosols. Figure 5
+summarizes the main chemical channels to form secondary
+aerosol together with the average levels of oxidants and
+secondary aerosols in the BASE and HAL scenarios in
+northern China.
+Halogens enhance the production of SOA by increasing the
+mixing ratios of OH, O3, and NO3, and adding two new
+radicals (Cl and Br) (Figure 5). Sulfate aerosol is increased
+through enhancing OH, H2O2 (product of HOx self-
+productions), and O3, and the introduction of a new sulfate
+formation channel initiated by HOBr (Figure 5). The nitrate
+aerosol concentrations are enhanced both directly through
+halogen oxides (R9−R10) and indirectly via their halogen-
+mediated enhancement of the levels of OH and O3 (R1−R6).
+The increases of sulfate and nitrate and the addition of
+chloride, with the presence of NH3, induce a noticeable
+increase of ammonium via gas-particle partitioning (e.g., NH3
++ HNO3 →NH4NO3 aerosol). Liu et al.70 suggested that
+PM2.5 in China could be reduced by 11%−17% provided that a
+50% reduction of NH3 and a 15% reduction of SO2 and NOx
+are achieved. Here we note that by omitting reactive halogens,
+one might leave out an equivalent fraction of the aerosols
+formation rates in air quality model forecasting (∼20% of
+ammonium and ∼20% of PM2.5).
+Figure 5. Formation pathways of secondary aerosols (SOA, sulfate, nitrate, and ammonium). The mixing ratios of gaseous species are the average
+values in northern China (location shown in Figure 1) in pptv except for O3 which is in ppbv; the concentrations of particulate species are the
+average values in northern China in μg m−3. Diﬀerent colors represent results from the BASE (in blue) and HAL (in red) cases, e.g, OH (0.02;
+0.03) represents that the OH mixing ratio in the BASE case is 0.02 pptv and that in HAL case is 0.03 pptv. Note that the level of O2 is not aﬀected
+by halogens. Note that the HOBr+S(IV) reaction takes place in aerosol water.
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13631
+
+=== PAGE 8 ===
+Figure 6 further shows the relationship of aerosol changes
+(in all locations within the simulation domain) to the
+corresponding levels of Cly and Bry. Our results show that
+larger Cly levels at a given Bry level lead to larger changes of
+aerosols although this sensitivity is reduced for Cly levels over
+300 pptv; larger Bry mixing ratios at a given Cly level result in
+larger enhancements on secondary aerosol, though the changes
+in the aerosol are insensitive to Bry larger than 50 pptv. An
+exception is sulfate, whose largest enhancement does not
+correlate with highest Bry because the multiphase reaction of
+HOBr+S(IV) →HBr+Sulfate requires humid conditions
+(Section 2.3; R19) but a large fraction of northern China
+(the region with the highest bromine) has a low RH during the
+simulation period (SI Figure S2). An empirical connection of
+Cly to ﬁne aerosol changes could be drawn from our
+simulation, that is, > 300 pptv Cly leads to ∼20% enhancement
+in PM2.5 and similarly, > 50 pptv Bry leads to ∼20%
+enhancement in ﬁne aerosol implying that per unit of mixing
+ratio, bromine leads to a larger impact on aerosols compared to
+that of chlorine. Such phenomena will be discussed in more
+detail in the next section using sensitivity simulations.
+Figure 6. Relationship between the aerosols changes (a, PM2.5; b, SOA; c, sulfate; d, nitrate; and e, ammonium) and the level of chlorine and
+bromine species at the surface in China. Note that the negative changes in nitrate in southeast and southwest China is omitted in this ﬁgure. The
+scale of SOA is diﬀerent from other panels.
+Figure 7. Average simulated PM2.5 and its components in northern China in all simulations. The number on top of each column represents the
+averaged PM2.5 concentration (μg cm−3) from each simulation.
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13632
+
+=== PAGE 9 ===
+3.5. Sensitivity of Halogen-Driven Aerosol Changes
+to Key Factors. In light of the complexity and the uncertainty
+of the halogen eﬀects on aerosol concentration and
+composition, we conducted ﬁve additional sensitivity simu-
+lations (SI Table S4) to quantify the sensitivity of halogen
+impact on aerosol to the key parameters and processes. The
+simulated distribution and partitioning of chlorine and
+bromine in these sensitivity cases are shown in SI Figure S7.
+Cly in no_Cl_emi case and Bry in no_Br_emi case are
+signiﬁcantly lower than their counterpart in the HAL case.
+Note that Bry (34.3 pptv) in the no_Cl_emi case is only
+slightly lower than that in HAL case (35.6 pptv) because all
+bromine species are present in the gas phase and the chlorine
+abundance mostly impact bromine partitioning but does not
+imply any direct bromine source. Meanwhile, Cly in the
+no_Br_emi case (235.0 pptv) is signiﬁcantly lower than that in
+the HAL case (334 pptv) because the presence of bromine
+species (HOBr, BrNO2 and BrNO3) in HAL transforms HCl
+to BrCl leading to evaporation of semivolatile aerosol chloride
+(NH4Cl →NH3(g) + HCl(g)) thereby increasing the total
+gaseous chlorine (Cly). In the no_BrNO2_uptake, the
+dominant species becomes BrNO2 instead of BrCl in the
+HAL case. The simulated level, distribution, and partitioning of
+Cly and Bry in ﬁxed_gamma and low_yield cases are similar to
+those in the HAL case.
+Figure 7 shows the average concentration of PM2.5 and its
+components in northern China for all cases. Interestingly,
+anthropogenic chlorine emissions alone (no_Cl_emi v.s.
+HAL) increase PM2.5 by 11.8 μg/m3 (10.3%), whereas the
+PM2.5 increase by anthropogenic bromine emissions alone
+(no_Br_emi v.s. HAL) is 17.5 μg/m3 (16.1%). Our results
+show, for the ﬁrst time, a comparable and even more important
+role of anthropogenic bromine emission than that of
+anthropogenic chlorine in producing secondary aerosols
+because the presence of bromine increases both the production
+of OH and O3 and the loading of the total gaseous chlorine. A
+recent modeling study by Wang et al.12 suggested an increase
+of 3.2 μg/m3 in annual average PM2.5 due to anthropogenic
+chlorine emission in China. Zhang et al.71 reported an
+enhancement of 7.5 μg/m3 (9.1%) in PM2.5 in China in
+winter after considering anthropogenic chlorine emission. Here
+we show that another halogen species (bromine) can have a
+similar or even larger contribution compared to that of
+chlorine alone.
+The heterogeneous uptake of BrNO2 on aerosols (forming
+HOBr or BrCl) eﬃciently recycles the halogen atoms (Br and
+Cl) and induces a 12.5 μg/m3 (11.0%) increase of PM2.5
+(no_BrNO2_uptake v.s. HAL) which is comparable to that
+caused by anthropogenic chlorine. Wang et al.72 proposed that
+the role of BrNO2 could be vital for sustaining active bromine
+chemistry in low O3 regions. Note that BrNO2 was not
+observed above the detection limit at Wangdu site25 which
+could be due to its rapid chemical loss (photolysis and
+heterogeneous uptake) in the atmosphere. This is in line with
+SI Figure S7, which shows that if the BrNO2 uptake does not
+happen (the no_BrNO2_uptake case), BrNO2 is the dominant
+Bry species and would have been detected together with BrCl,
+HOBr, and Br2 at Wangdu. In light of the modeled signiﬁcant
+eﬀect of BrNO2 and its heterogeneous uptake process on Bry
+partitioning and secondary aerosol production, we call for
+further laboratory and ﬁeld studies to investigate this species
+and its role in aerosol formation.
+Apart from BrNO2, other halogen species (HOCl, HOBr,
+ClNO3, and BrNO3) also undergo heterogeneous processes. In
+the HAL case, we use dynamic uptake coeﬃcients (depending
+on the light intensity) to mimic the good correlation between
+photolysis rate and bromine levels. The small diﬀerence in
+bromine species (SI Figure S7) and aerosols (Figure 7)
+between ﬁxed_gamma (γ = 0.1, used in previous studies15,27)
+and HAL (dynamic γ from 0.001 to >0.1) cases suggest that
+the halogen eﬀects on aerosol are not sensitive to the two
+uptake coeﬃcient conﬁgurations. Such a small change is
+observed because the heterogeneous reactions serve as
+recycling processes imposing larger changes to the partitioning
+of Bry (e.g., larger BrCl and lower HOBr fractions in the ﬁxed
+gamma case) than to the total bromine levels.
+When neglecting the direct formation of SOA from Cl- and
+Br-initiated VOC oxidation, the SOA enhancement due to
+indirect halogen eﬀect (BASE v.s. no_ClBr_SOA) is 2.4 μg/
+m3; the direct eﬀect (no_ClBr_SOA vs. HAL) is 6.3 μg/m3.
+This result suggests that the direct halogen eﬀect is comparable
+and even larger than the indirect halogen eﬀect on SOA. Here
+we note that we compile the Cl-initiated SOA yield
+parametrizations based on the limited chamber studies and
+we call for the need for future chamber studies to further
+identify the key parameters in SOA formation from Cl- and Br-
+initiated reactions. Choi et al.73 reported that 5−10 times
+larger anthropogenic chlorine emissions were required to
+reproduce the observed chlorine species in China in winter,
+and such large chlorine emission could lead to an SOA increase
+of 0.7−3.0 μg m−3 in terms of direct eﬀect and 2.5−3.0 μg m−3
+in terms of indirect eﬀect. The present study considers both
+anthropogenic chlorine (no scaling is applied) and bromine
+emissions and more comprehensive halogen chemistry (Cl, Br,
+and I) and shows a comparable increase (8.7 μg/m3) in SOA
+due to the full consideration of halogen sources and chemistry.
+Despite the noted uncertainties in emissions and chemical
+mechanisms, this comprehensive sensitivity analysis shows the
+fundamental role of anthropogenic halogens in increasing haze
+pollution and the need to consider their emissions and
+chemistry in air pollution research and air quality regulation.
+We demonstrate that reactive halogens (chlorine and
+bromine) substantially increase the loading of secondary
+aerosols (∼130% for SOA; ∼20% for sulfate, nitrate,
+ammonium, and PM2.5) in northern China during the winter
+season where and when haze pollution has been having severe
+health and visibility impacts in the past two decades. Our
+model exercise adopts a widely used model system with
+updated halogen chemistry and comprehensive halogen
+emissions. We ﬁnd that bromine emissions, which have been
+previously unaccounted for in continental aerosol formation,
+exert a signiﬁcant impact (larger than that of chlorine) on
+aerosols in northern China. The signiﬁcant eﬀect of bromine
+on aerosol formation arises for three reasons: directly via
+oxidation of aerosol precursors by bromine species, and
+indirectly by increasing the level of oxidants (OH, HO2, O3,
+and NO3), and by enhancing gaseous chlorine levels through
+heterogeneous reactions.
+Finally, albeit our study is restricted to China, the signiﬁcant
+range of halogen impacts on haze pollution found here is likely
+widespread in other continental regions with potential
+anthropogenic halogen emissions from coal burning, biomass
+burning, waste burning, etc. For instance, a recent study in
+India16 reported that chlorine increased ﬁne aerosol via gas-
+particle partitioning (HCl to chloride and NH3 to ammonium)
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13633
+
+=== PAGE 10 ===
+and water uptake on existing aerosol, implying that the role of
+halogens in the chemical production of secondary aerosol
+could also be important in South Asia as well as other
+continental regions where anthropogenic halogens (chlorine
+and bromine) emissions and chemistry have also been shown
+to impact gas-phase atmospheric compositions74,75
+We call for more studies to improve the understanding of
+emission, chemistry, and impacts of anthropogenic reactive
+halogens, for example, direct measurement of bromine
+emission factors of various potential sources, laboratory
+experiments on Cl- and Br-initiated SOA formation, and
+ﬁeld observations of the multiphase processes of halogen
+species, etc.
+■ASSOCIATED CONTENT
+*
+sı Supporting Information
+The Supporting Information is available free of charge at
+https://pubs.acs.org/doi/10.1021/acs.est.1c01949.
+Processes related to secondary aerosol formation in
+standard WRF-Chem, Chlorine-initiated SOA yield
+parametrization, WRF-Chem sensitivity design, and
+WRF-Chem model evaluation (PDF)
+(XLSX)
+■AUTHOR INFORMATION
+Corresponding Authors
+Alfonso Saiz-Lopez −Department of Atmospheric Chemistry
+and Climate, Institute of Physical Chemistry Rocasolano,
+CSIC, Madrid 28006, Spain;
+orcid.org/0000-0002-
+0060-1581; Email: a.saiz@csic.es
+Tao Wang −Department of Civil and Environmental
+Engineering, The Hong Kong Polytechnic University, Hong
+Kong 999077, China; Email: tao.wang@polyu.edu.hk
+Authors
+Qinyi Li −Department of Atmospheric Chemistry and
+Climate, Institute of Physical Chemistry Rocasolano, CSIC,
+Madrid 28006, Spain;
+orcid.org/0000-0002-5146-5831
+Xiao Fu −Department of Civil and Environmental
+Engineering, The Hong Kong Polytechnic University, Hong
+Kong 999077, China; Institute of Environment and Ecology,
+Tsinghua Shenzhen International Graduate School, Tsinghua
+University, Shenzhen 518055, China
+Xiang Peng −Department of Civil and Environmental
+Engineering, The Hong Kong Polytechnic University, Hong
+Kong 999077, China
+Weihao Wang −Department of Civil and Environmental
+Engineering, The Hong Kong Polytechnic University, Hong
+Kong 999077, China; Present Address: Hangzhou PuYu
+Technology Development Co. Ltd., Hangzhou 311305,
+China
+Alba Badia −Institute of Environmental Science and
+Technology (ICTA), Universitat Autònoma de Barcelona
+(UAB), Barcelona 08193, Spain
+Rafael P. Fernandez −Department of Atmospheric Chemistry
+and Climate, Institute of Physical Chemistry Rocasolano,
+CSIC, Madrid 28006, Spain; Institute for Interdisciplinary
+Science (ICB), National Research Council (CONICET),
+FCEN-UNCuyo, Mendoza M5502JMA, Argentina
+Carlos A. Cuevas −Department of Atmospheric Chemistry
+and Climate, Institute of Physical Chemistry Rocasolano,
+CSIC, Madrid 28006, Spain
+Yujing Mu −Research Center for Eco-Environmental Sciences,
+Chinese Academy of Sciences, Beijing 100085, China;
+orcid.org/0000-0002-7048-2856
+Jianmin Chen −Department of Environmental Science and
+Engineering, Fudan University, Institute of Atmospheric
+Sciences, Shanghai 200433, China;
+orcid.org/0000-0001-
+5859-3070
+Jose L. Jimenez −Cooperative Institute for Research in
+Environmental Sciences and Department of Chemistry,
+University of Colorado, Boulder, Colorado 80309, United
+States;
+orcid.org/0000-0001-6203-1847
+Complete contact information is available at:
+https://pubs.acs.org/10.1021/acs.est.1c01949
+Author Contributions
+∞Q.L. and X.F. contributed equally.
+Author Contributions
+A.S.L. and T.W. initiated the research. A.S.L. devised the
+model simulations and analysis. Q.L., with the help of A.B. and
+X.F., conducted WRF-Chem development and simulation. X.F.
+and T.W. developed the anthropogenic chlorine and bromine
+emissions. X.F., with contributions from Q.L., T.W., and
+A.S.L., evaluated the performance of WRF-Chem model. X.P.,
+W.W, and T.W. provided observation data of halogen species.
+Y.M. and J.M. provided observations of routine air pollutants.
+Q.L. and A.S.L. wrote the manuscript with signiﬁcant
+contributions from X.F., J.L.J., R.P.F., A.B., C.A.C., and T.W.,
+and contributions from all authors.
+Notes
+The authors declare no competing ﬁnancial interest.
+■ACKNOWLEDGMENTS
+This study received funding from the European Research
+Council Executive Agency under the European Union’s
+Horizon 2020 Research and Innovation Programme (Project
+ERC-2016- COG 726349 CLIMAHAL) and the Hong Kong
+Research Grants Council (Project T24-504/17-N and A-
+PolyU502/16). CU team is funded by NSF AGS-1822664.
+X.F. acknowledges the ﬁnancial support of the Scientiﬁc
+Research Start-up Funds from Tsinghua Shenzhen Interna-
+tional Graduate School (QD2021015C). The development
+and maintenance of the WRF-Chem model are conducted by
+NOAA/ESRL/GSD in active collaboration with other
+institutes. Computing resources, support, and data storage
+were provided by the Climate Simulation Laboratory at
+NCAR’s Computational and Information Systems Laboratory
+(CISL), sponsored by the NSF. We thank Ravan Ahmadov and
+Jordan Schnell in NOAA/ESRL/GSD for helpful discussion on
+WRF-Chem model conﬁguration and description. All data
+needed to evaluate the conclusions in the paper are present in
+the paper and/or the Supporting Information. Additional data
+related to this paper may be requested from the authors.
+■REFERENCES
+(1) Huang, R.-J.; Zhang, Y.; Bozzetti, C.; Ho, K.-F.; Cao, J.-J.; Han,
+Y.; Daellenbach, K. R.; Slowik, J. G.; Platt, S. M.; Canonaco, F.;
+Zotter, P.; Wolf, R.; Pieber, S. M.; Bruns, E. A.; Crippa, M.; Ciarelli,
+G.; Piazzalunga, A.; Schwikowski, M.; Abbaszade, G.; Schnelle-Kreis,
+J.; Zimmermann, R.; An, Z.; Szidat, S.; Baltensperger, U.; Haddad, I.
+El; Prévôt, A. S. H. High secondary aerosol contribution to particulate
+pollution during haze events in China. Nature 2014, 514 (7521),
+218−222.
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13634
+
+=== PAGE 11 ===
+(2) Hallquist, M.; Wenger, J. C.; Baltensperger, U.; Rudich, Y.;
+Simpson, D.; Claeys, M.; Dommen, J.; Donahue, N. M.; George, C.;
+Goldstein, a. H.; Hamilton, J. F.; Herrmann, H.; Hoffmann, T.;
+Iinuma, Y.; Jang, M.; Jenkin, M. E.; Jimenez, J. L.; Kiendler-Scharr, a.;
+Maenhaut, W.; McFiggans, G.; Mentel, T. F.; Monod, a.; Prévôt, a. S.
+H.; Seinfeld, J. H.; Surratt, J. D.; Szmigielski, R.; Wildt, J. The
+formation, properties and impact of secondary organic aerosol:
+current and emerging issues. Atmos. Chem. Phys. 2009, 9 (14), 5155−
+5236.
+(3) Wang, G.; Zhang, R.; Gomez, M. E.; Yang, L.; Levy Zamora, M.;
+Hu, M.; Lin, Y.; Peng, J.; Guo, S.; Meng, J.; Li, J.; Cheng, C.; Hu, T.;
+Ren, Y.; Wang, Y.; Gao, J.; Cao, J.; An, Z.; Zhou, W.; Li, G.; Wang, J.;
+Tian, P.; Marrero-Ortiz, W.; Secrest, J.; Du, Z.; Zheng, J.; Shang, D.;
+Zeng, L.; Shao, M.; Wang, W.; Huang, Y.; Wang, Y.; Zhu, Y.; Li, Y.;
+Hu, J.; Pan, B.; Cai, L.; Cheng, Y.; Ji, Y.; Zhang, F.; Rosenfeld, D.;
+Liss, P. S.; Duce, R. A.; Kolb, C. E.; Molina, M. J. Persistent sulfate
+formation from London Fog to Chinese haze. Proc. Natl. Acad. Sci. U.
+S. A. 2016, 113 (48), 13630−13635.
+(4) Cheng, Y., Zheng, G., Wei, C., Mu, Q., Zheng, B., Wang, Z., Gao,
+M., Zhang, Q., He, K., Carmichael, G., Pöschl, U.; Su, H. Reactive
+nitrogen chemistry in aerosol water as a source of sulfate during haze
+events in China, Sci. Adv. 2016, 2(12) e1601530.
+(5) Shao, J.; Chen, Q.; Wang, Y.; Lu, X.; He, P.; Sun, Y.; Shah, V.;
+Martin, R.; Philip, S.; Song, S.; Zhao, Y.; Xie, Z.; Zhang, L.; Alexander,
+B. Heterogeneous sulfate aerosol formation mechanisms during
+wintertime Chinese haze events: Air quality model assessment using
+observations of sulfate oxygen isotopes in Beijing. Atmos. Chem. Phys.
+2019, 19 (9), 6107−6123.
+(6) Shah, V.; Jaeglé, L.; Thornton, J. A.; Lopez-Hilfiker, F. D.; Lee,
+B. H.; Schroder, J. C.; Campuzano-Jost, P.; Jimenez, J. L.; Guo, H.;
+Sullivan, A. P.; Weber, R. J.; Green, J. R.; Fiddler, M. N.; Bililign, S.;
+Campos, T. L.; Stell, M.; Weinheimer, A. J.; Montzka, D. D.; Brown,
+S. S. Chemical feedbacks weaken the wintertime response of
+particulate sulfate and nitrate to emissions reductions over the
+eastern United States. Proc. Natl. Acad. Sci. U. S. A. 2018, 115 (32),
+8110−8115.
+(7) Chen, Q.; Fu, T.-M.; Hu, J.; Ying, Q.; Zhang, L. Modelling
+secondary organic aerosols in China. Natl. Sci. Rev. 2017, 4 (6), 806−
+809.
+(8) Saiz-Lopez, A.; von Glasow, R. Reactive halogen chemistry in the
+troposphere. Chem. Soc. Rev. 2012, 41 (19), 6448−6472.
+(9) Simpson, W. R.; Brown, S. S.; Saiz-Lopez, A.; Thornton, J. A.;
+Von Glasow, R. Tropospheric Halogen Chemistry: Sources, Cycling,
+and Impacts. Chem. Rev. 2015, 115 (10), 4035−4062.
+(10) Sarwar, G.; Simon, H.; Bhave, P.; Yarwood, G. Examining the
+impact of heterogeneous nitryl chloride production on air quality
+across the United States. Atmos. Chem. Phys. 2012, 12 (14), 6455−
+6473.
+(11) Li, Q.; Zhang, L.; Wang, T.; Tham, Y. J.; Ahmadov, R.; Xue, L.;
+Zhang, Q.; Zheng, J. Impacts of heterogeneous uptake of dinitrogen
+pentoxide and chlorine activation on ozone and reactive nitrogen
+partitioning: improvement and application of the WRF-Chem model
+in southern China. Atmos. Chem. Phys. 2016, 16 (23), 14875−14890.
+(12) Sherwen, T.; Evans, M. J.; Sommariva, R.; Hollis, L. D. J.; Ball,
+S. M.; Monks, P. S.; Reed, C.; Carpenter, L. J.; Lee, J. D.; Forster, G.;
+Bandy, B.; Reeves, C. E.; Bloss, W. J. Effects of halogens on European
+air-quality. Faraday Discuss. 2017, 200, 75−100.
+(13) Muñiz-Unamunzaga, M.; Borge, R.; Sarwar, G.; Gantt, B.; de la
+Paz, D.; Cuevas, C. A.; Saiz-Lopez, A. The influence of ocean halogen
+and sulfur emissions in the air quality of a coastal megacity: The case
+of Los Angeles. Sci. Total Environ. 2018, 610−611, 1536−1545.
+(14) Wang, X.; Jacob, D.; Fu, X.; Wang, T.; Le Breton, M.; Hallquist,
+M.; Liu, Z.; McDuffie, E.; Liao, H. Effects of anthropogenic chlorine
+on PM 2.5 and ozone air quality in China. Environ. Sci. Technol. 2020,
+54, 9908.
+(15) Li, Q.; Badia, A.; Wang, T.; Sarwar, G.; Fu, X.; Zhang, L.;
+Zhang, Q.; Fung, J.; Cuevas, C. A.; Wang, S.; Zhou, B.; Saiz-Lopez, A.
+Potential Effect of Halogens on Atmospheric Oxidation and Air
+Quality in China. J. Geophys. Res.: Atmos. 2020, 125, 0−2.
+(16) Gunthe, S. S.; Liu, P.; Panda, U.; Raj, S. S.; Sharma, A.;
+Darbyshire, E.; Reyes-Villegas, E.; Allan, J.; Chen, Y.; Wang, X.; Song,
+S.; Pöhlker, M. L.; Shi, L.; Wang, Y.; Kommula, S. M.; Liu, T.;
+Ravikrishna, R.; McFiggans, G.; Mickley, L. J.; Martin, S. T.; Pöschl,
+U.; Andreae, M. O.; Coe, H. Enhanced aerosol particle growth
+sustained by high continental chlorine emission in India. Nat. Geosci.
+2021, 14, 77.
+(17) Sarwar, G.; Gantt, B.; Schwede, D.; Foley, K.; Mathur, R.; Saiz-
+Lopez, A. Impact of Enhanced Ozone Deposition and Halogen
+Chemistry on Tropospheric Ozone over the Northern Hemisphere.
+Environ. Sci. Technol. 2015, 49 (15), 9203−9211.
+(18) Wang, T.; Tham, Y. J.; Xue, L.; Li, Q.; Zha, Q.; Wang, Z.;
+Poon, S. C. N.; Dubé, W. P.; Blake, D. R.; Louie, P. K. K.; Luk, C. W.
+Y.; Tsui, W.; Brown, S. S. Observations of nitryl chloride and
+modeling its source and effect on ozone in the planetary boundary
+layer of southern China. J. Geophys. Res. Atmos. 2016, 121 (5), 2476−
+2489.
+(19) Tham, Y. J.; Wang, Z.; Li, Q.; Yun, H.; Wang, W.; Wang, X.;
+Xue, L.; Lu, K.; Ma, N.; Bohn, B.; Li, X.; Kecorius, S.; Größ, J.; Shao,
+M.; Wiedensohler, A.; Zhang, Y.; Wang, T. Significant concentrations
+of nitryl chloride sustained in the morning: Investigations of the
+causes and impacts on ozone production in a polluted region of
+northern China. Atmos. Chem. Phys. 2016, 16 (23), 14959−14977.
+(20) Wang, Z.; Wang, W.; Tham, Y. J.; Li, Q.; Wang, H.; Wen, L.;
+Wang, X.; Wang, T. Fast heterogeneous N 2 O 5 uptake and ClNO 2
+production in power plant and industrial plumes observed in the
+nocturnal residual layer over the North China Plain. Atmos. Chem.
+Phys. 2017, 17 (20), 12361−12378.
+(21) Yun, H.; Wang, W.; Wang, T.; Xia, M.; Yu, C.; Wang, Z.; Poon,
+S. C. N.; Yue, D.; Zhou, Y. Nitrate formation from heterogeneous
+uptake of dinitrogen pentoxide during a severe winter haze in
+southern China. Atmos. Chem. Phys. 2018, 18 (2), 1−23.
+(22) Xia, M.; Peng, X.; Wang, W.; Yu, C.; Sun, P.; Li, Y.; Liu, Y.; Xu,
+Z.; Wang, Z.; Xu, Z.; Nie, W.; Ding, A.; Wang, T. Significant
+production of ClNO2 and possible source of Cl2 from N2O5 uptake
+at a suburban site in eastern China. Atmos. Chem. Phys. 2020, 20 (10),
+6147−6158.
+(23) Liu, X.; Qu, H.; Huey, L. G.; Wang, Y.; Sjostedt, S.; Zeng, L.;
+Lu, K.; Wu, Y.; Hu, M.; Shao, M.; Zhu, T.; Zhang, Y. High Levels of
+Daytime Molecular Chlorine and Nitryl Chloride at a Rural Site on
+the North China Plain. Environ. Sci. Technol. 2017, 51 (17), 9588−
+9595.
+(24) Zhou, W.; Zhao, J.; Ouyang, B.; Mehra, A.; Xu, W.; Wang, Y.;
+Bannan, T. J.; Worrall, S. D.; Priestley, M.; Bacak, A.; Chen, Q.; Xie,
+C.; Wang, Q.; Wang, J.; Du, W.; Zhang, Y.; Ge, X.; Ye, P.; Lee, J. D.;
+Fu, P.; Wang, Z.; Worsnop, D.; Jones, R.; Percival, C. J.; Coe, H.; Sun,
+Y. Production of N2O5 and ClNO2 in summer in urban Beijing,
+China. Atmos. Chem. Phys. 2018, 18 (16), 11581−11597.
+(25) Peng, X.; Wang, W.; Xia, M.; Chen, H.; Ravishankara, A. R.; Li,
+Q.; Saiz-Lopez, A.; Liu, P.; Zhang, F.; Zhang, C.; Xue, L.; Wang, X.;
+George, C.; Wang, J.; Mu, Y.; Chen, J.; Wang, T. An unexpected large
+continental source of reactive bromine and chlorine with significant
+impact on wintertime air quality. Natl. Sci. Rev. 2021, DOI: 10.1093/
+nsr/nwaa304.
+(26) Fan, X.; Cai, J.; Yan, C.; Zhao, J.; Guo, Y.; Li, C.; Dällenbach,
+K. R.; Zheng, F.; Lin, Z.; Chu, B.; Wang, Y.; Dada, L.; Zha, Q.; Du,
+W.; Kontkanen, J.; Kurtén, T.; Iyer, S.; Kujansuu, J. T.; Petäjä, T.;
+Worsnop, D. R.; Kerminen, V.-M.; Liu, Y.; Bianchi, F.; Tham, Y. J.;
+Yao, L.; Kulmala, M. Atmospheric gaseous hydrochloric and
+hydrobromic acid in urban Beijing, China: detection, source
+identification and potential atmospheric impacts. Atmos. Chem. Phys.
+2021, 21, 11437−11452.
+(27) Badia, A.; Reeves, C. E.; Baker, A. R.; Saiz-Lopez, A.; Volkamer,
+R.; Koenig, T. K.; Apel, E. C.; Hornbrook, R. S.; Carpenter, L. J.;
+Andrews, S. J.; Sherwen, T.; von Glasow, R. Importance of reactive
+halogens in the tropical marine atmosphere: a regional modelling
+study using WRF-Chem. Atmos. Chem. Phys. 2019, 19 (5), 3161−
+3189.
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13635
+
+=== PAGE 12 ===
+(28) Fu, X.; Wang, T.; Wang, S.; Zhang, L.; Cai, S.; Xing, J.; Hao, J.
+Anthropogenic Emissions of Hydrogen Chloride and Fine Particulate
+Chloride in China. Environ. Sci. Technol. 2018, 52 (3), 1644−1654.
+(29) National Bureau of Statistics (NBS). China Energy Statistical
+Yearbook 2018; China Statistics Press: Beijing, China, 2018.
+(30) Cheng, M.; Zhi, G.; Tang, W.; Liu, S.; Dang, H.; Guo, Z.; Du,
+J.; Du, X.; Zhang, W.; Zhang, Y.; Meng, F. Air pollutant emission from
+the underestimated households’ coal consumption source in China.
+Sci. Total Environ. 2017, 580, 641−650.
+(31) Peng, B. X. Distribution and content of bromine in Chinese
+coals. Journal of Fuel Chemistry and Technology 2014, 42, 769−773.
+(32) Cai, S.; Wang, Y.; Zhao, B.; Wang, S.; Chang, X.; Hao, J. The
+impact of the “Air Pollution Prevention and Control Action Plan” on
+PM2.5 concentrations in Jing-Jin-Ji region during 2012−2020. Sci.
+Total Environ. 2017, 580 (2017), 197−209.
+(33) Wang, S. X.; Zhao, B.; Cai, S. Y.; Klimont, Z.; Nielsen, C. P.;
+Morikawa, T.; Woo, J. H.; Kim, Y.; Fu, X.; Xu, J. Y.; Hao, J. M.; He, K.
+B. Emission trends and mitigation options for air pollutants in East
+Asia. Atmos. Chem. Phys. 2014, 14 (13), 6571−6603.
+(34) Dombrowski, K., McDowell, S., Berry, M., Sibley, A. F., Chang,
+R.; Vosteen, B. The balance-of-plant impacts of calcium bromide
+injection as a mercury oxidation technology in power plants. In Air
+Waste Manag. Assoc. - 7th Power Plant Air Pollut. Control “Mega”
+Symp., 2008; Vol. 1, pp 679−691.
+(35) Klein, D. H.; Andren, A. W.; Carter, J. A.; Emery, J. F.;
+Feldman, C.; Fulkerson, W.; Lyon, W. S.; Ogle, J. C.; Talmi, Y.; Van
+Hook, R. I.; Bolton, N. Pathways of Thirty-seven Trace Elements
+Through Coal-Fired Power Plant. Environ. Sci. Technol. 1975, 9 (10),
+973−979.
+(36) Meij, R.; te Winkel, H. The emissions of heavy metals and
+persistent organic pollutants from modern coal-fired power stations.
+Atmos. Environ. 2007, 41 (40), 9262−9272.
+(37) Peng, B. X.; Li, L.; Wu, D. S. Distribution of bromine and
+iodine in thermal power plant. J. Coal Sci. Eng. 2013, 19 (3), 387−
+391.
+(38) Wang, W. F.; Qin, Y.; Song, D. Y. Study on the mobility and
+release of trace elements in coal-fired power plant. Acta Sci.
+Circumstantiae 2003, 23 (6), 748−752.
+(39) James, W.; Acevedo, L. Trace element partitioning in Texas
+lignite combustion. J. Radioanal. Nucl. Chem. 1993, 171, 287−302.
+(40) Song, D.; Qin, Y.; Zhang, J.; Wang, W.; Zheng, C. Distribution
+of environmentally-sensitive trace elements of coal in combustion.
+Coal Conversion 2005, 28, 56−60.
+(41) Jin, Y. Q.; Tao, L.; Chi, Y.; Yan, J. hua: Conversion of bromine
+during thermal decomposition of printed circuit boards at high
+temperature. J. Hazard. Mater. 2011, 186 (1), 707−712.
+(42) Wang, S.; Xing, J.; Chatani, S.; Hao, J.; Klimont, Z.; Cofala, J.;
+Amann, M. Verification of anthropogenic emissions of China by
+satellite and ground observations. Atmos. Environ. 2011, 45 (35),
+6347−6358.
+(43) Powers, J. G.; Klemp, J. B.; Skamarock, W. C.; Davis, C. A.;
+Dudhia, J.; Gill, D. O.; Coen, J. L.; Gochis, D. J.; Ahmadov, R.;
+Peckham, S. E.; Grell, G. A.; Michalakes, J.; Trahan, S.; Benjamin, S.
+G.; Alexander, C. R.; Dimego, G. J.; Wang, W.; Schwartz, C. S.;
+Romine, G. S.; Liu, Z.; Snyder, C.; Chen, F.; Barlage, M. J.; Yu, W.;
+Duda, M. G. The weather research and forecasting model: Overview,
+system efforts, and future directions. Bull. Am. Meteorol. Soc. 2017, 98
+(8), 1717−1737.
+(44) Emmons, L. K.; Walters, S.; Hess, P. G.; Lamarque, J.-F. F.;
+Pfister, G. G.; Fillmore, D.; Granier, C.; Guenther, A.; Kinnison, D.;
+Laepple, T.; Orlando, J.; Tie, X.; Tyndall, G.; Wiedinmyer, C.;
+Baughcum, S. L.; Kloster, S. Description and evaluation of the Model
+for Ozone and Related chemical Tracers, version 4 (MOZART-4),
+Geosci. Geosci. Model Dev. 2010, 3 (1), 43−67.
+(45) Zaveri, R. A.; Easter, R. C.; Fast, J. D.; Peters, L. K. Model for
+Simulating Aerosol Interactions and Chemistry (MOSAIC). J.
+Geophys. Res. 2008, 113 (13), 1−29.
+(46) Shrivastava, M.; Fast, J.; Easter, R.; Gustafson, W. I.; Zaveri, R.
+A.; Jimenez, J. L.; Saide, P.; Hodzic, A. Modeling organic aerosols in a
+megacity: Comparison of simple and complex representations of the
+volatility basis set approach. Atmos. Chem. Phys. 2011, 11 (13), 6639−
+6662.
+(47) Knote, C.; Hodzic, A.; Jimenez, J. L.; Volkamer, R.; Orlando, J.
+J.; Baidar, S.; Brioude, J.; Fast, J.; Gentner, D. R.; Goldstein, A. H.;
+Hayes, P. L.; Knighton, W. B.; Oetjen, H.; Setyan, A.; Stark, H.;
+Thalman, R.; Tyndall, G.; Washenfelder, R.; Waxman, E.; Zhang, Q.
+Simulation of semi-explicit mechanisms of SOA formation from
+glyoxal in aerosol in a 3-D model. Atmos. Chem. Phys. 2014, 14 (12),
+6213−6239.
+(48) Archer-Nicholls, S.; Lowe, D.; Utembe, S.; Allan, J.; Zaveri, R.
+A.; Fast, J. D.; Hodnebrog; Denier Van Der Gon, H.; McFiggans, G.
+Gaseous chemistry and aerosol mechanism developments for version
+3.5.1 of the online regional model. Geosci. Model Dev. 2014, 7 (6),
+2557−2579.
+(49) Stanier, C. O.; Donahue, N.; Pandis, S. N. Parameterization of
+secondary organic aerosol mass fractions from smog chamber data.
+Atmos. Environ. 2008, 42 (10), 2276−2299.
+(50) Lane, T. E.; Donahue, N. M.; Pandis, S. N. Simulating
+secondary organic aerosol formation using the volatility basis-set
+approach in a chemical transport model. Atmos. Environ. 2008, 42
+(32), 7439−7451.
+(51) Murphy, B. N.; Pandis, S. N. Simulating the formation of
+semivolatile primary and secondary organic aerosol in a regional
+chemical transport model. Environ. Sci. Technol. 2009, 43 (13), 4722−
+4728.
+(52) Cai, X.; Griffin, R. J. Secondary aerosol formation from the
+oxidation of biogenic hydrocarbons by chlorine atoms. J. Geophys. Res.
+2006, 111 (14), 1−14.
+(53) Cai, X.; Ziemba, L. D.; Griffin, R. J. Secondary aerosol
+formation from the oxidation of toluene by chlorine atoms. Atmos.
+Environ. 2008, 42 (32), 7348−7359.
+(54) Ofner, J.; Kamilli, K. A.; Held, A.; Lendl, B.; Zetzsch, C.
+Halogen-induced organic aerosol (XOA): A study on ultra-fine
+particle formation and time-resolved chemical characterization.
+Faraday Discuss. 2013, 165, 135−149.
+(55) Wang, D. S.; Ruiz, L. H. Secondary organic aerosol from
+chlorine-initiated oxidation of isoprene. Atmos. Chem. Phys. 2017, 17
+(22), 13491−13508.
+(56) Wang, D. S.; Ruiz, L. H. Chlorine-initiated oxidation of n-
+alkanes under high-NOx conditions: insights into secondary organic
+aerosol composition and volatility using a FIGAERO-CIMS. Atmos.
+Chem. Phys. 2018, 18 (21), 15535−15553.
+(57) Dhulipala, S. V.; Bhandari, S.; Hildebrandt Ruiz, L. Formation
+of oxidized organic compounds from Cl-initiated oxidation of toluene.
+Atmos. Environ. 2019, 199 (November2018), 265−273.
+(58) Troy, R. C.; Margerum, D. W. Non-metal redox kinetics,
+hypobromite and hypobromous acid reactions with iodide and with
+sulfite and the hydrolysis of bromosulfate. Inorg. Chem. 1991, 11,
+3538−3543.
+(59) Liu, Q. Kinetics of aqueous phase reactions related to ozone
+depletion in the Arctic troposphere: Bromine chloride hydrolysis,
+bromide ion with ozone, and sulfur (IV) with bromine and
+hypobromous acid. PhD thesis, Purdue University, 2000.
+(60) Chen, Q.; Schmidt, J. A.; Shah, V.; Jaeglé, L.; Sherwen, T.;
+Alexander, B. Sulfate production by reactive bromine: Implications for
+the global sulfur and reactive bromine budgets. Geophys. Res. Lett.
+2017, 44 (13), 7069−7078.
+(61) Liu, T.; Abbatt, J. P. An experimental assessment of the
+importance of S(IV) oxidation by hypohalous acids in the marine
+atmosphere. Geophys. Res. Lett. 2020, 47, e2019GL086465.
+(62) Abbatt, J. P. D.; Lee, A. K. Y.; Thornton, J. A. Quantifying trace
+gas uptake to tropospheric aerosol: Recent advances and remaining
+challenges. Chem. Soc. Rev. 2012, 41, 6555−6581.
+(63) Song, S.; Gao, M.; Xu, W.; Shao, J.; Shi, G.; Wang, S.; Wang, Y.;
+Sun, Y.; McElroy, M. B. Fine-particle pH for Beijing winter haze as
+inferred from different thermodynamic equilibrium models. Atmos.
+Chem. Phys. 2018, 18, 7423−7438.
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13636
+
+=== PAGE 13 ===
+(64) Nault, B. A.; Jo, D. S.; McDonald, B. C.; Campuzano-Jost, P.;
+Day, D. A.; Hu, W.; Schroder, J. C.; Allan, J.; Blake, D. R.;
+Canagaratna, M. R.; Coe, H.; Coggon, M. M.; DeCarlo, P. F.; Diskin,
+G. S.; Dunmore, R.; Flocke, F.; Fried, A.; Gilman, J. B.; Gkatzelis, G.;
+Hamilton, J. F.; Hanisco, T. F.; Hayes, P. L.; Henze, D. K.; Hodzic,
+A.; Hopkins, J.; Hu, M.; Huey, L. G.; Jobson, B. T.; Kuster, W. C.;
+Lewis, A.; Li, M.; Liao, J.; Nawaz, M. O.; Pollack, I. B.; Peischl, J.;
+Rappenglück, B.; Reeves, C. E.; Richter, D.; Roberts, J. M.; Ryerson,
+T. B.; Shao, M.; Sommers, J. M.; Walega, J.; Warneke, C.; Weibring,
+P.; Wolfe, G. M.; Young, D. E.; Yuan, B.; Zhang, Q.; de Gouw, J. A.;
+Jimenez, J. L. Secondary organic aerosols from anthropogenic volatile
+organic compounds contribute substantially to air pollution mortality.
+Atmos. Chem. Phys. 2021, 21, 11201−11224.
+(65) Mattila, J. M.; Lakey, P. S. J.; Shiraiwa, M.; Wang, C.; Abbatt, J.
+P. D.; Arata, C.; Goldstein, A. H.; Ampollini, L.; Katz, E. F.; Decarlo,
+P. F.; Zhou, S.; Kahan, T. F.; Cardoso-Saldaña, F. J.; Ruiz, L. H.;
+Abeleira, A.; Boedicker, E. K.; Vance, M. E.; Farmer, D. K. Multiphase
+Chemistry Controls Inorganic Chlorinated and Nitrogenated
+Compounds in Indoor Air during Bleach Cleaning. Environ. Sci.
+Technol. 2020, 54 (3), 1730−1739.
+(66) Wiedinmyer, C.; Akagi, S. K.; Yokelson, R. J.; Emmons, L. K.;
+Al-Saadi, J. A.; Orlando, J. J.; Soja, A. J. The Fire INventory from
+NCAR (FINN): A high resolution global model to estimate the
+emissions from open burning. Geosci. Model Dev. 2011, 4 (3), 625−
+641.
+(67) Tan, Z.; Lu, K.; Jiang, M.; Su, R.; Wang, H.; Lou, S.; Fu, Q.;
+Zhai, C.; Tan, Q.; Yue, D.; Chen, D.; Wang, Z.; Xie, S.; Zeng, L.;
+Zhang, Y. Daytime atmospheric oxidation capacity in four Chinese
+megacities during the photochemically polluted season: a case study
+based on box model simulation. Atmos. Chem. Phys. 2019, 19 (6),
+3493−3513.
+(68) Lu, K.; Fuchs, H.; Hofzumahaus, A.; Tan, Z.; Wang, H.; Zhang,
+L.; Schmitt, S. H.; Rohrer, F.; Bohn, B.; Broch, S.; Dong, H.;
+Gkatzelis, G. I.; Hohaus, T.; Holland, F.; Li, X.; Liu, Y.; Liu, Y.; Ma,
+X.; Novelli, A.; Schlag, P.; Shao, M.; Wu, Y.; Wu, Z.; Zeng, L.; Hu,
+M.; Kiendler-Scharr, A.; Wahner, A.; Zhang, Y. Fast Photochemistry
+in Wintertime Haze: Consequences for Pollution Mitigation
+Strategies. Environ. Sci. Technol. 2019, 53 (18), 10676−10684.
+(69) Sarwar, G.; Simon, H.; Xing, J.; Mathur, R. Importance of
+tropospheric ClNO2 chemistry across the Northern Hemisphere.
+Geophys. Res. Lett. 2014, 41 (11), 4050−4058.
+(70) Liu, M., Huang, X., Song, Y., Tang, J., Cao, J., Zhang, X., Zhang,
+Q., Wang, S., Xu, T., Kang, L., Cai, X., Zhang, H., Yang, F., Wang, H.,
+Yu, J. Z., Lau, A. K. H., He, L., Huang, X., Duan, L., Ding, A., Xue, L.,
+Gao, J., Liu, B.; Zhu, T. Ammonia emission control in China would
+mitigate haze pollution and nitrogen deposition, but worsen acid rain,
+Proc. Natl. Acad. Sci. U. S. A., 201814880, doi: DOI: 10.1073/
+pnas.1814880116, 2019.
+(71) Zhang, Y., Liu, J., Tao, W., Xiang, S., Liu, H., Yi, K., Yang, H.,
+Xu, J., Wang, Y., Ma, J., Wang, X., Hu, J., Wan, Y., Wang, X.; Tao, S.
+Impacts of chlorine emissions on secondary pollutants in China,
+Atmos. Environ., 118177, doi: DOI: 10.1016/j.atmosenv.2020.118177,
+2020.
+(72) Wang, S., McNamara, S. M., Moore, C. W., Obrist, D., Steﬀen,
+A., Shepson, P. B., Staebler, R. M., Raso, A. R. W.; Pratt, K. A. Direct
+detection of atmospheric atomic bromine leading to mercury and
+ozone depletion, Proc. Natl. Acad. Sci. U. S. A., 201900613, doi:
+DOI: 10.1073/pnas.1900613116, 2019.
+(73) Choi, M. S.; Qiu, X.; Zhang, J.; Wang, S.; Li, X.; Sun, Y.; Chen,
+J. Study of Secondary Organic Aerosol Formation from Chlorine
+Radical-Initiated Oxidation of Volatile Organic Compounds in a
+Polluted Atmosphere Using a 3D Chemical Transport Model.
+Environ. Sci. Technol. 2020, 54, 13409.
+(74) Iglesias-Suarez, F.; Badia, A.; Fernandez, R. P.; Cuevas, C. A.;
+Kinnison, D. E.; Tilmes, S.; Lamarque, J.; Long, M. C.; Hossaini, R.;
+Saiz-Lopez, A. Natural halogens buffer tropospheric ozone in a
+changing climate. Nat. Clim. Change 2020, 10, 147.
+(75) Thornton, J. A.; Kercher, J. P.; Riedel, T. P.; Wagner, N. L.;
+Cozic, J.; Holloway, J. S.; Dub́, W. P.; Wolfe, G. M.; Quinn, P. K.;
+Middlebrook, A. M.; Alexander, B.; Brown, S. S. A large atomic
+chlorine source inferred from mid-continental reactive nitrogen
+chemistry. Nature 2010, 464 (7286), 271−274.
+Environmental Science & Technology
+pubs.acs.org/est
+Article
+https://doi.org/10.1021/acs.est.1c01949
+Environ. Sci. Technol. 2021, 55, 13625−13637
+13637

@@ -1,0 +1,852 @@
+=== PAGE 1 ===
+Earth Syst. Sci. Data, 16, 3565–3577, 2024
+https://doi.org/10.5194/essd-16-3565-2024
+© Author(s) 2024. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Reconstructing long-term (1980–2022) daily ground
+particulate matter concentrations in India (LongPMInd)
+Shuai Wang1, Mengyuan Zhang1, Hui Zhao2, Peng Wang3,4, Sri Harsha Kota5, Qingyan Fu6, Cong Liu7,
+and Hongliang Zhang1,4,8
+1Department of Environmental Science and Engineering, Fudan University, Shanghai 200438, China
+2School of Resources and Environmental Engineering,
+Jiangsu University of Technology, Changzhou 213001, China
+3Department of Atmospheric and Oceanic Sciences, Institute of Atmospheric Sciences,
+Fudan University, Shanghai 200438, China
+4IRDR ICoE on Risk Interconnectivity and Governance on Weather/Climate Extremes Impact and Public
+Health, Fudan University, Shanghai 200438, China
+5Department of Civil Engineering, Indian Institute of Technology, Delhi, 110016, India
+6Shanghai Academy of Environmental Sciences, Shanghai 200003, China
+7School of Public Health, Fudan University, Shanghai 200032, China
+8Institute of Eco-Chongming (IEC), East China Normal University, Shanghai 200062, China
+Correspondence: Hongliang Zhang (zhanghl@fudan.edu.cn)
+Received: 30 January 2024 – Discussion started: 6 February 2024
+Revised: 24 May 2024 – Accepted: 12 June 2024 – Published: 8 August 2024
+Abstract. Severe airborne particulate matter (PM, including PM2.5 and PM10) pollution in India has caused
+widespread concern. Accurate PM concentrations are fundamental for scientiﬁc policymaking and health impact
+assessment, while surface observations in India are limited due to scarce sites and uneven distribution. In this
+work, a simple structured, efﬁcient, and robust model based on the Light Gradient-Boosting Machine (Light-
+GBM) was developed to fuse multisource data and estimate long-term (1980–2022) historical daily ground PM
+concentrations in India (LongPMInd). The LightGBM model shows good accuracy with out-of-sample, out-of-
+site, and out-of-year cross-validation (CV) test R2 values of 0.77, 0.70, and 0.66, respectively. Small performance
+gaps between PM2.5 training and testing (delta RMSE of 1.06, 3.83, and 7.74 µgm−3) indicate low overﬁtting
+risks. With great generalization ability, the openly accessible, long-term, and high-quality daily PM2.5 and PM10
+products were then reconstructed (10 km, 1980–2022). This showed that India has experienced severe PM pol-
+lution in the Indo-Gangetic Plain (IGP), especially in winter. PM concentrations have signiﬁcantly increased
+(p < 0.05) in most regions since 2000 (0.34 µgm−3 yr−1). The turning point occurred in 2018 when the Indian
+government launched the National Clean Air Programme, and PM2.5 concentrations declined in most regions
+(−0.78 µgm−3 yr−1) during 2018–2022. Severe PM2.5 pollution caused continuous increased attributable pre-
+mature mortalities, from 0.73 (95 % conﬁdence interval (CI) [0.65, 0.80]) million in 2000 to 1.22 (95 % CI
+[1.03, 1.41]) million in 2019, particularly in the IGP, where attributable mortality increased from 0.36 million
+to 0.60 million. LongPMInd has the potential to support multiple applications of air quality management, public
+health initiatives, and efforts to address climate change. The daily and monthly PM2.5 and PM10 concentrations
+are publicly accessible at https://doi.org/10.5281/zenodo.10073944 (Wang et al., 2023a).
+Published by Copernicus Publications.
+
+=== PAGE 2 ===
+3566
+S. Wang et al.: Long-term (1980–2022) particulate matter concentrations in India (LongPMInd)
+1
+Introduction
+Airborne particulate matter (PM, including PM2.5 with diam-
+eters < 2.5 µm and PM10 with diameters < 10 µm) not only
+impacts climate by changing radiation budgets but also has
+signiﬁcant adverse effects on human health (Murray et al.,
+2020; Wang et al., 2012; Yang et al., 2016). India is one of
+the world’s most populous countries, with severe PM pollu-
+tion resulting from rapid economic development and indus-
+trialization over the last few decades. Exposure to PM2.5 has
+become one of the leading causes of health burden in India,
+contributing to, for example, heart disease, stroke, lung can-
+cer, and premature death (Pandey et al., 2021; Dandona et al.,
+2017).
+Accurate ground PM concentrations are prerequisites
+for evidence-based policymaking and health impact assess-
+ments. The Central Pollution Control Board (CPCB) of In-
+dia has established and maintained ground-based monitoring
+networks with ∼335 continuous ambient air quality moni-
+toring stations (CAAQMSs) currently. However, these moni-
+toring sites are unevenly distributed (mainly located in urban,
+residential, and industrial areas), with a limited number of
+sites (monitoring density: ∼0.6 sites per million population)
+(Brauer et al., 2019), and many cities even have no monitor-
+ing sites (Martin et al., 2019). Therefore, the surface obser-
+vations alone are not sufﬁcient to support air quality manage-
+ment, especially on a regional scale (Pant et al., 2019; Dey et
+al., 2020).
+Two main approaches have been used for large-scale and
+long-term PM2.5 estimation: scaling methods and statisti-
+cal methods. Scaling methods use chemical transport models
+(CTMs) to simulate the association between aerosol optical
+depth (AOD) and PM2.5 and require no ground observations.
+However, the relationship between PM2.5 and AOD is spa-
+tially and temporally variable and without the constraints of
+ground observations, so these methods usually have a large
+uncertainty (Ma et al., 2022). Compared with scaling meth-
+ods, statistical methods based on multivariate data fusion
+have higher prediction accuracy and have been widely used.
+Statistical models (traditional linear and nonlinear regression
+and machine learning algorithms) estimate PM2.5 concentra-
+tions by ﬁtting the relationship between input variables (me-
+teorological factors, emissions, and other relevant variables)
+and target variables (Wang et al., 2023b; Wei et al., 2021a;
+X. Ren et al., 2022; Katoch et al., 2023).
+Tree-based machine learning (ML) models typically out-
+perform deep learning approaches and traditional machine
+learning methods in tabular data (e.g., air pollutant obser-
+vation datasets) and thus have been widely developed and
+used (Grinsztajn et al., 2022; Sayeed et al., 2022). Wei et al.
+(2021a) and Li et al. (2021) reconstructed long-term PM2.5
+data records in China by fusing satellite, meteorological, and
+emission data using a spatiotemporal tree-based model. Ni
+et al. (2024) analyzed the contribution of meteorology and
+emissions to O3 in China using a chemical transport model
+(GEOS-Chem) and a tree-based model. Sayeed et al. (2022)
+improved analysis of the PM2.5 concentration in the conti-
+nental United States using the random forest approach cou-
+pled with meteorology and aerosol species of the Modern-
+Era Retrospective analysis for Research and Applications,
+Version 2 (MERRA-2).
+Some studies have estimated PM2.5 concentrations in In-
+dia using different methods. Chowdhury et al. (2019) used
+the PM2.5–AOD equation method to estimate PM2.5 concen-
+trations in Delhi; however, AOD satellite data suffer from
+signiﬁcant non-random misses, especially during cloud cover
+and on hazy, polluted days, so it is difﬁcult to derive a full-
+spatiotemporal-coverage PM dataset (Wang et al., 2023b; Bai
+et al., 2022). Bali et al. (2021) and Dey et al. (2020) es-
+timated total PM2.5 in India through empirical coefﬁcients
+and the MERRA-2 dataset, but these coefﬁcients vary with
+geographic location and pollution scenarios, which makes
+the related estimation potentially unreliable. Kumar et al.
+(2023) analyzed PM2.5 for India using a random forest model
+and showed a gap between train and test scores with a risk
+of overﬁtting. In addition, global-scale daily PM2.5 con-
+centration datasets (including India) have recently been de-
+veloped, including GlobalHighAirPollutants (GHAP) (Wei
+et al., 2023) and the Long-term Gap-free High-resolution
+Air Pollutants concentration dataset version 2 (LGHAPv2)
+(Bai et al., 2024). Global monthly PM2.5 datasets have also
+been developed before (Van Donkelaar et al., 2021). These
+datasets were trained on a global scale and estimated PM2.5
+concentrations for the India region. The severity of PM2.5
+pollution in India is much higher than in Europe and the
+United States (Wei et al., 2023). However, due to the small
+number of observations recorded, the global model can gain
+only limited knowledge of PM2.5 pollution in India during
+the training process. Therefore, the reliability and robust-
+ness of global model estimates of PM2.5 concentrations in
+India should be systematically assessed. Building a model
+locally in India can provide a useful comparison, which can
+also complement the biases in global modeling (e.g., due
+to focusing more on lightly polluted regions such as Eu-
+rope and the United States). However, it is challenging to es-
+tablish long-term, full-coverage, high-accuracy, open-source
+PM data products locally in India due to insufﬁcient obser-
+vational data and lack of model robustness because of varia-
+tions in data distribution across regions and years (Kumar et
+al., 2023; Dey et al., 2020).
+To improve performance, previous models have usually
+had high complexity, such as numerous trees and leaf nodes
+(Zhang et al., 2021; Huang et al., 2021). This practice in-
+creases the computational resource requirement and is prone
+to overﬁtting, leading to a large gap between the perfor-
+mance of the training and testing data (Zhang et al., 2021;
+Jabbar and Khan, 2015; Ying, 2019). Therefore, it is nec-
+essary to minimize model complexity to avoid overﬁtting.
+The Light Gradient-Boosting Machine (LightGBM) is an op-
+timized gradient boosting decision tree (GBDT) (Ke et al.,
+Earth Syst. Sci. Data, 16, 3565–3577, 2024
+https://doi.org/10.5194/essd-16-3565-2024
+
+=== PAGE 3 ===
+S. Wang et al.: Long-term (1980–2022) particulate matter concentrations in India (LongPMInd)
+3567
+2017), and it has shown superior performance in many ﬁelds
+(Wei et al., 2021b; Yan et al., 2021; Sun et al., 2020; Liang
+et al., 2020). LightGBM uses a histogram-based decision
+tree algorithm along with gradient-based one-side sampling
+(GOSS), which can save memory and computation time (Ke
+et al., 2017). Our previous study comparing several com-
+monly used machine learning models found that LightGBM
+has similar performance to the eXtreme Gradient Boosting
+(XGBoost) with the highest accuracy, but LightGBM was
+faster and more robust, with the potential to estimate long-
+term concentrations of PM in India (Wang et al., 2023c).
+In this work, a simple structured, efﬁcient, and robust
+model based on LightGBM was developed to estimate PM
+concentration. Three cross-validation methods and separate
+test datasets were designed to evaluate model performance.
+Long-term (1980–2022) and open-source datasets with a spa-
+tial resolution of 10 km of PM2.5 and PM10 in India were then
+generated, and the mortalities due to PM2.5-induced diseases
+were also estimated. The concentration datasets could help
+with pollution formation analysis, assessment of PM health
+risks, and air quality management in India.
+2
+Materials and methods
+2.1
+Data sources
+Table 1 shows the multisource datasets used in this study.
+Ground observations of PM2.5 and PM10 during 2018–2022
+in India were collected from the CPCB air quality monitoring
+network (https://www.cpcb.nic.in, last access: 29 July 2024).
+The location of monitoring sites is shown in Fig. S1 in the
+Supplement. As extreme values affect model robustness, the
+bottom and top 0.01 % of observation data were excluded.
+The ﬁfth-generation ECMWF atmospheric reanalysis dataset
+ERA5-Land covering 1980–2022 was used. Features were
+selected by their relative importance, which was calculated
+by their gain, and several meteorological factors with high
+relative importance were included (Table 1). Data products
+of the Modern-Era Retrospective analysis for Research and
+Applications, Version 2 (MERRA-2), covering 1980–2022
+were also collected, with data including aerosol optical depth
+and aerosol components and precursors (black carbon, or-
+ganic carbon, sulfate, dust, and SO2).
+2.2
+Model building
+In this study, LightGBM (Ke et al., 2017), an efﬁcient gra-
+dient boosting decision tree (GBDT), was used to estimate
+PM2.5 and PM10, which has been proven to be accurate, fast,
+and robust in our previous studies (Wang et al., 2023c, d).
+A grid search cross-validation (CV) method was used to se-
+lect the optimal hyperparameters. An algorithm for hyperpa-
+rameter selection (Algorithm S1 in the Supplement) was de-
+signed to ensure the model’s generalization ability. Looping
+is performed to increase the model complexity (e.g., num-
+ber of trees), followed by ending the loop and returning the
+hyperparameters when the model-predicted RMSE does not
+decrease signiﬁcantly (< 0.01) or the difference between the
+training and predicted RMSE does not increase signiﬁcantly
+(< 0.05). Features were selected based on their relative im-
+portance. Ten meteorological features, six emission-related
+features, and total aerosol extinction were used to train Light-
+GBM and estimate PM concentrations (Fig. 1). The meteo-
+rological and emission features contributed 64 % and 31 % to
+the PM2.5 prediction.
+Meteorology is more important than emissions. Compared
+to MERRA-2, which has higher uncertainty and lower spatial
+resolution, ERA5 has higher resolution and accuracy, and its
+meteorological features can provide richer information and
+contribute more in model training and thus have higher im-
+portance (Muñoz-Sabater et al., 2021; Hersbach et al., 2020).
+Besides, more meteorological features were used to train
+the model, thus contributing more to prediction results. The
+highest importance of surface pressure can be attributed to
+the important effect on PM2.5 concentration and its high data
+quality (Chen et al., 2020; Bauer et al., 2015).
+Three independent CV methods and three metrics (coefﬁ-
+cient of determination: R2; root mean square error: RMSE;
+mean absolute error: MAE) were designed to evaluate the
+model’s spatiotemporal predictive power. The ﬁrst is out-of-
+sample CV, where the dataset is randomly divided into 10
+subsets, 1 of which is taken in turn for testing and the re-
+maining 9 of which are used for training; this is repeated 10
+times and averaged. The second is out-of-site CV, which is
+similar to the out-of-sample CV, but the dataset is randomly
+divided by site. This method can measure the model’s spatial
+predictive power. The third method is interannual out-of-year
+CV, which sequentially takes 1 year of data for testing and
+the rest for training. This approach can measure the model’s
+predictive power for the years with no observations. Besides,
+observations in January–June 2023 were used as a separate
+test set, and these data were not involved in any of the train-
+ing and hyperparameter selection processes.
+2.3
+Mortality estimation
+According to the database of the Global Burden of Disease
+(GBD) study in 2019 (Murray et al., 2020; Vos et al., 2020),
+annual average concentrations were used to assess long-term
+exposure to PM2.5, and premature deaths were assessed using
+the following equation:
+My,i,j = RRj(Cy,i) −1
+RRj(Cy,i)
+× Py,i × Iy,j,
+(1)
+where My,i represents the mortality attributable to cause
+j due to long-term PM2.5 exposure in year y in region i,
+RR(Cy,i) represents the relative risk of cause j for year y in
+region i, Py,i represents the population j in year y in region
+i, and Iy represents the baseline mortality in year y.
+https://doi.org/10.5194/essd-16-3565-2024
+Earth Syst. Sci. Data, 16, 3565–3577, 2024
+
+=== PAGE 4 ===
+3568
+S. Wang et al.: Long-term (1980–2022) particulate matter concentrations in India (LongPMInd)
+Table 1. Summary of the ERA5, MERRA-2, and ground observation data used in this study.
+Type
+Variable
+Description
+Spatial resolution
+Temporal resolution
+ERA5
+SSRD
+Surface solar radiation
+0.1° × 0.1°
+Hourly
+BLH
+Boundary layer height
+0.25° × 0.25°
+Hourly
+EVAP
+Evaporation
+0.1° × 0.1°
+Hourly
+TEMP2
+2 m air temperature
+0.1° × 0.1°
+Hourly
+DEWP2
+2 m dew point temperature
+0.1° × 0.1°
+Hourly
+SP
+Surface pressure
+0.1° × 0.1°
+Hourly
+TPREC
+Total precipitation
+0.1° × 0.1°
+Hourly
+TCLOUD
+Total cloud cover
+0.25° × 0.25°
+Hourly
+UWIND10
+10 m u component of wind
+0.1° × 0.1°
+Hourly
+VWIND10
+10 m v component of wind
+0.1° × 0.1°
+Hourly
+MERRA-2
+BCSMASS
+Black carbon surface mass concentration
+0.5° × 0.625°
+Hourly
+OCSMASS
+Organic carbon surface mass concentration
+0.5° × 0.625°
+Hourly
+DUSMASS25
+Dust PM2.5 surface mass concentration
+0.5° × 0.625°
+Hourly
+DUSMASS
+Dust surface mass concentration
+0.5° × 0.625°
+Hourly
+SO2SMASS
+Sulfur dioxide surface mass concentration
+0.5° × 0.625°
+Hourly
+SO4SMASS
+Sulfate surface mass concentration
+0.5° × 0.625°
+Hourly
+TOTEXTTAU
+Total aerosol extinction [550 nm]
+0.5° × 0.625°
+Hourly
+Observation
+PM2.5, PM10
+Particulate matter
+Point
+Hourly
+Figure 1. Relative importance and correlation coefﬁcient for the PM2.5 and PM10 estimate models. A description of the features is given in
+Table 1.
+PM2.5 exposure-related deaths due to ischemic heart
+disease (CVD_IHD), chronic stroke (CVD_stroke), ob-
+structive pulmonary disease (RESP_COPD), lung cancer
+(NEO_LUNG), lower respiratory infections (LRI), and
+type 2 diabetes mellitus (T2_DM) were estimated. The grid-
+ded population data were obtained from WorldPop datasets
+(https://www.worldpop.org, last access: 29 July 2024). The
+relative risk is a discrete value obtained from GBD 2019 and
+is the relative risk corresponding to each PM2.5 concentra-
+tion level. Details about the calculation of relative risk can be
+found in GBD 2019 (Murray et al., 2020). Annual baseline
+mortality (2000–2019) and the risk of cause-speciﬁc deaths
+Earth Syst. Sci. Data, 16, 3565–3577, 2024
+https://doi.org/10.5194/essd-16-3565-2024
+
+=== PAGE 5 ===
+S. Wang et al.: Long-term (1980–2022) particulate matter concentrations in India (LongPMInd)
+3569
+Table 2. Summary of the LongPMInd dataset.
+Data description
+LongPMInd dataset
+Data type
+Gridded
+File format
+NetCDF
+Species
+PM2.5, PM10
+Spatial reference
+WGS 84
+Horizontal resolution
+0.1° × 0.1° (≈10km × 10km)
+Horizontal coverage
+India ([5.0° N, 40.0° N], [60° E, 100° E])
+Temporal resolution
+Daily, monthly, and yearly
+Temporal coverage
+1980–2022
+at different PM2.5 levels were obtained from GBD 2019. The
+minimum-risk exposure level for the health effects of PM2.5
+is in the range of 2.4 to 5.9 µgm−3.
+3
+Data availability
+The LongPMInd dataset, including daily PM2.5 and PM10
+concentration (10 km) for India during 1980–2022, is pub-
+licly accessible. All data are provided in NetCDF format
+and can be downloaded at https://doi.org/10.5281/zenodo.
+10073944 (Wang et al., 2023a).
+4
+Results
+4.1
+Long-term India PM2.5 dataset
+Applying the trained LightGBM model to the large in-
+put dataset constructed for the years 1980–2022, the long-
+term high-quality daily PM2.5 and PM10 products of In-
+dia (LongPMInd) are reconstructed. Table 2 summarizes
+basic information about the dataset; the data are provided
+in NetCDF format with a spatial resolution of 10 km. The
+LongPMInd dataset, to the best of our knowledge, is the
+ﬁrst open-source, long-term (i.e., 1980–2022), and relatively
+high accuracy dataset covering the whole of India. The daily,
+monthly, and yearly PM2.5 and PM10 datasets are publicly
+available at https://doi.org/10.5281/zenodo.10073944 (Wang
+et al., 2023a).
+4.2
+Model performance
+Table 3 shows the training and testing results of out-of-
+sample CV, out-of-site CV, and out-of-year CV for daily
+PM2.5 and PM10. Overall, the model shows good accu-
+racy, with out-of-sample CV R2 values of 0.77 and 0.76
+and RMSE of 29.57 and 51.63 µgm−3 for daily PM2.5 and
+PM10. Monthly predictions show better performance, with
+out-of-sample CV R2 values of 0.87 and 0.86 and RMSE of
+17.65 and 31.26 µgm−3 for monthly PM2.5 and PM10. More
+importantly, out-of-sample CV results of training and test-
+ing showed small accuracy gaps with RMSE and MAE of
+1.06 (4 %) and 0.51 (3 %) µgm−3 for PM2.5 and 1.52 (3 %)
+and 0.9 (3 %) µgm−3 for PM10, reﬂecting good generaliza-
+tion ability. Out-of-site CV measures the model’s predictive
+ability for unobserved areas. The spatially validated R2 and
+RMSE for PM2.5 and PM10 were 0.70 and 0.65 and 31.73 and
+51.37 µgm−3, respectively, indicating the model’s ability to
+ﬁll the unobserved areas accurately. The small performance
+gap between out-of-site CV training and testing also reﬂects
+good spatial generalization ability. Observations before 2018
+are limited due to the number and quality of sites. Out-of-
+year CV was used to evaluate LightGBM prediction perfor-
+mance, which was conducted by sequentially taking 1 year
+of data for testing and the rest for training. The model’s
+prediction accuracy for unobserved years decreases slightly
+compared to out-of-sample CV (R2 decreases by 14 %, and
+RMSE increases by 20 %) due to differences in data distri-
+butions among years (Fig. S2). Notably, most predictions are
+consistent with observations, with most data samples evenly
+distributed around the 1 : 1 line (Fig. S3) but with under-
+estimation for high PM levels and overestimation for low
+PM levels (slopes of 0.75 and 0.74 and intercepts of 16.45
+and 35.79 µgm−3 for daily PM2.5 and PM10 predictions).
+Monthly predictions show better agreement with observa-
+tions, with slopes of 0.84 and 0.82 and intercepts of 10.26
+and 23.53 µgm−3 for monthly PM2.5 and PM10. The under-
+estimation and overestimation indicate the potential unrelia-
+bility of model predictions for extreme pollution and extreme
+clean days. This can be attributed to the small proportion of
+data records for extreme pollution and clean days.
+Observations from January to June 2023 were used for
+testing and were not involved in any training or hyperparam-
+eter selection processes (Fig. S4 and Table S1 in the Supple-
+ment). Six representative regions were selected for the anal-
+ysis including Delhi and Uttar Pradesh (the Indo-Gangetic
+Plain – IGP – region), Gujarat (western India region), Mad-
+hya Pradesh (central India region), West Bengal (eastern In-
+dia region), and Andhra Pradesh (southern India region). The
+model shows accurate prediction ability with RMSE of 33.58
+and 64.25 µgm−3 for PM2.5 and PM10, respectively, in In-
+dia. The model can capture the decreasing trend in PM con-
+centration from January to June in different regions of India
+but with some biases, e.g., overestimation of PM2.5 in Uttar
+Pradesh on 8 January and underestimation of haze pollution
+in Gujarat on 19 February. The large RMSE of PM2.5 pre-
+diction in Uttar Pradesh (32.72 µgm−3) could be attributed
+to the complexity of pollution causes in the region as well as
+insufﬁcient observation data. The small RMSE (8.34 µgm−3)
+of PM2.5 prediction in Andhra Pradesh can be related to the
+light haze pollution and small ﬂuctuation in PM2.5 concen-
+tration.
+4.3
+Spatial and temporal trends
+First, spatial patterns of PM2.5 and PM10 are analyzed
+(Figs. S5 and S6). The Indo-Gangetic Plain (IGP) and west-
+ern arid regions show high levels of PM2.5 and PM10, es-
+https://doi.org/10.5194/essd-16-3565-2024
+Earth Syst. Sci. Data, 16, 3565–3577, 2024
+
+=== PAGE 6 ===
+3570
+S. Wang et al.: Long-term (1980–2022) particulate matter concentrations in India (LongPMInd)
+Table 3. Training and testing results of out-of-sample CV, out-of-site CV, and out-of-year CV for daily PM2.5 and PM10 (2018–2022).
+RMSE and MAE unit: µgm−3.
+Species
+Type
+R2
+RMSE (µgm−3)
+MAE (µgm−3)
+Test
+Train
+Test
+Train
+Test
+Train
+PM2.5
+out-of-sample
+0.77
+0.79
+29.57
+28.51
+18.76
+18.25
+out-of-site
+0.70
+0.79
+31.73
+27.90
+20.32
+17.78
+out-of-year
+0.66
+0.79
+35.35
+27.61
+21.54
+17.61
+PM10
+out-of-sample
+0.76
+0.77
+51.63
+50.11
+35.42
+34.52
+out-of-site
+0.65
+0.77
+57.37
+49.42
+39.92
+33.94
+out-of-year
+0.66
+0.78
+60.65
+49.06
+40.74
+33.72
+pecially for years after 2000. Low PM concentrations were
+observed in southern India. The high terrain in the north-
+ern and southern IGP is unfavorable for pollutant dispersion.
+Intense human activities in the IGP (population > 700 mil-
+lion) emit large quantities of primary PM and gas pollutants
+(SO2 and nitrogen oxide), and this, coupled with unfavorable
+dispersion conditions, leads to severe PM pollution (Dey et
+al., 2020; Maheshwarkar et al., 2022). Both PM2.5 and PM10
+concentrations show a north-to-south (high-to-low) distribu-
+tion, consistent with the population distribution and corre-
+sponding anthropogenic emissions (Upadhyay et al., 2020;
+Dey et al., 2020).
+Figure 2 shows the spatial patterns of seasonal PM2.5 and
+PM10 anomalies. The highest PM levels occurred in winter,
+especially in the IGP (positive anomaly > 20 µgm−3 relative
+to the annual mean during 1980–2022). This enhancement
+is related to additional anthropogenic emissions (from space
+and water heating of households especially in cold places like
+the IGP) and stable meteorological conditions (low boundary
+layer height and low wind speed) (Pandey et al., 2014; Ti-
+wari et al., 2013). During the pre-monsoon season (March–
+April–May), favorable meteorological conditions (increased
+boundary layer height due to increased temperature and wind
+speeds) reduce PM2.5 concentrations in the IGP area (Dey et
+al., 2020). During the monsoon season (June to September),
+rainfall enhances PM deposition, resulting in a substantial
+reduction in PM concentrations. With the end of the mon-
+soon (post-monsoon season, October and November), less
+rainfall, lower temperatures, extensive open biomass burning
+(for heating), and reduced boundary layer heights exacerbate
+PM pollution (Nagpure et al., 2015; Kumari et al., 2021).
+The long-term trends of aerosols in India can be bet-
+ter examined given the advantage of long temporal cov-
+erage of the LongPMInd dataset. The monthly PM2.5 and
+PM10 anomalies from 1980 to 2022 in India and typical
+regions were ﬁrst calculated (Figs. 3 and S7). PM concen-
+trations slowly increased in India (0.19 µgm−3 yr−1) before
+2000; in the IGP and eastern India, they increased by 0.43
+and 0.26 µgm−3 yr−1, respectively. The PM concentrations
+jumped in 2000, which can be attributed to the absence of
+satellite data for MERRA-2 before 2000 (Buchard et al.,
+2017). The MERRA-2 dataset before 2000 could not provide
+the same level of data quality as in the later period, further
+leading to a systematic bias in the model estimates. With ac-
+celerated industrialization, anthropogenic emissions of pri-
+mary particulate matter (PPM) and precursors of secondary
+aerosols (e.g., SO2, NO, and NH3) have increased since 2000
+(Pandey et al., 2014; Nagpure et al., 2015), leading to signif-
+icant increases in PM concentrations in most regions (p <
+0.05), except for western India (Figs. 4 and S8). PM2.5 in-
+creased by 0.50 and 0.46 µgm−3 yr−1 in the IGP and eastern
+India during 2000–2017. In early 2018, the Indian govern-
+ment launched the National Clean Air Programme (NCAP).
+The interventions were grouped into transport, industry,
+waste management, domestic, and construction activities as
+well as road dust and others (Ganguly et al., 2020). Emis-
+sions declined rapidly, and PM2.5 concentrations declined
+signiﬁcantly in the IGP (1.63 µgm−3 yr−1), western India
+(1.22 µgm−3 yr−1), and southern India (0.52 µgm−3 yr−1).
+However, PM concentrations in east-central India showed
+an increasing trend (Fig. 4), which may be related to emis-
+sions from mining activities and related industries and ther-
+mal power plants (Upadhyay et al., 2020).
+4.4
+Health burden analysis
+The health burden of PM2.5 was estimated from 2000–
+2019 following the rapid increase in PM2.5 concentra-
+tions after 2000. Using GBD 2019, premature deaths at-
+tributed to PM2.5 exposure were calculated for six dis-
+eases, comprising ischemic heart disease (CVD_IHD),
+chronic stroke (CVD_stroke), obstructive pulmonary disease
+(RESP_COPD), lung cancer (NEO_LUNG), lower respira-
+tory infections (LRI), and diabetes mellitus type 2 (T2_DM)
+(Murray et al., 2020; Vos et al., 2020).
+Figure 5 shows the changes in annual average PM2.5
+concentrations and corresponding attributed deaths, and Ta-
+ble S2 shows the related uncertainties. PM2.5 concentra-
+tions showed a ﬂuctuating upward trend with a continu-
+ous increase in attributable premature mortality, from 0.73
+(95 % conﬁdence interval (CI) [0.65, 0.80]) million prema-
+Earth Syst. Sci. Data, 16, 3565–3577, 2024
+https://doi.org/10.5194/essd-16-3565-2024
+
+=== PAGE 7 ===
+S. Wang et al.: Long-term (1980–2022) particulate matter concentrations in India (LongPMInd)
+3571
+Figure 2. Spatial patterns of seasonal PM2.5 and PM10 anomalies (the difference between the seasonal mean and annual mean) in India
+during 1980–2022.
+Figure 3. Time series of the monthly PM2.5 anomaly from 1980 to 2022 in India (overall and regionally). The colored straight lines are the
+linear regression trend (µgm−3 yr−1) for different periods in China, and ∗represent the signiﬁcance of the trends (∗mean p < 0.05 and ∗∗
+mean p < 0.01).
+https://doi.org/10.5194/essd-16-3565-2024
+Earth Syst. Sci. Data, 16, 3565–3577, 2024
+
+=== PAGE 8 ===
+3572
+S. Wang et al.: Long-term (1980–2022) particulate matter concentrations in India (LongPMInd)
+Figure 4. Spatial patterns of annual changes for PM2.5 and PM10 (µgm−3 yr−1) during different periods (1980–1999, 2000–2017, and
+2018–2022). Publisher’s remark: please note that the above ﬁgure contains disputed territories.
+ture deaths in 2000 to 1.22 (95 % CI [1.03, 1.41]) mil-
+lion in 2019, with CVD_IHD, CVD_stroke, RESP_COPD,
+NEO_LUNG, LRI, and T2_DM causing an annual average
+of 0.35 million, 0.21 million, 0.21 million, 0.02 million,
+0.12 million, and 0.04 million premature deaths, respectively.
+PM2.5-attributable deaths were counted by region (Fig. 5).
+The IGP had the highest attributable premature deaths, in-
+creasing from 0.36 million in 2000 to 0.60 million in 2019,
+due to high population density coupled with severe haze pol-
+lution (Dey et al., 2020; Pandey et al., 2021).
+To reduce premature deaths from PM2.5 exposure, poli-
+cies to mitigate PM2.5 pollution should be implemented. In
+addition, appropriate health advice and enhanced medical fa-
+cilities to reduce baseline mortality are also important to re-
+duce the health burden (Maji et al., 2023). India has experi-
+enced rapid urbanization and large-scale population migra-
+tion, which introduces uncertainty into health risk estimates
+for PM2.5 (Shi et al., 2020). Country-level baseline disease
+rates were used, so regional differences were not accounted
+for due to lack of data, which could introduce some error. In
+addition, uncertainties in relative risk, population, and PM2.5
+concentrations may also introduce errors into health risk es-
+timates.
+4.5
+Model complexity
+Model complexity can be measured by the number of pa-
+rameters the model has. As model complexity increases, the
+Figure 5. Annual mortalities due to PM2.5-induced diseases
+in India during 2000–2019, including ischemic heart disease
+(CVD_IHD), chronic stroke (CVD_stroke), obstructive pulmonary
+disease (RESP_COPD), lung cancer (NEO_LUNG), lower respira-
+tory infections (LRI), and diabetes mellitus type 2 (T2_DM). Pan-
+els (b) and (c) show statistical results for causes and regions.
+Earth Syst. Sci. Data, 16, 3565–3577, 2024
+https://doi.org/10.5194/essd-16-3565-2024
+
+=== PAGE 9 ===
+S. Wang et al.: Long-term (1980–2022) particulate matter concentrations in India (LongPMInd)
+3573
+Figure 6. Three CV results of the model complexity test for PM2.5 estimation. The n_estimators is the number of trees, representing the
+complexity of LightGBM. 1 is the difference between the metrics with n_estimators = 1000 and n_estimators = 100. Units of RMSE and
+MAE are µgm−3.
+model is more capable of learning complex patterns in the
+data, but at the same time, it may lead to overﬁtting and inac-
+curate predictions of new and unseen data (Hu et al., 2021).
+The impact of the complexity of the tree-based LightGBM
+model on the performance of training and testing is ana-
+lyzed (Fig. 6). The number of trees (n_estimators) was used
+as a complexity proxy, and the other hyperparameters were
+kept constant. All three cross-validation results show that the
+increase in model complexity improves the model’s ﬁtting
+ability, increasing R2 and decreasing RMSE. However, the
+increase in complexity did not improve the model’s predic-
+tive performance. With n_estimators increasing from 100 to
+1000, there was no signiﬁcant change in R2 for the out-of-
+site and out-of-year CV (−0.01 to 0.01), and the RMSE for
+the out-of-year CV on the contrary increased by 0.53. Out-of-
+sample CV showed an improvement in R2 but with a limited
+reduction in RMSE (−2.45). Therefore, using only out-of-
+sample CV to select hyperparameters and evaluate the model
+is limiting, and out-of-site and out-of-year CV allows a more
+objective evaluation of the model’s generalization ability.
+4.6
+Uncertainties
+Uncertainty in this study comes from two main sources: the
+machine learning model and the dataset used. Firstly, ma-
+chine learning is essentially based on probability theory and
+is inﬂuenced by the distribution pattern of the target variable
+(PM2.5 and PM10) (Yang et al., 2021; Breiman, 2001). Due to
+the low frequency of extreme pollution scenarios, the model
+suffers from the problem of smoothing predictions, i.e., un-
+derestimating high-pollution scenarios (Wei et al., 2021a; Yu
+et al., 2023; Geng et al., 2021). In addition, machine learning
+has limitations in describing atmospheric physical and chem-
+ical processes, and it is difﬁcult to ﬁt complex, logistically
+long processes, such as secondary aerosol generation (Stirn-
+berg et al., 2021; Li et al., 2023). Attempts have been made to
+incorporate physical constraints into neural networks to im-
+prove interpretability, but this approach is limited to spatially
+continuous two-dimensional data (Geiss et al., 2022). Other
+studies have shown that chemical reaction processes can be
+described by neural networks, but it is still a challenge to ef-
+ﬁciently couple them with CTMs (Huang et al., 2022; Huang
+and Seinfeld, 2022).
+The second aspect is the uncertainties caused by the
+datasets. First, the label (observations) and corresponding
+features (MERRA-2 and ERA5) have a long-tailed distri-
+bution with few high-pollution records, so there is an is-
+sue of imbalance regression (Yang et al., 2021). The model
+was trained with a bias towards denser observations, leading
+to the underestimation of high-pollution scenarios. For the
+problem of imbalanced regression, there are currently mainly
+data-based solutions and model-based solutions (J. Ren et al.,
+2022). Data-based solutions require acquiring more data or
+https://doi.org/10.5194/essd-16-3565-2024
+Earth Syst. Sci. Data, 16, 3565–3577, 2024
+
+=== PAGE 10 ===
+3574
+S. Wang et al.: Long-term (1980–2022) particulate matter concentrations in India (LongPMInd)
+changing the data distribution by resampling. Model-based
+solutions increase the weighting of fewer samples (high-
+pollution scenarios) by modifying the loss function. Both
+methods can improve the accuracy of fewer samples, but
+they are not suitable for the task of this study because the
+distribution of the data was altered. Therefore, more obser-
+vations should be collected in the future to increase obser-
+vations recorded for high-pollution scenarios and mitigate
+the problem of imbalanced regression. In addition, obser-
+vational data can only be collected for recent years (2018–
+2022), which may lead to uncertainties when inferring PM
+concentrations for historical years. In out-of-year validation,
+the gap between training and testing is mainly attributed to
+the difference in the data distribution among years (data drift,
+Fig. S2). Besides, changes in climate and human activities
+over the decades may affect the relationship among emis-
+sions, meteorology, and PM concentrations, resulting in extra
+uncertainty (concept drift).
+Secondly, the uncertainty in the input feature sets (ERA5
+and MERRA-2) also affects the estimation results. The un-
+certainty in ERA5, a widely used meteorological reanalysis
+dataset, has been systematically analyzed. ERA5 has good
+accuracy for most meteorological factors, exceeding other re-
+analysis data (Muñoz-Sabater et al., 2021; Hersbach et al.,
+2020). With MODIS data as a reference, the global mean
+surface temperature of ERA5-Land shows lower uncertainty
+(Muñoz-Sabater et al., 2021). For precipitation, ERA5 shows
+77 % correlation with monthly mean Global Precipitation
+Climatology Project (GPCP) data (Hersbach et al., 2020).
+Compared to the pre-assimilation data, ERA5-Land provides
+an improved ﬁt to tropospheric winds and humidity (Hers-
+bach et al., 2020).
+MERRA-2 is a global air pollution reanalysis dataset, pub-
+lished and maintained by NASA; it has been widely used for
+PM pollution studies in the Indian region, and its reliability
+has been extensively analyzed (Gueymard and Yang, 2020;
+Navinya et al., 2020; Buchard et al., 2017). For MERRA-
+2 AOD, evaluation using AERONET observations showed
+that MERRA-2 outperformed the Copernicus Atmosphere
+Monitoring Service (CAMS) in most regions (Gueymard and
+Yang, 2020). Kumar et al. (2023) predicted ground-level
+PM2.5 concentrations in India using only MERRA-2 and ma-
+chine learning methods, proving the reliability of MERRA-2
+data.
+In addition, before 2000, there were no assimilated satel-
+lite data for MERRA-2, and nitrate was not provided in
+the MERRA-2 aerosol reanalysis datasets (Buchard et al.,
+2017). These issues may be detrimental to the accuracy of
+the LongPMInd dataset. Previous studies in India have shown
+that PM2.5 estimates based on MERRA-2 and empirical for-
+mulas suffer from inaccuracies due to issues such as the ab-
+sence of nitrate, which can be improved by tree-based mod-
+eling (Sayeed et al., 2022). The model trained in this study
+relies heavily on ERA5 (64 % relative contribution) with a
+minor contribution from MERRA-2 (36 %). Although tree-
+based models can improve PM2.5 estimation accuracy and
+the inclusion of ERA5 meteorological features reduces the
+model’s dependence on MERRA-2, model accuracy may de-
+crease for areas dominated by nitrate emissions and for years
+before 2000.
+Supplement. This ﬁle contains the research domain, feature im-
+portance, spatial and temporal patterns of PM2.5 and PM10, and
+uncertainty in estimated annual mortalities. The supplement related
+to this article is available online at: https://doi.org/10.5194/essd-16-
+3565-2024-supplement.
+Author contributions. SW:
+methodology,
+software,
+writing
+(original draft). MZ: visualization, validation. HuZ: data curation,
+methodology. PW: methodology, writing (reviewing and editing).
+SHK: data curation. QF: writing (reviewing and editing). CL:
+writing (reviewing and editing). HoZ: conceptualization, funding
+acquisition, supervision, writing (reviewing and editing).
+Competing interests. The contact author has declared that none
+of the authors has any competing interests.
+Disclaimer. Publisher’s note: Copernicus Publications remains
+neutral with regard to jurisdictional claims made in the text, pub-
+lished maps, institutional afﬁliations, or any other geographical rep-
+resentation in this paper. While Copernicus Publications makes ev-
+ery effort to include appropriate place names, the ﬁnal responsibility
+lies with the authors.
+Acknowledgements. We thank the editor Jing Wei, the reviewer
+Yang Yang, and the anonymous reviewer for their helpful comments
+and suggestions for improving this paper. In addition, we would like
+to thank all the organizations and groups that provided important
+datasets for this study.
+Financial support. This work was supported by the National
+Key R&D Program of China (grant no. 2022YFC3701105),
+the co-fund DFG–NSFC Sino-German AirChanges project (grant
+no. 448720203), the National Natural Science Foundation of China
+(grant nos. 42077194 and 42061134008), and the Shanghai In-
+ternational Science and Technology Partnership Project (grant
+no. 21230780200).
+Review statement. This paper was edited by Jing Wei and re-
+viewed by Yang Yang and one anonymous referee.
+Earth Syst. Sci. Data, 16, 3565–3577, 2024
+https://doi.org/10.5194/essd-16-3565-2024
+
+=== PAGE 11 ===
+S. Wang et al.: Long-term (1980–2022) particulate matter concentrations in India (LongPMInd)

@@ -1,0 +1,1362 @@
+=== PAGE 1 ===
+Vol.:(0123456789)
+ Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+Discover Environment
+Research
+Spatial econometric assessment of urban form and seasonal variation 
+impacts on ambient air quality index in Guwahati city of Assam
+Bishal Das1   · Priom Seal2   · Mrinal Saikia3   · Achintya Pran Hazarika4 
+Received: 30 April 2025 / Accepted: 21 October 2025
+© The Author(s) 2025 
+ 
+OPEN
+Abstract
+This study investigates the spatial and temporal dynamics of air pollution in Guwahati, a rapidly urbanizing city in North-
+east India, by integrating Geographic Information System (GIS)-based land-use analysis with advanced econometric 
+techniques. Using daily air quality data from 1,461 observations across 2020–2023, the study examines major pollut-
+ants—PM2.5, PM10, NOₓ, SO₂, CO, NH₃, and O₃—through Robust Least Squares (RLS), Quantile Regression (QR), and Vec-
+tor Autoregression (VAR) models. Spatial interpolation (IDW) and land-use overlays reveal high concentrations of PM2.5 
+and AQI values in traffic-heavy and construction-saturated zones such as GS Road and Beltola, coinciding with a 275% 
+increase in built-up land over the past decade. Statistical findings confirm PM2.5 as the most consistent and dominant 
+AQI predictor (RLS coefficient = 1.189; p < 0.01), followed by PM10, NH₃, and SO₂. Seasonal analysis shows winter peaks in 
+PM2.5 (mean = 113.05 µg/m3) due to temperature inversions and limited dispersion. QR results reveal pollutant impacts 
+intensify at higher AQI quantiles, especially for PM2.5, SO₂, and CO, indicating disproportionate health risks during severe 
+episodes. These findings have direct implications for targeted air quality management, urban planning, and health policy. 
+By linking pollutant behavior with land-use patterns, temporal feedbacks, and exposure risks, the study contributes a 
+multidimensional framework for understanding air pollution in mid-sized South Asian cities and underscores the urgency 
+of localized, data-informed interventions.
+Keywords  Air quality index (AQI) · Particulate matter (PM2.5 and PM10) · Quantile regression · Urban expansion · GIS · 
+Guwahati · Environmental governance
+1  Introduction
+Air pollution poses a global threat, affecting human health, medical systems, ecosystems, and economies [21, 110]. Nearly 
+90% of the world’s population resides in areas where air quality exceeds safe limits set by the World Health Organization 
+[109]. Cities account for around 78% of global carbon emissions and airborne pollutants, primarily from transportation 
+and energy consumption [15, 63, 71, 80]. As urban populations expand, cities will continue to grow, leading to increasing 
+land use changes and rising pollution levels. One consequence of this growth is urban sprawl, a low-density expansion 
+that reduces agricultural productivity while deteriorating air quality [6, 82, 83, 85]). Compact cities offer an alternative 
+ *  Mrinal Saikia, mrinalsaikia872@gmail.com; Bishal Das, bishalbdeco20@gmail.com; Priom Seal, priomseal25@gmail.com; Achintya Pran 
+Hazarika, achintyapran11@gmail.com | 1Department of Economics, Gauhati University, Guwahati, Assam, India. 2Department of Statistics, 
+Gauhati University, Guwahati, Assam, India. 3Department of Economics, Nagaon University, Nagaon, Assam, India. 4Deptartment 
+of Zoology, Royal Global University, Guwahati, Assam, India.
+
+=== PAGE 2 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+by optimizing land use, but they come with drawbacks—higher population density exposes more people to urban heat 
+and concentrated pollutants [7, 58, 69].
+Modern economic transformation is still largely based on urbanization, which is frequently linked to social mobility, 
+agglomeration economies, and infrastructure development [79]. But this development path also creates a crucial paradox 
+that environmental researchers are increasingly calling the urbanization–pollution paradox: the same urban growth that 
+spurs economic and population expansion also results in increasing environmental externalities, especially air pollution 
+[8]. This discrepancy is especially noticeable in emerging economies, where socio-ecological vulnerabilities are exac-
+erbated by rapid and frequently unchecked urban growth, poor environmental regulation, and spatial limitations [84, 
+86–89, 101]. Particularly in secondary cities where regulatory thresholds and technological transitions are still in their 
+infancy, the environmental Kuznets curve hypothesis, which suggests an inverted-U relationship between environmen-
+tal degradation and income levels, does not consistently hold true in such situations [72]. Especially in topographically 
+limited urban basins like Guwahati, the unchecked growth of peri-urban and low-density settlements exacerbates pol-
+lutant accumulation, as urban form—which includes spatial configuration, land use density, and verticality—shapes 
+pollution dispersion and exposure risks [19].
+Rapid and uncontrolled urbanization exacerbates pollution, particularly in developing nations like India, where urban 
+expansion impacts settlement organization, migration, and economic transformations [11, 49, 51, 93]. Delhi consistently 
+ranks among cities with the worst air quality, while smaller cities like Guwahati are now facing similar challenges due to 
+accelerating urbanization [96]. As Assam’s largest city and the gateway to northeastern India, Guwahati has witnessed 
+a surge in population growth, vehicle ownership, and industrial activities, leading to worsening air pollution levels [97]. 
+Its bowl-like geography, surrounded by hills, exacerbates the situation by trapping pollutants within the valley [74]. The 
+city’s outdated public transport system and increasing car dependence contribute to heightened emissions of nitrogen 
+oxides (NOx), carbon monoxide (CO), and particulate matter (PM), particularly from older vehicles that do not meet 
+Bharat Stage VI (BS-VI) emission norms [27]. Congested roads and prolonged idling times further intensify pollution [27].
+Though Guwahati is not well represented in the national air quality scholarship, research from Tier-2 Indian cities 
+in a similar position, like Imphal, Shillong, and Agartala, shows that urban air pollution is a common but little-studied 
+problem in areas with limited infrastructure and geographic constraints. For example, Bhunia and Ding [16] analyzed the 
+air quality in Assam over a period of time, covering towns such as Silchar and Nagaon. However, their work mainly used 
+simple interpolation and did not use multivariate econometric frameworks. Deep et al. [23] reported that topographically 
+caused thermal inversions and inadequate ventilation were responsible for the strong wintertime PM10 spikes in Dehra-
+dun, which more than doubled national guidelines. Their research, which makes use of several monitoring locations, is 
+mostly descriptive and has few regression diagnostics. In a similar vein, a study conducted in Imphal [34] links increased 
+PM10 to road dust and biomass burning, albeit with a limited temporal scope and no sophisticated statistical modeling. 
+Compared to these cities, Guwahati experiences compounded risk due to its bowl-shaped topography, high vehicular 
+density, and proximity to both industrial and flood-prone zones—conditions that exacerbate pollutant entrapment and 
+dispersion [27]. Moreover, Guwahati’s rapid peri-urban growth, weak enforcement of BS-VI vehicle norms, and reliance 
+on solid biomass for cooking in peripheral areas differentiate it from other Tier-2 urban centers, which may have lower 
+emission densities or less climatic variability. Thus, by engaging with existing research from comparable cities while 
+applying a higher-resolution dataset, robust least squares, quantile regressions, and GIS-based interpolations, this study 
+fills a critical methodological and regional gap in India’s urban environmental literature.
+Although Guwahati lacks large-scale industries compared to major metropolitan cities, it still suffers from industrial 
+pollution. Small-scale industries—such as brick kilns, cement factories, and oil refineries—release substantial amounts 
+of SO₂, VOCs, and PM2.5 into the atmosphere [96]. Construction projects, including residential and commercial devel-
+opments, generate fugitive dust, aggravating respiratory ailments and decreasing visibility, especially during dry sea-
+sons [16]. Additionally, biomass burning for cooking, heating, and agricultural residue disposal releases PM2.5 and CO, 
+affecting both peri-urban and urban air quality [97]. Seasonal agricultural residue burning in neighboring regions such 
+as Assam’s Barak Valley also contributes to Guwahati’s pollution burden, particularly during winter months when air 
+circulation slows [78]. The city’s Air Quality Index (AQI) fluctuates seasonally, with pollution levels peaking in winter due 
+to temperature inversions, vehicle emissions, and biomass combustion [17]. Recent institutional reports underscore the 
+urgency of Guwahati’s pollution crisis. According to the World Air Quality Report 2023 published by IQAir in early 2024, 
+Guwahati ranked at 103rd globally based on annual average PM2.5 concentrations, recording an average of 60.6 µg/
+m3—well above the WHO’s recommended threshold of 5 µg/m3 [46]. Although it did not rank among the top 10 most 
+polluted cities annually, short-term pollution episodes, particularly during winter, have seen Guwahati briefly rank among 
+the worst globally for daily AQI spikes [91]. These spikes are often driven by seasonal meteorological inversions and
+
+=== PAGE 3 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+emissions from traffic, construction, and biomass burning. Meanwhile, institutions like iFOREST [45] and the ISB Bharti 
+Institute [47] have noted the city’s persistent classification in the “poor” to “very poor” AQI categories, especially between 
+November and February. What sets Guwahati apart is not its annual average alone, but the combination of topographical 
+constraints, limited policy enforcement, and episodic pollution surges that often evade national mitigation frameworks. 
+Despite these conditions, scholarly investigations remain limited in scope and largely overlook the interplay of urban 
+form, socio-economic dynamics, and spatial distribution of pollutants.
+Despite growing recognition of air pollution as a critical urban health and environmental issue, cities in Northeast 
+India like Guwahati have remained underexplored in empirical research. Most studies have focused on megacities or 
+narrowly addressed meteorological trends or primary emission sources. What remains lacking is a context-sensitive 
+understanding of how spatial urban expansion, land use transformation, and anthropogenic activities collectively influ-
+ence air quality in topographically constrained and climatically distinct urban systems. This study is grounded in the 
+hypothesis that Guwahati’s declining air quality results from the interlinked effects of urban sprawl, resuspended dust, 
+vehicular emissions, and seasonal climatic patterns—exacerbated by regulatory blind spots and infrastructure limita-
+tions. To investigate this, the study is framed around three specific research questions: (1) How has urban expansion 
+and land use change in Guwahati evolved over recent years, and what implications does this have for particulate matter 
+concentration, particularly dust-related pollution? (2) Which specific pollutants and anthropogenic activities (e.g., traffic 
+congestion, construction, biomass burning) most significantly influence AQI variability across different zones of the city? 
+To address these questions, the study pursues two specific objectives:
+(1) To analyze the spatiotemporal patterns of urban expansion in Guwahati and explore its possible linkages with 
+particulate pollution, especially dust-related emissions associated with land use change and construction activity; and.
+(2) To identify and statistically evaluate the key atmospheric pollutants and anthropogenic drivers that influence AQI 
+fluctuations across the city.
+Our study is significant, because it is region specific and uses rigours methodology to achieve its objective. This study 
+addresses these objectives by analyzing a huge data set, that is 1,461 daily observations between 2020 and 2023 through 
+an integrated methodological framework combining econometric modelling and geospatial diagnostics. By doing so, it 
+offers evidence-based insights tailored to Guwahati’s urban ecosystem, contributing to both empirical scholarship and 
+actionable environmental governance in the Northeast Indian context. Through an integrated spatiotemporal approach, 
+combining GIS-based LULC mapping, robust regression models, and AQI diagnostics, this study contributes a compre-
+hensive framework for understanding pollution drivers in one of India’s most ecologically vulnerable urban corridors. 
+This analytical framework presents the important influence of pollutants including PM2.5, PM10, NH3, and CO, in addi-
+tion to capturing seasonal and locational variability in AQI and significant urban growth. These insights enhance our 
+understanding of air pollution dynamics in rapidly urbanizing and geographically constrained environments, offering 
+valuable evidence for region-specific mitigation strategies in northeastern India.
+2  Urbanization, air pollution, and well‑being; an overview
+2.1  Urban morphology and air quality
+Urban form significantly influences the dispersion and accumulation of air pollutants. Factors such as land-use den-
+sity, spatial configuration, and infrastructure design determine how pollutants travel and settle within cityscapes [19]. 
+Dense urban layouts with limited ventilation corridors and green spaces often create "urban canyons," where pollutants 
+remain trapped [2, 20]. As cities expand, the interplay between morphology and pollution becomes more pronounced, 
+particularly in rapidly urbanizing regions like India [3, 40]. Urbanization has a substantial impact on air quality, influenc-
+ing numerous pollutants that contribute to the Air Quality Index (AQI). As cities grow, pollution from transportation, 
+industrial activity, and building increase. Key urbanization indicators—vehicle density, population density, industrial 
+growth, and urban sprawl—increase harmful pollutant emissions, deteriorating air quality. Vehicle density, for example, 
+is highly associated with increased NOx, CO, PM2.5, and PM10 concentrations. According to studies, car emissions have a 
+significant role in the deterioration of urban air quality [81]. As the number of vehicles increases, so does the concentra-
+tion of these dangerous chemicals, affecting the air quality index. Population density also contributes significantly to 
+increased AQI levels. As human density increases, so do emissions of SO₂, CO, NO₂, and PM2.5. Additionally, increased
+
+=== PAGE 4 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+trash and biomass burning contributes to greater levels of NH₃ and NO₂, further deteriorating air quality. Furthermore, 
+higher energy use for heating, cooling, and cooking contributes to poor air quality [50], which directly raises AQI values.
+The expansion of industry and urban development exacerbates air pollution. Increased industrial and construction 
+operations cause higher emissions of SO₂, NOx, and PM10, while construction dust contributes to particle pollution. 
+Furthermore, as cities grow, the loss of green spaces reduces the city’s natural ability to absorb pollutants, resulting 
+in poorer air quality [100]. Urban sprawl and limited public transportation can contribute to the rise in air pollution 
+[102]. Cities with inadequate public transportation frequently experience higher NOx and PM2.5 emissions as a result 
+of increased reliance on private vehicles. Expansive urban areas often lack green spaces, leading to reduced pollution 
+filtration and higher O₃ levels.
+Urbanization also reshapes demographic and structural dynamics, exacerbating long-term air quality challenges 
+[109]. The transformation of land and increased activity intensify exposure risks, especially in areas lacking environmental 
+buffers. Globally, cities with differing morphological characteristics exhibit dramatic variation in PM2.5 levels, with some 
+urban centers showing concentrations nearly 20 times higher than others [65, 66].
+2.2  Seasonal variability and human health
+Air quality fluctuates seasonally due to meteorological and atmospheric dynamics. In the monsoon season, rainfall 
+contributes to the removal of airborne particulates, temporarily improving air quality [104]. By contrast, winter months 
+often bring temperature inversions that trap pollutants near the ground, creating high-exposure environments [43].
+These fluctuations have critical health implications. Pollutant exposure has been linked to respiratory disorders (e.g., 
+asthma, bronchitis, COPD), cardiovascular complications, and neurodevelopmental delays [25, 64, 75]. Vulnerable groups 
+— particularly children, the elderly, and those with pre-existing conditions — face heightened risks [38]. In India, these 
+patterns contribute to increased hospital admissions, as air quality often breaches both national and WHO thresholds 
+[24, 70].
+2.3  Pollution sources in Indian cities
+Anthropogenic activities dominate the pollution landscape in Indian cities. Transportation is the leading source, with 
+road traffic alone responsible for nearly 75% of transport emissions [39, 99]. Emissions from older vehicles and diesel 
+engines, along with congestion-induced idling, significantly elevate PM2.5 and PM10 levels [38, 67]. Industrial sectors — 
+particularly steel, cement, and petrochemicals — contribute sulfur dioxide, nitrogen oxides, and VOCs, often escaping 
+regulation in developing contexts [35, 111, 114].
+Biomass burning remains another persistent issue in urban and peri-urban settings, used extensively for cooking and 
+heating [29]. In Indian cities such as Guwahati, where urban infrastructure is rapidly evolving, this mixture of vehicular, 
+industrial, and domestic emissions creates a complex pollution profile [55].
+Despite the growing literature on urban air quality, northeast India — particularly Guwahati — remains underexam-
+ined in terms of empirical, spatial, and econometric analysis. The region’s unique topography, infrastructural challenges, 
+and urban growth patterns necessitate focused research. This study bridges that gap by investigating the drivers of 
+air pollution in Guwahati, combining spatial diagnostics with econometric modeling to inform context-specific policy 
+responses and sustainable urban development frameworks.
+3  Materials and methods
+3.1  Study area description
+The rapid urbanization of Indian cities, including Guwahati, has brought about significant environmental challenges. 
+Increasing population density, rising vehicle ownership, and expanding industrial activities have all contributed to a 
+sharp rise in air pollution levels [38]. Guwahati’s industrial landscape, dominated by brick kilns and manufacturing units, 
+is a notable source of pollution, contributing not only to particulate matter but also to harmful gases like sulfur dioxide 
+(SO2) and nitrogen oxides (NOx) [12]. A study by Jaganmohan et al. [48] highlighted the role of urban green spaces in 
+mitigating air pollution in Indian cities, emphasizing the need for better planning in growing cities like Guwahati. Stud-
+ies on Guwahati’s air quality are limited but growing. From those studies, we came across factors that impact air quality.
+
+=== PAGE 5 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+Particulate matter, especially PM2.5, and PM10, is recognized as one of the most harmful urban pollutants, with PM2.5 
+consisting of fine particles smaller than 2.5 µm that can penetrate deep into the lungs and enter the bloodstream, posing 
+serious health risks [26]. A study by Srimuruganandam and Nagendra [98] investigated particulate matter in Indian cities 
+and found that PM2.5 levels often exceed the safe limits recommended by WHO, especially in areas with heavy vehicular 
+traffic. In Guwahati, particulate matter is a dominant contributor to AQI, primarily sourced from vehicular emissions, 
+construction activities, and biomass burning during the winter months [97].
+Guwahati is chosen as the exclusive focus of this study not only due to its data richness but because of its unique 
+geographical, infrastructural, and atmospheric characteristics that generate distinct pollution dynamics, unlike those 
+found in the broader Assam urban belt. Functioning as the gateway to Northeast India, Guwahati holds strategic impor-
+tance as the region’s largest metropolitan centre and its primary node for trade, transit, and governance. It accounts for 
+a disproportionately high concentration of vehicles, industrial activity, and urban construction compared to other Assam 
+cities such as Nagaon, Dibrugarh, or Silchar [5]. Crucially, its riverine–valley topography, bordered by the Brahmaputra 
+River to the north and the Khasi Hills to the south, forms a bowl-shaped basin that traps pollutants—particularly during 
+winter temperature inversions and stagnant wind conditions—thereby amplifying exposure to particulate matter and 
+gaseous emissions [17]. This morphological constraint, combined with rapid peri-urban sprawl and reliance on biomass 
+fuels in fringe areas, results in a high-emission, low-dispersion environment that is qualitatively distinct from flatter, more 
+ventilated towns in Assam. Moreover, Guwahati’s infrastructural congestion, outdated vehicle stock, and unregulated 
+construction further exacerbate the city’s vulnerability to air pollution. Studying the broader Assam urban landscape 
+without isolating Guwahati would mask these locationally specific dynamics and dilute the explanatory power of pollu-
+tion modeling in complex urban ecologies. As such, Guwahati offers a compelling case for localized, policy-oriented air 
+quality diagnostics in Northeast India.
+Major Indian cities such as Delhi, Mumbai, Kolkata, and Bengaluru have been the principal focus of high-impact air 
+quality research, driven by frequent AQI exceedances and extensive data collection infrastructure. For example, [38] 
+utilized multi-sectoral emissions inventories and dispersion modeling to quantify health impacts in Delhi, revealing aver-
+age PM2.5 levels of 123 ± 87 µg/m3 and PM10 of 208 ± 137 µg/m3, along with 7,350–16,200 premature deaths annually. 
+Similarly, studies examining regulatory interventions—such as the CNG mandate for Delhi’s buses—have demonstrated 
+measurable improvements in respiratory health, as documented by Foster & Kumar [32] through optimal interpolation 
+techniques across 113 monitoring stations. In contrast, literature on Tier-2 and midsize urban centers—especially in 
+Northeast India—remains methodologically simplistic and sparse, often limited to descriptive seasonal profiles or basic 
+spatiotemporal maps [16]. Few of these studies employ panel data econometrics, quantile regressions, or GIS-based mod-
+eling as standard practice. Consequently, despite sharing similarly severe winter pollution phenomena, smaller cities are 
+largely overlooked in efforts to link emissions, topography, and policy interventions in a cohesive analytical framework.
+By applying rigorous statistical techniques and high-resolution spatial data within Guwahati—India’s Northeast 
+metro—this study bridges the empirical gap between megacity and Tier-2 research and extends insights into urban air 
+quality governance beyond the conventional metropolitan narrative.
+Figure 1 presents the location of the study area. Guwahati, the largest city in Assam, serves as the economic, com-
+mercial, and transportation hub of Northeast India. Located along the banks of the Brahmaputra River, it falls within the 
+Kamrup Metropolitan district and exhibits a dynamic urban landscape with a mix of low-lying areas and hilly terrain. The 
+city experiences rapid urban expansion, with densely populated residential clusters, commercial zones, and increasing 
+infrastructural developments. The high population density contributes significantly to air pollution challenges due to 
+increased vehicular emissions, construction activities, and industrial operations. Congested areas with limited green 
+spaces may further amplify pollution accumulation, affecting air quality. Additionally, Guwahati’s geographical features, 
+including the river and surrounding hills, influence airflow patterns and pollution dispersion.
+3.2  Methodology
+To investigate the dynamics of air quality deterioration in Guwahati, the study begins with Land Use Land Cover (LULC) 
+mapping to capture the spatial footprint of rapid urbanization between 2013 and 2023. This forms the foundation for 
+understanding how landscape transformation contributes to environmental stress. Building on this, a spatiotemporal 
+analysis of Air Quality Index (AQI) across Assam is carried out using Geographic Information System (GIS) tools, enabling 
+seasonal and locational pattern detection through spatial interpolation techniques such as Inverse Distance Weighting 
+(IDW). To empirically examine the contribution of specific pollutants to the overall AQI levels in Guwahati, descriptive 
+statistics—such as correlation matrices and pie chart visualizations—are employed to identify preliminary associations.
+
+=== PAGE 6 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+Subsequently, an econometric approach is adopted, including Robust Least Squares (RLS), Quantile Regression (QR), and 
+Vector Autoregression (VAR), to rigorously estimate and interpret the impact of various factors on AQI over time. Prior to 
+model estimation, appropriate diagnostic tests are conducted to ensure statistical validity and model robustness. The 
+detailed methodology is elaborated in the following sub-sections. The methodological flowchart is presented in Fig. 2.
+3.2.1  Land use and land cover (LULC) analysis
+LULC analysis provides critical context for understanding urbanization impacts and air pollution trends. Quantifying 
+how land cover (e.g. impervious surface, vegetation) changes over time helps identify where emissions are likely rising 
+(more built-up, roads, industry) and where natural sinks or cooling (vegetation, water) are shrinking. LULC maps serve 
+as inputs to environmental models and policy planning; for example, land-cover data are essential for modelling surface 
+Fig. 1   Study area location, 
+Source: Author’s creation 
+using GIS
+
+=== PAGE 7 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+roughness, heat islands, and pollutant dispersion [90]. In rapidly growing cities like Guwahati, mapping LULC dynamics 
+can reveal patterns of sprawl that drive air quality changes. Indeed, studies in India show that cities undergoing rapid 
+urban expansion (loss of cropland/forest to built-up land) experience sharp increases in particulate pollution. In this 
+context, analysing Kamrup’s LULC over 2013–2023 provides insight into how expanding built areas and shrinking green 
+or water bodies may correlate with the observed deterioration in AQI [77].
+The study used multi‐spectral Landsat imagery (30 m resolution) for Kamrup (Guwahati) from 2013 and 2023. Images 
+from the dry season were chosen and pre-processed (geometric correction, atmospheric/radiometric calibration, and 
+cloud masking) to ensure consistency. In ArcGIS Spatial Analyst, a supervised classification was performed: training 
+samples were digitized for each LULC class (Built-up, Vegetation, Water, Barren), and the Maximum Likelihood Classifier 
+(MLC) tool was applied. MLC assumes each class’s spectral signature is normally distributed and assigns each pixel to the 
+class with the highest likelihood. In practice, a spectral signature file was created (using ArcGIS’s Create Signature tool) 
+and then used in the MLC tool to generate the classified maps [90].
+Accuracy assessment was conducted by comparing the classified maps against reference “ground truth” data derived 
+from high-resolution historical imagery (e.g. older satellite/aerial photos) for the same years. A confusion (error) matrix 
+was constructed to compute producer’s and user’s accuracies, overall accuracy and the Kappa statistic. This approach 
+– using historical or aerial imagery as proxy ground truth – is common when direct field validation is not feasible. All 
+image processing and analysis (band stacking, signature creation, classification, and accuracy assessment) were done 
+within ArcGIS Pro (Spatial Analyst toolbox).
+Fig. 2   Methodological 
+flowchart, Source: Authors’ 
+creation
+
+=== PAGE 8 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+3.2.1.1  Spatiotemporal analysis of air quality index (AQI)  Air quality data were obtained from the CPCB for January, June, 
+and October of each year (2022–2024). Spatiotemporal analysis is done to present the seasonal variation of air quality 
+across different seasons of a year. And how the same is changed in a span of one year for the same season. Months are 
+being classified based on seasons. January being the Winter, June being the monsoon and October being the Post mon-
+soon. In the dataset, hourly AQI values are available. For the analysis, the highest AQI value recorded each day is consid-
+ered. These daily maximum values are then averaged over a week to obtain the average weekly AQI. Finally, the monthly 
+AQI value is calculated by averaging the weekly AQI values. One day per week was selected, and AQI values were aver-
+aged for each month to ensure a representative dataset. (CPCB | Central Pollution Control Board, 2025). This study analy-
+ses the spatial and temporal variations in Air Quality Index (AQI) across Assam, focusing on Guwahati from 2022 to 2024. 
+Using air quality data from the Central Pollution Control Board (CPCB), AQI maps were generated for January, June, and 
+October of each year of 2023 and 2024. Due to data unavailability, only the month of December 2022 was interpolated. 
+One day per week was selected, and AQI values were averaged for each month to ensure a representative dataset. The 
+interpolation techniques were applied using QGIS. Inverse Distance Weighting (IDW) interpolation and contour map-
+ping were utilized to visualize AQI distribution patterns.
+IDW is applied to estimate AQI distribution across Assam. IDW is a deterministic interpolation technique that assumes 
+that the influence of known data points decreases with distance. Inverse Distance Weighting (IDW) was chosen over 
+Kriging because the dataset comprised a limited number of sample points and lacked a strong or well-defined spatial 
+autocorrelation structure necessary to construct a reliable variogram model. Given these constraints, IDW—a simpler, 
+deterministic, and purely distance-based interpolation method—was considered more suitable and practical, especially in 
+contexts where the data density is low and does not warrant the complexity of geostatistical techniques such as Kriging. 
+The method assigns weights to surrounding sample points based on their inverse distance, ensuring that closer points 
+have a greater impact on the interpolated value. IDW is commonly used in environmental studies due to its simplicity 
+and effectiveness in spatial prediction [60, 95].
+Counter Mapping is used to delineate pollution intensity gradients. Contour lines are lines of equal AQI values that 
+help in visualizing spatial trends in air quality. By connecting points with the same AQI, contour mapping enables the 
+identification of pollution concentration zones, transition areas, and gradient changes. This technique is useful for high-
+lighting pollution hotspots and understanding how air quality varies across different regions. The contour intervals are 
+chosen based on the AQI range to ensure a clear representation of variations in pollution levels.
+3.2.1.2  Empirical approach  The study explores how the concentration different variables in the atmosphere of Guwahati 
+including nitrogen oxides (NO, NO2, NOx), carbon monoxide (CO), particulate matter (PM 2.5, PM 10), Ammonia (NH3), 
+Sulfur dioxide (SO2), Ozone (O3) and Benzene; affects the airquality of the city. Therefore, as a dependent variable in the 
+study, we considered the AQI of Guwahati. The statistical analysis utilizes air quality data collected from Guwahati city 
+spanning from January 1, 2020, to December 31, 2023. Data are collected from the official website of the Central Pollu-
+tion Control Board of India.1 We have used a total of 1461 data points in our study.
+To avoid spurious estimation, checking the stationarity test for time series variables is necessary [10]. The Augmented 
+Dickey-Fuller test is used to confirm the stationarity of the variables. Unit root test results are represented in Table 1. The 
+result confirms that all the variables are stationary at I(0). Therefore, we can use a simple regression analysis [92].
+To assess the consistency of the model and its data assumptions, various regression diagnostic tests, including the 
+Jarque–Bera Normality test and the multicollinearity test, were conducted. In time series analysis, multicollinearity test-
+ing is an essential step, especially when working with regression models, since it improves model interpretability and 
+guarantees the accuracy of coefficient estimates [31]. Standard errors can be inflated by high multicollinearity, which 
+makes it challenging to determine the true significance of predictors and may result in inaccurate conclusions regarding 
+their impacts [57]. Additionally, it may lead to models that are unstable and underperform in out-of-sample forecasting 
+scenarios, hence limiting the usefulness of the model [107]. By using tools like condition indices or the Variance Infla-
+tion Factor (VIF), researchers can identify multicollinearity and use regularization, transformation, or variable selection 
+to deal with the problem [37]. One popular diagnostic method for identifying multicollinearity in regression analysis 
+is the Variance Inflation Factor (VIF) [37]. According to the widely recognized "thumb rule," multicollinearity is deemed 
+severe if the VIF value of any variable is greater than 10, while no significant multicollinearity is indicated by values less 
+than 10 [56]. Maintaining accurate coefficient estimates and enhancing the model’s interpretability depends on the 
+1  https://www.airquality.cpcb.gov.in/ccr/#/caaqm-dashboard-all/caaqm-landing/aqi-repository.
+
+=== PAGE 9 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+predictor variables not being overly linked, which is what this threshold helps to ensure [37]. The results of VIF analysis 
+to check the multicollinearity of independent variables is presented in Table 2 It can be seen from the Table 2, that NO 
+has the problem of strong multicollinearity so dropping variables with high VIFs can improve model stability by reducing 
+redundancy among predictors [56].
+A Jarque–Bera (JB) test is used to determine whether the residuals of a model (or any dataset) are normally distributed 
+[103]. The test statistic is based on the skewness and kurtosis of the data. It compares the distribution of the data to a 
+normal distribution.
+Null Hypothesis (H₀): The data is normally distributed.
+Alternative Hypothesis (H₁): The data is not normally distributed.
+Table 3 presents the result of the diagnostic test for normality of the residuals of the model. Here we have a prob value 
+of 0.0000, which means H0 is rejected . This result suggests that the data does not follow the assumptions of normalcy, 
+which calls for the use of other regression approaches, like robust regression or GLS, to reduce potential biases [37].
+The study acknowledges the dataset’s non-normality and uses Quantile Regression, Vector Autoregressive (VAR) and 
+Robust Least Squares (RLS) to examine the relationship between the Air Quality Index (AQI) and ambient air pollutants. 
+Table 1   Results of the 
+stationarity test
+Source: Authors’ finding
+Variable
+Order of 
+Stationar-
+ity
+NO
+I(0)
+NO2
+I(0)
+NOx
+I(0)
+CO
+I(0)
+PM 2.5
+I(0)
+PM 10
+I(0)
+NH3
+I(0)
+SO2
+I(0)
+O3
+I(0)
+BENZENE
+I(0)
+Table 2   Variance inflation 
+factor (VIF) analysis of 
+concerned independent 
+variables
+Source: Authors’ finding
+Variable
+VIF
+NO
+13.39
+NO2
+2.20
+NOx
+2.19
+CO
+4.20
+PM 2.5
+8.13
+PM 10
+7.33
+NH3
+2.00
+SO2
+1.19
+O3
+1.17
+BENZENE
+1.01
+Mean VIF
+3.28
+Table 3   Diagnostic test result
+Source: Authors’ finding
+Diagnostic Test
+P value
+Normality Test ( Jarque- Bera)
+0.000
+
+=== PAGE 10 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+The selection of explanatory variables, including PM2.5, PM10, CO, NO₂, NOₓ, SO₂, NH₃, O₃, and Benzene, is grounded in 
+regulatory relevance under India’s National Ambient Air Quality Standards.
+These pollutants were treated as core variables rather than controls, given the objective to quantify their direct impact 
+on AQI. No interaction terms were incorporated in the current specification, as the primary focus remained on identify-
+ing the independent marginal effects of each pollutant. To mitigate potential endogeneity arising from simultaneity or 
+omitted variables, several methodological strategies were employed. First, the use of RLS ensures robustness against 
+outlier influence and heteroskedasticity. Second, QR captures variation across the conditional distribution of AQI, thereby 
+accounting for nonlinear pollutant responses at different pollution levels. Most importantly, the VAR(2) model treats 
+all variables as jointly endogenous and leverages lag structures to infer dynamic causal pathways, reducing bias from 
+reverse causality.
+Estimates derived from Ordinary Least Squares (OLS) regression can be biased when the underlying assumptions 
+of normality and homoscedasticity are violated [41]. To address these limitations, Robust Least Squares (RLS) was 
+employed—an approach that down-weights the influence of outliers and improves estimation efficiency under vari-
+ance instability [105]. Empirically, initial OLS diagnostics in this study revealed non-normal residual distributions and the 
+presence of influential observations, reinforcing the appropriateness of RLS.
+To complement mean-based insights, Quantile Regression (QR) was applied to capture heterogeneity in predictor 
+impacts across the conditional distribution of AQI [53]. This approach offers a more granular perspective by distinguish-
+ing how predictors behave under varying pollution intensities, especially at the upper quantiles where tail risks become 
+critical for policy design [54]. Although no formal tests for conditional heteroskedasticity were performed, QR remains 
+robust to such distributional deviations. Additionally, to model temporal dynamics and feedback mechanisms among 
+AQI and its predictors, a Vector Autoregression (VAR) model of order two was estimated. All variables were treated as 
+endogenous, and lag length selection was guided using Akaike (AIC) and Schwarz (SIC) Information Criteria.
+The functional form of the RLS model is as follows.
+AQI 
+Where,
+AQI = Air Quality Index (dependent variable).
+PM2.5 = Particulate Matter with diameter < 2.5 microns (µg/m3).
+PM10 = Particulate Matter with diameter < 10 microns (µg/m3).
+NO₂ = Nitrogen Dioxide (µg/m3).
+Nox = Nitrogen Oxides (µg/m3).
+CO = Carbon Monoxide (mg/m3).
+NH₃ = Ammonia (µg/m3).
+SO₂ = Sulfur Dioxide (µg/m3).
+O3 = Ozone (µg/m3).
+BENZENE = Benzene (µg/m3).
+β₀ = Constant.
+βi = Coefficients representing the marginal effect of ith pollutant on AQI.
+ut = Error term capturing unobserved influences at time t.
+This study also incorporates a Vector Autoregression (VAR) model to examine the lagged dynamics among AQI and 
+key atmospheric pollutants in Guwahati. The initial framework employed robust least squares and quantile regression 
+to account for outliers and distributional asymmetries in daily pollution data. However, such models do not fully capture 
+the temporal interdependencies between pollutants and AQI, which are better addressed through multivariate time-
+series frameworks such as VAR, where each variable is treated as potentially endogenous [28]. Equational form of the 
+VAR (2) model:
+The general form can be expressed as –
+Where:
+t = 훽0 + 훽1(PM2.5)t + 훽2(PM10)t + 훽3(BENZENE)t + 훽4
+(NOx
+)
+t + 훽5
+(NO2
+)
+t + 훽6(CO)t + 훽7
+(NH3
+)
+t + 훽8
+(SO2
+)
+t + 훽9(O3)t + ut
+Yt = A1Yt−1 + A2Yt−2 + ut
+
+=== PAGE 11 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+Yt is a k × 1 vector of endogenous variables at time t, including: AQIt, PM2.5t, PM10t, NOxt, NO2t, COt, NH3t, SO2t, O3t, 
+BENZENEt.
+Also, A1 and A2 are k x k coefficient matrices for lag 1 and lag 2; ut is a k × 1 vector of error term.
+4  Results
+4.1  Urban growth and air quality in Assam
+The 2013 and 2023 LULC maps illustrate dramatic spatial shifts. In 2013 the landscape was largely vegetation (green) 
+and barren/fallow (brown) with limited built-up (yellow) and water (blue). By 2023, built-up areas have expanded widely, 
+especially around the city core and along corridors. Quantitatively, the classified areas changed as follows: Barren land 
+dropped from 26.94% (2013) to 3.25% (2023) of the study area, while Built-Up area rose from 9.79% to 36.80%. Vegetation 
+remained the largest class but slightly declined from 57.80% to 55.50%, and Water bodies shrank from 5.46% to 4.44%. 
+These results indicate that much of the former barren/fallow land was converted to built-up uses, whereas vegetation 
+cover was largely retained but modestly reduced. The LULC map in Fig. 3 illustrates these changes in the span of ten 
+years between 2013 and 2023.
+The LULC changes clearly reflect intensive urban expansion in Guwahati. A more than threefold increase in built-up 
+area (9.8% → 36.8%) and near-elimination of barren land indicate rapid infrastructure growth and densification. Such 
+expansion is known to generate air pollutants: ongoing construction and road dust from urbanization directly inject 
+particulate matter into the air. Indeed, Guwahati’s air quality studies note that “rapid urbanization and ongoing construc-
+tion activities… generate substantial amounts of dust,” contributing to higher PM levels. Moreover, converting open 
+land to roads and buildings increases vehicle traffic and combustion emissions, a point reflected in regional analyses of 
+Indian cities where burgeoning urban cover and vehicle use have driven up RSPM and other pollutants. Concurrently, 
+the slight losses in vegetation and water cover (55.8% → 55.5% vegetation; 5.5% → 4.4% water) mean fewer natural sinks 
+and less evaporative cooling. Urban greenery and water bodies help remove particulates (via deposition) and mitigate 
+heat through evapotranspiration. Their reduction can therefore worsen urban heat island effects and allow pollutants 
+to accumulate. In fact, studies highlight that vegetation and water surfaces together can lower urban temperatures by 
+several degrees, aiding pollutant dispersion and removal. The decrease in Guwahati’s green and blue cover – alongside 
+soaring built-up area – is therefore consistent with the observed worsening AQI trends. In summary, the LULC analysis 
+shows that Guwahati’s urban footprint expanded dramatically from 2013 to 2023, largely at the expense of open land. 
+This pattern of unchecked urban sprawl and shrinking green/water areas aligns with increased construction/traffic emis-
+sions and reduced natural pollutant sinks. Such LULC shifts provide a plausible explanation for the city’s deteriorating air 
+quality over the same period, as noted in regional studies of urbanization and air pollution.
+The spatiotemporal analysis of the air quality in Assam in different areas across different times is used to present the 
+seasonal variation of air quality across different regions and seasons and presented in Fig. 4. It can be observed that 
+the AQI in the state throughout the years in different periods keeps on detreating. Where Guwahati city shows a severe 
+situation. The analysis depicts clear seasonal trends in AQI values across the study region. The AQI maps indicate: The 
+consistently elevated pollution levels during January suggest that winter atmospheric conditions such as temperature 
+inversions, reduced boundary layer mixing, and possibly increased emissions from heating sources may contribute to 
+the buildup of air pollutants. The reduction in AQI values during June may be attributed to enhanced dispersion condi-
+tions associated with warmer temperatures and increased atmospheric mixing. This improvement might also be linked 
+to seasonal reductions in certain local emission sources. October shows intermediate AQI levels, reflecting transitional 
+meteorological conditions. The moderate levels could be due to a combination of residual winter pollution and the 
+onset of seasonal rainfall, which can help in pollutant removal but also vary locally depending on rainfall intensity. These 
+seasonal differences emphasize the dynamic nature of air pollution and the critical influence of both climatic conditions 
+and human activities on air quality.
+The spatial interpolation using Inverse Distance Weighting (IDW) and contour mapping in Fig. 5 (and Table 8 in appen-
+dix section) highlighted distinct patterns. The maps consistently show that urban centres and regions with intensive 
+industrial activity exhibit higher AQI values. This observation supports the understanding that localized emission sources, 
+such as vehicular exhausts, industrial discharges, and construction dust, have a significant impact on urban air qual-
+ity. In contrast, rural areas tend to register lower AQI values. The lower pollution levels in these regions underscore the
+
+=== PAGE 12 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+comparatively lesser impact of anthropogenic emissions, although factors such as agricultural burning may still play a 
+role under certain conditions.
+4.2  Investigation of factors influencing Guwahati’s air quality:
+The descriptive statistics presented in Table 4 provides a detailed overview of air quality parameters across 1,461 data 
+points from Guwahati city. The Air Quality Index (AQI) varies significantly, ranging from 10 to 402, with a mean of 123.09 
+and a standard deviation of 88.90. Particulate matter concentrations, measured as PM2.5 and PM10, exhibit notable fluc-
+tuations, with values ranging from 1.88 to 364.31 µg/m3 for PM2.5 and 0.62 to 483.26 µg/m3 for PM10. Similarly, nitrogen 
+oxides (NO₂ and NOx) and NH₃ display diverse levels, NO₂ from 0.05 to 42.51 µg/m3, and NH₃ from 0.26 to 38.31 µg/m3. 
+Fig. 3   Change of land use 
+land cover in Guwahati 
+between 2013 and 2023. 
+Source: author’s creation
+
+=== PAGE 13 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+Other pollutants, such as CO, SO₂, and O₃, also show variation, with CO ranging from 0.08 to 3.71 mg/m3, SO₂ from 5.00 to 
+87.74 µg/m3, and O₃ from 8.08 to 68.97 µg/m3. Notably, benzene levels peak at 169.36 µg/m3, indicating potential sources 
+of localized pollution. These findings underscore the complexity of air quality dynamics in Guwahati and highlight the 
+need for continuous monitoring and mitigation strategies to safeguard public health and environmental sustainability.
+The correlation matrix in Fig. 6 reveals significant relationships between various air quality parameters in Guwahati. The 
+Air Quality Index (AQI) shows a strong positive correlation with PM2.5 (r = 0.794, p < 0.01) and PM10 (r = 0.763, p < 0.01), 
+indicating that particulate matter levels are major contributors to air quality deterioration. AQI also exhibits moderate 
+positive correlations with NO₂ (r = 0.441, p < 0.01), NOx (r = 0.507, p < 0.01), and NH₃ (r = 0.539, p < 0.01), suggesting vehicu-
+lar emissions and industrial activities as significant factors. Conversely, AQI shows a weak negative correlation with SO₂ 
+Fig. 4   Status of air quality in 
+Assam. Source: Authors’ crea-
+tion using GIS
+Fig. 4   (continued)
+
+=== PAGE 14 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+(r = -0.077, p < 0.01) and ozone (r = -0.237, p < 0.01), implying distinct behaviour or sources for these pollutants. Among 
+particulate matter components, PM2.5 and PM10 exhibit a strong positive correlation (r = 0.917, p < 0.01), reflecting their 
+common emission sources. Additionally, CO shows strong correlations with PM2.5 (r = 0.843, p < 0.01) and PM10 (r = 0.813, 
+p < 0.01), reinforcing its association with combustion processes. Interestingly, NO₂ and NOx are moderately correlated 
+(r = 0.623, p < 0.01), indicative of traffic-related pollution. While benzene shows minimal correlation with most pollutants, 
+a weak positive correlation with NOx (r = 0.056, p < 0.05) suggests limited influence from specific combustion or indus-
+trial activities. Conversely, ozone’s negative correlation with AQI and primary pollutants highlights its distinct formation 
+mechanism, which depends on photochemical reactions rather than direct emissions. These findings underscore the 
+complex interactions between pollutants, emphasizing the need for targeted interventions to mitigate particulate mat-
+ter and gaseous emissions in Guwahati’s urban environment.
+The air quality trends in Guwahati from 2020 to 2023, presented in Fig. 7 indicates fluctuating environmental conditions 
+influenced by various factors such as urbanization, vehicular emissions, and governmental air pollution control meas-
+ures. In 2020, the city experienced the highest proportion of good air quality days (39.6%), marking an overall healthier 
+atmosphere. However, this proportion sharply declined in subsequent years, dropping significantly to 22.7% in 2021 and 
+further plummeting to 11.5% in 2023. While 2021 saw an increase in Satisfactory air quality days (28.8%), it also registered 
+the highest occurrence of Very Poor air quality (6.3%) and even a Severe AQI day, indicating growing pollution chal-
+lenges. Improvements were noted in 2022, with a rise in Satisfactory days (36.4%) and a reduction in Poor and Very Poor 
+AQI categories, suggesting effective pollution control efforts. However, in 2023, air quality worsened again, as reflected 
+in the spike in Moderate AQI days (29.9%) and a decline in Good AQI, highlighting long-term environmental concerns.
+A comparative analysis of these years reveals a troubling downward trend in the proportion of good air quality days, 
+signifying a sustained deterioration of air quality over time. Satisfactory AQI days showed relative stability, particularly in 
+2022, hinting at possible improvements due to air pollution management strategies. However, the increasing prevalence 
+of Moderate AQI days, particularly in 2023, underscores the persistent issue of airborne pollutants. Though Poor AQI days 
+remained relatively constant, the erratic trends in Very Poor and Severe AQI categories suggest periodic spikes in pollu-
+tion levels. These findings emphasize the urgent need for enhanced and sustainable pollution mitigation strategies in 
+Fig. 5   Chart showing AQI 
+value of all the stations with 
+location and month. Source: 
+Author’s finding
+Table 4   Descriptive Statistics 
+of AQI and various pollutants
+Author’s calculation
+Minimum
+Maximum
+Mean
+Std. Deviation
+AQI
+10
+402
+123.09
+88.904
+PM 2.5
+1.88
+364.31
+58.5461
+47.14404
+PM 10
+0.62
+483.26
+112.5343
+80.79493
+NO2
+0.05
+42.51
+8.1502
+7.41856
+NOX
+1.37
+182.09
+15.7750
+23.79401
+NH3
+0.26
+38.31
+9.1435
+5.39819
+SO2
+5.00
+87.74
+20.6270
+10.27130
+CO
+0.08
+3.71
+0.7429
+0.43151
+OZONE
+8.08
+68.97
+23.0899
+8.18033
+BENZENE
+0.00
+169.36
+0.6827
+4.74758
+
+=== PAGE 15 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+Guwahati, including stricter regulatory measures, improved urban planning, and increased public awareness campaigns 
+to curb emissions and improve overall air quality.
+The above discussion sheds light that air pollution in the Guwahati city has been emerged as a significant issue in 
+the recent years and several pollutants effect the city’s air quality. To understand these effects, we used the robust least 
+squares and quantile regressions. The robust least squares regression test results presented in Table 5, offer important 
+Fig. 6   Correlation matrix of 
+air quality parameters. Source: 
+Author’s calculation
+Fig. 7   AQI of Guwahati city 
+in from 2020 to 2023. Source: 
+Authors’ creation using AQI 
+data. The classification of air 
+quality is based on the crite-
+rion determined by the Cen-
+tral Pollution Control Board, 
+Ministry of Environment, 
+Forest and Climate Change 
+(https://airquality.cpcb.gov.in/
+AQI_India/)
+
+=== PAGE 16 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+information on how air pollutants and the dependent variable are related. The findings show that there are statistically 
+significant positive correlations between the dependent variable and higher concentrations of NH3 (1.222, p < 0.01), NOx 
+(0.222, p < 0.01), PM10 (0.164, p < 0.01), PM2.5 (1.189, p < 0.01), and SO2 (0.258, p < 0.05). Furthermore, CO has a slight yet 
+favourable influence (7.375, p < 0.1). On the other hand, O3 (− 0.263, p < 0.05) exhibits a statistically significant negative 
+correlation, suggesting that a decrease in the independent variable is linked to higher AQI. However, the lack of statisti-
+cal significance for NO2 (− 0.004) and benzene (-0.003) suggests that their impacts are not significant in this model. An 
+R2 score of 0.57 indicates a moderately strong model fit, meaning that the included independent variables account for 
+around 57% of the variance in the dependent variable. Additionally, the strong positive associations observed for fine 
+particulate matter (PM10 and PM2.5) align with existing literature on air pollution and its adverse effects.
+The robust least squares (RLS) model employed in this study reports an R2 value of 0.57, indicating that approximately 
+57% of the variance in the Air Quality Index (AQI) is explained by the included pollutants (PM2.5, PM10, NH₃, NOₓ, CO, 
+SO₂, O₃, and benzene). While this figure may appear moderate, it is quite reasonable for environmental modelling, espe-
+cially in air quality studies where factors such as meteorological variability, transboundary pollution, and unobserved 
+behavioral patterns influence outcomes [30]. In policy-oriented research, R2 values in the range of 0.5–0.7 are generally 
+considered sufficient when the goal is to identify key predictors and understand direction and magnitude of effects, 
+rather than achieve perfect prediction [4, 18].
+To complement the RLS results and address temporal interdependencies that a static model cannot capture, a Vec-
+tor Autoregression (VAR) model was also estimated. The VAR results (Table 6) highlight statistically significant lagged 
+effects—especially for PM2.5, NOₓ, and O₃—demonstrating how pollutant levels on previous days influence current AQI. 
+This dynamic insight strengthens the predictive value of the findings and enhances their applicability for short-term 
+forecasting and real-time policy alerts. Thus, while the R2 value of 0.57 reflects moderate explanatory power, the com-
+bined use of RLS, Quantile Regression, and VAR modeling offers a robust, multi-dimensional framework. Together, they 
+provide strong empirical support for evidence-based air quality management in Guwahati.
+The results of the robust least squares regression test are supplemented by the quantile process estimates (at 0.95 
+confidence level), which offer a more thorough knowledge of the differential impact of air pollution across different 
+quantiles of the dependent variable. Figure 8 presents the results of quantile regression. The findings show that the 
+impacts of NOx and benzene decrease at increasing quantiles, which is consistent with the robust regression analysis’s 
+finding that they are not statistically significant. CO, on the other hand, has a weakly significant positive coefficient in 
+the regression model, indicating a bigger influence in severe circumstances. Its impact is comparatively steady at lower 
+quantiles but shows an upward trend at higher quantiles. Additionally, the coefficients for the contaminants NH3, PM10, 
+PM2.5, and SO2 show an increasing trend across quantiles, confirming their high statistical significance and showing 
+that their effects intensify. Further supporting the results of the robust regression analysis is the negative association for 
+Ozone (O3), which is comparatively steady at lower quantiles but drastically decreases at higher quantiles.
+Table 5   Results of robust least 
+squares test
+Source: Author’s finding
+Variable
+Coefficient
+Std. Error
+BENZENE
+− 0.003
+0.194
+CO
+7.375*
+4.36
+NH3
+1.222***
+0.24
+NO2
+− 0.004
+0.182
+NOx
+0.222***
+0.057
+O3
+− 0.263**
+0.127
+PM 10
+0.164***
+0.031
+PM 2.5
+1.189***
+0.055
+SO2
+0.258**
+0.097
+Constant
+11.12
+5.367
+R2
+0.57
+AIC
+2305.7
+SIC
+2360.7
+
+=== PAGE 17 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+To further investigate the dynamic relationship between AQI and ambient air pollutants, a Vector Autoregression 
+(VAR) model of lag order 2 was estimated using daily data from January 2020 to December 2023. And the lag is taken by 
+analysing the AIC/SIC values. Table 6presents the results of VAR analysis.
+The lagged values of AQI were found to be statistically significant at the 1% level, indicating strong autoregressive 
+behaviour in air quality over time. Specifically, the coefficients of AQI(-1) and AQI(-2) were 0.3781 and 0.2114, respec-
+tively, suggesting that previous pollution levels have a considerable and sustained impact on present AQI. Among the 
+pollutants, PM2.5 showed a positive and statistically significant impact on AQI at lag 1, confirming it as the most influ-
+ential pollutant in the time-series context, consistent with earlier robust least squares results. Similarly, PM10 exerted a 
+significant effect at lag 2, indicating a delayed but meaningful contribution to air quality degradation. NOₓ demonstrated 
+a dual impact: positive at lag 1 and negative at lag 2. This behaviour suggests that NOₓ may initially worsen AQI before 
+Table 6   Results of VAR
+Variable
+Coefficient
+Std. Error
+AQI(-1)
+0.3781***
+0.0266
+AQI(-2)
+0.2114***
+0.0266
+BENZENE(-1)
+0.0184
+0.262
+BENZENE(-2)
+–0.1034
+0.2622
+CO(-1)
+–7.8882
+11.7099
+CO(-2)
+12.5953
+11.7028
+NH₃(-1)
+–0.5031
+0.6329
+NH₃(-2)
+1.0325*
+0.6258
+NO₂(-1)
+0.0321
+0.5823
+NO₂(-2)
+–0.1569
+0.5837
+O3(-1)
+0.6203**
+0.2785
+O3(-2)
+–0.5985**
+0.2782
+NOₓ(-1)
+0.4849**
+0.1732
+NOₓ(-2)
+–0.3696**
+0.1735
+PM10(-1)
+0.0335
+0.0523
+PM10(-2)
+0.1117**
+0.0518
+PM2.5(-1)
+0.4254***
+0.1185
+PM2.5(-2)
+–0.1094
+0.1192
+SO₂(-1)
+0.1657
+0.5579
+SO₂(-2)
+0.0839
+0.5574
+Fig. 8   results for quantile 
+Regression. X axis denote 
+Quantile values and Y axis 
+denotes corresponding 
+regression coefficients. 
+Source: Author’s calculation.
+
+=== PAGE 18 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+being involved in chemical processes that reduce pollution levels, such as titration with ozone. O₃ exhibited contrasting 
+effects across time. At lag 1, it had a positive and significant influence on AQI, while at lag 2, the coefficient turned nega-
+tive and significant. This aligns with atmospheric chemistry literature indicating ozone’s short-term accumulation and its 
+subsequent reduction through interaction with nitrogen-based pollutants. NH₃ was found to be marginally significant 
+at lag 2, suggesting a delayed role in particulate formation that may affect AQI indirectly. Meanwhile, variables such as 
+CO, NO₂, SO₂, and BENZENE did not show statistically significant impacts at either lag. Overall, the VAR model highlights 
+the importance of incorporating lag structures when examining the relationship between air quality and pollutants. 
+The results support the earlier findings from robust least squares while providing additional insight into the temporal 
+dynamics of pollutant effects on AQI. A comparison of three methods is presented in Table 7.
+NO was excluded from the primary analysis due to significant multicollinearity. However, to assess the robustness 
+and validity of this decision, RLS and QR were re-estimated with NO included. The corresponding results are presented 
+in Table 9 and Fig. 10 of the Appendix. Although nitric oxide (NO) exhibited statistically significant effects in the mid 
+quantiles of the AQI distribution, it was excluded from the final regression models due to methodological and theo-
+retical considerations. First, the variance inflation factor (VIF) for NO exceeded the acceptable threshold (VIF = 13.39), 
+indicating severe multicollinearity with other nitrogen-based pollutants, particularly NOX. Its inclusion distorted the 
+stability of related variables such as NOX and O₃ and led to wider and less reliable confidence intervals, especially at the 
+distribution tails. Second, from an environmental health perspective, NO is not typically regulated as a standalone pol-
+lutant, but rather as a precursor to nitrogen dioxide (NO₂), which is a key toxicant recognised under the WHO Air Quality 
+Guidelines and India’s National Ambient Air Quality Standards (NAAQS). Literature also supports this substitution; for 
+instance, Zheng et al. (2015) found that NO₂ exposure has a stronger correlation with adverse respiratory symptoms 
+than NO. Furthermore, the quantile regression specification excluding NO yielded more monotonic and interpretable 
+patterns—for example, rising effects of PM₂.₅ and NH₃ and declining effects of SO₂ and NOX—while maintaining nar-
+rower confidence intervals across the central quantiles (τ = 0.3 to 0.7), as emphasized by [112] in their assessment of 
+quantile model reliability. Statistically, the exclusion of NO also improved overall model efficiency, as indicated by lower 
+Akaike and Schwarz information criteria (AIC and BIC), more stable coefficient estimates, and stronger alignment with 
+theoretical pollution-health relationships. Therefore, the exclusion of NO enhances both the statistical robustness and 
+the theoretical clarity of the estimated model.
+5  Discussion
+This study sought to understand the drivers of air pollution in Guwahati through a multi-method approach, integrating 
+land-use mapping, spatial interpolation, and regression-based diagnostics. The econometric analyses—Robust Least 
+Squares (RLS), Quantile Regression (QR), and Vector Autoregression (VAR)—consistently identified PM2.5 as the most 
+statistically significant and spatially pervasive contributor to AQI deterioration, followed by PM10, NH₃, CO, and SO₂. These 
+findings are deeply intertwined with the spatial patterns uncovered by LULC mapping and GIS-based IDW interpola-
+tion, which jointly demonstrate how pollutant concentration patterns are geospatially anchored in built-up expansion, 
+infrastructural intensification, and the erosion of green and blue buffers.
+Between 2013 and 2023, Guwahati’s built-up area surged from 9.79% to 36.80%, largely at the expense of barren 
+and vegetated lands (Fig. 2), while water bodies also declined (5.46% to 4.44%). Spatial overlays between LULC and 
+IDW-generated AQI and PM2.5 surfaces indicate that the highest pollution concentrations are concentrated around 
+infrastructure-dense areas such as GS Road, Panbazar, Beltola, Six Mile, and Khanapara. These are not only sites of intense 
+road traffic and construction activity but also represent corridors where vegetative buffers have been systematically 
+replaced by impervious surfaces, exacerbating the urban heat island effect and atmospheric stagnation [13, 113]. Fur-
+ther spatial scrutiny using IDW interpolation and LULC overlays reveals distinct pollutant hotspots clustered near key 
+infrastructural features. Contour maps consistently show elevated pollution gradients radiating from industrial zones 
+and intersections with saturated traffic flow. In contrast, pockets of lower AQI values spatially coincide with peripheral 
+zones where vegetation density is higher and built-up cover is minimal, underscoring the pollution-buffering role of 
+green spaces. These spatial overlaps affirm that urban planning decisions—especially unchecked expansion and infra-
+structure densification—have materially influenced pollutant concentration patterns. The integration of LULC mapping 
+and IDW surfaces thus enables a nuanced understanding of how built form, transport infrastructure, and ecological 
+elements interact to shape Guwahati’s air quality landscape. This geospatial evidence complements and strengthens
+
+=== PAGE 19 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+Table 7   Comparison between the results of the Robust Least Square, Quantile Regression and VAR model
+Source: Authors’ finding
+Pollutant
+Robust Least Square
+Quantile Regression
+VAR(2) (Lags 1 & 2)
+Remarks
+PM2.5
+Significant (***)
+Significant across quantiles; strongest at Q90
+Lag 1: (***)
+Most consistent and dominant AQI predictor
+PM10
+Significant (**)
+Positive at upper quantiles (Q75–Q90)
+Lag 2: (**)
+Delayed effect; dynamic impact captured in VAR
+NOₓ
+Significant (***)
+Significant at Q75, Q90
+Lag 1: (**), Lag 2: (**)
+Short-run positive, long-run negative impact
+NO₂
+Not significant
+Not significant
+Not significant
+Consistently negligible across models
+CO
+Weakly significant (*)
+Not significant
+Not significant
+Static-only relevance, no persistence
+O3
+Negative (**)
+Significant at Q90 (negative)
+Lag 1: (**) ( +), Lag 2: (**) (−)
+Contrasting dynamic and nonlinear effects
+NH₃
+Significant (***)
+Positive at upper quantiles
+Lag 2: (*)
+Lagged secondary effect; stronger in RLS/QR
+SO₂
+Significant (**)
+Weak/insignificant
+Not significant
+Static effect only; not dynamically persistent
+BENZENE
+Not significant
+Not significant
+Not significant
+Uniformly insignificant
+
+=== PAGE 20 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+the regression-based diagnostics, which position PM2.5 and PM10 as the dominant statistical drivers of air quality deg-
+radation. Figure 9 presents few pictures of recent ongoing construction activities in the city.
+From a statistical standpoint, RLS results show that PM2.5 and PM10 have high positive coefficients and robust signifi-
+cance levels (p < 0.01), confirming their centrality to Guwahati’s pollution profile, consistent with regional findings [1]. QR 
+further unpacks the asymmetry of these effects: their coefficients intensify in higher quantiles of AQI distribution, reveal-
+ing that particulate pollutants disproportionately influence extreme pollution conditions. This statistical significance of 
+fine particulate matter under extreme conditions is particularly alarming given its well-established health implications. 
+Prolonged exposure to elevated PM2.5 and PM10 levels is linked to increased risk of cardiovascular and respiratory 
+illnesses, including asthma, bronchitis, and ischemic heart disease [59, 61], [108], [73]. Epidemiological studies have 
+shown that cities like Guwahati—with episodic winter peaks in AQI—face seasonal surges in hospital visits related to 
+respiratory stress. The QR findings, which show intensified pollutant impacts at upper quantiles, underscore that health 
+burdens disproportionately affect populations during pollution spikes, raising concerns over environmental justice and 
+the adequacy of urban health preparedness. These results offer clear policy leverage points. For instance, dust control 
+measures, construction regulation, and PM-specific emission curbs (e.g., mechanical sweeping, water spraying, stricter 
+vehicle emission checks) could be targeted toward localities showing high quantile pollutant loads, particularly in dense 
+mixed-use areas where the road network, construction activities, and land conversion converge [22, 44].
+CO also registers a positive and weakly significant impact in RLS, with QR indicating a steepening gradient at higher 
+quantiles. This suggests CO’s relevance intensifies under combustion-heavy scenarios, such as peak-hour traffic or win-
+tertime inversion layers—common to Guwahati’s topographically enclosed basin [36, 52]. The city’s aging transport fleet, 
+lack of emission inspection mechanisms, and congested arterial roads deepen this burden [9]. NH₃ emerges as another 
+key contributor, especially in mid quantiles, underscoring its role not only in rural fertilizer-based emissions but also from 
+Fig. 9   Recent construction 
+activities are going on across 
+different parts of the city. 
+Source: Authors’ capture
+
+=== PAGE 21 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+urban waste systems and sewage stagnation [14, 94]. These spatially unbounded emissions highlight regulatory blind 
+spots in peri-urban governance, where neither agricultural nor municipal policies sufficiently capture ammonia dynamics.
+O₃ shows a significant negative relationship with AQI in both RLS and QR (particularly at higher quantiles), suggest-
+ing titration effects under nitrogen-rich and photochemically constrained environments [33, 76]). This reflects a classic 
+phenomenon in South Asian cities: when NO emissions are high—such as near busy junctions—ozone reacts with NO to 
+form NO₂, thereby suppressing its own ambient levels [62]. As Guwahati’s winter months suffer from weak solar radiation 
+and temperature inversions, ozone formation falters even as other pollutants accumulate [68, 106].
+VAR results supplement this picture by capturing lagged pollutant behavior. PM2.5 retains significance at lag 1, while 
+PM10 shows delayed but notable impact at lag 2. NOₓ’s dual effects (positive at lag 1, negative at lag 2) confirm its 
+short-run aggravation and long-run chemical rebalancing, possibly through ozone-mediated processes. SO₂’s static 
+significance but limited lagged effect suggest concentrated source zones such as power plants and industrial clusters, 
+aligning with sectoral emissions data [42]. By modelling these temporal feedbacks, VAR strengthens both explanatory 
+clarity and forecasting potential.
+Together, these findings underscore that Guwahati’s air quality crisis is not episodic but structurally induced—deeply 
+rooted in unplanned urbanization, regulatory inertia, and disjointed land governance. Transit design that prioritizes 
+vehicular throughput over public transport, land-use conversion without ecological compensation, and the sidelining 
+of peri-urban emission contributors have jointly pushed the city past its pollution thresholds. Despite clear attribution 
+from the Assam Pollution Control Board [5], institutional coordination across traffic management, construction oversight, 
+and environmental regulation remains inadequate. The regression exclusion of NO due to multicollinearity with NOₓ 
+and O₃ illustrates further challenges in pollutant monitoring frameworks—where diagnostic clarity is often sacrificed 
+for data expediency [112].
+Policy responses must leverage both spatial and statistical diagnostics. High-quantile pollutant zones should guide 
+localized enforcement (e.g., limiting PM-heavy construction, rerouting traffic, implementing green corridors), while 
+lag-sensitive emissions like PM2.5 call for anticipatory alerts and dynamic control strategies. Furthermore, LULC-linked 
+environmental governance—such as green zoning mandates, riparian buffer enforcement, and emissions audits tied 
+to development permits—can directly address the spatial pathways through which pollution is intensified. Ultimately, 
+integrating GIS with econometric rigor offers a robust evidence base to reorient urban planning and air quality manage-
+ment toward resilience, equity, and sustainability.
+6  Conclusion
+By integrating GIS-based land use analysis with robust econometric modeling, this study offers a spatially and statistically 
+grounded understanding of the drivers of air quality deterioration in Guwahati. The findings reveal that air pollution is 
+not only temporally variable—responding to seasonal meteorological conditions—but also spatially structured through 
+patterns of rapid urbanization, infrastructure intensification, and ecological loss. Elevated concentrations of PM2.5 and 
+PM10 emerge as the most consistent and potent contributors to poor air quality, with their effects intensifying during 
+severe pollution episodes, as evidenced by quantile-specific regression diagnostics.
+The study also uncovers how pollutant behavior varies over time, with lagged impacts of NOₓ, PM₁₀, and O₃ reinforcing 
+the importance of both short-term interventions and anticipatory pollution management. Spatial interpolation using 
+IDW surfaces and LULC overlays illustrates that high AQI zones are geographically concentrated along traffic-heavy cor-
+ridors, commercial growth clusters, and construction-dense areas, while low AQI zones coincide with green buffers and 
+low-density expansion zones. These spatial associations validate the relevance of land-use transitions and infrastructural 
+configurations in shaping pollution burdens.
+Beyond identifying pollutant-level significance, the research contributes to the urban air quality literature by offering 
+a multidimensional framework that bridges spatial diagnostics with percentile-based pollutant impacts. It emphasizes 
+that pollutant effects are not homogenous, and that exposure and vulnerability vary with place, pollutant type, and pol-
+lution intensity. In doing so, the study adds a novel perspective on how spatial form, atmospheric dynamics, and emission 
+compositions interact to influence air quality in a rapidly expanding urban center. Ultimately, this study lays a data-rich 
+foundation to support nuanced strategies for mitigating air pollution, while emphasizing the need for interdisciplinary 
+approaches that account for both spatial inequities and pollutant-specific dynamics.
+
+=== PAGE 22 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+6.1  Region‑specific recommendations
+Building on the spatial and statistical evidence presented in this study, several actionable and locally grounded strategies 
+are proposed to mitigate Guwahati’s air pollution. Elevated PM2.5 and PM10 concentrations, concentrated in traffic-heavy 
+and construction-intense zones such as GS Road and Panbazar—as shown by LULC and IDW overlays—necessitate strict 
+dust control and real-time monitoring by agencies like the Assam Pollution Control Board (APCB) and Guwahati Smart 
+City Limited (GSCL). This includes deploying mechanized road sweepers, enforcing dust barriers at construction sites, 
+and mandating emission audits in high-risk urban clusters.
+The significant role of traffic emissions—particularly CO and NOₓ—warrants low-emission zones in congestion hotspots 
+and gradual phasing out of older, non-BS VI vehicles. Assam State Transport Corporation (ASTC) should prioritize electric 
+buses on arterial routes with high AQI profiles. Additionally, the presence of ammonia (NH₃) from waste and peri-urban 
+agriculture suggests the need for joint monitoring frameworks between urban and rural authorities, alongside promot-
+ing organic waste treatment and controlled fertilizer use.
+Given the temporal lags observed in pollutants like PM2.5, NOₓ, and O₃, predictive forecasting systems—developed 
+through collaboration between APCB and NESAC—could provide early warnings ahead of seasonal pollution peaks. Finally, 
+Guwahati Metropolitan Development Authority (GMDA) and planning bodies should integrate air quality parameters into 
+zoning regulations, enforcing ecological buffers and discouraging emission-intensive land uses in vulnerable zones.
+6.2  Limitations and scope for future research
+Although the study adopts a rigorous GIS-econometric approach, some inherent limitations should be acknowledged 
+to contextualize the findings. First, the AQI data used in this study were sourced from CPCB monitoring stations, whose 
+spatial distribution across Guwahati is uneven, with limited coverage in peri-urban or low-income zones. This spatial 
+clustering may introduce bias in interpolation results, especially in under-monitored areas, potentially underrepresent-
+ing pollution exposure in marginalized regions. Furthermore, monitoring instruments vary in calibration and mainte-
+nance frequency, which could affect data consistency. Second, the econometric models—RLS, QR, and VAR—rest on key 
+assumptions such as linearity, stationarity, and absence of measurement error in independent variables. While stationarity 
+was confirmed through ADF tests, other assumptions such as homoscedasticity or the exogeneity of regressors may not 
+fully hold. For example, reverse causality between AQI and certain pollutants like ozone or NOₓ could introduce endoge-
+neity bias, even though VAR models attempt to address this. Additionally, the omission of meteorological controls (e.g., 
+temperature, wind speed) and socio-economic variables due to data constraints may result in omitted variable bias.
+While this study offers a comprehensive spatio-temporal assessment of air pollution in Guwahati using GIS tools and 
+econometric modelling, it is important to acknowledge a few methodological constraints. First, the spatial resolution of 
+air quality data is limited by the number and operational consistency of monitoring stations in the region. Several stations 
+were either intermittently functional or geographically clustered, which may have introduced interpolation uncertain-
+ties despite the use of robust IDW methods. Second, due to unavailability of granular socioeconomic datasets, the study 
+could not incorporate population density, income levels, or housing typologies into the statistical models—variables 
+that are known to influence both pollution exposure and vulnerability. Third, while the regression framework yielded 
+robust estimates, the analysis was confined to Guwahati, limiting its ability to explore broader urbanization-pollution 
+linkages across cities. The absence of a multi-city dataset prevented the use of panel-based econometric approaches 
+that could enhance generalizability.
+While the study foregrounds structural drivers such as urban expansion, traffic density, and construction activity, it 
+does not fully capture emissions from household-level activities or the informal sector, which may contribute signifi-
+cantly to local pollution loads. Additionally, the absence of socio-demographic vulnerability indices limits the analysis of 
+exposure inequalities across different population groups. Future research should therefore move toward high-resolution, 
+spatio-temporal pollutant modelling using satellite-derived air quality proxies and integrate socio-ecological variables 
+such as population density, income levels, and access to healthcare. Building comparative datasets across multiple urban 
+centers—particularly in Northeast India and other rapidly growing regions—would enable panel regression analyses 
+that account for both spatial and temporal heterogeneity. A focused inquiry into socio-environmental interactions and 
+exposure disparities, especially through an environmental justice lens, would further enhance interdisciplinary under-
+standing of urban air quality governance.
+Authors’ finding.
+
+=== PAGE 23 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+Table 8   AQI values of all stations with location and month
+No
+Station id for AQI
+Locations
+AQIs
+Latitude
+Longitude
+Dec-22
+Jan-23
+Jun-22
+Oct-23
+Jan-24
+Jun-24
+Oct-24
+1
+Central Academy for SFS, Byrnihat—PCBA
+26.07502
+91.87551
+377
+394.5
+190.3333
+201
+291.75
+123
+149
+2
+IITG, Guwahati—PCBA
+26.18371
+91.69042
+200
+298
+51.33333
+61.66667
+266.6667
+15
+53.66667
+3
+LGBI Airport, Guwahati—PCBA
+26.10498
+91.58763
+191
+259.75
+109.3333
+108.6667
+255.6
+88.66667
+77.33333
+4
+Pan Bazaar, Guwahati—PCBA
+26.16853
+91.73224
+194.2
+313.25
+59.66667
+36
+366.6
+40.33333
+75.66667
+5
+Railway Colony, Guwahati—PCBA
+26.15895
+91.70256
+216.76
+328.75
+82.33333
+71.33333
+457.75
+33
+81.66667
+6
+Christianpatty, Nagaon—PCBA
+26.35009
+92.68813
+150
+x
+82.66667
+55
+179.25
+60.33333
+72.66667
+7
+Bata Chowk, Nalbari—PCBA
+26.44495
+91.44053
+218.433
+273
+83.33333
+48.66667
+303.5
+43.66667
+70.33333
+8
+Tarapur, Silchar—PCBA
+24.83577
+92.79964
+150
+44
+33.66667
+54.33333
+47.6
+45.66667
+46
+9
+Girls College, Sivasagar—PCBA
+26.9879
+94.63529
+46.92
+41.66667
+47.33333
+51.66667
+59.6
+51.33333
+30.66667
+Source: Author’s finding
+
+=== PAGE 24 ===
+Vol:.(1234567890)
+Research	
+ 
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0
+Author contributions  The concept was developed by Bishal Das and Priom Seal. Formatting and review were carried out by Mrinal Saikia. The 
+spatiotemporal and GIS-based analyses were conducted by Achintya Pran Hazarika, while the statistical and econometric approaches were 
+undertaken by Priom Seal and Bishal Das, respectively. The results and discussion were contributed by all the authors. The final version was 
+reviewed and approved by all the authors.
+Funding  No funding has been acquired.
+Data availability  Data are available at [https://www.airquality.cpcb.gov.in/ccr/#/caaqm-dashboard-all/caaqm-landing/aqi-repository](https:/
+www.airquality.cpcb.gov.in/ccr).
+Declarations 
+Ethics approval and consent to participate  Not applicable.
+Competing interests  The authors declare no competing interests.
+Open Access  This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adapta-
+tion, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, 
+provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third party material in this article 
+are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in 
+Fig. 10   Results for quantile 
+Regression(with NO). X axis 
+denote Quantile values and 
+Y axis denotes correspond-
+ing regression coefficients. 
+Source: Author’s calculation
+Table 9   Results of robust least 
+squares test
+Source: Author’s finding
+Variable
+Coefficient
+Std. Error
+BENZENE
+0.001
+0.194
+CO
+-0.082
+4.36
+NH3
+1.62***
+0.24
+NO
+0.989***
+0.182
+NOx
+-0.268**
+0.057
+O3
+-0.219*
+0.127
+PM 10
+0.138***
+0.031
+PM 2.5
+1.21***
+0.055
+SO2
+0.269**
+0.097
+Constant
+10.4**
+5.367
+R2
+0.48
+AIC
+2349.292
+SIC
+2404.135
+
+=== PAGE 25 ===
+Vol.:(0123456789)
+Discover Environment           (2025) 3:205  
+| https://doi.org/10.1007/s44274-025-00418-0 
+	
+Research
+the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will 
+need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+Appendix
+See Table 8
+See Fig. 10
+See Table 9

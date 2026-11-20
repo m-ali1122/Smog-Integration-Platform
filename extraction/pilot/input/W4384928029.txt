@@ -1,0 +1,649 @@
+=== PAGE 1 ===
+ARTICLE
+Machine learning coupled structure mining method
+visualizes the impact of multiple drivers on ambient
+ozone
+Han Xu1,2, Haofei Yu3, Bo Xu1,2, Zhenyu Wang1,2, Feng Wang1,2, Yuting Wei1,2, Weiqing Liang1,2, Jinxing Liu4,5,
+Danni Liang1,2,6, Yinchang Feng
+1,2 & Guoliang Shi
+1,2✉
+Ground-level ozone affects Earth’s climate and human health. The formation of ozone is a
+complex process, depending on both atmospheric chemical processes and meteorological
+factors. In this study, machine learning coupled with a structure mining analysis was applied
+to investigate the ozone formation mechanism in Tianjin, China. The results showed isoprene
+has the greatest individual impact on local ozone generation, which suggests the biogenic
+emission of vegetation contribute signiﬁcantly to native ozone pollution. The interaction
+between isoprene and nitrogen oxides is the strongest among precursors, with an obvious
+antagonistic effect between them. Reducing active volatile organic compounds is more
+effective for mitigating ozone pollution. Visualized network diagram also clearly illustrated
+the impacts of multiple drivers on ozone formation: isoprene, temperature and nitrogen
+oxides were the key drivers among all the inﬂuencing factors, other drivers (such as relative
+humidity) could assist the key drivers to collaboratively enhance or suppress ozone
+formation.
+https://doi.org/10.1038/s43247-023-00932-0
+OPEN
+1 State Environmental Protection Key Laboratory of Urban Ambient Air Particulate Matter Pollution Prevention and Control, Tianjin Key Laboratory of Urban
+Transport Emission Research, College of Environmental Science and Engineering, Nankai University, 300350 Tianjin, China. 2 CMA-NKU Cooperative
+Laboratory for Atmospheric Environment-Health Research (CLAER), College of Environmental Science and Engineering, Nankai University, 300350
+Tianjin, China. 3 Department of Civil, Environmental, and Construction Engineering, University of Central Florida, Orlando, FL, USA. 4 State Key Laboratory of
+Precision Measuring Technology and Instruments, Tianjin Key Laboratory of air pollutants Monitoring Technology, School of Precision Instrument and Opto-
+electronics Engineering, Tianjin University, 300072 Tianjin, China. 5 Intelligent environmental protection industry joint training base, College of Environmental
+Science and Engineering, Nankai University, 300350 Tianjin, China. 6 Air Pollution Control Technology Development and Industrialization Center, College of
+Environmental Science and Engineering, Nankai University, 300350 Tianjin, China. ✉email: nksgl@nankai.edu.cn
+COMMUNICATIONS EARTH & ENVIRONMENT | (2023) 4:265 | https://doi.org/10.1038/s43247-023-00932-0 | www.nature.com/commsenv
+1
+1234567890():,;
+
+=== PAGE 2 ===
+O
+zone (O3) plays an important role in global public health
+and land ecosystem1,2. Long-term exposure to elevated
+concentrations of O3 has been link to negative health
+outcomes, such as cardiovascular and respiratory diseases, among
+others3,4. Studies have shown that ﬁne particulate matter (PM2.5)
+concentrations in China have been reduced by 30–40% from 2013
+to 2017, while ambient O3 concentrations have increased unex-
+pectedly in many urban areas in China, since the implementation
+of the Air Pollution Prevention and Action Plan in 20135–7. The
+O3 annual average maximum 8 h-average 90-percentile value
+(M8A90) in China has increased by 28.8% in the past 7 years
+since 20138. Consequently, O3 pollution has become an emerging
+concern in China. Understanding the formation mechanism of
+O3 is crucial for effectively assessing and designing reﬁned poli-
+cies for O3 reduction in the future9,10.
+A number of drivers are involved in the formation of O3,
+including precursors, chemistry process and meteorology10–12.
+All of these drivers increase the complexity of O3 generation
+mechanism. Nitrogen oxides (NOx) and volatile organic com-
+pounds (VOCs) are the main precursors of O313,14. The con-
+version from NO to NO2 will be accelerated in the presence of
+VOCs; and O3 will form by the photolysis of NO2 in the presence
+of O215–17. In addition, a higher fraction of light absorbing
+components in PM2.5 can enhance the reduction of O3 formation
+rates13,18,19. O3 formation is also affected by meteorological
+conditions such as temperature (T) and wind speed (WS).
+Meteorology not only affects emissions of NOx and VOCs, but
+also inﬂuences reaction rates that either produce or consume
+O320–22. Therefore, it is essential to examine the impact of various
+drivers on O3 generation, and the relationships among multiple
+drivers, to help developing corresponding regulatory strategy.
+However, existing studies lack consensus on the above issues, due
+largely to the complex and non-linear relationships among these
+drivers, and it’s difﬁcult to quantitatively estimate the effects of
+above drivers on the formation of O3. In complex atmospheric
+environment, unfortunately, the conditions and inﬂuencing fac-
+tors will be even more complicated.
+Machine learning (ML) methods are data-driven, and can
+effectively establish the complex and non-linear relationships
+between input features and output predictor variables23–25.
+Recently, multiple ML methods such as random forest (RF),
+convolutional neural network (CNN) and artiﬁcial neural net-
+work (ANN) have been applied to predict air pollutant (O3,
+PM2.5, NOx, and NH3 et al.) concentrations and to analyze the
+causes of air pollution26–29. Studies have showed that the RF
+model coupled with some model-unrelated interpretation meth-
+ods (such as partial dependence plots (PDP) approach), can
+speciﬁcally analyze the response relationship between features
+and the dependent variables30,31. However, the above methods do
+not attempt to examine the structure of the ML model itself, and
+do not account for the interactions among multiple features.
+Structure mining is a model-related interpretation method pro-
+posed by Paluszynska32. Based on the generation rule of ML
+methods (for instance, the decision tree of RF), structure mining
+allows further exploring the interactions between pairwise fea-
+tures (drivers on O3 formation). The internal operations of ML
+can be well visualized, which will clarify the relationship among
+multiple features. Therefore, ML coupled with structure mining
+method may have potential advantages in elucidating complicated
+issues involving multiple drivers, though this method is rarely
+applied in the ﬁeld of atmospheric science, especially for inves-
+tigating the causes of O3 pollution.
+In the work, we coupled structure mining analysis and a ML
+method (RF), to reveal the effects of multiple drivers on O3 for-
+mation based on a multi-year dataset from Tianjin (an important
+city in the Beijing-Tianjin-Hebei Urban Agglomeration of China
+which is polluted by O3). ML result identiﬁes the most important
+drivers, while structure mining analysis explores the strength of
+interactions between paired drivers. Visualized network diagram
+clearly illustrated the most crucial key-drivers (isoprene, T and
+NOx in this work) among all potential drivers, and showed
+potential interactions between the key-drivers and other drivers.
+The visualized results prove that the ML coupled structure
+mining method will be a useful tool for clearly exploring the key
+issues for O3 formation, and for providing guidance for the
+precision control of O3.
+Results and discussion
+Overview of drivers on O3 formation from observed dataset.
+Hourly online variations of O3 and its inﬂuencing factors for
+multiple years (2017.10–2020.7) were collected in Tianjin, with
+monthly variation illustrated in Fig. 1. Numerous previous studies
+have proved that VOCs consumed during the transport from
+sources to observation sites play an important role for O3
+generation3,33,34. Complex chemical reactions lead to highly
+reactive VOCs species being consumed to varying degrees from
+sources to the observation sites, which can lead to biases in
+studying the impact of VOC on O3. Thus, to account for such
+process, we used initial VOCs (fresh VOCs emitted from sources)
+obtained from simulations to compensate for VOC losses not
+included in observed data (more details on initial VOCs can be
+found in the Supplementary Note 4 and Supplementary Table 2).
+Overall, VOCs, NOx and PM2.5 concentrations showed obvious
+regular variation patterns, with lower levels in summer and
+higher in winter. O3 concentration exhibited a characteristic of
+lower levels in winter and higher in summer, mainly due to
+increased photochemistry in warmer months. Considering that
+different VOC species have different photochemical activities on
+O3 formation, monthly variations of four VOCs categories
+(alkanes, alkenes, alkynes, and aromatics) were also illustrated
+(Fig. 1b). VOCs compositions were not consistent among months
+though alkanes were generally the most abundant species.
+Besides, the variation of alkenes was similar to that of O3,
+implying that alkenes may be important for O3 generation. We
+also distinguished between biogenic and anthropogenic VOCs
+(Supplementary Fig. 9). The same variation of biological VOCs
+and O3 also suggests the important role of plant emissions.
+Among meteorological parameters, T and relative humidity (RH)
+were higher in summer and autumn, and lower in winter and
+spring. The mean wind direction (WD) was dominated by
+southeast winds (detailed descriptions of data were shown in
+Supplementary Table 1).
+From the observations, we observed that the above drivers
+(especially alkenes, NOx, and T) had obvious similar or opposite
+variation characteristics as compared with O3. Therefore, there
+may exist a complex non-linear relationship between O3 and its
+drivers. Based on this assumption, a “data-driven” ML approach
+can be considered to reveal the effects of various drivers on O3
+formation.
+Effects of individual drivers on O3 formation. In order to
+illustrate, using visual network diagram, the effects of multiple
+drivers on O3, we need to ﬁrst quantify the effects of individual
+drivers. A ML method called random forest (RF) was applied here
+to explore such individual effects. The selection process of the ML
+model is shown in Supplementary Fig. 8. In light of the previous
+work, the precursors (mainly VOCs and NOx) and meteorological
+conditions are usually considered as the main drivers for O3
+formation6,13,28. Therefore, we selected the most important VOC
+species (top 10 VOCs calculated by ozone formation potential,
+OFP, see Supplementary Note. 4), NOx, meteorology conditions
+ARTICLE
+COMMUNICATIONS EARTH & ENVIRONMENT | https://doi.org/10.1038/s43247-023-00932-0
+2
+COMMUNICATIONS EARTH & ENVIRONMENT | (2023) 4:265 | https://doi.org/10.1038/s43247-023-00932-0 | www.nature.com/commsenv
+
+=== PAGE 3 ===
+(T, RH, SR, WS, WD) and PM2.5 (the effects of secondary organic
+carbon (SOC), primary organic carbon (POC), particle surface
+area (PSA) were considered) as the variables for building the RF
+model (daytime dataset only, since O3 generation exclusively
+occurs during daytime). RF can provide an initial assessment of
+variable importance (namely the effects of individual drivers on
+O3 formation in this work) using increases in MSE increase and
+node purity35–37 (see Supplementary Note 3). Through impor-
+tance analysis, we can preliminarily explore the impact of indi-
+vidual drivers.
+The results of RF are shown in Fig. 2. Isoprene, as the
+dominant
+species
+of
+biogenic
+volatile
+organic
+compounds
+(BVOCs), has the highest impact (21.09%), likely due to its high
+kinetic reactivity among alkene species. Previous studies have
+conﬁrmed that isoprene has a high maximum incremental
+reactivity38 (as quantiﬁed by maximum incremental reactivity,
+MIR, reﬂecting the sensitive of O3 to VOCs emissions. The MIR
+of isoprene is 10.61, about 10 times that of some inactive alkanes).
+Other than isoprene, NOx had the secondary highest impact
+(10.83%) among all precursors. The photochemical reaction cycle
+among
+NO,
+NO2
+and
+O3
+is
+the
+basis
+of
+atmospheric
+photochemical process and the photolysis of NO2 is the main
+source of O3. Therefore, NOx can provide a substantial pool for
+O3. The coexistence of NO, NO2 and VOCs in the atmosphere
+can lead to photolysis production of O3 from NO2, under the
+presence of ultraviolet radiation (Eq. 1 and Eq. 2)5. As for
+meteorological factors, the most important driver was T (20.42%).
+Theoretically, high temperature directly enhances the photo-
+chemical reaction rate, resulting in high O3 production39. RH also
+has
+important
+impact
+(5.53%)
+among
+all
+meteorological
+conditions. It is worth noting that RH may have negative effects
+on the formation of O340,41 (some important negative effects may
+also be considered as important by variable importance analysis).
+Following RH are SR (2.62%), WS (2.11%) and WD (2.02%).
+Changes in RH and WD are often closely related to monsoons.
+When the East Asian summer monsoon arrives, the West Paciﬁc
+subtropical high is strong, which will cause high temperature, low
+humidity, and little cloud in northern China, causing an increase
+in O3 concentration34,42. Higher SR will intensify photochemical
+reactions, subsequently increase O3 mass concentrations. WS
+signiﬁcantly affect the diffusion or accumulation of pollutants,
+and O3 accumulation is easier under low wind speed.
+NO2 þ hv ! NO þ Oð 3PÞ
+ð1Þ
+Oð 3PÞ þ O2 þ M ! O3 þ M
+ð2Þ
+In addition, in order to better investigate the impact of PM2.5
+on O3 generation, we also considered the impact of SOC, POC
+and PSA (calculation method can be found in Supplementary
+Note 5) in RF calculations. It can be found that SOC has the
+greatest impact (7.79%), and there exists a competitive relation-
+ship between SOC and O3 due to their sharing of the same
+precursors3. The next driver was PSA (4.19%). A higher PSA will
+facilitate heterogeneous reactions on particle surface to generate
+NO3-, which will compete for NOx required for O3 generation11.
+Besides, the light absorption capacity of POC also affects the
+formation of O3. These result shows that the impact of particulate
+matter on O3 cannot be ignored. We also used other interpretable
+Fig. 1 Monthly variation patterns of precursors and meteorological conditions during observation period. a Shows monthly variations of O3 (ppbv),
+PM2.5 (μg/m3) and NOx (ppbv). b Shows monthly variations of VOCs (ppbv) and four VOCs categories (alkanes, alkenes, alkynes, and aromatics).
+c Shows monthly variations of T (°C) and RH (%). d Shows monthly variations of solar radiation (SR, W/m2), wind speed (WS, m/s) and WD. Monthly
+variations showed similar trends for alkenes, temperature and O3, but opposite for NOx.
+COMMUNICATIONS EARTH & ENVIRONMENT | https://doi.org/10.1038/s43247-023-00932-0
+ARTICLE
+COMMUNICATIONS EARTH & ENVIRONMENT | (2023) 4:265 | https://doi.org/10.1038/s43247-023-00932-0 | www.nature.com/commsenv
+3
+
+=== PAGE 4 ===
+tools to verify the robustness of the importance of variables
+(Supplementary Fig. 6 and Supplementary Fig. 7).
+In above analysis, RF method quantiﬁed the effects of
+individual drivers on O3, though the direction of such impacts
+(positive or negative, or P/N) cannot be directly derived by RF.
+Understanding the P/N effects is helpful for gaining deep insights
+into relevant processes governing O3 formation. For this reason,
+we further explored P/N effects based on RF-PDP method
+(sensitivity curves of individual drivers) in the actual atmospheric
+environment.
+PDP
+curves
+can
+be
+obtained
+by
+separately
+controlling values of the speciﬁed drivers to change within a
+speciﬁc range, and averaging the corresponding changes of O3
+concentrations predicted by the RF model. The curves of
+important drivers were presented in Fig. 3. Overall, among the
+precursors of O3, the majority of VOCs species showed P effects
+(especially alkenes which was dominated by isoprene, Fig. 3a and
+Supplementary Fig. 3). Interestingly, as the concentrations of NOx
+increased, O3 decreased, indicating a N effect of NOx. Although
+NO2 can generate O3, excessive NOx would titrate O3 which led
+to the reduction of O3 concentration11,43,44. Moreover, based on
+Empirical Kinetics Modeling Approach (EKMA curve analysis,
+see Supplementary Fig. 2), the study region is located within
+VOC-limited regime45,46, which further conﬁrms that excessive
+NOx will consume O3. In addition to precursors, among
+signiﬁcant meteorological conditions, T shows obvious P effect,
+while RH posed a N effect. More details on the effects of
+individual drivers are provided in Supplementary Fig. 3. For
+further exploring the causes of severe O3 pollution, we also used
+the local interpretable model-agnostic explanations (LIME) to
+explain individual samples with O3 concentration closed to the
+M8A90 (70.38 ppbv), which reﬂects the level of O3 pollution
+(Fig. 3e and Supplementary Figs. 4–5). We can detect that under
+extreme conditions, temperature plays an important role in O3
+generation, and isoprene emitted by plants is also an important
+source of O3 generation. NOx and RH have side effects on O3
+production.
+Since the response of O3 to drivers may be different from
+season to season, we have divided the months from different
+seasons, trained RF models for each season and estimated feature
+importance of each driver. Also, PDP plots were also plotted to
+study the response of O3 concentration to drivers in each season.
+The results (Fig. 4) show that in spring, the impact of
+meteorological conditions is relatively large (especially T and
+RH). While in summer, the effect of SOC is important which
+mainly because meteorological conditions in summer are also
+conducive to the formation of secondary organic aerosols, which
+have same precursors as O3. Therefore, due to their similar
+changing trends, the impact of SOC measured by data-driven
+based ML method is signiﬁcant. Drivers following SOC are RH
+and isoprene. In autumn, it is more inﬂuenced by T, closely
+Fig. 2 Effects of individual drivers on O3 formation as estimated by RF. a and b Brieﬂy show the process of RF operation. c Shows the effects of individual
+drivers as estimated by variable importance analysis. d Shows the prediction performance of RF model in the test set. Among all drivers, isoprene, T and
+NOx have the most important individual inﬂuence.
+ARTICLE
+COMMUNICATIONS EARTH & ENVIRONMENT | https://doi.org/10.1038/s43247-023-00932-0
+4
+COMMUNICATIONS EARTH & ENVIRONMENT | (2023) 4:265 | https://doi.org/10.1038/s43247-023-00932-0 | www.nature.com/commsenv
+
+=== PAGE 5 ===
+followed by NOx. Winter is more affected by NOx. This is mainly
+due to the higher concentration of NOx in winter compared to
+other seasons, which seriously affects the generation of O3. The
+RF-PDP results show that O3 concentration tends to increase
+with the increase of the majority of VOCs species which was
+dominated by isoprene in all seasons, especially in summer and
+autumn (the increase relatively small in winter when the
+concentration of isoprene is low), and decrease with the increase
+of NOx in all seasons. In addition to these precursors, the
+important meteorological conditions T and RH responded
+approximately the same across seasons, with T showing a positive
+impact on O3 generation and RH a negative.
+Interactions of paired drivers. Above analysis of drivers on O3
+by RF brieﬂy explained their individual effects. The interactions
+among multiple drivers also play crucial roles on O3 formation,
+due to the fact that O3 is affected by multiple complex drivers.
+Therefore, the potential interactions among pairs of drivers need
+to be investigated. Although the RF model cannot be used to
+directly investigate such interactions between paired drivers,
+exploring the structure of decision trees in RF can help extracting
+information on the paired drivers. The main way of such struc-
+ture mining analysis is based on the concept of mean minimal
+depth (MMD, the mean distance from the depth of one driver to
+the root of the tree, Fig. 5a). For a single driver, it’s considered to
+be more important to the generation of O3, if its MMD is shal-
+lower. Based on the concept of MMD, we can further quantify
+potential interactions between paired drivers by exploring their
+conditional minimal depth (CMD, the mean distance between
+two drivers in trees, Fig. 5b). Similar to MMD, the interactions
+Fig. 3 Positive or negative (P/N) effects of individual drivers on O3 formation as estimated by RF-PDP and effects as estimated by LIME. a and b Show
+P effects of isoprene and T. c and d Show N effects of NOx and RH. e Shows effects of drivers as estimated by LIME when O3 concentration closed to the
+M8A9. When O3 pollution is severe, temperature and important active VOCs have a signiﬁcant positive impact on O3 generation, while RH and NOx have
+an obvious negative impact.
+Fig. 4 Effects of individual drivers on O3 formation in each season. a Shows the effects of individual drivers as estimated by variable importance analysis
+in each season. b–e Show positive or negative (P/N) effects of isoprene, T, NOx and RH on O3 formation as estimated by RF-PDP in each season,
+respectively.
+COMMUNICATIONS EARTH & ENVIRONMENT | https://doi.org/10.1038/s43247-023-00932-0
+ARTICLE
+COMMUNICATIONS EARTH & ENVIRONMENT | (2023) 4:265 | https://doi.org/10.1038/s43247-023-00932-0 | www.nature.com/commsenv
+5
+
+=== PAGE 6 ===
+between paired drivers will be considered stronger, if their CMD
+is shallower.
+The results of MMD and CMD by structure mining were
+shown in Fig. 5c and Fig. 5d. For MMD, isoprene, T and NOx
+were closer to the root among all the drivers, indicating they were
+the key drivers. Isoprene had the lowest MMD (1.24); T and NOx
+also had low MMD (below 2). On the other hand, MMDs of other
+drivers were higher than 2.5, suggesting they were not as
+important for the formation of O3 as the three key drivers.
+Figure 5d showed CMD values for 20 most important interac-
+tions. We observed that isoprene-T had the shallowest CMD
+values, indicating that the interactions between isoprene and T
+had the most important impact on the formation of O3. Higher
+temperature will generally promote the emission of biogenic
+volatile organic compounds (BVOCs, mainly isoprene), and
+accelerate photochemical reactions that produce O333. Paired
+drivers following isoprene-T were T-NOx, isoprene-NOx, and
+isoprene-SOC, etc. Previous researches conﬁrmed that the
+potential connections between the above paired drivers can
+substantially determine O3 formation. The interaction between
+paired T-NOx is also important because temperature can
+determine the reaction paths of NOx11,47. Isoprene-NOx had
+the shallowest CMD values among precursors. Previous studies
+have also suggested that the presence of isoprene will affect the
+“NOx cycle”, which will produce O311. The strong interactions
+between isoprene-SOC suggest that isoprene is also the precursor
+of secondary organic aerosol which can accelerate the formation
+of SOC3,48,49. In order to further display the interactions, we used
+RF-3dPDP to estimate how the O3 was inﬂuenced by the synergy
+of paired drivers. RF-3dPDP can strip other feature parameters
+and speciﬁcally analyze the effects of paired feature parameters on
+the model. The strongest four pairs of interactions screened out
+by CMD were further displayed through RF-3dPDP, and the
+results were shown in Fig. 6. The results provided us with more
+insights into the impact of paired drivers on O3 formation and
+some most effective pathways to reduce the O3 concentration
+based on paired drivers. We can more clearly detect that reducing
+isoprene is more effective for local O3 reduction than reducing
+NOx (Fig. 6c); The presence of isoprene and high temperature
+simultaneously lead to an increase in O350.
+Visualization of network diagram. Visual diagram can clearly
+illustrate network relationships among all drivers and O3, espe-
+cially under complex ambient conditions. Hence, we built the
+network diagram among multiple drivers using visualization tools
+based on CMD obtained from structure mining. We ﬁrstly
+screened 54 paired driver interactions as determined by the
+aforementioned CMD metrics (CMD < 4). Then, we further cal-
+culated interaction coefﬁcients (IC), which are important visua-
+lization parameters for building network diagram. The calculation
+formula and details of IC are shown in Methods (for IC, a higher
+value indicates stronger interaction of the paired drivers, Sup-
+plementary Table 3). Finally, we created the network diagram
+(Fig. 7) based on the IC values of paired drivers, using visuali-
+zation tool Gephi.
+The advantage of network diagram is that it can intuitively
+display key drivers (placed in network centers with deep colors)
+Fig. 5 Structure mining analysis of drivers. a and c Show the schematic diagram of mean minimal depth (MMD) and conditional minimal depth (CMD) in
+the RF model; A represents an important driver such as isoprene, B represents another important driver such as NOx. b Shows MMD for different drivers.
+Isoprene, T and NOx were closer to the root of the trees than the other drivers. d Provides CMD for the 20 strongest interactions. Isoprene-T, T-NOx,
+isoprene-NOx, isoprene-SOC were paired drivers with the strongest interactions.
+ARTICLE
+COMMUNICATIONS EARTH & ENVIRONMENT | https://doi.org/10.1038/s43247-023-00932-0
+6
+COMMUNICATIONS EARTH & ENVIRONMENT | (2023) 4:265 | https://doi.org/10.1038/s43247-023-00932-0 | www.nature.com/commsenv
+
+=== PAGE 7 ===
+Fig. 6 The strongest four pairs of interactions displayed through RF-3dPDP. a–d Show the synergistic effects of paired isoprene-T, T-NOx, isoprene-NOx,
+isoprene-SOC on O3 formation respectively. Reducing isoprene is more effective for local O3 reduction than reducing NOx.
+Fig. 7 Network diagram for drivers of O3. a and b Show the schematic diagram of interaction coefﬁcient (IC); A represents an important driver such as
+isoprene, B represents another important driver such as NOx. c Shows network diagram for drivers of O3; Isoprene, T and NOx are key drivers; other
+assistant drivers are less important, though they collaborate with key drivers to promote O3 formation.
+COMMUNICATIONS EARTH & ENVIRONMENT | https://doi.org/10.1038/s43247-023-00932-0
+ARTICLE
+COMMUNICATIONS EARTH & ENVIRONMENT | (2023) 4:265 | https://doi.org/10.1038/s43247-023-00932-0 | www.nature.com/commsenv
+7
+
+=== PAGE 8 ===
+among all inﬂuencing factors, and illustrate the strengths of
+interactions between drivers (line thickness). From the network
+diagram, we can clearly identify isoprene, T and NOx as key
+drivers (they have the shallowest MMD and interact frequently
+with other drivers), indicating that they are the most critical
+drivers for O3 formation. Although other drivers are less
+important than the key drivers, they do collaborate with the
+key drivers to promote O3 formation. In this paper, we call these
+factors assistant drivers. Both the interactions between key
+drivers, as well as between key drivers and assistant-drivers,
+cannot be ignored. Among the most important key driver,
+isoprene maintains strong interactions with multiple drivers
+(including other key drivers NOx and T; assistant drivers such as
+RH, SOC). As a crucial precursor of O3, it is inextricably linked
+with NOx. As with other alkenes, the reaction of isoprene with
+OH proceeds at nearly the limit of gas kinetic and almost entirely
+by addition. Rich organic peroxy radical (RO2) react with NO to
+generate O3; a small yet important, branch yields organic nitrate
+and, thereby, removes NOx from the atmosphere51,52. The
+simultaneously presence of isoprene and NOx might slow down
+the growth of O3, compared with one critical driver alone due to
+the antagonistic effects between them. Similarly, there also exists
+antagonistic effects between isoprene and RH. In addition,
+isoprene and T have an obvious additive effect (both drivers
+play positive roles), both high concentrations of isoprene and
+high temperature promote O3 pollution. For another important
+center-driver, NOx has strong interaction with T and RH. The
+results were in agreement with previous studies in which
+meteorological drivers mainly inﬂuence reactive nitrogen (Nr)’s
+reaction pathways11. Higher temperature and lower RH enhanced
+photochemical pathway’s reaction rate43. For another meteor-
+ological key driver T, RH is its main assistant drivers. While
+under sunny summer conditions, high temperature and low
+relative humidity always occur at the same time at the observation
+site, which leads to the frequent occurrence of O3 pollution in
+summer.
+Conclusion and implications
+The complicated non-linear relationships between O3 and its
+many drivers (mainly precursors and meteorological parameters)
+make it difﬁcult to explore O3 formation mechanism. In this
+study, we used machine learning coupled structure mining
+method to study the causes of O3 and established a network
+diagram that clearly illustrated the effects of multiply drivers on
+O3. The established RF model has favorable performance and the
+results well indicated the individual impact of drivers on O3.
+Among all precursors, active VOCs especially isoprene, are the
+most important since the sampling site is located in suburbs with
+high reactivity of alkenes. Among all meteorological factors,
+temperature plays a dominant role, mainly because higher tem-
+perature enhances photochemical pathway’s reaction rate. RF-
+PDP further shows the P/N effects of drivers. The majority of
+VOCs species show P effects. Interestingly, NOx exhibits a N
+effect because the study region is located in VOC-limited regime.
+It also suggested that controlling the generation of most VOCs
+(especially isoprene) is more effective than controlling NOx at the
+research location. However, it does not mean that NOx control is
+not important. ML also shows that NOx is a key driver. Based on
+the analysis of theoretical modelling, it is also necessary to control
+NOx as a long-term strategy.
+Rather than being driven by one key driver alone, O3 formation
+is affected by multiple intertwined drivers. The interactions
+between paired drivers were further quantiﬁed by structure
+mining method which was helpful for policy-makers to develop
+target solutions. Among all paired driver groups, isoprene-T had
+high interaction strength which highlighted its importance. Iso-
+prene and NOx have the highest interaction between precursors.
+In addition, the network diagram clearly illustrated these key
+interactions and drivers. The results are consistent with those
+found in previous theoretical analysis. Meteorological drivers
+dominate the Nr reaction pathways. The presence of active VOCs
+will affect atmospheric “NOx cycle”, which will produce O3. But
+the simultaneous presence of isoprene and NOx might slow down
+the growth of O3, compared with the presence of one critical
+driver alone.
+The application of ML techniques in atmospheric environment
+research ﬁeld is still in its infancy, but ML methods are expected
+to provide further insights into the pollution formation process.
+In the ambient environment, air pollution is the result of multiple
+drivers. However, it’s difﬁcult for traditional laboratory studies or
+models that were based on chemical mechanisms to fully account
+for the wide breadth of conditions during the formation of pol-
+lution, and it is also exceedingly difﬁcult to analyze the network
+effects among multiple factors. Machine learning and structure
+mining technology could at least partially overcome the above
+shortcomings. Starting from the structure of ML method and
+visualizing its internal operation, we were able to identify key
+drivers and their assistant drivers from their complex interac-
+tions, and established a network diagram, which provide deeper
+and clearer insights into the causes of O3 pollution. Our study
+provides a framework for building robust models and for iden-
+tifying the critical drivers of O3 among multiple potential pre-
+cursors and the inﬂuence of meteorological conditions. We
+believe that the visualization techniques of ML can play a more
+important role in the ﬁeld of multi-factor studies such as carbon
+reduction, human disease or anticancer drug research.
+Methods
+Sampling and monitoring. The sampling campaign was conducted at the campus
+of Nankai University (38°59′ N, 117°19′ E) in the Jinnan district of Tianjin, from
+October 2017 to July 2020. It is a typical rural area, surrounded by park and several
+universities, and located far from major highways and high trafﬁc zones with
+relatively small population density. Hourly concentrations of VOCs, NOx, O3, and
+PM2.5 were measured at 5 m above ground level by multiple instruments. Con-
+centrations of ﬁfty-four VOCs species, and chemical components of particles were
+also measured. Meteorological parameters, including T, RH, WS, WD, and SR,
+were monitored by an automatic meteorological observation system (WS600-UMB,
+LUFFT). More details about the observations can be found in the Supplementary
+Note 1.
+Random forest. RF is an ensemble supervised learning method, which can be
+regarded as an extension of decision tree53–55. In this work, RF prediction models
+were constructed using the “randomForest” package in R programming language
+(R 4.1.2). The RF model used 500 random decision trees and selected 1/3 random
+features at each node. The R2 (coefﬁcient of determination) and RMSE (Root Mean
+Square Error) values between predictions and observations were calculated to
+evaluate model performance, and the calculation formula can be found in Sup-
+plementary Note 3. RF provide two tools to estimate the importance of individual
+features, mean-square error (MSE) increase and node purity increase56,57. Here, in
+order to improve the robustness of the importance, we convert MSE increase and
+node purity into percentages, and calculated their average value as the ultimate
+variable importance. The RF modeling in this study included multiple years
+(2017.10–2020.7) daytime dataset to examine the individual effect of drivers on O3.
+A total of 3614 valid samples were acquired during this period (including 2529
+training samples and 1085 testing samples). We included some explanations on RF
+and other relevant interpretable tools in Supplementary Note 3.
+RF-PDP method. Sensitivity curve of individual driver can be further explored by
+RF-PDP method which allows us to study P/N effects. PDP58,59 can isolate other
+factors, and speciﬁcally estimate the relationship between individual or paired
+feature parameters and predictor variables. Here, the sensitivity analysis of indi-
+vidual or paired drivers on O3 were calculated by RF-PDP or RF-3dPDP method,
+which was implemented by R package “PDP”. The calculation function of RF-PDP
+was shown in Eq. 3.
+fðXSÞ ¼ 1
+n ∑
+n
+i¼1 RFðXS; XðiÞ
+C Þ
+ð3Þ
+ARTICLE
+COMMUNICATIONS EARTH & ENVIRONMENT | https://doi.org/10.1038/s43247-023-00932-0
+8
+COMMUNICATIONS EARTH & ENVIRONMENT | (2023) 4:265 | https://doi.org/10.1038/s43247-023-00932-0 | www.nature.com/commsenv
+
+=== PAGE 9 ===
+where f XS
+
+
+stands for the prediction value of random forest model when with
+inputs of XS; RF stands for a trained random forest model; XS is the feature
+selected to calculate the partial dependence function in the random forest model;
+XðiÞ
+C stands for the features unselected in the random forest model which are input
+into the model as a ﬁxed value; n is the number of samples.
+Structure mining method. Understanding the internal structure of RF can reveal
+and quantify the relationships among multiple features. However, RF is a “black
+box” model, which cannot directly reveal the relationships among various features
+in its internal structure. Hence, we utilized the structure mining method to mine
+and analyze the structure of the “tree” of RF for quantifying the interactions
+between paired drivers, based on the concept of mean minimal depth (MMD). For
+an individual variable Xi, the minimal depth measures the distance (measured by
+the number of edges in the decision tree) from the root of the entire tree to the
+closest root of a maximal A-subtree, and the mean minimal depth is the average of
+the minimal depths of the variable Xi across all trees32. If the MMD of variable Xi is
+shallow, it indicates that Xi has a better segmentation effect on the data, implying
+that it is more important to the predictor variable. More importantly, conditional
+minimal depth (CMD, based on MMD) between paired drivers can also be utilized
+to calculate their interaction strength60, which measures the mean minimal depth
+of variable Xj in the maximal Xi-subtree (Xi represents another variable different
+from Xj). Similarly, a shallow CMD between Xi-Xj indicate that their interaction is
+stronger. The MMD and CMD of features were initially calculated using the
+“randomForestExplainer” package in R programming language (R 4.1.2).
+Network diagram by visualization method. Network diagram can clearly show
+the interactions among multiple features, which can visualize the internal structure
+of the RF model. The relationship between paired features (visualization values) are
+the basis for visualizing the network diagram. Here, we calculated interaction
+coefﬁcient (ICAB, signiﬁcant visualization value) by integrating the CMD of
+paired features obtained from structure mining, and the frequency factor (occur-
+rence of the interaction of B and the maximal A-subtree among the trees). Fre-
+quency factor reﬂects the closeness of paired feature, and combining with CMD
+can improve the physical meaning and stability of the interaction coefﬁcient. The
+speciﬁc calculation formula of ICA-B was provided in Eq. 4. A greater ICA-B sug-
+gests that the interaction between feature A and B is stronger.
+ICAB ¼ OAB
+Ntree
+´
+1
+CMDAB
+ð4Þ
+Where ICA-B is interaction coefﬁcient of A and B, which represents the interaction
+strength between A and B, OAB is the occurrence of the interaction of B and the
+maximal A-subtree among the trees, Ntree is the total number of trees in the forest,
+CMDAB is the mean minimal depth of B in the maximal A-subtree, that is, the
+conditional minimal depth.
+Finally, we import the visualization data based on IC into the visualization
+model (Gephi 0.9.2), to establish the network diagram.
+Data availability
+The data included in this study could be downloaded at https://ﬁgshare.com/ (https://doi.
+org/10.6084/m9.ﬁgshare.22012421.v1). Additional data that support the plots and the
+ﬁndings of this study are available from the corresponding author (G.S.) upon reasonable
+request.
+Code availability
+The code to carry out the current analyses is available from the corresponding author
+upon request.
+Received: 7 February 2023; Accepted: 13 July 2023;

@@ -1,0 +1,1301 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+https://doi.org/10.5194/acp-26-1907-2026
+© Author(s) 2026. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Sensitivity of photochemical surface ozone formation
+regimes to emissions and meteorology in India
+Gopalakrishna Pillai Gopikrishnan1,2, Daniel M. Westervelt2, and Jayanarayanan Kuttippurath1
+1CORAL, Indian Institute of Technology Kharagpur, Kharagpur 721302, India
+2Lamont-Doherty Earth Observatory, Columbia University, New York 10964, NY, USA
+Correspondence: Daniel M. Westervelt (danielmw@ldeo.columbia.edu) and Jayanarayanan Kuttippurath
+(jayan@coral.iitkgp.ac.in)
+Received: 6 March 2025 – Discussion started: 12 May 2025
+Revised: 5 January 2026 – Accepted: 12 January 2026 – Published: 6 February 2026
+Abstract. Atmospheric aerosols signiﬁcantly contribute to air pollution and inﬂuence atmospheric chemistry,
+impacting air quality and public health. Decrease in aerosols can hinder the radical uptake sink of HO2, and thus
+increase NOx and OH, and subsequently increase ozone levels. This study investigates the seasonal variations of
+PM10 and aerosol surface area and their effect on surface ozone levels in India, using the GEOS-Chem Chemical
+Transport Model for the years 2018 and 2022, two years with high and low simulated PM10 concentrations,
+respectively. The results reveal substantial seasonal variations in PM10 and aerosol surface area. In winter (DJF),
+higher PM10 and aerosol surface area in the Indo-Gangetic Plain (IGP) and western Central India (CI) result
+from biomass burning and industrial activity, while coastal regions show lower aerosol surface area. A decrease
+in aerosol surface area is seen during the pre-monsoon (March–April–May; MAM) and monsoon (June–July–
+August–Septmember; JJAS), followed by an increase in the post-monsoon (ON) season. As a result, aerosol-
+induced HO2 uptake during winter and post-monsoon suppress surface ozone by approximately 5–10 µgm−3 in
+2022 when compared to that of 2018. In contrast, during monsoon in 2022, the decrease in aerosol surface area
+caused an ozone increase of 5–7.5 µgm−3 when compared to that of 2018. On average, this increase in surface
+ozone due to the decrease in aerosols can be mitigated by reducing anthropogenic NOx emissions by about
+25 %–50 %. Thus, we recommend integrated strategies addressing aerosols, precursor emissions and regional
+meteorology to combat ozone pollution.
+1
+Introduction
+In recent decades, surface ozone (O3) has gained signiﬁcant
+research attention due to its role as a transient (ranging from
+a few hours to a few weeks) secondary pollutant and its
+detrimental impacts on human health and agricultural yield
+(e.g., Mills et al., 2007; Avnery et al., 2011; Rathore et al.,
+2023; Gopikrishnan and Kuttippurath, 2024). It is an impor-
+tant trace gas in tropospheric chemistry, facilitating oxidation
+processes as the principal source of hydroxyl radicals (OH)
+(Logan, 1985) while also involved in chemical reactions with
+various organic molecules (Anderson et al., 2007). Ozone in
+the troposphere is a secondary pollutant generated via pho-
+tochemical reactions that involve carbon monoxide (CO) and
+volatile organic compounds (VOCs) together with nitrogen
+oxides (NOx = NO + NO2), recognised as ozone precursors
+(Crutzen et al., 1995; Gopikrishnan et al., 2022). However,
+these processes are dependent on solar radiation, with the re-
+action rate often peaking during summer months.
+The formation dynamics of surface ozone is greatly af-
+fected by the presence of precursors such as NOx and VOCs,
+resulting in NOx-limited and VOC-limited regimes (Fiore
+et al., 2002; Lu et al., 2019). In the NOx-limited regime,
+the concentration of NOx is low compared to VOCs, imply-
+ing that increasing NOx levels can promote further ozone
+generation due to inadequate NOx to completely react with
+VOCs. In a VOC-limited regime, the availability of VOCs is
+restricted, and further VOC emissions can signiﬁcantly en-
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+1908
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+hance ozone formation, whereas additional NOx may have
+less effect on ozone formation. Nevertheless, these regimes
+are signiﬁcantly affected by local emission sources, atmo-
+spheric chemistry and climatic conditions. For instance,
+aerosols can inﬂuence these regimes by modifying the con-
+centration of hydroxyl (OH) and hydroperoxyl (HO2) radi-
+cals, affecting the equilibrium between NOx and VOCs and
+eventually determining the rate and extent of ozone gener-
+ation in different locations (Jacob et al., 1995; Feng et al.,
+2016; Wang et al., 2018; Li et al., 2019a; Ivatt et al., 2022;
+Gopikrishnan et al., 2025).
+Previous studies based on ground-based measurements
+from urban centers and industrial sites have shown substan-
+tial decrease in the particulate matter (PM) in the Indian cities
+post the implementation of National Clean Air Programme
+(NCAP), which primarily targets reducing the city-level PM
+pollution by 20 %–30 % in 131 cities when compared to that
+of 2017–2018. Gopikrishnan and Kuttippurath (2024) stud-
+ied the Daily maximum 8 h average (MDA-8) ozone changes
+and observed that cities such as Visakhapatnam and Tiru-
+pati reported zero days of MDA-8 ozone surpassing 100 ppb
+post the implementation of NCAP in 2022. In contrast, dur-
+ing the 2018 base year, Visakhapatnam and Tirupati experi-
+enced about 60 and 10 such days, respectively. Nevertheless,
+some cities in the Indo-Gangetic Plains (IGP) of India, for in-
+stance, Agra, Singrauli, Ghaziabad, with decreasing aerosol
+loading and particulate matter pollution (Gopikrishnan and
+Kuttippurath, 2025), show an increase in the surface ozone
+levels. This trade-off between PM and O3 was also men-
+tioned in other highly populated regions of the world. For
+example, Wang et al. (2020) also observed that the opposite
+changes in surface ozone and PM2.5 emerged as an unfore-
+seen consequence of China’s Clean Air Action Plan, aimed at
+reducing air pollution. Following the implementation of the
+plan, ozone levels increased over the summer in the North
+China Plain, due to reduced NOx emissions and steady or ris-
+ing VOC emissions, alongside signiﬁcant decreases in PM2.5
+concentrations. This indicates that addressing ozone pollu-
+tion requires deeper knowledge than broadly categorising it
+as NOx-limited or VOC-limited, as the inﬂuence of PM and
+aerosols is signiﬁcant (Zhao et al., 2023). Nevertheless, this
+variability in PM can also arise substantially due to changes
+in meteorology (Ivatt et al., 2022). Therefore, future air qual-
+ity management systems worldwide must include the intri-
+cate relationship between O3, PM, precursor emissions and
+the regionally prevailing meteorology to effectively reduce
+both pollutants simultaneously.
+Rural pollution is also a critical, yet often overlooked as-
+pect of air quality management, especially in a country like
+India, where a signiﬁcant portion of the population resides
+in rural areas (Pathak and Kuttippurath, 2022, 2024). Rural
+regions are not immune to air pollution; they face unique
+challenges such as solid fuel combustion for cooking, agri-
+cultural residue burning and increasing vehicular emissions
+due to expanding road networks (Bhuvaneshwari et al., 2019;
+Chanana et al., 2023). These activities contribute to elevated
+levels of PM and ozone precursors, which can drift into ur-
+ban areas, exacerbating pollution in cities through regional
+transport mechanisms. Furthermore, rural air pollution has
+profound implications for public health, as rural popula-
+tions often lack access to healthcare infrastructure to address
+respiratory and cardiovascular diseases caused by poor air
+quality (Coker and Kizito, 2018; Manisalidis et al., 2020).
+It also impacts agricultural productivity, with rising ozone
+levels reducing crop yields, thereby threatening food secu-
+rity in agrarian economies like India (Pandya et al., 2022;
+Anagha et al., 2024). Addressing rural pollution is essential
+for achieving holistic improvements in air quality and ensur-
+ing equitable environmental health beneﬁts across urban and
+rural populations.
+Studies on the impact of aerosols on near-surface ozone
+formation have predominantly focused on the signiﬁcance
+of Aerosol Optical Depth (AOD) extinction in photochem-
+ical processes that generate ozone (Bian et al., 2007; Kim
+et al., 2013; Wang et al., 2019a). AOD quantiﬁes the degree
+to which aerosols scatter and absorb sunlight, hence inﬂu-
+encing the quantity of solar radiation that reaches the Earth’s
+surface. This subsequently affects the photochemical mecha-
+nisms that facilitate ozone synthesis in the lower atmosphere.
+Nevertheless, in areas with high aerosol concentrations, the
+reduction of surface ozone is not only governed by AOD ex-
+tinction, but also the aerosol surface area by offering reac-
+tive sites for chemical reactions with molecules such as HO2
+(Macintyre and Evans, 2011; Song et al., 2021). The interac-
+tion between aerosols and these species leads to the elimina-
+tion of ozone precursors, including OH radicals, which are
+vital for ozone production.
+In this study, we aim to evaluate the impact of PM10 and
+aerosol surface area on surface ozone pollution in India.
+PM10 affects surface ozone formation mainly by enhancing
+aerosol optical depth and surface area, which reduce the pho-
+tolysis rates of NO2 and O3 and decreases the concentrations
+of OH and HO2 radicals, resulting in reduced net photochem-
+ical ozone production (Liu et al., 2024). To characterise the
+aerosol-driven ozone inhibition, we explicitly account for the
+surface area contributions from secondary organic aerosol,
+mineral dust, sea salt, black carbon, and primary organic car-
+bon. As mineral dust and sea salt predominantly reside in the
+coarse fraction of PM10, this framework captures aerosol–
+ozone interactions that are not fully represented by PM2.5
+alone (Bian and Zender, 2003; Bonasoni et al., 2004; George
+et al., 2017; Alves et al., 2018). Furthermore, given that na-
+tional air-quality initiatives in India, such as the National
+Clean Air Programme (NCAP), target a 20 %–30 % reduc-
+tion in PM10 relative to 2018 levels, this analysis also as-
+sesses the potential implications of PM10 mitigation for sur-
+face ozone pollution (NCAP, 2023). Since several studies are
+available on the air pollution concentrated in the urban re-
+gions of India, our analysis therefore explores the ozone for-
+mation regimes across entire India, using a high-resolution
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+https://doi.org/10.5194/acp-26-1907-2026
+
+=== PAGE 3 ===
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+1909
+GEOS-Chem Chemical Transport Model. This allows us to
+examine the impact of regional and larger scale dynamics of
+ozone production, which are often inﬂuenced by agricultural
+practices, biomass burning and long-range pollutant trans-
+port. By simulating two distinct years – 2018 (a high PM10
+year and low rainfall year) and 2022 (a low PM10 year and
+normal rainfall year) with and without ﬁxed meteorology for
+the two years – and incorporating/excluding the reactive ab-
+sorption of HO2 onto aerosols (via the γ HO2 parameter),
+we aim to understand how reductions in PM10 levels inﬂu-
+ence aerosol surface area and the secondary ozone chemistry
+(Figs. S1 and S2 in the Supplement). Furthermore, we cat-
+egorize ozone generation regimes into NOx-limited, VOC-
+limited and Aerosol Inhibited Regime (AIR) regions based
+on the dominant termination reactions in surface ozone for-
+mation for each model grid (Ivatt et al., 2022). Additionally,
+by scaling down NOx emissions by 25 % and 50 %, we assess
+the efﬁcacy of national and local emission control measures
+in mitigating NOx emissions and their subsequent impact on
+surface ozone levels. This approach provides important in-
+sights into the chemistry between PM, precursor emissions
+and surface ozone across diverse geographical regions in In-
+dia, highlighting the need for integrated air quality manage-
+ment strategies beyond urban boundaries.
+2
+Data and Methods
+2.1
+Region of Study
+India can be delineated into six regions based on topograph-
+ical characteristics, demographic factors, and pollution lev-
+els: Peninsular India (PI), Northwest (NW), Northeast (NE),
+Central India (CI), Indo-Gangetic Plain (IGP), and Hilly Re-
+gions (HR), as shown in Fig. 1. Peninsular India, which
+encompasses Kerala, Tamil Nadu, Karnataka, Goa, Andhra
+Pradesh, and Telangana, has three of the ten most popu-
+lous states – Andhra Pradesh, Tamil Nadu, and Karnataka –
+and features substantial forest cover in the Western Ghats.
+Sources of pollution in this region are automobile emis-
+sions, industrial operations and biomass combustion, espe-
+cially in urban areas like Bengaluru and Chennai. Central
+India, comprising Maharashtra, Madhya Pradesh, Chhattis-
+garh, Jharkhand and Odisha, is marked by low population
+density yet is linked to thermal power plants, coal mines
+and steel factories. Cities like Mumbai and Pune have higher
+pollution levels attributable to industrialisation and trash in-
+cineration. Northwest India includes Rajasthan and Gujarat,
+characterised by dry landscapes like the Thar Desert; pollu-
+tion is attributed to dust from unpaved roads and construc-
+tion activity, along with industrial emissions from sectors
+such as textiles. Northeast India comprises Tripura, Mizo-
+ram, Manipur, Nagaland, Meghalaya and Assam; despite its
+low population density and extensive vegetation, this region
+is affected by automobile pollution and slash-and-burn agri-
+culture methods. The Indo-Gangetic Plain encompasses West
+Figure 1. The region of study. The regions considered are also
+shown in the respective colours. Here, NW is Northwest, NE is
+Northeast India and IGP is Indo Gangetic Plain. The star marks in-
+dicate the respective ground-based stations. The red and blue dots
+indicate the metropolitan and Industrial cities in India. The abbre-
+viations represent the ﬁrst three letters of each city considered (e.g.
+DEL is Delhi), and their full names are given in Fig. S3.
+Bengal, Bihar, Uttar Pradesh, Haryana and Punjab; it is char-
+acterised by a high population density exceeding 1000 in-
+dividuals per square kilometre and has substantial pollution
+resulting from heavy trafﬁc, industrial efﬂuents and exten-
+sive crop residue burning during harvest periods. The Hilly
+Regions encompass Jammu and Kashmir, Himachal Pradesh,
+Uttarakhand, Sikkim and Arunachal Pradesh. These areas are
+less industrialised and ecologically sensitive, with economies
+dependent on agriculture and forestry. They experience lo-
+calised pollution from vehicular emissions and biomass com-
+bustion, which is intensiﬁed by winter temperature inversions
+that conﬁne pollutants near the surface (Kuttippurath et al.,
+2020; Gopikrishnan et al., 2022). A detailed summary of re-
+gional delineation, including constituent states and dominant
+pollution characteristics, is provided in Table S1 in the Sup-
+plement.
+2.2
+GEOS-Chem
+GEOS-Chem is an extensive model developed for mod-
+elling complex oxidant-aerosol chemistry in the tropo-
+sphere and stratosphere (Zhang et al., 2011; Kim et al.,
+2015). We have used GEOS-Chem version 14.4.3 in this
+study (https://doi.org/10.5281/zenodo.13314490, The Inter-
+national GEOS-Chem User Community, 2024). The model
+complies with the most recent JPL/IUPAC guidelines for
+https://doi.org/10.5194/acp-26-1907-2026
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+
+=== PAGE 4 ===
+1910
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+chemical mechanisms, with substantial modiﬁcations that
+improve the depiction of diverse chemical processes, includ-
+ing those related to isoprene, aromatics and nitrates (Bates
+et al., 2023). Recent advancements have enhanced the treat-
+ment of complex chemical reactions, including methanol
+synthesis and mercury redox chemistry, facilitating more
+precise atmospheric forecasts (Horowitz et al., 2017; Guil-
+López et al., 2019). Additionally, the model incorporates
+the reactive absorption of NOx by aerosols and computes
+aerosol hygroscopicity, which is essential for comprehending
+aerosol-cloud interactions. GEOS-Chem offers a comprehen-
+sive framework for investigating atmospheric chemistry and
+its effects on air quality and climate change, accommodating
+various chemical species and reactions, including halogens
+and hydroxymethanesulfonate. This model provides thor-
+ough understanding into ozone generation mechanisms and
+pollutant interactions, serving as an essential resource for ad-
+dressing air quality challenges and comprehending the wider
+implications of atmospheric dynamics.
+GEOS-Chem has been rigorously validated by researchers
+globally. For instance, Travis and Jacob (2019) showed that,
+despite the successful simulation of ozone and its precursors
+in the SEAC4RS aircraft data below 1 km of altitude, MDA8
+surface ozone was biased high in the model by +6µgm−3 on
+average. David et al. (2019) used the GEOS-Chem transport
+model in India and observed that the model reasonably sim-
+ulated the tropospheric O3 abundances and vertical proﬁles,
+with a mean bias of 1–3 DU compared to observations for
+the period 2000–2015. Christiansen et al. (2022) found that
+the GEOS-Chem model, when validated against ozonesonde,
+aircraft, and satellite observations globally, showed reason-
+able agreement with a mean bias of 1–3 DU for the pe-
+riod from 1990–2017. Mao et al. (2024) reported that the
+GEOS-Chem model, validated against MDA8 O3 concentra-
+tion observations in central and eastern China from May–
+July 2017, showed a strong correlation of 0.77 (95 % conﬁ-
+dence level). In Nanjing, the simulated MDA8 O3 concen-
+trations converged with the observed trend, with a correla-
+tion coefﬁcient of 0.65, a normalised mean bias (NMB) of
+5 %, and a normalised mean error (NME) of 21 %. Karam-
+belas et al. (2022) used the GEOS-Chem model to simu-
+late PM2.5 concentrations during high PM episodes in the
+fall of 2015 and 2017, ﬁnding that the model underesti-
+mated observed concentrations by 28 %, with an average
+observed PM2.5 concentration of 142 µgm−3 compared to
+125 µgm−3 from the model. Pai et al. (2022) validated the
+GEOS-Chem simulation against speciated airborne aerosol
+measurements over India and reported signiﬁcantly reduced
+normalized mean biases: NMBModiﬁed = 0.19 compared
+to NMBBase = 0.61 overall – with nitrate improving from
+1.64–0.08 and ammonium from 0.90–0.49. Despite this un-
+derestimation, the model demonstrated strong spatial cor-
+relations with observed concentrations (r2 = 0.67), accu-
+rately capturing the spatial distribution of PM2.5 across In-
+dia. David and Ravishankara (2019) used the GEOS-Chem
+model to estimate boundary layer ozone contributions across
+eight regions of the Indian subcontinent, ﬁnding that bound-
+ary layer ozone in northern India, Pakistan, and Sri Lanka is
+largely (about 65 %–70 %) inﬂuenced by regions outside the
+subcontinent. They also highlighted the growing importance
+of central India in contributing to ozone pollution, with re-
+gional meteorology playing a key role in the redistribution of
+boundary layer ozone and its precursors including Chlorine
+(Cl).
+In this study, GEOS-Chem is simulated in a 2.0° × 2.5°
+latitude by longitude grid resolution globally for the bound-
+ary conditions for the years 2018 and 2022. One year spin up
+simulations are used to generate the model restart ﬁles and
+the boundary conditions. The nested model has a grid reso-
+lution of 0.25° × 0.3125° latitude by longitude and a spin up
+period of 1 month. We use the data from the lowest level of
+the ETA coordinate system from GEOS-Chem model simu-
+lations to analyse the correlation between modelled and ob-
+served PM10 and ozone data. The model is driven by the
+GEOS–FP assimilated meteorological data provided by the
+Goddard Earth Observing System (GEOS) of the Earth Mod-
+elling and Assimilation Ofﬁce (GMAO) and with a temporal
+resolution of 1 h (Lucchesi, 2013). Emissions in the GEOS-
+Chem model are handled using the Harvard–NASA Emission
+Component (HEMCO; Keller et al., 2014). Anthropogenic
+emissions are derived from the Community Emissions Data
+System (CEDS), which provides global coverage at a na-
+tive resolution of 0.1° × 0.1°, with data aggregated to the
+model resolution (Hoesly et al., 2018). Sea salt emissions
+are calculated ofﬂine following the approach of Zhu et al.
+(2019), while dust emissions are calculated ofﬂine follow-
+ing the method of Ginoux et al. (2012). Emissions of bio-
+genic origin are simulated using the Model of Emissions of
+Gases and Aerosols from Nature (MEGAN), which provides
+global emissions at 0.01° latitude × 0.01° longitude resolu-
+tion (Guenther et al., 2012) and Soil NOx emissions follow
+the approach outlined by Hudman et al. (2012). Biomass
+burning emissions are sourced from the Global Fire Emis-
+sions Database version 4 (GFED4), which provides a global
+coverage at 0.25° latitude × 0.25° longitude (Giglio et al.,
+2013).
+GEOS-Chem uses a set of chemical mechanisms imple-
+mented with the Kinetic PreProcessor (KPP) (Damian et al.,
+2002). The standard chemical mechanism in GEOS-Chem
+has undergone continuous development since the original
+tropospheric gas-phase scheme of Bey et al. (2001), with
+subsequent extensions to include aerosol chemistry (Park,
+2004), stratospheric chemistry (Eastham et al., 2014), and a
+detailed tropospheric–stratospheric halogen chemistry mod-
+ule (Wang et al., 2019b), which include 299 chemical species
+(Fritz et al., 2022). Sulfate–nitrate–ammonium aerosols are
+simulated with a bulk thermodynamic approach (Park, 2004),
+where gas–particle partitioning is calculated using ISOR-
+ROPIA II (Fountoukis and Nenes, 2007). Sea salt is repre-
+sented with two modes distinguishing ﬁne and coarse parti-
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+https://doi.org/10.5194/acp-26-1907-2026
+
+=== PAGE 5 ===
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+1911
+cles (Jaeglé et al., 2011), while mineral dust is described us-
+ing four particle size bins (Fairlie et al., 2007). Furthermore,
+the simple SOA scheme is employed for secondary organic
+aerosols, based on reversible partitioning of semivolatile
+products of VOC oxidation (Pye et al., 2010). Furthermore,
+in GEOS-Chem, PM10 is diagnosed as the sum of PM2.5
+plus size-resolved dust (70 % of DST2, all of DST3, 90 % of
+DST4) and coarse sea-salt (SALC scaled by the hygroscopic
+growth factor, e.g., 1.86 at 35 %–50 % RH), with the ﬁnal
+values archived at standard temperature and pressure (STP)
+using the ideal gas law (GEOS-Chem Support Team, 2023).
+Furthermore, we use ground-based measurements from
+Central Pollution Control Board (CPCB) monitoring sites
+situated in different regions of India, as shown in Figs. 1
+and S3, reﬂecting a wide array of meteorological conditions.
+The CPCB monitors ambient ozone using UV photomet-
+ric methods (based on the absorption of UV light by ozone
+at 254 nm), chemiluminescence (where ozone reacts with a
+reagent to produce light that is quantiﬁed), and chemical
+methods (colorimetric reactions providing concentration es-
+timates). PM10 is measured using gravimetric analysis (ﬁlter-
+based mass determination after sampling), Tapered Element
+Oscillating Microbalance or TEOM (continuous real-time
+mass measurement through frequency change of a vibrat-
+ing element), and beta attenuation techniques (attenuation of
+beta radiation as it passes through particle-laden ﬁlters to in-
+fer mass concentration) and these data are available at a res-
+olution of 1 h (NAAQS, 2023).
+The altitude of the lowest model level may not consis-
+tently align with the actual altitude of ground-based monitor-
+ing locations, thereby causing inconsistencies between mod-
+elled and observed data. Therefore, we calculate the corre-
+lation coefﬁcient for the time series of ozone and PM10 val-
+ues at each station to evaluate the strength of the associa-
+tion between these variables, as shown in Fig. S3. The corre-
+lation coefﬁcient between modelled and observed values of
+PM10 and ozone is above 0.6 for most of the stations, ex-
+cept in Jaipur in the northwest, where the correlations are 0.5
+and 0.4 for PM10 and ozone, respectively. Although these
+moderate to strong correlations suggest a satisfactory align-
+ment between the model and the facts, certain systematic
+differences remain. The GEOS-Chem model generally un-
+derestimates PM10 concentration, possibly attributable to its
+0.25° × 0.3125° resolution, which fails to account for ﬁne-
+scale local variations, including point sources of pollution.
+In contrast, the model often overestimates surface ozone con-
+centrations for most of the stations considered here. Despite
+the model’s higher bias caused by uncertainties in emis-
+sions of anthropogenic and biogenic precursors, uncertain-
+ties in ozone sinks such as dry deposition, and the coarse
+resolution of the model limits its ability to capture ozone
+titration and other localised chemical processes (Westervelt
+et al., 2019). Our analysis focuses on the differences between
+simulations for 2018 and 2022, with model performance
+evaluated using ground-based CPCB observations of surface
+ozone and PM10 (Figs. 2, S4 and S5). GEOS-Chem broadly
+captures regional patterns of annually averaged PM10 and
+ozone, but ground-based stations show higher PM10 in north
+west and IGP (140–160 µgm−3 vs. model 120–140 µgm−3,
+which is about 15 %–20 % low bias) and lower values in
+central and peninsular India (about 10 %–15 % high bias).
+For ozone, the model underestimates HR and IGP peaks by
+about 10 %–15 % (observed > 150µgm−3) while overesti-
+mating coastal peninsular levels by about 10 %–20 % (ob-
+served 70–90 µgm−3). The model reproduces the temporal
+patterns reasonably well, with annually averaged differences
+between modelled and observed values remaining within
+10 %–20 % across most stations. Despite a few regionally
+speciﬁc biases (higher relative differences in PM10 in cities
+like Talcher, Noida, Jodhpur during the monsoon season), the
+consistent performance across two meteorologically differ-
+ent years lends conﬁdence to the overall robustness of the
+high-resolution GEOS-Chem simulations for India.
+2.3
+Methods
+The aerosol uptake coefﬁcient, which quantiﬁes the efﬁcacy
+of particles in absorbing reactive gases, substantially impacts
+surface ozone concentrations (Jacob, 2000). In areas with
+elevated aerosol concentrations, aerosols possessing a high
+uptake coefﬁcient can more efﬁciently eliminate ozone pre-
+cursors, including HO2 and other reactive radicals, from the
+atmosphere (Li et al., 2018). These aerosols interact with at-
+mospheric chemical species, reducing the levels of OH and
+HO2 radicals, which are essential for ozone synthesis. The
+aerosol uptake coefﬁcient of HO2 (γ HO2), however, is af-
+fected by several factors, including the physical and chemical
+characteristics of the aerosol particles, such as size, composi-
+tion and moisture content (George and Abbatt, 2010). These
+parameters show the efﬁcacy of aerosol interactions with at-
+mospheric radicals, thereby affecting ozone production.
+Termination rates of chain reactions were determined us-
+ing archived species concentrations and physical parameters
+such as temperature, pressure and humidity, in addition to
+aerosol properties, as in Ivatt et al. (2022). Although we
+do not classify radical product generation in peroxyl-radical
+self-reactions as termination stages, we regard non-radical
+products as ongoing termination processes. The heteroge-
+neous loss rate of HO2 was assessed by evaluating the radius
+and surface area of different aerosol forms from the archived
+model outputs. For our simulations, we employed a default
+HO2 reactive uptake coefﬁcient (γ HO2) of 0.2. Laboratory
+studies of pure synthetic aerosols indicate lower uptake co-
+efﬁcients (γ HO2 < 0.2), whereas real-world aerosol stud-
+ies reveal values between 0.08–0.40, implying that elements
+such as transition metals may increase aerosol uptake (Kolb
+et al., 2010; Christian et al., 2018). We have also simulated
+the model with γ HO2 to be zero to evaluate its impact on
+ozone formation mechanism. While we presumed H2O to be
+the exclusive product of HO2 absorption, our results remain
+https://doi.org/10.5194/acp-26-1907-2026
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+
+=== PAGE 6 ===
+1912
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+valid when H2O2 is considered. Employing a singular γ HO2
+value likely oversimpliﬁes the variability, as existing models
+fail to account for its temporal oscillations (Stavrakou et al.,
+2013; Sheehy et al., 2010).
+The heterogeneous radical loss rate of HO2 is determined
+by iterating through the radius and surface area of vari-
+ous aerosol types, which includes sulfate–nitrate–ammonium
+thermodynamics, secondary organic aerosol, dust, sea salt,
+black carbon, and primary organic carbon (Ivatt et al.,
+2022). These factors, along with temperature and air den-
+sity, are used to calculate the ﬁrst-order loss rate of HO2.
+Furthermore, emissions and photochemical reactions are
+strongly affected by seasonal variations in India. The sea-
+sons are deﬁned as Winter (December–January–February;
+DJF), Pre-monsoon (March–April–May; MAM), Monsoon
+(June–July–August–September; JJAS) and Post-monsoon
+(October–November; ON).
+3
+Results
+3.1
+Distribution of Surface Ozone and PM for the years
+2018 and 2022
+3.1.1
+Annual Distribution
+Figure 2 shows the annual average PM10 and ozone in In-
+dia for the years 2018 and 2022. The highest PM10 concen-
+trations (130–150 µgm−3) occur in the north west dry re-
+gions due to dust mobilisation from the Thar Desert (Santra
+et al., 2018; Kashyap et al., 2025), consistent with studies
+showing dry and semi-arid areas as key mineral dust sources
+(Maji and Sonwani, 2022). Ground-based observations here
+often exceed 160 µgm−3, indicating that the model under-
+estimates by about 10 %–20 %. This bias may partly arise
+from uncertainties in dust emission parameterisations and
+coarse-resolution representation of wind-driven dust mobili-
+sation in GEOS-Chem (Saxena and Pandey, 2025). IGP also
+shows higher PM10 (120–140 µgm−3) from industrial, vehic-
+ular and agricultural emissions including biomass and crop-
+residue burning (Devi et al., 2020, 2024; Hassan et al., 2023).
+Station data shows average concentrations of about 140–
+160 µgm−3, indicating that the model is biased low by about
+15 %. Such biases are likely linked to uncertainties in anthro-
+pogenic emission inventories, particularly for primary PM,
+NOx and VOC emissions in India, which are often under-
+reported or lack temporal and sectoral detail (Smith et al.,
+2001; Ge et al., 2024; Tripathi et al., 2025). In addition, sim-
+pliﬁcations in secondary aerosol formation pathways can fur-
+ther contribute to PM underestimation (Lane et al., 2008).
+Despite higher emissions, greater humidity and rainfall pro-
+mote wet deposition and particle scavenging, lowering lev-
+els relative to north west India (Sen et al., 2017; Singh et
+al., 2023). Central India records 60–100 µgm−3 with indus-
+trial hotspots up to 130–150 µgm−3 (Lokhande and Khan,
+2021; Saini et al., 2023), but observations show about 50–
+Figure 2. Annual average distribution of PM10 and ozone for the
+years (top) 2018 and (bottom) 2022 from GEOS-Chem simulations.
+The dots show the annually averaged mean values of PM10 and
+ozone at the respective ground-based CPCB stations for the years
+2018 and 2022.
+90 µgm−3, suggesting the model slightly overestimates by
+about 10 %–15 %. North east India shows lower levels (40–
+70 µgm−3) due to sparse population and vegetation sinks
+(Guttikunda and Nishadh, 2022; Kumari et al., 2025).
+Surface ozone peaks in the hilly regions (120–140 µgm−3)
+due to high stratospheric-to-troposphere transport (STT),
+Ground-based data here often reach 150–160 µgm−3, show-
+ing that model underpredicts by about 15 % (Phanikumar
+et al., 2017; Wang et al., 2024a). STT is included in
+the GEOS Chem model through the uniﬁed tropospheric–
+stratospheric chemical mechanism (UCX; Eastham et al.,
+2014). High values also occur in IGP and eastern central In-
+dia (100–120 µgm−3) driven by secondary photochemistry
+from NOx and VOCs (Payra et al., 2022; Sinha and Sinha,
+2019; Mahilang et al., 2021; Kuttippurath et al., 2022). These
+enhancements occur under stagnant conditions, where low
+wind speeds (< 3.2ms−1), suppressed boundary-layer mix-
+ing, and limited dispersion enhance the accumulation of
+ozone and its precursors near the surface (Gopikrishnan and
+Kuttippurath, 2024). Observations in these regions are typi-
+cally 110–130 µgm−3, reﬂecting a model underestimation of
+about 10 %–15 %. Peninsular India shows the lowest ozone
+(80–100 µgm−3) due to coastal ventilation, humidity, precip-
+itation and oceanic loss, with observed levels closer to 70–
+90 µgm−3, showing that the model overestimates by about
+10 %–20 %. This positive bias likely arises from uncertain-
+ties in NOx and VOC emission inventories in peninsular India
+and an underrepresentation of coastal ozone loss processes,
+including marine deposition and halogen chemistry, in CTMs
+(Li et al., 2019b; Lakshmi et al., 2024; Galbally and Roy,
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+https://doi.org/10.5194/acp-26-1907-2026
+
+=== PAGE 7 ===
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+1913
+1980; Lavanyaa et al., 2023; Nilaya et al., 2024). A detailed
+discussion of seasonal changes in surface ozone is provided
+in Sect. S1.1 in the Supplement.
+Seasonally, PM10 is highest in IGP during winter and
+post-monsoon (100–140 µgm−3) under stable, inversion con-
+ditions and intensiﬁed biomass and crop-residue burning
+(Mhawish et al., 2020; Paulot et al., 2022; Jayachandran and
+Rao, 2024; Payra et al., 2022; Mogno et al., 2021). The north
+west records its peak during the monsoon from dust storms
+(Yadav et al., 2022; Yu et al., 2023), while pre-monsoon
+sees widespread elevated PM10 (60–100 µgm−3) with north
+west reaching 140–160 µgm−3 due to dust, trafﬁc, industrial
+and construction sources (Patil et al., 2013; Garg and Gupta,
+2020). These high levels pose severe health risks, particularly
+for vulnerable groups (Adhikary et al., 2024; Pathak et al.,
+2024; Gopikrishnan and Kuttippurath, 2025). Ozone peaks
+in pre-monsoon, especially over central, IGP and north east
+India, where it exceeds 140–160 µgm−3, driven by strong
+solar radiation and abundant precursors (Kutal et al., 2022;
+Sinha et al., 2014). Winter ozone is also high in central In-
+dia (100–120 µgm−3), followed by IGP and north east In-
+dia (80–100 µgm−3) under stagnant meteorology and local
+emissions (David and Nair, 2011; Gao et al., 2020). In con-
+trast, monsoon levels are lowest, with the west coast at 60–
+80 µgm−3, north west at 80–100 µgm−3 and north east and
+IGP at 120–140 µgm−3, owing to cloud cover, precipitation
+and circulation that suppress ozone production and enhance
+removal (Lal et al., 2014; Lu et al., 2018). Post-monsoon lev-
+els are moderate (100–120 µgm−3) across central, north west
+and IGP, with peninsular and north east India slightly lower
+(60–90 µgm−3) (Lu et al., 2018). A detailed discussion of
+seasonal changes in surface ozone is provided in Sect. S1.2.
+3.1.2
+Comparison of PM10 and Ozone levels
+The relationship between PM10 and ozone is often inverse,
+attributable to their distinct formation mechanisms and at-
+mospheric interactions, but varies substantially depending
+on meteorological conditions and precursor availability (Jia
+et al., 2017). Higher PM levels, frequent during winter in ar-
+eas such as IGP, often correlate with lower ozone concen-
+trations (Song et al., 2022). PM disperses and absorbs sun-
+light, reducing the solar radiation essential for photochemical
+ozone formation, which depends on NOx and VOCs concen-
+tration in the presence of intense sunlight. This reduction in
+actinic ﬂux directly suppresses photolysis frequencies (e.g.,
+J(NO2) and J(O1D)), thereby limiting radical production
+(OH and HO2) and slowing ozone formation rates (Harri-
+son, 2007). Black carbon (BC), a constituent of PM from
+combustion, can directly scavenge ozone by acting as a de-
+position surface. This occurs through heterogeneous uptake
+of O3 onto the porous and highly reactive BC surface, where
+ozone is adsorbed and decomposed into molecular oxygen,
+effectively removing O3 from the gas phase (Gao et al.,
+2018). However, this direct BC–ozone scavenging pathway
+is not explicitly represented in most chemical transport mod-
+els (Koch et al., 2009), but its overall contribution is consid-
+ered modest compared to dominant photochemical produc-
+tion and deposition processes. The large BC loadings and
+high surface-area densities in South Asia may render this
+pathway locally important, particularly under stagnant win-
+tertime conditions (Kumar et al., 2015, Pathak et al., 2024).
+Furthermore, stable atmospheric conditions including tem-
+perature inversions that conﬁne PM at the surface also im-
+pede vertical mixing, limiting ozone transport from the up-
+per atmosphere, hence facilitating the accumulation of ozone
+near the surface (Gopikrishnan and Kuttippurath, 2025). In
+addition, high PM loading enhances aerosol radiative cool-
+ing at the surface, reducing sensible heat ﬂux and suppress-
+ing turbulent mixing, which leads to a shallower planetary
+boundary layer (PBL; Budakoti and Singh, 2021). In such
+cases, the co-accumulation of PM and ozone near the sur-
+face does not imply a simple inverse relationship, as aerosol–
+radiation interactions can further suppress the PBL height
+(Li et al., 2017; Zou et al., 2017), thereby enhancing pol-
+lutant trapping. A shallower PBL reduces vertical dilution,
+increasing the residence time of both ozone and its precur-
+sors in the near-surface layer (Torres-Vazquez et al., 2022).
+Under suppressed PBL conditions and high NOx emissions,
+ozone titration can also occur, leading to additional complex-
+ity in the surface ozone response (Lin et al., 2008; Li et al.,
+2024). Conversely, cleaner environments with reduced PM
+concentrations enhance ozone generation due to the lack of
+light scattering and scavenging, which fosters photochemical
+activity (Rathore et al., 2023; Sicard et al., 2023). Though
+GEOS-Chem robustly captures aerosol-induced photolysis
+attenuation and radical scavenging (HO2 uptake), the direct
+heterogeneous loss of ozone on black carbon surfaces re-
+mains a source of model uncertainty as it is not explicitly rep-
+resented in the standard chemical mechanism (Wang et al.,
+2022).
+Figure 3 shows the change in PM10 and ozone in India for
+the year 2022 when compared to that of 2018. In the mon-
+soon and post-monsoon seasons, PM concentrations drop
+by 40–60 µgm−3 in the north west, IGP and eastern cen-
+tral India, while reductions of 10–30 µgm−3 occur in other
+regions, due to changes in the spatial distribution of pre-
+cipitation as shown in Figs. S6 and S7. Such reductions in
+PM weaken aerosol direct radiative effects by decreasing
+scattering and absorption of incoming shortwave radiation,
+thereby increasing surface solar irradiance and actinic ﬂux,
+, thereby altering photolysis rates (Singh et al., 2023). Fig-
+ure S8 presents the changes in aerosol surface area between
+2018 and 2022, whereas Fig. S9 illustrates the contributions
+from different aerosol sources in these two years. The re-
+duction in PM facilitates increased solar radiation penetra-
+tion (Aladwani et al., 2024), hence promoting photochemi-
+cal ozone production, resulting in a substantial rise in ozone
+concentrations (20–30 µgm−3 in most of India during mon-
+soon and 20–30 µgm−3 in peninsular and western central In-
+https://doi.org/10.5194/acp-26-1907-2026
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+
+=== PAGE 8 ===
+1914
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+dia during post-monsoon). This response is primarily driven
+by aerosol direct effects, through enhanced photolysis rates
+of NO2 and O3, while reduced aerosol loading may also
+weaken aerosol–cloud interactions that otherwise increase
+cloud albedo and lifetime during the monsoon (Singh et al.,
+2023). The decrease in PM10 reduces the surface area acces-
+sible for heterogeneous processes that might otherwise re-
+duce ozone levels (Gopikrishnan et al., 2025). Conversely,
+in pre-monsoon and winter seasons, PM concentrations in-
+crease by 10–30 µgm−3 regionally, particularly in north west
+and central IGP, inhibiting ozone formation due to reduced
+solar radiation and enhanced heterogeneous chemistry that
+depletes reactive species such as HO2 (Wang et al., 2024b).
+In these seasons, enhanced aerosol direct effects dominate by
+attenuating surface radiation, while aerosol indirect effects,
+through increased cloud condensation nuclei and persistent
+low-level clouds, can further suppress photolysis, especially
+under high-humidity conditions (Wu et al., 2020). The stag-
+nant meteorological conditions associated with winter (DJF)
+and post-monsoon season (ON), including temperature in-
+versions, elevated humidity, and minimal wind speeds, in-
+tensify PM buildup, particularly in IGP (Fig. S10), resulting
+in further reductions in ozone levels (Gopikrishnan and Kut-
+tippurath, 2024). Elevated PM loading under such conditions
+also enhances surface radiative cooling, suppressing turbu-
+lent mixing and leading to a shallower planetary boundary
+layer, which reinforces pollutant trapping (Torres-Vazquez
+et al., 2022). Nonetheless, geographical disparities remain,
+exempliﬁed by a 20 µgm−3 reduction in PM in the Upper
+Northeast of IGP during pre-monsoon, which causes a 20–
+30 µgm−3 rise in ozone levels, and a 10–20 µgm−3 decline
+in PM near the west coast, resulting in a 40–60 µgm−3 in-
+crease in ozone. In winter, ozone variations are negligible
+(within 10 µgm−3) over much of India; however, a reduc-
+tion in PM (10–30 µgm−3) in the northeast correlates with a
+20–30 µgm−3 rise in ozone levels. The seasonal variability
+is additionally affected by the aerosol-photolysis feedback,
+wherein PM inﬂuences ozone by absorbing important species
+such as odd-hydrogen radical family (HxOy, including OH,
+HO2, and related peroxides) and NOx, hence reducing sur-
+face photolysis rates and inhibiting ozone production (Ivatt
+et al., 2022; Gopikrishnan et al., 2025).
+4
+Discussion
+4.1
+Impact of HO2 uptake onto aerosol on surface
+ozone
+The GEOS-Chem model simulations for 2018 and 2022 were
+performed without and with aerosol uptake of HO2 to study
+the impact of γ HO2 on surface ozone concentrations in In-
+dia in the absence of this mechanism. The results show that
+the aerosol absorption of HO2 substantially inﬂuences ozone
+concentrations, as shown in Fig. 4, especially in areas like
+the IGP and eastern central India. The increase in ozone con-
+centrations in these regions without aerosols (Fig. S11), at-
+tributed to the absorption of HO2 by aerosols, varies from
+5–10 µgm−3, with the most signiﬁcant changes during win-
+ter and post monsoon season. Winter season is deﬁned by
+higher aerosol surface area, which promotes heterogeneous
+processes that enhance the removal of HO2, hence restrict-
+ing its availability for ozone formation (Dyson et al., 2022).
+In 2022, aerosol concentrations rose substantially in win-
+ter when compared to 2018, especially in the middle IGP
+and western central India. This augmentation of aerosol sur-
+face area in 2022 inhibited ozone generation by about 5–
+7.5 µgm−3 in these areas. The most notable changes in ozone
+concentrations were during post-monsoon, with an increase
+of about 5–10 µgm−3 when no aerosol absorption is consid-
+ered, especially in IGP and western central India. In 2022,
+there was a rise in aerosol surface area in western central In-
+dia compared to 2018, resulting in an additional suppression
+of surface ozone. The pre-monsoon season period had simi-
+lar changes in ozone concentration, with an increase of about
+2.5–5 µgm−3, whereas the monsoon period observed mini-
+mal variation, with ozone concentration changes between 0
+and 5 µgm−3. Thus, the changes in ozone concentrations are
+directly inﬂuenced by aerosol surface area, which ampliﬁes
+the heterogeneous elimination of HO2, thereby restricting its
+availability for ozone synthesis (Anurose et al., 2024). Sea-
+sonal ﬂuctuations in aerosol load, inﬂuenced by factors like
+monsoon dynamics, atmospheric transport, and emissions,
+greatly inﬂuence the effects of aerosol-HO2 interactions on
+ozone levels. The rise in aerosol concentrations in 2022, es-
+pecially during winter and post-monsoon, can be attributed to
+higher anthropogenic activities increasing sulphate, BC and
+OC, which enhance the suppression of ozone production in
+these seasons (Austin et al.,2015; Zhang et al., 2023).
+In addition to the simulation with a γ HO2 of 0.2, a sensi-
+tivity analysis using γ HO2 = 0.1 was conducted for the years
+2018 and 2022, as shown in Figs. 4 and S12, respectively.
+This lower value was chosen, as previous studies suggest that
+γ HO2 = 0.2 may overestimate heterogeneous uptake, partic-
+ularly over East Asia, where values closer to 0.1 have been
+reported under typical ambient conditions (Yang et al., 2023).
+Given the large uncertainty and variability in γ HO2 arising
+from factors such as aerosol composition, relative humidity,
+and particle acidity (Lakey et al., 2024), it is critical to as-
+sess the sensitivity of modeled ozone to a range of uptake
+efﬁciencies. This uncertainty can lead to substantial differ-
+ences in simulated ozone, as even a halving of γ HO2 (from
+0.2–0.1) signiﬁcantly reduces the magnitude and spatial ex-
+tent of ozone suppression. The comparison between the two
+scenarios indicates that the impact on surface ozone con-
+centrations is both spatially and seasonally dependent, with
+γ HO2 = 0.2 yielding a more pronounced and widespread in-
+crease when compared to a no aerosol uptake scenario. Dur-
+ing the DJF and ON seasons, the increase in ozone is up to
+10 µgm−3 across IGP, eastern, and central India, while the
+γ HO2 = 0.1 simulation shows more modest reductions in
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+https://doi.org/10.5194/acp-26-1907-2026
+
+=== PAGE 9 ===
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+1915
+Figure 3. The difference in (top) PM10 and (bottom) Ozone in 2022 when compared to that of 2018. Here, DJF is December–January–
+February, MAM is March–April–May, JJAS is June–July–August–September and ON is October–November.
+Figure 4. Difference in surface ozone response to aerosol uptake between 2022 and 2018, expressed relative to the no-uptake case (γ HO2 =
+0). The top panel shows [(O3 at γ HO2 = 0.0 in 2022 – O3 at γ HO2 = 0.1 in 2022) – (O3 at γ HO2 = 0.0 in 2018 – O3 at γ HO2 = 0.1
+in 2018)], while the middle panel shows the analogous calculation for γ HO2 = 0.2. The bottom panel shows the change in surface ozone
+averaged for the entire year when γ HO2 = 0.1 and γ HO2 = 0.2. The bottom panel presents a bar chart of regionally averaged annual
+surface ozone changes for γ HO2 = 0.1 and γ HO2 = 0.2, derived from the top and middle panels. Here, negative values indicate stronger
+ozone suppression in 2018, while positive values indicate stronger suppression in 2022. Here, DJF is December–January–February, MAM is
+March–April–May, JJAS is June–July–August–September, ON is October–November, NW is Northwest, NE is Northeast India and IGP is
+Indo Gangetic Plains.
+https://doi.org/10.5194/acp-26-1907-2026
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+
+=== PAGE 10 ===
+1916
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+the range of 5–10 µgm−3 over similar regions. In the MAM
+and JJAS seasons, the differences in ozone concentrations are
+comparatively weaker in both scenarios, generally within 0–
+5 µgm−3, although localized reductions persist over northern
+and eastern parts of India. The interannual differences (2022–
+2018) shows a consistent spatial pattern, particularly when
+γ HO2 is 0.1, where negative anomalies of up to 7.5 µgm−3
+are observed across northern and central India. Additionally,
+small positive anomalies (up to 3 µgm−3) are observed in
+isolated regions such as parts of western Rajasthan, Gujarat
+and southern peninsular India.
+4.2
+Surface Ozone Formation Regimes
+Figure 5 shows the surface distribution of the relative chemi-
+cal ﬂuxes associated with the termination steps of ozone for-
+mation in India for the years 2018 and 2022. During mon-
+soon in 2022, peroxyl-radical self-reactions (green) dominate
+most of peninsular, north east and north west arid regions,
+while in 2018, ozone termination was equally inﬂuenced by
+NO2 +OH reactions and peroxyl-radical self-reactions in PI,
+whereas north west and north east India by HO2 uptake onto
+aerosols (blue). When emissions are updated to 2022 lev-
+els but meteorology is ﬁxed at 2018 (middle column), the
+chemical regimes remain almost similar, indicating that me-
+teorology contributes substantially to the changing chemical
+regimes, as found in the 2022 meteorology and chemistry
+coupled simulations (third column). The peroxyl-radical self-
+reactions are more widespread across major cities in India
+(for e.g., Visakhapatnam, Delhi and Hyderabad), reﬂecting
+the reduced availability of NOx as a radical sink. This weak-
+ening of NO2+OH termination is particularly evident outside
+IGP, where declining NOx emissions shift the balance toward
+radical–radical termination pathways. Thus, the dominance
+of peroxyl-radical self-reactions indicates that NOx emis-
+sions in these cities limit ozone formation, promoting path-
+ways where peroxy radicals neutralize ozone, through the
+VOC limited ozone formation regime (Romer et al., 2018).
+During winter, NO2 + OH termination and the uptake of
+HO2 on aerosols became prominent over much of India,
+particularly in IGP. The increased aerosol surface area dur-
+ing this period enhances the uptake of HO2, thereby in-
+hibiting ozone production (Figs. S8 and S9). The presence
+of aerosols, often exacerbated by biomass burning and dust
+transport, ampliﬁes this effect in areas where aerosols are
+abundant (Ivatt et al., 2022; Singh et al., 2018). Under ﬁxed
+2018 meteorology with 2022 emissions, the chemical termi-
+nation mechanisms remain similar in most regions. Never-
+theless, we observe the dominance of HO2 uptake chemical
+termination in the peninsular region in 2022 when model
+simulations are coupled with the 2022 meteorology and
+emissions. In post-monsoon, the termination of ozone for-
+mation shifts predominantly to HO2 uptake across many re-
+gions, particularly in IGP, Central, and parts of peninsular In-
+dia. The north east regions, however, is an exception, where
+peroxyl-radical self-reactions continue to dominate the ter-
+mination process. This variation in termination pathways
+can be attributed to regional differences in aerosol loading
+and the inﬂuence of seasonal emissions, including biomass
+burning during the post-monsoon season, which contributes
+to higher aerosol concentrations in IGP and central I. The
+ﬁxed meteorology simulations show that the spatial extent
+of chemical termination mechanisms closely resembles the
+results of the simulations with 2022 emissions and 2018 me-
+teorology in ON.
+During the pre-monsoon period in 2022, the southern parts
+of northern IGP are predominantly inﬂuenced by HO2 up-
+take, whereas the rest of IGP and much of India ﬁnd dom-
+inant termination by peroxyl-radical self-reactions. The in-
+creased aerosol surface area and the presence of ﬁre events,
+particularly in the dry regions of north west and north east
+regions, enhance the uptake of HO2, suppressing ozone for-
+mation (Kumari et al., 2025). Fire events and desert dust also
+contribute to higher aerosol concentrations, reinforcing the
+impact of heterogeneous reactions on ozone chemistry (Pio
+et al., 2008; Badarinath et al., 2010; Vadrevu et al., 2012;
+Aher et al., 2014; Dhanurkar et al., 2024). With 2018 and
+2022 emissions under 2018 meteorology, the chemical termi-
+nation in MAM is clearly through peroxyl-radical reactions
+and NO2 + OH regimes, except in IGP where HO2 uptake
+dominated the chemical termination mechanism, which can
+be attributed to high ﬁre activity and dust loading (Kuttippu-
+rath et al., 2022).
+Furthermore, Fig. 6 splits the domain based on the local
+largest termination step. In regions characterized as “NOx-
+limited,” the peroxy self-reactions dominate, making reduc-
+tions in nitrogen oxides (NOx) the most effective strategy for
+mitigating ozone pollution; this contrasts with “VOC lim-
+ited” regimes, where VOC reductions are more beneﬁcial,
+with the transition between these regimes dictated by the at-
+mospheric concentrations of NOx and VOCs. Aerosol uptake
+of hydroperoxyl radicals (HO2) on aerosol surfaces can lead
+to an “aerosol inhibited” environment, diminishing ozone
+formation in areas with elevated aerosol concentrations.
+In 2018, much of IGP and central India were in an
+AIR during summer and monsoon, where the presence of
+aerosols, particularly in regions with high anthropogenic
+emissions and biomass burning, suppressed ozone formation
+by promoting the heterogeneous uptake of HO2. However, a
+substantial reduction in aerosol surface area in 2022, shifted
+some of these regions into a NOx-limited regime (for e.g.
+eastern CI, eastern IGP), where the availability of NOx be-
+comes the limiting factor for ozone formation. This transi-
+tion to a NOx-limited regime is associated with a subsequent
+increase in ozone concentrations in 2022 compared to 2018,
+as the reduction in aerosols resulted in more ozone to form
+via the photochemical pathways involving NOx and VOCs.
+The decrease in aerosol surface area, coupled with reduced
+aerosol-induced HO2 removal, enhanced the ozone produc-
+tion efﬁciency, leading to higher ozone levels in these re-
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+https://doi.org/10.5194/acp-26-1907-2026
+
+=== PAGE 11 ===
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+1917
+Figure 5. Mean fraction of radical termination at the surface that occurs through OH+NO2 (red), peroxyl-radical self-reactions (green) and
+aerosol uptake of HO2 (blue) for the year (left) 2018 and (right) 2022. Here, DJF is December–January–February, MAM is March–April–
+May, JJAS is June–July–August–September and ON is October–November.
+gions. Nevertheless, when emissions are updated to 2022 but
+meteorology is ﬁxed for 2018, large parts of central, peninsu-
+lar, and north east India transit out of AIR into NOx-limited
+regimes. This shows that emission reductions, particularly in
+NOx, are sufﬁcient to drive regime shifts, but the meteoro-
+logical changes also play a major role in these regions, with
+IGP remaining the strongest VOC-limited hotspot among the
+urban centers.
+In contrast, during winter and post-monsoon, there is less
+to no difference in the dominant regimes between 2022 and
+2018. In winter, most of India remains in a VOC-limited
+regime, where VOCs (such as those from biogenic sources
+and fossil fuel emissions) limit ozone formation. Central and
+north-east India continues to be in AIR during this period,
+with high aerosol concentrations suppressing ozone produc-
+tion through HO2 uptake. During post-monsoon, the major-
+https://doi.org/10.5194/acp-26-1907-2026
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+
+=== PAGE 12 ===
+1918
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+Figure 6. The regional distribution of various ozone generation photochemical regimes modelled with γ HO2 of 0.2 in (left) 2018 and (right)
+2022. Here, AIR is Aerosol Inhibited Regions.Here, DJF is December–January–February, MAM is March–April–May, JJAS is June–July–
+August–September and ON is October–November.
+ity of India remains in AIR, except for northern IGP, which
+is in a VOC-limited regime, and north east India, where the
+region is predominantly NOx-limited. The ﬁxed meteorol-
+ogy simulations show that, during the post-monsoon sea-
+son, the western coast turns out to be in an AIR, whereas
+this region is NOx-limited in the 2022 meteorology simula-
+tions. However, IGP remains strongly VOC-limited due to
+persistent high NOx emissions and stagnant meteorological
+conditions, mostly during DJF and partly in ON. The sea-
+sonal consistency in winter and post-monsoon suggests that
+the aerosol levels together with the overall seasonal and re-
+gional variations in emissions, meteorology and chemistry
+play a larger role in initiating the ozone formation regime
+in these periods. Therefore, while aerosol changes in 2022
+had a notable impact on ozone production during monsoon,
+they had a lesser inﬂuence on the seasonal regimes in win-
+ter and post-monsoon. This enhanced sensitivity during the
+monsoon is attributable to elevated humidity and aerosol liq-
+uid water content, stronger photochemical radical produc-
+tion, and deeper boundary layer dynamics, which collectively
+amplify the inﬂuence of aerosol uptake on ozone formation
+relative to winter or post-monsoon.
+4.3
+Impact of meteorology on surface ozone formation
+regimes
+The interannual comparison shows that surface ozone vari-
+ability in India is governed primarily by meteorologi-
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+https://doi.org/10.5194/acp-26-1907-2026
+
+=== PAGE 13 ===
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+1919
+cal drivers, with a secondary contribution from emission-
+induced changes in PM and associated HO2 uptake. The dif-
+ference between 2018 and 2022 (Fig. 3) shows large and
+spatially coherent ozone anomalies, often exceeding ±20 −
+60µgm−3 across northern and central India. These differ-
+ences are most pronounced during MAM and JJAS, when en-
+hanced solar radiation, elevated temperatures, and changes in
+circulation patterns strongly modulate precursor availability
+and photochemical activity (Tyagi et al., 2020; Yadav et al.,
+2023; Rathore et al., 2023). For instance, ozone increases of
+about 30–40 µgm−3 are evident across northern India during
+JJAS, coinciding with large PM reductions (> 40µgm−3),
+while the signal is weaker in southern India (about 10–
+15 µgm−3). This can be attributed to the combined inﬂuence
+of regional circulation (more ventilated towards the southern
+regions versus stagnant atmospheric conditions towards the
+northern regions) and boundary layer dynamics (Gopikrish-
+nan and Kuttippurath, 2024). Figures S10 and S13 show that,
+during the monsoon season, elevated Planetary Boundary
+Layer Heights (PBLH), frequently exceeding 1.0–1.25 km,
+together with relatively strong wind speeds (often greater
+than 4 ms−1 over central and southern India), enhance both
+vertical mixing and horizontal ventilation. In contrast, dur-
+ing winter and post-monsoon, a marked reduction in PBLH
+(generally below 0.75 km), coupled with weaker winds (com-
+monly within the stagnant < 3.2ms−1 conditions), limits at-
+mospheric dispersion, promoting the accumulation of pollu-
+tants near the surface and thereby contributing to the pro-
+nounced regional differences in air quality. Such large mag-
+nitudes strongly suggest that the direct impact of meteorol-
+ogy on surface ozone pathways, through direct modulation of
+precursor lifetimes, photolysis rates and vertical mixing also
+exert dominant inﬂuence on ozone variability.
+In contrast, the isolated inﬂuence of aerosol HO2 uptake,
+as represented in the γ HO2 sensitivity simulations (Fig. 4),
+yields substantially smaller ozone changes, typically limited
+to about 5–10 µgm−3. This is most visible in IGP and eastern
+coasts of India, where high PM levels enhance HO2 uptake,
+thereby suppressing ozone formation under polluted condi-
+tions. However, even in these regions, the HO2 uptake ef-
+fect is an order of magnitude smaller than the direct mete-
+orological impact (20–40 µgm−3). The radical termination
+budget (Fig. 5) provides mechanistic clarity: across most of
+India, ozone termination is dominated by OH + NO2 reac-
+tions (accounting for about 60 %–70 %), whereas the contri-
+bution of HO2 uptake is rarely about 20 %–30 %. The HO2
+uptake pathway becomes substantial only in persistently pol-
+luted environments, such as urban regions, where high pol-
+lutant concentrations are maintained over extended periods,
+rather than occurring only during short episodic events (for
+instance, concentrations exceeding the annual average limit
+of 60 µgm−3 for PM10 and the 8 h maximum of 100 µgm−3
+for O3). This means that while aerosol uptake of HO2 can
+inﬂuence local ozone production regimes by shifting the bal-
+ance between propagation and termination, its inﬂuence on
+interannual ozone variability is minor compared to the large-
+scale and seasonally varying imprint of meteorology.
+However, in future, the relative balance between these
+pathways is expected to evolve. As PM concentrations de-
+cline due to emission controls, the buffering capacity of
+aerosol HO2 uptake will weaken, leaving ozone formation
+increasingly sensitive to direct meteorological perturbations.
+Under present conditions, the PM–HO2 uptake pathway con-
+tributes only about 10 %–20 % of the ozone variability seen
+in Fig. 5. However, in a future low-PM environment, even
+normal ﬂuctuations in rainfall and atmospheric circulation
+could lead to disproportionately higher ozone. For example,
+during dry years with reduced wet scavenging and enhanced
+precursor accumulation, the absence of strong PM sinks may
+amplify ozone increases relative to normal or wet years, par-
+ticularly in NOx-rich urban regions of northern India. This
+suggests that while emissions have already reduced the po-
+tential for PM-driven radical termination, the dominant role
+of meteorology in setting ozone levels will likely strengthen,
+leading to more frequent and intense ozone enhancements
+during adverse meteorological episodes. Therefore, to coun-
+teract the enhanced ozone production expected under declin-
+ing PM conditions, additional NOx controls will be essential.
+4.4
+Impact of the national efforts in reducing NOx and
+its effect on surface ozone pollution
+National and local efforts to reduce NOx emissions in In-
+dia have had a noticeable impact on surface ozone pollution,
+particularly in urban and industrialized regions (Chen et al.,
+2021; Misra et al., 2021; Gopikrishnan et al., 2022). NOx,
+primarily emitted by vehicular trafﬁc, power plants and in-
+dustrial processes, plays a critical role in the formation of
+surface ozone through photochemical reactions. By reduc-
+ing NOx emissions, several regions in India have observed a
+signiﬁcant decrease in ozone formation. National initiatives
+such as stricter emission standards for vehicles, the promo-
+tion of cleaner fuels, and the adoption of advanced technolo-
+gies in industrial operations have contributed to the reduc-
+tion in NOx emissions (UNESCAP, 2022). These efforts are
+particularly impactful in regions like IGP, which has been a
+hotspot for high NOx concentrations and consequent ozone
+pollution. Furthermore, policies aimed at reducing vehicu-
+lar trafﬁc, such as improved public transport systems and
+the promotion of electric vehicles, have shown promise in
+lowering NOx levels and mitigating surface ozone forma-
+tion (Saikia, 2025). These measures help disrupt the pho-
+tochemical cycle that leads to high ozone levels, as lower
+NOx concentrations slow down ozone generation. However,
+the success of these efforts is often offset by increasing emis-
+sions from other sectors, such as agriculture, where practices
+like biomass burning continue to release NOx (Usmani et al.,
+2020). Despite these challenges, sustained efforts to reduce
+NOx emissions have contributed to a gradual improvement
+in air quality, particularly in urban centers, leading to a sec-
+https://doi.org/10.5194/acp-26-1907-2026
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+
+=== PAGE 14 ===
+1920
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+ondary reduction in surface ozone pollution in time. Never-
+theless, more stringent emission reductions are required to
+tackle the increasing ozone problem in India. Therefore, we
+scaled down the emissions of NOx in the model simulations
+to see how this decrease in NOx would facilitate the ozone
+generation or destruction in different regions of India. Fig-
+ure S14 shows the impact of 25 % and 50 % NOx emission
+cuts on aerosol surface area. Eastern India and the IGP re-
+gion experience the most substantial reduction in aerosol sur-
+face area due to NOx reductions, especially during the post-
+monsoon (ON) and winter (DJF) periods. In the 50 % reduc-
+tion scenario, the decrease in these areas reaches values as
+low as −4 × 10−7 cm2 cm−3.
+Figure 7 shows the difference in surface ozone in 2022
+with 25 % and 50 % reduction in NOx emissions when com-
+pared to that of 2022 with no reduction in emissions. A
+decrease of approximately 5–10 µgm−3 in ozone levels is
+found with a 25 % reduction in NOx emissions, while a 10–
+15 µgm−3 decrease occurs with a 50 % reduction in NOx
+emissions in India. The most substantial reduction occurs
+during the monsoon season, characterised by a NOx-limited
+regime prevalent throughout much of India, succeeded by the
+post-monsoon and pre-monsoon periods. During winter, par-
+ticularly in IGP and eastern central India, ozone levels in-
+crease, as these regions are limited by VOCs during this pe-
+riod. The increase is about 5–10 µgm−3 with a 25 % decrease
+in NOx emissions, and about 10–15 µgm−3 with a 50 % re-
+duction. Additionally, regional variations in ozone reduction
+are more pronounced in the 50 % decrease scenario, while the
+25 % reduction shows a more uniform decrease across India
+(5–10 µgm−3). The reduction of ozone is most noticeable in
+peninsular India during pre-monsoon and post monsoon (10–
+15 µgm−3), but, the ozone reduction occurs primarily dur-
+ing monsoon in IGP (10–15 µgm−3), with the smallest lev-
+els (5–10 µgm−3) in peninsular India. During monsoon, en-
+hanced cloud cover and aerosol–cloud interactions substan-
+tially reduce photolysis rates, while increased precipitation
+and convective mixing shorten NOx and VOC lifetimes and
+promote vertical dilution, particularly in IGP (Liao et al.,
+1999; Li et al., 2016; Ojha et al., 2022). In contrast, pre-
+monsoon and post-monsoon conditions in peninsular India
+are characterised by higher solar insolation, deeper boundary
+layers, and weaker wet scavenging, allowing meteorology-
+driven changes in aerosol loading and chemical regimes to
+exert a stronger inﬂuence on surface ozone (Badarinath et al.,
+2009; Keerthi Lakshmi et al., 2024). The seasonal change can
+be due to decreased NOx levels in peninsular India during
+the monsoon, as rainfall signiﬁcantly removes precursors in
+the atmosphere during this season. The ﬁndings indicate that
+roughly 75 %–80 % of the ozone increase attributed to the
+decrease in PM and aerosols in India could possibly be alle-
+viated through enhanced regulation of NOx emissions. Also,
+the ﬁndings suggest that winter strategies must focus on re-
+ducing VOCs, whereas stricter NOx control efforts are essen-
+tial in other seasons to mitigate ozone pollution.
+5
+Conclusions
+This study examines the interactions between PM10, aerosols
+and surface ozone concentrations in India, focusing on the
+changes modelled between 2018, a higher PM10 year, and
+2022, a lower PM10 year. The ﬁndings highlight that the
+seasonal and regional variability of PM10 and aerosol sur-
+face area play a major role in modulating surface ozone
+formation. During winter and post-monsoon seasons, ele-
+vated PM10 and aerosols, particularly in IGP and central
+India, led to higher uptake of HO2, reducing its availabil-
+ity for ozone production and hence suppressing ozone levels
+by about 30 %–40 % when compared to the surface ozone
+levels in 2018 and 2022. However, during monsoon and
+pre-monsoon seasons, reduced aerosol surface area and PM
+concentrations enhance photochemical ozone formation, as
+the decrease in aerosol surface area allows more HO2 to
+participate in ozone production. The shift from an aerosol-
+inhibited regime to a NOx-limited regime in 2022, due to
+lower aerosol pollution compared to 2018, resulted in an in-
+crease in ozone levels in several regions, especially in the
+IGP contributing to an increase in its levels by about 20–
+30 µgm−3. This suggests that the balance between aerosols,
+NOx and VOCs dictates ozone formation, with aerosol con-
+centrations continuing to signiﬁcantly inﬂuence ozone lev-
+els during these seasons. These results are consistent with
+previous observational and modelling studies over India and
+other polluted regions, which have reported ozone suppres-
+sion under high aerosol loading due to reduced photoly-
+sis and enhanced heterogeneous radical loss, and ozone en-
+hancement following PM reductions under emission control
+measures, whereas this study advances earlier work by pro-
+viding a nationally coherent, seasonally resolved quantiﬁca-
+tion of aerosol–HO2 uptake and meteorological inﬂuences on
+surface ozone. Nevertheless, local emissions from vehicular
+trafﬁc, regional transportation, industrial operations, house-
+hold sources and agricultural residue combustion substan-
+tially control PM10 and ozone levels, highlighting the neces-
+sity for thorough, region-speciﬁc emission control measures.
+Furthermore, scaling down the NOx emissions in the model
+simulations by 25 % and 50 % shows a spatial variability in
+the reduction of surface ozone, with decreases of about 5–10
+and 10–15 µgm−3 across India, respectively. Thus, the un-
+intended increase in surface ozone associated with declin-
+ing PM levels under changing meteorological conditions can
+be mitigated through additional efforts in reducing anthro-
+pogenic NOx emissions. Uncertainties related to emission in-
+ventories, representation of heterogeneous chemistry, model
+resolution and interannual meteorological variability may in-
+ﬂuence the magnitude of the simulated responses, but do not
+affect the robustness of the identiﬁed mechanisms or the rel-
+ative importance of aerosol–chemistry–meteorology interac-
+tions. Therefore, this study recommends the need for inte-
+grated air quality management strategies that consider both
+aerosol and precursor emissions, along with regional mete-
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+https://doi.org/10.5194/acp-26-1907-2026
+
+=== PAGE 15 ===
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+1921
+Figure 7. The change in ozone levels when NOx emissions are scaled down by (top) 25 % and (middle) 50 % when compared to that of base
+simulation in 2022 with no reduction of emissions. (bottom) Region-wise averaged surface ozone reduction when NOx emissions are scaled
+down by 25 % and 50 % for the year 2022. The whiskers represent the standard deviations. Here, DJF is December–January–February, MAM
+is March–April–May, JJAS is June–July–August–September, ON is October–November, NW is NorthWest, NE is North East India, IGP is
+Indo-Gangetic Plains and HR is Hilly Regions.
+orological patterns, to address ozone pollution in India ef-
+fectively, highlighting that future reductions in particulate
+pollution, while beneﬁcial for public health, may exacerbate
+surface ozone unless accompanied by coordinated NOx and
+VOC mitigation under evolving climatic conditions.
+Data availability. GEOS-Chem model is available via https:
+//geos-chem.readthedocs.io/en/stable/ (last access: 10 February
+2025) and CPCB data is available via https://app.cpcbccr.com/ccr/
+(last access: 15 February 2025).
+Supplement. The supplement related to this article is available
+online at https://doi.org/10.5194/acp-26-1907-2026-supplement.
+Author contributions. GPG: Writing – review & editing, Writ-
+ing – original draft, Visualization, Validation, Software, Methodol-
+ogy, Investigation, Formal analysis, Data curation. DMW: Writing –
+review & editing, Writing – original draft, Supervision, Visualiza-
+tion, Validation, Software, Methodology, Investigation, Conceptu-
+alisation. JK: Writing – review & editing, Writing – original draft,
+Supervision, Visualization, Validation, Methodology, Investigation,
+Conceptualisation.
+Competing interests. At least one of the (co-)authors is a mem-
+ber of the editorial board of Atmospheric Chemistry and Physics.
+The peer-review process was guided by an independent editor, and
+the authors also have no other competing interests to declare.
+Disclaimer. Publisher’s note: Copernicus Publications remains
+neutral with regard to jurisdictional claims made in the text, pub-
+lished maps, institutional afﬁliations, or any other geographical rep-
+resentation in this paper. The authors bear the ultimate responsibil-
+ity for providing appropriate place names. Views expressed in the
+text are those of the authors and do not necessarily reﬂect the views
+of the publisher.
+Acknowledgements. We thank all the data managers and the sci-
+entists who made available those data for this study. JK and GSG
+https://doi.org/10.5194/acp-26-1907-2026
+Atmos. Chem. Phys., 26, 1907–1929, 2026
+
+=== PAGE 16 ===
+1922
+G. P. Gopikrishnan et al.: Sensitivity of photochemical surface ozone formation regimes
+thank the Director, Indian Institute of Technology Kharagpur (IIT
+Kgp), HoC, CORAL IIT Kgp and the Ministry of Education (MoE)
+for facilitating the study.
+Financial support. This research has been supported by the Of-
+ﬁce of International Science and Engineering (grant-no. 2020677).
+Review statement. This paper was edited by Benjamin A. Nault
+and reviewed by ﬁve anonymous referees.

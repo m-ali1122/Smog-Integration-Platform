@@ -1,0 +1,1209 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+https://doi.org/10.5194/acp-22-10319-2022
+© Author(s) 2022. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Air quality impacts of COVID-19 lockdown measures
+detected from space using high spatial resolution
+observations of multiple trace gases
+from Sentinel-5P/TROPOMI
+Pieternel F. Levelt1,2, Deborah C. Stein Zweers1, Ilse Aben3, Maite Bauwens4, Tobias Borsdorff3,
+Isabelle De Smedt4, Henk J. Eskes1, Christophe Lerot4, Diego G. Loyola5, Fabian Romahn5,
+Trissevgeni Stavrakou4, Nicolas Theys4, Michel Van Roozendael4, J. Pepijn Veefkind1,2, and
+Tijl Verhoelst4
+1Royal Netherlands Meteorological Institute (KNMI), De Bilt, 3731 GA, the Netherlands
+2University of Technology Delft (TU Delft), Delft, 2628 CN, the Netherlands
+3Netherlands Institute for Space Research (SRON), Utrecht, 3584 CA, the Netherlands
+4Royal Belgian Institute for Space Aeronomy (BIRA-IASB), Brussels, 1180, Belgium
+5German Aerospace Centre (DLR), Oberpfaffenhofen, 82234 Wessling, Germany
+Correspondence: Deborah C. Stein Zweers (stein@knmi.nl)
+Received: 30 June 2021 – Discussion started: 19 July 2021
+Revised: 8 March 2022 – Accepted: 14 April 2022 – Published: 12 August 2022
+Abstract. The aim of this paper is to highlight how TROPOspheric Monitoring Instrument (TROPOMI) trace
+gas data can best be used and interpreted to understand event-based impacts on air quality from regional to city
+scales around the globe. For this study, we present the observed changes in the atmospheric column amounts of
+ﬁve trace gases (NO2, SO2, CO, HCHO, and CHOCHO) detected by the Sentinel-5P TROPOMI instrument and
+driven by reductions in anthropogenic emissions due to COVID-19 lockdown measures in 2020. We report clear
+COVID-19-related decreases in TROPOMI NO2 column amounts on all continents. For megacities, reductions
+in column amounts of tropospheric NO2 range between 14 % and 63 %. For China and India, supported by
+NO2 observations, where the primary source of anthropogenic SO2 is coal-ﬁred power generation, we were
+able to detect sector-speciﬁc emission changes using the SO2 data. For HCHO and CHOCHO, we consistently
+observe anthropogenic changes in 2-week-averaged column amounts over China and India during the early
+phases of the lockdown periods. That these variations over such a short timescale are detectable from space
+is due to the high resolution and improved sensitivity of the TROPOMI instrument. For CO, we observe a
+small reduction over China, which is in concert with the other trace gas reductions observed during lockdown;
+however, large interannual differences prevent ﬁrm conclusions from being drawn. The joint analysis of COVID-
+19-lockdown-driven reductions in satellite-observed trace gas column amounts using the latest operational and
+scientiﬁc retrieval techniques for ﬁve species concomitantly is unprecedented. However, the meteorologically
+and seasonally driven variability of the ﬁve trace gases does not allow for drawing fully quantitative conclusions
+on the reduction in anthropogenic emissions based on TROPOMI observations alone. We anticipate that in future
+the combined use of inverse modeling techniques with the high spatial resolution data from S5P/TROPOMI for
+all observed trace gases presented here will yield a signiﬁcantly improved sector-speciﬁc, space-based analysis of
+the impact of COVID-19 lockdown measures as compared to other existing satellite observations. Such analyses
+will further enhance the scientiﬁc impact and societal relevance of the TROPOMI mission.
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+10320
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+1
+Introduction
+In an effort to limit the transmission of the SARS-CoV-2
+virus responsible for the Coronavirus disease 2019 (hereafter
+referred as COVID-19), drastic lockdown measures were im-
+plemented around the globe in the ﬁrst half of 2020. These
+policies led to dramatic reductions in human activity, espe-
+cially in the transport and industrial sectors, resulting in large
+decreases in the concentration of air pollutants (Bauwens
+et al., 2020; Shi and Brasseur, 2020; Forster et al., 2020;
+Diamond and Wood, 2020; Kroll et al., 2020; Le Quéré
+et al., 2020; Guevara et al., 2021; Gkatzelis et al., 2021).
+These changes were observed over China as early as Febru-
+ary 2020 (Bauwens et al., 2020; Liu et al., 2020; Z. Zhang
+et al., 2020; N. Zhao et al., 2020) and were detected later
+in many other countries as similar lockdown measures were
+adopted (Bauwens et al., 2020; Broomandi et al., 2020; Col-
+livignarelli et al., 2020; Lee et al., 2020; Gkatzelis et al.,
+2021; Koukouli et al., 2021).
+The TROPOspheric Monitoring Instrument (TROPOMI;
+Veefkind et al., 2012; Ludewig et al., 2020) on board the
+European Copernicus Sentinel-5 Precursor (S5P) satellite,
+launched on 13 October 2017, is speciﬁcally designed for
+tropospheric monitoring on the global scale and has a daily
+revisit time. Compared to its predecessor OMI, TROPOMI’s
+highest spatial resolution (3.5 × 5.5 km2) is about 16 times
+better and its signal-to-noise ratio per ground pixel is sub-
+stantially higher. This results in a large improvement in mea-
+surement sensitivity for relevant air quality products, includ-
+ing NO2, SO2, HCHO, and CHOCHO, thus enabling the
+study of rapid emission changes for even smaller sources as
+compared to previous instruments. For CO measurements,
+the daily global coverage of TROPOMI at a resolution of
+7 × 5.5 km2 represents a huge improvement to its predeces-
+sor SCIAMACHY (Bovensmann et al., 1999; Borsdorff et
+al., 2016, 2017) with a spatial resolution of 120 × 30 km2.
+The observations from TROPOMI thus provide a unique
+opportunity to observe the magnitude and timing of the
+changes in tropospheric trace gas constituents, resulting from
+unprecedented COVID-19 lockdown measures. The initial
+TROPOMI observations of dramatic reductions in NO2 col-
+umn amount over regions with strictly enforced lockdowns,
+with a focus on China in particular, triggered a high level
+of interest worldwide and initiated a large number of stud-
+ies, mainly aimed at regional scales and largely focused on
+NO2. However, the unparalleled capacity of TROPOMI to
+provide relevant information on COVID-19-driven emission
+reductions based on multiple species measurements has not
+been exploited yet. The objective of this work is to investi-
+gate the COVID-19-driven changes in the column amounts
+of ﬁve trace gases (NO2, SO2, CO, HCHO, and CHOCHO)
+from the global level down to individual cities using state-
+of-the-art TROPOMI operational and scientiﬁc data prod-
+ucts. More speciﬁcally, we ﬁrst aim to summarize the anal-
+ysis of tropospheric NO2 at city-scale for all continents. A
+large body of studies investigated the impact of the COVID-
+19 lockdowns on NO2 concentrations (e.g., Bauwens et al.,
+2020; Baldasano, 2020; Huang et al., 2020) at regional and
+continental scales. Here, we analyze the time series of NO2
+measurements from a single satellite instrument for glob-
+ally distributed locations on regional to city scales. In do-
+ing so, we further demonstrate the unique capabilities of how
+the TROPOMI instrument can be used to consistently track
+changes in air quality and anthropogenic emissions across
+the globe.
+Second, we explore the high spatial resolution and simul-
+taneous TROPOMI observations of NO2, SO2, CO, HCHO,
+and CHOCHO. While all of these gases have signiﬁcant
+anthropogenic sources, they differ in their relative contri-
+bution to energy, industry, and transport sector emissions,
+and each sector exhibits a different response to COVID-19
+lockdown measures. Therefore, the combination of several
+TROPOMI trace gas products contains additional informa-
+tion on sector-speciﬁc emissions and COVID-19-lockdown-
+induced changes in atmospheric composition. We show that
+meaningful trends and source detection can be obtained by
+using the high spatial resolution of TROPOMI data and by
+averaging that data over relatively short time periods. Al-
+though this is in large part the result of the improved sen-
+sitivity of the instrument, we also introduce new develop-
+ments in trace gas retrieval techniques and ad hoc corrections
+to enhance the sensitivity of the TROPOMI datasets to even
+smaller emissions and smaller changes in emissions. In order
+to achieve these goals, we discuss the strengths and limita-
+tions of each of the retrievals for tracking global- to city-scale
+changes.
+In the next section, the TROPOMI data will ﬁrst be de-
+scribed in general terms, followed by a description per
+species to address the retrieval methods, as well as a de-
+scription of how we handle each data product in this study.
+The goal of this methods and data section is not only to
+explain how this study was conducted but also to provide
+guidance to data users on how to best interpret and ana-
+lyze TROPOMI trace gas data, not only for lockdown-driven
+emission changes but also for other event-driven changes.
+This will be followed by a context-setting section review-
+ing the global and regional impacts of COVID-19 lock-
+down measures and city-scale effects for all continents using
+TROPOMI NO2 data. The next two sections will describe the
+effect of the lockdown measures on a regional scale by exam-
+ining NO2, SO2, CO, HCHO, and CHOCHO for China and
+India. The last section will feature an outlook of future appli-
+cations for this type of analysis followed by conclusions.
+2
+Methods and data
+In this work, our analysis is primarily based on TROPOMI
+data for regional lockdown periods in 2020 as compared to
+the same periods in 2019 and will be presented in the broader
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+https://doi.org/10.5194/acp-22-10319-2022
+
+=== PAGE 3 ===
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+10321
+context of the TROPOMI operational data record, which
+started on 30 April 2018. We make use of observations from
+the TROPOMI instrument on board S5P, which is a push-
+broom imaging spectrometer (Veefkind et al., 2012) mea-
+suring in the ultraviolet (UV), visible (VIS), near-infrared
+(NIR), and shortwave infrared (SWIR) spectral bands se-
+lected to measure the absorption by a large number of trace
+atmospheric constituents as well as by clouds and aerosols.
+Using the spectral radiance measurements from TROPOMI,
+atmospheric column amounts of different gases are retrieved
+in addition to cloud and aerosol properties. For this work, we
+use the following TROPOMI data products: NO2, SO2, CO,
+HCHO, and CHOCHO, as summarized in Table 1. We did
+not include the following TROPOMI data products: tropo-
+spheric ozone columns, due to the tropics-only spatial cov-
+erage; methane, due to an even longer atmospheric lifetime
+than CO where its sources were not as impacted by lock-
+down measures; and aerosol index, which is designed to
+highlight long-range-transported and/or elevated plumes of
+smoke, dust, and/or ash and is not a quantitative measure of
+aerosol amount or sensitive to near-surface emissions.
+The S5P satellite ﬂies in a sun-synchronous orbit with a
+local overpass time of 13:30 UTC. TROPOMI has a 2600 km
+wide swath, providing near-daily global coverage. The spa-
+tial sampling of TROPOMI varies over the spectral bands.
+The nadir sampling at the start of the operational period on
+30 April 2018 was approximately 3.5 × 7 km2 (across-track
+direction × along-track direction) for the ultraviolet and vis-
+ible bands and 7 × 7 km2 in the shortwave infrared band.
+On 6 August 2019, after implementation of a modiﬁed co-
+adding scheme, the sampling for these bands was improved
+to 3.5 × 5.5 and 7 × 5.5 km2, respectively.
+TROPOMI observations are being widely used within and
+beyond the scientiﬁc community, and thus it is crucial to pro-
+vide information on how these observations can best be used,
+interpreted, and analyzed. The COVID-19 lockdown periods
+provide a unique use case for the TROPOMI lead algorithm
+developers to highlight important differences in the individ-
+ual atmospheric lifetime and detectability of each trace gas
+and show how these characteristics are key to the interpre-
+tation of the concomitant observations. It is not sufﬁcient,
+for example, to illustrate lockdown-driven changes in emis-
+sions simply by selecting a single day or week of TROPOMI
+column data for a given region as measured during a lock-
+down period to the same day or week from year(s) prior
+(Braaten et al., 2020). We go further to address the impor-
+tance of delineating meteorological and seasonal variability
+from lockdown-driven changes in emissions.
+Therefore, we start this methods and data section with
+a general overview of considerations for the data user to
+take into account for analyses aimed at the quantiﬁcation of
+changes in the emission of these trace gases. Next, in ded-
+icated subsections, we provide a summary of the most rele-
+vant documentation and retrieval methods employed for each
+trace gas (see Table A1). Even though each retrieval is based
+on the analysis of the amount of trace-gas-speciﬁc absorption
+in measured radiance spectra, methods differ signiﬁcantly
+per species.
+2.1
+Understanding and interpreting TROPOMI trace gas
+retrievals
+For this paper we will focus on TROPOMI trace gas re-
+trievals for NO2, SO2, CO, HCHO, and CHOCHO (See Ta-
+ble 1). To understand and interpret the TROPOMI measure-
+ments of these trace gas species and how they vary with re-
+spect to COVID-19 lockdown measures, it is necessary to
+consider their sources, variability through the atmospheric
+column, and atmospheric lifetimes. Although the mecha-
+nisms for the emission of each gas are different, there are
+several common anthropogenic emission sources, most no-
+tably from transportation and industry (as listed in Table 1)
+that were signiﬁcantly impacted by lockdown measures.
+A brief evaluation of how the sources of these trace
+gases were or were not affected by lockdown-driven changes
+lends insight into expected changes. In general, primary-
+production trace gases with relatively short atmospheric life-
+times, like NO2 and SO2, exhibit emission changes most
+clearly and rapidly. Although NO2 and SO2 are both impor-
+tant primary production anthropogenic pollutants, their sec-
+toral sources are different. For instance, the impact of the
+lockdown on the transportation sector is expected to have a
+bigger impact on NO2 than SO2 since this sector is respon-
+sible for about 30 % of the global NOx emissions and only
+1 % of the global SO2 emissions, according to the CAMS-
+ANT inventory (Granier et al., 2019). On the other hand, SO2
+emissions are more likely to be impacted by possible changes
+in power generation, since this sector accounts for 52 % of
+the global SO2 emissions and only 30 % of the global NOx
+emission (Granier et al., 2019).
+For CO, secondary production by methane oxidation and
+the oxidation of (biogenic) hydrocarbons accounts for at least
+60 % of the total atmospheric CO, followed by contributions
+from biomass burning and fossil fuel use (Müller et al., 2018;
+Holloway et al., 2000). Anthropogenic CO emissions origi-
+nate from the industry, transportation, and residential sectors
+and account for about 30 % of the global emissions (Granier
+et al., 2019). However, it is noted that the relative contri-
+bution of these sources varies per global region (Janssens-
+Maenhout et al., 2015). Although local impacts of lockdown
+are likely for locations with strong anthropogenic CO emis-
+sions, overall a much smaller lockdown-driven impact is ex-
+pected for CO based on its longer atmospheric lifetime and
+smaller contributions from lockdown-affected sources (Clark
+et al., 2021).
+Both HCHO and CHOCHO are short-lived indicators of
+non-methane volatile organic compound (NMVOC) emis-
+sions resulting from biogenic processes, large biomass burn-
+ing events, and anthropogenic activities (Millet et al., 2008;
+Fu et al., 2008; Stavrakou et al., 2009; Bauwens et al., 2016;
+https://doi.org/10.5194/acp-22-10319-2022
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+
+=== PAGE 4 ===
+10322
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+Table 1. Summary of the retrieval spectral range, atmospheric lifetime, and main emission sources for each trace gas addressed in this study.
+Trace gas
+Data product type
+(retrieval reference)
+Spectral range
+Typical lifetime
+Main emission sources
+NO2
+operational
+(van Geffen et al., 2019)
+405–465 nm
+2 to 12 h
+– transportation
+– industry
+– power generation
+– biomass burning
+SO2
+prototype
+(Theys et al., 2021)
+310.5–326 nm
+6 h to several days
+– power generation
+– industry
+– transportation
+– volcanoes∗
+CO
+operational
+(Landgraf et al., 2016)
+2324–2338 nm
+Weeks to a month
+– transportation
+– residential cooking and heating
+– industry
+– biomass burning
+– oxidation of biogenic hydrocarbons
+– methane oxidation
+– power generation
+HCHO
+operational
+(De Smedt et al., 2018)
+328.5–359 nm
+Several hours
+(lifetime of NMVOC pre-
+cursors up to several days)
+Primary and secondary product
+(NMVOC precursors) from
+– biogenic emissions
+– biomass burning
+– transportation
+– industry
+CHOCHO
+prototype
+(Lerot et al., 2020)
+435–460 nm
+Several hours
+(lifetime of NMVOC pre-
+cursors up to several days)
+Primary and secondary product
+(NMVOC precursors) from
+– biogenic emissions
+– biomass burning
+– transportation
+– industry
+∗Volcanic emissions are not signiﬁcant for this work.
+Chan Miller et al., 2016). They are mostly produced as sec-
+ondary products from oxidation of other NMVOCs but are
+also directly emitted from combustion and industrial pro-
+cesses (albeit to a lesser extent). In general, the relative pro-
+duction of CHOCHO from such combustion processes and
+from the oxidation of aromatics, originating mostly from the
+industrial sector, is higher than for HCHO. Thus, the CHO-
+CHO response to changes in anthropogenic emissions is ex-
+pected to be stronger (Chan Miller et al., 2016; Cao et al.,
+2018).
+It is important to note that the retrievals provide informa-
+tion on the tropospheric or total column amount of these
+gases because the spectra contain limited information on
+their vertical distribution in the atmosphere. TROPOMI ob-
+servations thus provide a two-dimensional representation of
+the three-dimensional atmosphere. The vertical proﬁles of
+each trace gas vary signiﬁcantly depending on the injection
+height of the emissions and atmospheric lifetime (see Ta-
+ble 1). For example, NOx emissions at the surface result
+in NO2 vertical proﬁles that peak in the near-surface layer
+(lowest 1–2 km of the troposphere) due to the short lifetime
+of NO2. Similarly, SO2 has a vertical proﬁle that generally
+peaks in the lower troposphere. CO, on the other hand, has
+a lifetime of weeks to a month (depending on the reaction
+with the hydroxyl radical) and can be transported over great
+distances (both horizontally and vertically). Therefore, CO,
+even though it is often co-emitted with NO2, has a signif-
+icantly higher background concentration throughout the tro-
+posphere compared to NO2. HCHO and CHOCHO have life-
+times of a few hours but are generally formed in the atmo-
+sphere via secondary production processes, which leads to
+an intermediate proﬁle shape as compared to NO2 and CO.
+In addition to vertical proﬁles that vary per trace gas
+species, the vertical sensitivity of the TROPOMI measure-
+ments also varies per species. For the trace gases retrieved
+in the UV and VIS ranges, the sensitivity decreases towards
+the surface so that the accuracy of the retrieved column de-
+pends on a well-characterized a priori knowledge of the ver-
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+https://doi.org/10.5194/acp-22-10319-2022
+
+=== PAGE 5 ===
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+10323
+tical distribution. Due to scattering, the near-surface sensitiv-
+ity is lower in the UV (SO2, HCHO) than in the VIS (NO2
+and CHOCHO). In the SWIR range, the vertical sensitivity is
+more constant. As part of the retrieval process, a priori ver-
+tical proﬁles of each trace gas are scaled to match the mea-
+sured tropospheric column. An uncertainty in the retrieved
+column amount or vertical column density (VCD) is associ-
+ated with inherent differences between the true and a priori
+vertical proﬁles. However, the averaging kernels, which are
+reported in the data products, can be used to replace the a
+priori proﬁles with custom proﬁles (e.g., Eskes and Boersma,
+2003; Eskes et al., 2020), thereby reducing the correspond-
+ing uncertainty. In this study, we mostly focus on relative
+changes in VCDs and use standard a priori proﬁles for each
+data product. Therefore, the uncertainty related to the vertical
+proﬁle is rather small (as detailed in Sects. 2.2 through 2.6).
+Another contribution to this error is the use of partly cloudy
+scenes by each retrieval, which increases the amount of data
+available but changes the vertical sensitivity. The cloud frac-
+tion threshold for each trace gas is described in Sect. 2.2
+through 2.6. In future studies, the averaging kernels could
+be used for inversion modeling of emissions. As explained
+in Eskes and Boersma (2003), relative comparisons between
+the observations and the model used in the inverse modeling
+system, and therefore the resulting emissions, no longer de-
+pend on the retrieval a priori proﬁle shape when the kernel is
+applied to the model.
+TROPOMI observes atmospheric concentrations of trace
+gases integrated over a vertical column, which is not the same
+as a direct measurement of the (near-surface) emission. The
+amount of a given trace gas integrated over a vertical column
+at a certain location depends not only on emission and depo-
+sition but also on atmospheric transport and (photo)chemical
+reactions. Note that the background concentration is higher
+for trace gases with a longer atmospheric lifetime. In turn, en-
+hanced background concentrations will increase the relative
+importance of atmospheric transport versus local emissions.
+Local NO2 emissions have a relatively large impact on the
+measured column amounts, while for CO the contribution of
+remote sources can in some cases be superimposed on local
+emissions, thus making the interpretation more difﬁcult. To
+attribute a change in concentration to a corresponding change
+in local emissions, the effects of meteorology and chemical
+lifetime must be accounted for as well.
+While emissions can be estimated from satellite observa-
+tions using data-driven methods (Beirle et al., 2019, Beirle et
+al., 2021; Fioletov et al., 2016; Goldberg et al., 2019) or us-
+ing complex inverse modeling techniques (e.g., Millet et al.,
+2008; Stavrakou et al., 2009; Bauwens et al., 2016; Ding et
+al., 2020; Miyazaki et al., 2020; Borsdorff et al., 2019, 2020),
+here we use a more qualitative approach to probe emission
+changes. First we compare the column amounts in 2020 with
+those from the same period from earlier years and then carry
+out additional analysis to separate the lockdown-driven vari-
+ability from seasonal and meteorological variability, taking
+into account local information about lockdown and antici-
+pated impacts from different source sectors.
+2.2
+Nitrogen dioxide (NO2)
+The tropospheric column of nitrogen dioxide (NO2) is a
+TROPOMI operational data product (Veefkind et al., 2012;
+Copernicus Sentinel-5P (processed by ESA), 2018a). Prod-
+uct versions are listed in the product readme ﬁle (PRF, Es-
+kes and Eichmann, 2019a). The retrieval method is described
+in detail in the NO2 algorithm theoretical basis document
+(ATBD, van Geffen et al., 2019). The data product and data
+usage are described in the NO2 product user manual (PUM,
+Eskes et al., 2020). The dataset used for most of NO2 analy-
+ses covers the period from 1 January 2018 to 30 May 2020.
+For Europe, the dataset was extended through 31 August
+2020.
+The retrieval algorithm derives NO2 information from
+spectral range 405–465 nm and is largely based on the OMI
+NO2 retrieval developments implemented during the EU
+QA4ECV project (Boersma et al., 2018). The retrieval con-
+sists of three steps. The ﬁrst step is based on the differen-
+tial optical absorption spectroscopy (DOAS) approach, in
+which the total slant column of NO2 is retrieved from the
+TROPOMI spectra, as discussed in van Geffen et al. (2020).
+The second step is the estimation of the 3-D stratospheric dis-
+tribution of NO2 based on an assimilation of the TROPOMI
+slant column data of previous days using the chemistry trans-
+port model TM5-MP (Williams et al., 2017) run at 1◦× 1◦.
+This assimilation is set up to predominantly make use of
+measurements over clean areas (e.g., ocean and remote land
+regions) with limited tropospheric NO2. The third step is
+the conversion of the tropospheric slant column (total minus
+stratosphere) into a tropospheric vertical column by combin-
+ing radiative transfer calculations with a priori proﬁle shapes
+from the TM5-MP model. The data product is very compre-
+hensive and provides all the input (such as surface and cloud
+information) and intermediate products.
+The tropospheric column is delivered with corresponding
+averaging kernels and a detailed error estimate. The ran-
+dom error on the slant column is discussed in van Geffen et
+al. (2020), and is on the order of 0.56×1015 molec. cm−2 for
+individual measurements after 6 August 2019 (for pixel size
+3.5 × 5.5 km2). This translates to only small random errors
+in the total columns on the order of 0.2 × 1015 molec. cm−2.
+Uncertainties in the estimate of the local stratospheric col-
+umn amount are of the same order of magnitude. The uncer-
+tainty related to the computation of the air mass factor (AMF)
+is much more signiﬁcant for tropospheric columns over pol-
+luted areas. The AMF uncertainties are driven by the treat-
+ment of surface albedo, clouds, aerosols, and proﬁle shape.
+Such errors are multiplicative, and are of the order of 20 %–
+60 % depending on the geographical location, time of day,
+and season (van Geffen et al., 2021). These uncertainties are
+https://doi.org/10.5194/acp-22-10319-2022
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+
+=== PAGE 6 ===
+10324
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+modeled for individual observations and are provided in the
+data product.
+As for all operational TROPOMI data products, a quality
+assurance value (qa_value) is provided to ﬁlter the data and
+remove lower-quality data where the recommended thresh-
+old value depends on the application (see also Appendix A,
+Table A1). For direct visualization or gridding applications
+a qa_ value greater than 0.75 is recommended. For com-
+parisons with models and data assimilation through the use
+of the averaging kernels, a relaxed qa_value of greater than
+0.5 may be used. In this study we use NO2 retrievals with
+a qa_value greater than 0.75. Application of this qa_value
+threshold corresponds to data with mostly clear-sky condi-
+tions (cloud radiance fractions < 0.5) and implies that the
+data are ﬁltered to remove retrievals that do not meet certain
+quality criteria as described van Geffen et al. (2019).
+Several recent papers discuss the validation of the NO2
+product against independent observations (Verhoelst et al.,
+2021; Tack et al., 2021; Judd et al., 2020; Dimitropoulou et
+al., 2020; Ialongo et al., 2020). The main ﬁndings can be
+summarized as follows: the stratospheric and slant columns
+are in good overall agreement with other satellite measure-
+ments (van Geffen et al., 2020) and with ground-based ob-
+servations (Verhoelst et al., 2021). However, the tropospheric
+column presents a negative bias of the order of 30 % with re-
+spect to ground-based remote sensing reference observations
+(Verhoelst et al., 2021; Dimitropoulou et al., 2020), as well
+as with imaging data from airborne measurements (Judd et
+al., 2020; Tack et al., 2021). Although the origin of this bias
+remains unclear and may be due to several causes, validation
+results indicate that it scales linearly with the retrieved tropo-
+spheric column amount (Verhoelst et al., 2021; see Fig. C1).
+As a result, (COVID-related) relative changes in the NO2 col-
+umn, e.g., (2020–2019)/2019, should be largely insensitive
+to this bias.
+2.3
+Sulfur dioxide (SO2)
+Initial analyses were performed using the TROPOMI oper-
+ational data product for SO2 (Theys et al., 2017). However,
+biases present in those data (Fioletov et al., 2020) hamper
+the detection of the type of small changes in SO2, typically
+on the order of −0.1 DU, that are under investigation in this
+work. Therefore, an alternative retrieval scheme was applied,
+the so-called Covariance-Based Retrieval Algorithm (CO-
+BRA; Theys et al., 2021). In brief, the approach considers
+a set of SO2-free spectra in the wavelength range 310.5–
+326.0 nm (from TROPOMI band 3) to represent the radiance
+background variability in the form of a covariance matrix.
+The latter is updated for each orbit, TROPOMI row, and
+per latitude band. The covariance matrix is used to deter-
+mine the SO2 slant columns from individual spectral mea-
+surements using an optimally weighted single parameter re-
+trieval (see Walker et al., 2011). We note that COBRA does
+not recalculate air mass factors (AMF). These are simply
+extracted from the operational product to convert SO2 slant
+columns into vertical columns (VCDs). Compared to the op-
+erational DOAS results, COBRA signiﬁcantly improves the
+SO2 VCDs in terms of both precision and accuracy. Because
+the approach empirically accounts for all sources of system-
+atic variability in the measured signal, large-scale biases typ-
+ically observed with the DOAS approach are efﬁciently re-
+moved, leading to a large gain in sensitivity (see Fig. C2).
+In this study, we use SO2 retrievals under clear-sky condi-
+tions (cloud fractions less than 30 %) with solar zenith angles
+lower than 60◦, and we eliminate 25 swath edge pixels from
+each side of the orbit swath (450 pixels wide). The random
+error in the SO2 vertical columns is rather small in the range
+of 0.5–1.0 DU and can be largely reduced by data averag-
+ing. Errors due to spectral interferences are estimated to be
+very low, i.e., about 0.05 DU (Theys et al., 2021). Remaining
+systematic uncertainties are mostly from the auxiliary data
+used in the AMF calculation and are in the 30 %–50 % range.
+The dataset used for this analysis covers the period from May
+2018 to June 2020.
+2.4
+Carbon monoxide (CO)
+The total column of carbon monoxide (CO) is a TROPOMI
+operational data product obtained using TROPOMI 2.3 µm
+measurements (Veefkind et al., 2012; Copernicus Sentinel-
+5P (processed by ESA), 2018b). Product versions are listed
+in the Product Readme File (Landgraf et al., 2020). The data
+product and data usage are described in the CO product user
+manual (Apituley et al., 2018). This CO retrieval uses the
+shortwave infrared CO retrieval (SICOR) algorithm method
+and is described in detail in the CO algorithm theoretical ba-
+sis document (Landgraf et al., 2018). The algorithm software
+is based on a forward scattering model and retrieves trace
+gas columns simultaneously with effective cloud parameters
+(cloud height, cloud optical thickness) from the SWIR chan-
+nel to account for cloud-contaminated measurements (Land-
+graf et al., 2016, 2018). The inversion deploys a proﬁle scal-
+ing approach by which a vertical CO reference proﬁle is
+scaled to obtain agreement between the forward simulation
+and the spectral measurement (Borsdorff et al., 2014). The
+reference proﬁle is based on a monthly averaged simula-
+tion from the global chemical transport model TM5 and thus
+varies spatially and temporally (Krol et al., 2005). The verti-
+cal sensitivity of the retrieval for clear-sky conditions is good
+throughout the atmosphere, while measurements for cloudy
+conditions have reduced sensitivity under the cloud (Bors-
+dorff et al., 2018).
+In this study, we use the CO retrieval for measurements
+under clear-sky and cloudy atmospheric conditions (cloud
+altitude less than 5000 m). This corresponds to ﬁltering
+the dataset by using the quality assurance values (qa_value
+greater than 0.5) that are supplied with the data product.
+CO retrievals under low cloud conditions perform well for
+unpolluted scenes; however, these can lead to, e.g., lower
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+https://doi.org/10.5194/acp-22-10319-2022
+
+=== PAGE 7 ===
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+10325
+CO values when pollution hot spots are present below the
+cloud due to optical shielding and scattering (Borsdorff et
+al., 2018). Consequently, retrievals under cloudy conditions
+must be considered with care, however they are essential to
+improve the data coverage, especially over the oceans where
+clear-sky measurements are hampered by the low reﬂectivity
+of water in the SWIR spectral range.
+The CO retrieval skill lies well within the requirements of
+the TROPOMI mission (Veefkind et al., 2012) on accuracy
+(< 15 %) and precision (< 10 %). This was shown by val-
+idation with ground-based Fourier transform infrared spec-
+troscopy (FTIR) measurements operated by the Total Carbon
+Column Observing Network (TCCON). TROPOMI CO is bi-
+ased high compared to TCCON by about 6 ppb with a station
+to station variability of about 4 ppb (Borsdorff et al., 2018;
+Lambert et al., 2020). The dataset used for this analysis cov-
+ers the period from 1 January 2018 to 30 May 2020.
+2.5
+Formaldehyde (HCHO)
+The tropospheric column of formaldehyde (HCHO) is a
+TROPOMI operational data product (Veefkind et al., 2012;
+Copernicus Sentinel-5P (processed by ESA), 2018c). Prod-
+uct versions are listed in the HCHO product readme ﬁle (De
+Smedt et al., 2020a). The data product and data usage are
+described in the HCHO product user manual (PUM, Rom-
+ahn et al., 2020). The TROPOMI HCHO retrieval algorithm
+has been fully described in De Smedt et al. (2018) and in
+the HCHO ATBD (De Smedt et al., 2020b). It is based on
+the DOAS method and is directly inherited from the OMI
+QA4ECV product (https://doi.org/10.18758/71021031). The
+ﬁt of the slant columns is performed in the spectral interval of
+328.5–359.0 nm. Reference spectra are updated daily using
+an average of Earth radiances selected in the Equatorial Pa-
+ciﬁc region. The conversion from total slant to tropospheric
+vertical columns is performed using a look-up table of verti-
+cally resolved air mass factors calculated at 340 nm. A priori
+vertical proﬁles are provided by the TM5-MP daily forecast
+with a spatial resolution of 1 × 1◦(Williams et al., 2017).
+Cloud properties are taken from the S5P operational product
+“Cloud as Reﬂecting Boundary” (CRB; Loyola et al., 2018).
+In order to correct for any remaining offset and striping due
+to instrumental artifacts or unknown misﬁts in the spectral re-
+trieval, a background correction is applied based on HCHO
+slant columns selected in the emission-free Paciﬁc Ocean.
+The background HCHO vertical column due to the methane
+oxidation is added using data from the TM5 model in the ref-
+erence region. We use the quality assurance values (qa_value
+greater than 0.5) to ﬁlter out observations presenting a solar
+zenith angle larger than 70◦or cloud fractions larger than 0.4.
+The HCHO retrieval fulﬁlls the requirements of the
+TROPOMI mission (Veefkind et al., 2012) on accu-
+racy (40 %–80 %) and precision (12 × 1015 molec. cm−2).
+The precision of a single observation is estimated to
+be 5 × 1015 molec. cm−2 in remote locations. The dis-
+persion is naturally larger over polluted sites (from 7
+to 10 × 1015 molec. cm−2). Validation using a global net-
+work of FTIR measurements indicates that TROPOMI
+HCHO columns present a negative bias over high-emission
+sites
+(−30 %
+for
+HCHO
+columns
+larger
+than
+7.5 ×
+1015 molec. cm−2) and a positive bias for clean sites (+20 %
+for HCHO columns lower than 2.5 × 1015 molec. cm−2)
+(Lambert et al., 2020; Vigouroux et al., 2020).
+To characterize the HCHO interannual and seasonal vari-
+ability, we have used the QA4ECV OMI dataset to construct
+a climatology based on recent years (2010–2018). This is
+justiﬁed the good agreement between OMI and TROPOMI
+HCHO columns, which is better than 10 % for most regions
+(Lambert et al., 2020). For our analysis, we use 2-week-
+averaged columns. This reduces the random uncertainty to
+about 10 %.
+One of the main drivers of the observed HCHO variability
+is temperature, which has a direct impact on NMVOC emis-
+sions and on the chemical production of HCHO (Stavrakou
+et al., 2018). It results in a strong correlation between HCHO
+columns and surface temperatures. For this paper, we correct
+the HCHO column amounts for this meteorological impact
+prior to using the data in the analyses. We introduce a temper-
+ature correction method (Zhu et al., 2017) based on data from
+OMI for 2005–2020 and from TROPOMI for 2018–2020. In
+brief, this correction entails ﬁtting a second-order polyno-
+mial through daily HCHO columns reported as a function of
+the temperature. This temperature correction is performed for
+each region and on the OMI and TROPOMI time series sep-
+arately. On this basis, the temperature-induced variations in
+HCHO are removed from the time series using local daily
+temperatures speciﬁed by ERA5-Land 2 m meteorological
+datasets (Muñoz Sabater, 2019a; See Fig. C3). This correc-
+tion is designed to minimize the impact of temperature ﬂuc-
+tuations on the HCHO anomalies. Finally, a polynomial ob-
+tained using a climatology of surface temperatures is added
+to the differential HCHO columns in order to reintroduce the
+natural seasonal cycle, assuming the same temperature every
+year. These temperature-corrected HCHO columns are used
+throughout this paper. Note that the difference with uncor-
+rected HCHO columns is generally small (less than 10 %)
+but can be signiﬁcant when looking for small effects such as
+those induced by COVID-19-related emission changes. The
+dataset used for this analysis covers the period from May
+2018 to June 2020.
+2.6
+Glyoxal (CHOCHO)
+Glyoxal (CHOCHO) is not one of the TROPOMI operational
+data products. For this study we used the prototype data
+product developed as part of the ESA S5p+I GLYRETRO
+project, which relies on scientiﬁc developments performed
+using the GOME-2 and OMI instruments (Lerot et al., 2010).
+The algorithm is described in detail in the GLYRETRO
+ATBD (Lerot et al., 2020). In brief, the retrieval approach
+https://doi.org/10.5194/acp-22-10319-2022
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+
+=== PAGE 8 ===
+10326
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+consists of a DOAS-type spectral ﬁt for the observed opti-
+cal depth with reference absorption cross-sections for gly-
+oxal and other absorbing species (NO2, O3, O2-O2, liquid
+water and water vapor, and the Ring effect) in the spectral
+interval of 435–460 nm to derive glyoxal slant column den-
+sities. The latter are converted into tropospheric columns us-
+ing calculated air mass factors after application of a back-
+ground correction procedure aimed at reducing possible re-
+maining (row-dependent) systematic biases. Air mass fac-
+tors are calculated following the formulation of Palmer et
+al. (2001), which combines altitude-dependent air mass fac-
+tors (or box AMFs) with a priori glyoxal concentration pro-
+ﬁles. The box AMFs represent the instrumental sensitivity to
+changes in concentration at any altitude and are precomputed
+using the radiative transfer model VLIDORT v2.7 (Spurr and
+Christi, 2019), while the a priori proﬁles are provided by the
+MAGRITTE chemistry-transport model (Müller et al., 2018,
+2019).
+The glyoxal optical depth is very small (< 5 × 10−4),
+which makes its retrieval very sensitive to instrumental noise
+and to interferences with spectral signatures of species ab-
+sorbing more signiﬁcantly in the same spectral region. The
+ﬁrst factor introduces large random errors, in the range 6–
+10 × 1014 molec. cm−2, which can be reduced by spatial and
+temporal averaging, that is, using multiple observations av-
+eraged in time and/or space. Systematic uncertainties are
+dominated by spectral interferences and by uncertainties as-
+sociated with the auxiliary data used as an input for the
+AMF calculation. These uncertainties are estimated to be 2–
+3 × 1014 molec. cm−2 (∼50 % for source regions). To limit
+uncertainties related to cloud contamination, glyoxal obser-
+vations are only provided for scenes with effective cloud
+fractions smaller than 20 % (taken from the operational NO2
+product). As with HCHO, to account for seasonal and inter-
+annual variability, a climatology of OMI CHOCHO columns
+was built to further delineate sources of variability for gly-
+oxal column amounts.
+Validation of satellite glyoxal column observations is gen-
+erally limited, mostly due to the scarcity of independent
+ground-based data. However, a preliminary validation based
+on a few MAX-DOAS stations in Asia and Europe indicates
+that the satellite and ground instruments measure consistent
+glyoxal tropospheric column amounts with mean differences
+generally less than 2 × 1014 molec. cm−2, except in particu-
+lar conditions such as low sun elevation or for stations that
+are frequently covered by clouds (Alvarado et al., 2020). The
+dataset used for this analysis covers the period from May
+2018 to June 2020.
+3
+Global observations of nitrogen dioxide
+Numerous papers have shown that TROPOMI measurements
+of tropospheric NO2 column amount are well suited for de-
+tecting emission from a variety of anthropogenic sources in-
+cluding trafﬁc, power plants, and industry (van der A et al.,
+2020; Goldberg et al., 2019). The atmospheric lifetime of
+NO2 and its vertical proﬁle shape dictate that the high spatial
+resolution measurements from TROPOMI can readily cap-
+ture rapid week-to-week changes in near-surface emissions
+from COVID-19-impacted cities and point sources (Sekiya
+et al., 2022; Fioletov et al., 2021; Stavrakou et al., 2021;
+Gkatzelis et al., 2021). To give context and overview, the
+global distribution of tropospheric NO2 based on an annual
+average for 2019 with an oversampling resolution of approx-
+imately 0.02◦× 0.02◦is illustrated in Fig. 1.
+The high resolution of these measurements enables fur-
+ther zooming to the regional, suburban, and city scale, pro-
+viding detailed information about spatial distributions. Three
+further zoom-in cases for central Chile and its capital Santi-
+ago, for Paris, France, and for New Delhi, India, are shown in
+Fig. 1. These cases focus on a shorter periods coinciding with
+region-speciﬁc COVID-19 lockdowns (see Appendix B). Ob-
+served column amounts of NO2 are compared to similar pe-
+riods in 2019, which are chosen to be longer than the 2020
+period in order to reduce the effects of natural variability.
+Strong reductions in the NO2 tropospheric column amounts
+are observed during lockdown periods (Bauwens et al., 2020;
+Barré et al., 2021; Grifﬁn et al., 2020; Qu et al., 2021). Inter-
+estingly, further zooming in shows that the relative reduction
+is not uniform over a city, reﬂecting differences in the mix of
+source contributions for different quarters of a given city.
+The lockdown periods and the measures taken to miti-
+gate the spread of COVID-19 were rolled out on country-
+and often city-speciﬁc basis. Figure 2 illustrates the tem-
+poral evolution of NO2 tropospheric column amounts from
+January to May over large cities across different continents.
+The observed reductions in China and India are discussed in
+more detail in Sects. 4 and 5. Detailed information about the
+lockdown measures adopted for those cities is given in Ta-
+ble B1. Appendix B provides a detailed description of the
+observed reductions during the speciﬁc lockdowns for indi-
+vidual (mega)cities shown in Figs. 2 and 3. The TROPOMI
+observations indicate substantial decreases in NO2 during the
+lockdowns in all studied cities, but the reductions vary signif-
+icantly from one city to another.
+As mentioned previously, elative concentration changes
+between 2019 and 2020 (as shown in Fig. 4) should not
+be fully attributed to COVID-19 lockdown measures and
+the subsequent reduction in emissions. Daily changes in
+the weather have a strong inﬂuence on the NO2 concentra-
+tions, even when the data are averaged over a month. In or-
+der to estimate the impact of meteorological variability on
+TROPOMI-based NO2 observations, simulations were per-
+formed with the LOTOS-EUROS chemistry transport model
+over Europe at a resolution of 0.1◦× 0.1◦. Using the same
+emissions for 2019 and 2020, the simulations show that
+meteorological variability is responsible for changes in the
+monthly mean, city-averaged NO2 columns with a 1-σ stan-
+dard deviation of about 13 %. This variability is clearly illus-
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+https://doi.org/10.5194/acp-22-10319-2022
+
+=== PAGE 9 ===
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+10327
+Figure 1. Global distribution of NO2 based on the annual average of tropospheric column amounts of NO2 measured by TROPOMI for
+2019 (a) shown in units of micromoles per square meter. Using the same data, several zoom-in plots are shown in the middle and bottom
+rows: regional zoom-in for central South America (b) and a city-scale zoom-in over Santiago, Chile (c, comparing 23 March to 10 April
+2020 with March–April 2019), over Paris, France (d, comparing 15 March to 15 April 2020 with March–April 2019), and over New Delhi,
+India (e, comparing 28 March to 22 April 2020 with April 2019). Note the different color scales in the three rows. The domain size of the
+panels is 1.5 × 1.0◦for Paris and 1.1 × 1.0◦for New Delhi.
+https://doi.org/10.5194/acp-22-10319-2022
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+
+=== PAGE 10 ===
+10328
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+Figure 2. Time series of TROPOMI NO2 column amounts (in mol m−2) for selected cities for the period 1 January to 1 December for
+the years 2019 (black dots) and 2020 (red dots). TROPOMI observations are averaged over a 25 × 25 km2 box around the city center. The
+lines indicate the 2-week running mean for 2019 (black) and 2020 (red). The grey zones indicate the ofﬁcial lockdown period for each city.
+The reduction in the average NO2 column during the lockdown period relative to the same period in 2019 is given inset. Details about the
+lockdown dates are summarized in Table B1.
+Figure 3. The same as Fig. 2 but for the European cities Milan, Madrid, Paris, and Berlin for the same period of 1 January to 1 December (in
+mol m−2). Additional shading indicates the lockdown period (dark grey), a transition period (grey), and the period with relaxed regulations
+(light grey).
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+https://doi.org/10.5194/acp-22-10319-2022
+
+=== PAGE 11 ===
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+10329
+trated in, e.g., the individual daily observations in Fig. 2. The
+drastic changes in the range of 30 %–60 % observed in the
+TROPOMI data and shown in Figs. 1 through 4 clearly fall
+outside this range and cannot be attributed to weather alone.
+A second complication is the presence of clouds. Months
+with persistent local cloud cover will therefore have a re-
+duced number of tropospheric column observations and will
+exhibit more natural variability. For quantitative estimates
+of the COVID-19 measures, these factors should be care-
+fully taken into account. This can be done through (i) daily
+based analysis of the NO2 plumes from cities using wind
+speed ﬁelds from meteorological models and subsequent
+emission derivation (Lorente et al., 2019; Goldberg et al.,
+2019), (ii) combining NO2 observations with analyzed wind
+ﬁelds (Beirle et al., 2019, 2021), (iii) regression models to
+estimate the impact of natural variability and emission trends
+in the observations (Diamond and Wood, 2020), (iv) chem-
+istry transport modeling (Chang et al., 2020; Liu et al., 2020;
+Barré et al., 2021), and (v) inverse modeling and data assim-
+ilation approaches (Ding et al., 2020; Miyazaki et al., 2020).
+4
+Regional observations for China
+China was the ﬁrst country to impose measures to limit the
+spread of the SARS-CoV-2 virus. Although no national lock-
+down was declared, strict local lockdown measures were im-
+plemented in many cities and provinces. In Wuhan, the epi-
+center of the virus outbreak, the lockdown period lasted from
+23 January 2020 until 8 April 2020, while in other regions
+it generally started in early February, with measures being
+eased and lifted through March. In addition to the lockdown
+measures, the yearly Chinese New Year holidays also af-
+fected the amount of anthropogenic emissions (Tan et al.,
+2009), and thus need to be considered for proper interpre-
+tation of the observations. The timing of the holiday period
+differs from year to year and took place from 24 January to 2
+February in 2020 and in the periods 4–10 and 15–21 Febru-
+ary for 2019 and 2018, respectively.
+The impact of the COVID-19 crisis on air quality in China
+has already been investigated in several studies. Bauwens et
+al. (2020) reported that tropospheric NO2 column amounts
+observed by TROPOMI during the lockdown dropped by
+40 %–50 % in the most-impacted cities compared to the
+same period in 2019 (see Sect. 3). Accordingly, top-down
+estimated NOx emissions exhibited sharp reductions of up
+to 50 % during the strict lockdown period in late January
+through early February (Ding et al., 2020; Liu et al., 2020;
+R. Zhang et al., 2020).
+In situ data indicate signiﬁcant reductions in ground con-
+centrations for NO2 but also for PM, SO2, and CO (Shi and
+Brasseur, 2020; Wang et al., 2020; Z. Zhang et al., 2020; Y.
+Zhao et al., 2020). On the other hand, those studies consis-
+tently reported increases in ozone concentrations. With the
+support of models, Y. Zhao et al. (2020) have shown that
+the observed decreases in NO2 concentration were mostly
+caused by emissions reductions. They also show that the con-
+tribution of meteorological changes to the observed concen-
+tration reductions for other species depends on the exact lo-
+cation. Based on OMI observations, Z. Zhang et al. (2020)
+observed reductions in East Asia of about 33 % and 41 % for
+NO2 and SO2, respectively.
+City-scale impacts of lockdowns on NO2 tropospheric
+column amounts for Wuhan and Beijing are presented in
+Sect. 3. Here, we investigate whether a lockdown signature
+can be detected from space at the regional scale for other key
+pollutants by focusing on TROPOMI tropospheric column
+measurement of SO2, CO, HCHO, and CHOCHO. We also
+compare the identiﬁed changes with the marked changes in
+NO2 concentration. Figure 5 compares monthly mean tropo-
+spheric columns of those different species for February 2019
+and 2020. The NO2 and SO2 tropospheric column amounts
+are clearly lower in February 2020 compared to 2019. A
+small general reduction is also visible in the CO, HCHO and
+glyoxal column amounts. As discussed before, many factors
+other than the lockdown measures may explain changes in
+pollutant concentrations, such as the meteorology or emis-
+sion reductions related to the timing of holidays. Another
+difﬁculty when comparing different years is the data sam-
+pling. In February 2019, large parts of southern China were
+covered by clouds, preventing space-based observation of the
+lowermost atmospheric layers. This is clearly illustrated in
+the upper row of Fig. 5 showing CHOCHO column amounts,
+where data are missing over large regions since this prod-
+uct uses the most stringent cloud ﬁltering as compared to the
+other trace gases. Therefore, the following detailed discus-
+sion only focuses on the northern part of China (black box in
+Fig. 5, top-left panel), even though the lockdown measures
+were stricter in the region of Wuhan.
+Figure 6 shows the seasonal cycles for tropospheric col-
+umn amounts of TROPOMI NO2, SO2, CO, HCHO, and
+CHOCHO for different years in northern China (region in
+black box highlighted in Fig. 5) starting at the beginning
+of the operational phase of the S5P/TROPOMI mission (30
+April 2018). The different colored curves show 2-week medi-
+ans of the daily mean tropospheric columns. In order to focus
+on the effect of COVID-19 lockdown measures for HCHO
+and CHOCHO, the TROPOMI-based time series are com-
+pared with an OMI-based climatology for these species using
+OMI data from 2010 to 2018, and shown by the dashed black
+curves. The associated uncertainties represent the interannual
+variability as estimated from OMI. This type of climatolog-
+ical reference based on a longer time series is not available
+for CO. Therefore, Fig. 6 shows CO columns starting from
+1 January 2018, which have been added to extend the time
+series even though the data sampling was more limited in the
+early phase of the mission. The light vertical boxes in Jan-
+uary and February indicate the period of Chinese New Year
+holidays. Note that the 2020 holiday period was slightly ex-
+tended as a ﬁrst measure against the COVID-19 spread.
+https://doi.org/10.5194/acp-22-10319-2022
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+
+=== PAGE 12 ===
+10330
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+Figure 4. TROPOMI NO2 tropospheric columns over Europe in the lockdown months March–April (a–c) and the post-lockdown months
+July–August (d–f), comparing 2019 (a, d) with 2020 (b, e) (in units of mol m−2). The difference is shown in (c) and (f).
+Figure 5. Tropospheric and total columns for various trace gases over China as observed by TROPOMI over China in February 2019 (upper
+row) and 2020 (lower row) (in units of mol m−2). The black box indicates the geographical region used in the time series analysis (Fig. 6).
+Note that the grey-shaded regions in the NO2 and CHOCHO panels (far-left and far-right panels, respectively) indicate areas with little or no
+data available due to persistent local cloud cover.
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+https://doi.org/10.5194/acp-22-10319-2022
+
+=== PAGE 13 ===
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+10331
+Figure 6. The 2-week median tropospheric column amounts of
+NO2, SO2, CO, HCHO and CHOCHO (from top to bottom) for
+northern China (34–40◦N, 110–120◦E) (in units of (µ)mol m−2).
+The year 2020 is represented in red with square markers (2018 is
+shown in blue with triangle markers, and 2019 is shown in black
+with circle markers) and as indicated in the legend. The colored
+boxes correspond to the yearly Chinese New Year holidays for those
+same years. The dashed black lines in the HCHO and CHOCHO
+panels represent a climatological seasonality as obtained using the
+OMI datasets from 2010 to 2018 and the error bars represent the
+interannual variability (1-σ standard deviation).
+Superimposed on the overall seasonal cycle of NO2 (maxi-
+mum during wintertime caused by a longer atmospheric life-
+time), a clear reduction in the NO2 columns is systemati-
+cally observed which corresponds to the New Year festiv-
+ities. While a quick return to higher values is usually ob-
+served after that period (Tan et al., 2009), the NO2 columns
+remained lower for several weeks in 2020, likely as a con-
+sequence of the reduced trafﬁc and industrial activities. For
+example, NO2 column amounts at the end of February were
+about 45 % lower than those of 2019. In March 2020, NO2
+columns progressively return to a similar level as compared
+to other years.
+SO2 emissions in China mostly originate from fossil fuel
+burning of coal and oil (Wang et al., 2018). Although Chi-
+nese SO2 emissions have dropped signiﬁcantly in the last
+decade (van der A et al., 2017; Zheng et al., 2018a), enhanced
+SO2 columns are still observed in some regions of northern
+China (Fig. 5). As illustrated in Fig. 6, SO2 column amounts
+are larger during wintertime, mostly due to its longer atmo-
+spheric lifetime (Lee et al., 2011). No clear reduction could
+be related to the yearly holidays. However, in 2020 a sharp
+drop is observed starting in late January through mid-March
+with a reduction of up to 77 % as compared to 2019. By late
+March–early April, values returned to levels similar to previ-
+ous years, which is consistent with the NO2 lockdown signa-
+ture.
+In northern China the residential sector, consisting of
+mostly of emissions from heating and cooking, accounts for
+nearly half of the anthropogenic CO emissions, while the
+rest is distributed between trafﬁc, power generation, and in-
+dustry (Zheng et al., 2018b). Since the impact of lockdown
+measures is more limited for the residential sector as com-
+pared to the transport or industrial sectors, the response of
+CO to the lockdown measures is expected to be less dis-
+tinct. In addition, due to the longer atmospheric lifetime of
+CO (weeks to a month), the observed column amounts re-
+sult from the accumulation of the trace gas over source re-
+gions and from long-range transport from regional and global
+sources. As such, meteorology signiﬁcantly inﬂuences CO
+concentrations. The observed day-to-day variability is indeed
+large, leading to more scatter in the 2-week median time se-
+ries shown in Fig. 6. The CO columns observed in late Febru-
+ary/early March are lower than those observed in the last two
+years, which might be partly caused by the lockdown mea-
+sures. However, the high temporal and spatial natural vari-
+ability of the CO column amount is of the same magnitude
+as the possible COVID-19 lockdown signal, and the large
+year-to-year interannual differences prevent ﬁrm conclusions
+from being drawn. Dedicated model simulations or a longer
+time series of the TROPOMI CO data may help to disentan-
+gle these effects in the future.
+There are difﬁculties associated with the investigation of
+a possible lockdown signature in the satellite HCHO and
+CHOCHO datasets. Large uncertainties are associated with
+both of these column retrievals owing to their low opti-
+cal depth. Moreover, HCHO and CHOCHO columns are
+dominated by biogenic emissions, which explains the ob-
+served seasonal pattern of HCHO and CHOCHO column
+values with a maximum during summertime as illustrated
+in Fig. 6. Variability in meteorology (temperature changes,
+winds, precipitation) may lead to changes in column amounts
+on the same order of magnitude as the expected lockdown-
+related reduction in anthropogenic emission changes. The
+interannual variability as inferred from the OMI datasets is
+estimated to be in the range of 1 × 1014 molec. cm−2 (∼
+30 %) and 1.2 × 1015 molec. cm−2 (∼12 %) for CHOCHO
+and HCHO, respectively. Despite those issues, a clear mini-
+mum is visible for both HCHO and CHOCHO in late Febru-
+ary 2020, with columns signiﬁcantly lower than 2019 and
+lower than the OMI climatology (about −40 % and −50 %
+for HCHO and CHOCHO, respectively). The differences are
+also larger than what can be explained by the typical interan-
+nual variability. This is in agreement with Sun et al. (2021),
+who ﬁnd a signiﬁcant HCHO decrease for the North China
+https://doi.org/10.5194/acp-22-10319-2022
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+
+=== PAGE 14 ===
+10332
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+Plain. For glyoxal, a reduction in the column amounts al-
+ready starts in late January, but similar reductions are ob-
+served in other years and might be related to a holiday effect
+similar to that observed for NO2.
+It is interesting to note that local minima are observed si-
+multaneously in late February 2020 for all species except
+NO2 despite the data products being generated using inde-
+pendent retrieval algorithms. This gives conﬁdence to the de-
+tected reductions and their anthropogenic origin. The small
+delay between the initial decrease in NO2 column amount
+and the observed decreases in the other trace gases is related
+to a combination of longer atmospheric lifetimes and produc-
+tion being dominated by secondary processes as compared
+to NO2 (Stavrakou et al., 2021) and is also likely tied to the
+early timing of the Chinese New Year in 2020.
+5
+Regional Observations for India
+India implemented strict national lockdown measures lim-
+iting activities across the country starting 24 March 2020
+for a period of 21 d in order to tackle the spread of the
+SARS-CoV-2 virus amongst its 1.3 billion inhabitants. The
+initial stringent phase 1 restrictions were followed by careful
+region-based relaxations in three subsequent phases carried
+out through the end of May as shown in Table 2.
+Figure 7 gives an overview of TROPOMI observations of
+NO2, SO2, CO, HCHO, and CHOCHO over India for April
+2020, thus covering most of phase 1 and 2 of the Indian lock-
+down, as compared to the same month in 2019. For NO2 and
+SO2 the column amounts are clearly lower across the coun-
+try in 2020 as compared to 2019. Although less prominent,
+column amounts of CO, HCHO, and CHOCHO appear to
+be lower in April 2020 over the domain of the Indo-Gangetic
+Plain (IGP), which is one of the most densely populated areas
+of the world, with roughly 900 million people living there.
+The two main sources of NO2 are road transport and power
+generation, each accounting for about 30 % of total anthro-
+pogenic emissions in India (Granier et al., 2019). During
+phase 1 of the lockdown, the Tom-Tom trafﬁc index dropped
+by 80 % (Aloi et al., 2020; Prabhjote, 2020) and energy con-
+sumption dropped by 25 % compared to 2019 (Dattakiran,
+2020; POSOCO, 2021) (Fig. D1). As such, we expect a
+particularly strong reduction in NO2 in urban areas due to
+large decreases in transport sector activities, and we expect a
+weaker reduction near power plants due to smaller decreases
+in energy demand.
+Indeed, as indicated by the maps of NO2 column amounts
+in Fig. 7, a notable reduction in NO2 can be seen in April
+2020 as compared to April 2019. A clear reduction is ob-
+served over major cities and over the eastern part of In-
+dia where most large power plants are located. Figure 8a
+shows the average NO2 total column amounts as measured
+by TROPOMI for 2018, 2019, and 2020 for the 40 largest
+cities in India selected on the basis of the number of inhabi-
+tants (http://www.geonames.org, last access: 6 March 2022),
+where NO2 is averaged over a 15 × 15 km2 area around each
+city center. When both city centers and power plants are lo-
+cated within a 45 × 45 km2 box, this box is excluded from
+the averages to avoid potential outﬂow of one source to the
+other. A sharp reduction of 42 % can be seen in the amount
+of NO2 over cities during the ﬁrst phase of the lockdown pe-
+riod starting at the end of March, as compared to the same
+period in 2019. This initial drop in NO2 is then followed by
+a slow but gradual increase in line with the successive relax-
+ation phases (Table 2). Power generation is a major source for
+NO2 in India, especially when performed by coal-ﬁred power
+plants. When examining the average amount of NO2 over the
+100 largest coal-ﬁred power plants (https://www.wri.org, last
+access: 6 March 2022), we observe a signiﬁcant drop in NO2
+during phase 1 of the lockdown period. This drop, observed
+over coal-ﬁred power plants of 23 % as compared to 2019
+(Fig. 8b) is less pronounced than the observed drop in NO2
+over cities (Fig. 8a). The TROPOMI-observed reduction in
+NO2 over coal-ﬁred power plants is in line with the initial
+25 % decrease in maximum electricity demand reported by
+National Load Dispatch Centre (NLDC) during phase 1 and
+tapers to an 8 % decrease during phase 4 of the lockdown as
+compared to 2019 (Fig. D1, Dattakiran, 2020).
+According to the CAMS-GLOB-ANT emission inventory
+for 2019 the major sources for SO2 in India are power gener-
+ation (65 %) and industry (25 %) (Granier et al., 2019). Since
+India largely relies on coal for producing energy, it is the
+world’s top emitter of anthropogenic SO2 (Li et al., 2017;
+Kharol et al., 2019). Therefore, most of the SO2 signal we see
+in TROPOMI data for this region (Fig. 7) is from coal-ﬁred
+power plants, while contributions from oil and gas plants in
+India comprise a much smaller part of the signal (Fioletov
+et al., 2016). From Fig. 7, a reduction in SO2 is visible over
+most areas and is especially noticeable for the easternmost
+part of India, which is India’s largest SO2-emitting region,
+with more than 20 coal-ﬁred power plants.
+We have investigated the SO2 VCD amounts over the
+largest power plants and adapted the selection method used
+for NO2 by considering a larger area of 50 × 50 km2 around
+each power plant. This is justiﬁed by (1) the longer lifetime
+of SO2 compared to NO2, (2) the lower contamination by
+other sources, and (3) the need to reduce the noise on the SO2
+data to more clearly isolate the signal from the power plant.
+The results of the averaged SO2 VCD time series are pre-
+sented in Fig. 8c. It should be noted that an additional selec-
+tion of the power plants was applied for SO2 when compared
+to the process for NO2. Based on the SO2 VCD map for April
+2019 (Fig. 7), only the power plants with mean SO2 columns
+larger than 0.15 DU were considered (59 power plants in to-
+tal). Although the signal is relatively weak for SO2, we ﬁnd
+very similar reductions in SO2 as compared to NO2. Espe-
+cially during the ﬁrst two phases of the lockdown, a reduc-
+tion of about 20 % is found, which is in line with the NO2
+observations and the reported reduction in energy demand.
+Atmos. Chem. Phys., 22, 10319–10351, 2022
+https://doi.org/10.5194/acp-22-10319-2022
+
+=== PAGE 15 ===
+P. F. Levelt et al.: Air quality impacts of COVID-19 lockdown measures
+10333
+Table 2. Lockdown phases in India.
+Dates
+Measures

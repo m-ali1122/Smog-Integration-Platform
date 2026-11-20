@@ -1,0 +1,1268 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+https://doi.org/10.5194/acp-23-6197-2023
+© Author(s) 2023. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Transported aerosols regulate the pre-monsoon rainfall
+over north-east India: a WRF-Chem modelling study
+Neeldip Barman and Sharad Gokhale
+Department of Civil Engineering, Indian Institute of Technology Guwahati, Guwahati, 781039, India
+Correspondence: Sharad Gokhale (sharadbg@iitg.ac.in)
+Received: 24 January 2023 – Discussion started: 14 February 2023
+Revised: 11 April 2023 – Accepted: 8 May 2023 – Published: 7 June 2023
+Abstract. The study differentiates and quantiﬁes the impacts of aerosols emitted locally within the north-east
+(NE) India region and those transported from outside this region to ascertain whether local or transported aerosols
+are more impactful in inﬂuencing this region’s rainfall during the pre-monsoon season (March–April–May).
+Due to the existence of a declining pre-monsoon rainfall trend in NE India, the study also quantiﬁed the role of
+different aerosol effects in radiative forcing (RF) and rainfall. The study has been carried out using the WRF-
+Chem model by comparing simulation scenarios where emissions were turned on and off within and outside
+the NE region. The impact of all emissions as a whole and black carbon (BC) speciﬁcally was studied. Results
+show that aerosols transported primarily from the Indo-Gangetic Plain (IGP) were responsible for 93.98 % of the
+PM10 mass over NE India’s atmosphere and 64.18 % of near-surface PM10 concentration. Transported aerosols
+contributed > 50 % of BC, organic carbon, sulfate, nitrate, ammonium and dust aerosol concentration and are
+hence a major contributor to air pollution. Hence, the aerosol effects were much greater with transported aerosols.
+An indirect aerosol effect was found to be the major effect and more impactful, with transported aerosols that
+dominated both rainfall and RF and suppressed rainfall more signiﬁcantly than the direct and semi-direct effect.
+However, the increase in direct radiative effects with an increase in transported BC counteracted the rainfall
+suppression caused by relevant processes of other aerosol effects. Thus, this study shows atmospheric transport
+to be an important process for this region, as transported emissions, speciﬁcally from the IGP, were also found
+to have greater control over the region’s rainfall. Thus, emission control policies implemented in the IGP will
+reduce air pollution as well as the climatic impacts of aerosols over the NE India region.
+1
+Introduction
+Aerosols regulate the Earth’s energy budget and hydrolog-
+ical cycle through scattering and absorption of solar radia-
+tion and acting as sites for the formation of cloud droplets,
+which leads to its varied effects, viz. direct, semi-direct and
+indirect effects (Mitchell, 1971; Rosenfeld, 2012; Menon
+et al., 2002). The effects differ spatially depending on the
+constituents of aerosols, their physical and chemical prop-
+erties, and the quantity. Among these factors, atmospheric
+transport also plays an important role, which extends the cli-
+matic impacts to the transported region from the source re-
+gion (Lee et al., 2022). The IGP is a global hotspot of diverse
+aerosols (Ojha et al., 2020; Kumar et al., 2018) that impacts
+regional and global climate (Ramanathan et al., 2005; Tri-
+pathi et al., 2005; Sarangi et al., 2015). Air masses transport
+aerosols from the IGP to nearby regions, which also impacts
+air quality (Bhat et al., 2022; Ojha et al., 2012). Bonasoni
+et al. (2010) showed that pollutants from the IGP follow the
+southern slope of the Himalayas as a path into the Bay of
+Bengal and NE India, and similar observations were made
+by Gogoi et al. (2017). The condition becomes more criti-
+cal in the pre-monsoon season when the westerlies directly
+transport air pollutants from the IGP to NE India. Among the
+aerosols, BC is a highly climate-inﬂuencing aerosol compo-
+nent due to its strong absorption capability (Bond et al., 2013;
+Nenes et al., 2002; Koch and Del Genio, 2010), and the IGP
+is the largest source region of it in India (Rana et al., 2019).
+Several studies (Guha et al., 2015; Sarkar et al., 2019; Chat-
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+6198
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+terjee et al., 2010) found BC, among other aerosols, mea-
+sured at sites in NE India to be transported from the IGP.
+Moreover, in the NE India region, an increase in BC emis-
+sions was observed along with high BC concentrations near
+the surface level (Barman and Gokhale, 2019; Chaudhury
+et al., 2022; Singh and Gokhale, 2021). Tiwari et al. (2016)
+observed maximum BC concentration during this season in
+this region along with the highest surface RF. The region
+also observes the highest atmospheric heating and highest
+aerosol optical depth with an increasing trend during this pe-
+riod (Nair et al., 2017; Dahutia et al., 2018, 2019; Gogoi et
+al., 2017; Pathak et al., 2010, 2016). The presence of high
+aerosol loading along with high atmospheric heating is likely
+to have varied aerosol effects over the region and may also
+have an important role to play in the rainfall. Mondal et
+al. (2018) showed a decreasing trend of pre-monsoon rainfall
+in this biodiversity hotspot region. A few modelling studies
+(Kant et al., 2021; Kedia et al., 2016, 2019) are available that
+have studied the aerosol effect on rainfall over India. How-
+ever, only Soni et al. (2017) and Barman and Gokhale (2022)
+studied the BC effect on pre-monsoon rainfall in this region
+but without the inclusion of the aerosol indirect effect. Both
+studies found BC to increase the total rainfall, but Barman
+and Gokhale (2022) also found the semi-direct effect to be
+a rainfall-suppression mechanism by evaporating clouds be-
+tween 1 to 2 km above ground level.
+However, a few questions remained to be answered. How
+much is the contribution of transported aerosols to air pollu-
+tion and climatic effects compared to those emitted within the
+NE India region? What is the role of different aerosol effects
+in the rainfall mechanisms? Thus, this study was carried out
+with the following objectives: (a) to compare the contribu-
+tions of local and transported aerosols to air pollution and dif-
+ferent climatic effects over NE India, (b) to quantify the role
+of different aerosol effects in the climatic effects, and (c) to
+investigate the role of BC emitted within NE India and trans-
+ported BC in such climatic effects. Here, transported aerosols
+include the transported primary aerosols emitted from out-
+side NE India as well as the secondary aerosols formed from
+the transported emissions. The same goes for local emissions.
+Through a qualitative and quantitative comparison of the im-
+pacts of local and transported aerosols, the study tries to ﬁnd
+the source region of aerosols that has a greater impact on
+the atmosphere over NE India during the pre-monsoon sea-
+son. Since observational studies cannot distinguish between
+the local and transported aerosol impacts, the study was car-
+ried out with numerical modelling. The effect of transported
+aerosols on different regions of the world has been studied
+(Krishnamohan et al., 2021; Wang et al., 2020; Bagtasa et
+al., 2019), but none of them covered the IGP and its impact
+on the nearby region.
+2
+Methods
+The study used the WRF-Chem v4.2.1 model (Grell et al.,
+2005). The model conﬁguration, modelling domain, model
+inputs and simulation period are similar to that used in Bar-
+man and Gokhale (2022). Details regarding the physical and
+chemical parameterisation schemes and the emissions are
+provided in Table 1.
+The model was run at a 10 km grid size for a duration of
+13 d from 7–19 April 2018, out of which a 3 d period from 7–
+9 April 2018 was discarded as spin-up, and outputs from 10–
+19 April 2018 were used for analysis. The period represents
+the middle of the pre-monsoon season. Also, April 2018 was
+the Indian Ocean Dipole and ENSO neutral period and hence
+suitable for the study of aerosol effects. The model domain
+is shown in Fig. 1a, which extends from 10.65 to 31.22◦N
+and 71.68 to 100.43◦E, and NE India is the part of India
+within the region bounded by the blue box. The region within
+the box is bounded by 22 and 29◦N latitudes and 89 and
+97◦E longitudes. The climatic situation during the study pe-
+riod was also described in Barman and Gokhale (2022). The
+near-surface wind ﬂow was from the Bay of Bengal towards
+NE India, which gradually changed to westerly wind ﬂow,
+carrying aerosols from the IGP towards NE India. Hence the
+domain was selected by keeping the NE India region near the
+upper-right corner of the domain. Descriptions of the simu-
+lations are provided in Table 2.
+All the simulations were conducted with the MOZART-
+MOSAIC scheme, except simulation 3, which was purely
+a meteorology simulation and did not include any atmo-
+spheric chemistry and aerosol effects. Moreover, simula-
+tions 1 to 13 (except 3), were conducted with the version
+of the MOZART-MOSAIC scheme which also supports the
+indirect aerosol effect by coupling it with the Morrison mi-
+crophysics scheme along with direct and semi-direct effects,
+while simulations 14 to 20 did not include the indirect effect.
+The NOR simulation used in Barman and Gokhale (2022)
+was also used in this study. NOR-I is also the baseline sim-
+ulation run with the same baseline emissions for the study
+period as NOR but also includes the indirect aerosol effect.
+No_EMISS_NE had all emissions (biogenic, anthropogenic
+and dust) disabled within the region bounded by 22 and
+29◦N latitudes and 89 and 97◦E longitudes, shown by the
+blue box in Fig. 1a, while No_NE_BC and No_NE_BCI
+only had BC emissions disabled within the same region.
+Only_EMISS_NE had all emissions disabled outside of the
+above region along with boundary conditions for all chemi-
+cal species modiﬁed to 0 to nullify the transport of emissions
+from outside the domain, and similarly, Only_NE_BC and
+Only_NE_BCI had BC emissions disabled outside the NE
+India region with boundary conditions for BC modiﬁed to
+0. Remaining simulations can be understood from Table 2,
+and their applications are understood from the “Results and
+discussion” section in Sect. 3.
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+https://doi.org/10.5194/acp-23-6197-2023
+
+=== PAGE 3 ===
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+6199
+Table 1. Details of physical parameterisations, chemical parameterisations and emissions.
+Physical parameterisations
+Planetary boundary layer
+MYNN3 (Nakanishi and Niino, 2006)
+Radiation
+RRTMG (Iacono et al., 2008)
+Land surface model
+Noah (Tewari et al., 2004)
+Cumulus scheme
+Grell–Freitas (Grell and Freitas, 2014)
+Microphysics
+Morrison (Morrison et al., 2009)
+Meteorology initial and boundary conditions
+ERA5 (Hersbach et al., 2020)
+Chemical parameterisations and emissions
+Chemistry scheme
+MOZART (Emmons et al., 2010)
+Aerosol scheme
+MOSAIC (Zaveri et al., 2008)
+Chemistry initial and boundary conditions
+CAM-Chem (Lamarque et al., 2012)
+Anthropogenic emissions
+CAMS emission inventory (Granier et al., 2019)
+Fire emissions
+FINN (Wiedinmyer et al., 2011)
+Dust emissions
+Online model (Zhao et al., 2010)
+Biogenic emissions
+MEGAN v2.04 (Guenther et al., 2006)
+Table 2. Description of simulations.
+Simulation name
+Description of simulations
+1.
+NOR-I
+Baseline simulation with all aerosol effects
+2.
+NOFEED-I
+The same as NOR-I but with aerosol radiative effects turned off
+3.
+NOCHEM
+Simulation with no atmospheric chemistry and aerosol effects
+4.
+No_EMISS_NE
+The same as NOR-I but with emissions turned on only outside NE India
+5.
+Only_EMISS_NE
+The same as NOR-I but with emissions turned on only within NE India
+6.
+No_EMISS_NE_4SO2
+The same as No_EMISS_NE but with 4 × SO2 emissions
+7.
+No_EMISS_NE_0.25SO2
+The same as No_EMISS_NE but with 0.25 × SO2 emissions
+8.
+No_EMISS_NE_NOFEED
+The same as No_EMISS_NE but with aerosol radiative effects turned off
+9.
+Only_EMISS_NE_NOFEED
+The same as Only_EMISS_NE but with aerosol radiative effects turned off
+10.
+No_NE_BCI
+The same as NOR-I but with BC emissions turned on only outside NE India
+11.
+Only_NE_BCI
+The same as NOR-I but with BC emissions turned on only within NE India
+12.
+4NOR-I
+The same as NOR-I but with 4 × BC emissions
+13.
+No_BC_ABS
+The same as NOR-I but with BC absorption disabled
+14.
+NOR
+Baseline simulation with only direct and semi-direct effect
+15.
+2NOR
+The same as NOR but with 2× BC emissions
+16.
+No_NE_BC
+The same as NOR but with BC emissions within the NE India region turned off
+17.
+No_NE_2 × BC
+The same as No_NE_BC but with 2× BC emissions outside NE India
+18.
+Only_NE_BC
+The same as NOR but with BC emissions turned off outside NE India
+19.
+Only_NE_2 × BC
+The same as Only_NE_BC but with 2× BC emissions inside NE India
+20.
+NOFEED
+The same as NOR but with aerosol radiative effects off
+As per Ghan et al. (2012) and Bauer and Menon (2012),
+the total aerosol effect is the algebraic sum of direct, indi-
+rect and semi-direct effects. Similar approaches were used
+by Yang et al. (2011). Thus
+NOR-I −NOCHEM = Total aerosol effect
+= Direct + Semi-direct + Indirect. (1)
+Both NOFEED-I and NOR-I include the indirect effect, but
+NOFEED-I does not include aerosol radiative effects. Thus
+NOR-I −NOFEED-I = Direct + Semi-direct effect.
+(2)
+Also, since NOFEED-I includes only the indirect effect,
+NOFEED-I −NOCHEM = Indirect effect.
+(3)
+Similar approaches were used by Wang et al. (2015).
+The NOR simulation utilised in this study was eval-
+uated
+in
+Barman
+and
+Gokhale
+(2022).
+Moreover,
+meteorological
+evaluation
+of
+NOR-I
+with
+respect
+to
+wind direction, wind speed, temperature and humid-
+ity
+was
+carried
+out
+against
+surface
+station
+datasets
+(https://mesonet.agron.iastate.edu/sites/locate.php,
+last
+access: 23 February 2022) at Guwahati (26.10◦N, 91.58◦E),
+Kolkata
+(22.65◦N,
+88.45◦E),
+Bengaluru
+(13.20◦N,
+https://doi.org/10.5194/acp-23-6197-2023
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+
+=== PAGE 4 ===
+6200
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+77.70◦E), Patna (25.59◦N, 85.08◦E), Delhi (28.56◦N,
+77.11◦E) and Mumbai (19.10◦N, 72.86◦E). Simulated
+rainfall was evaluated against the India Meteorological De-
+partment (IMD) rainfall dataset of Pai et al. (2014) (https://
+www.imdpune.gov.in/cmpg/Griddata/Rainfall_25_Bin.html,
+last access: 7 March 2022). Index of agreement (IOA), root
+mean square error (RMSE) and mean error (ME) were used
+as statistical parameters. As per the criteria of Emery et
+al. (2001), the NOR-I simulation underpredicted temperature
+but showed good performance with wind speed and wind
+direction but had a large RMSE with wind direction, similar
+to the NOR simulation. Performance statistics are provided
+in Table S1. Moreover, NOR- and NOR-I-simulated chem-
+ical species (BC, organic carbon, dust and sulfate aerosol)
+were compared against the MERRA-2 dataset (https://disc.
+gsfc.nasa.gov/datasets/M2T1NXAER_5.12.4/summary, last
+access: 14 May 2022) at the above locations. Performance
+statistics are shown in Table S2. NOR gave a much better
+estimation of all the chemical species at all locations.
+Moreover, the predicted chemical species of nitric oxide
+(NO), nitrogen dioxide (NO2), sulfur dioxide (SO2), PM2.5
+and PM10 were compared against in situ observations in
+Delhi (28.56◦N, 77.11◦E), Kanpur (26.57◦N, 80.32◦E),
+Patna (25.61◦N, 85.13◦E) and Siliguri (26.69◦N, 88.41◦E),
+obtained from the Central Pollution Control Board, In-
+dia
+(https://app.cpcbccr.com/ccr/#/caaqm-dashboard-all/
+caaqm-landing/caaqm-data-availability, last access: 26 De-
+cember 2022). These locations are located along the IGP.
+Performance statistics are given in Table S3. The perfor-
+mance statistics were better with both PM2.5 and PM10 than
+with gaseous species. Comparatively the performance was
+better with MERRA-2. The relatively lower performance
+with in situ comparison may be due to the grid size, as in
+situ observations are affected by local emission sources as
+well the deﬁciencies in emission inventory. However, the
+inclusion of all aerosol effects greatly improved simulated
+rainfall performance with the NE India regional average
+IOA being 0.52, ME 3.72 mm d−1 and RMSE 13.55 mm d−1
+compared to only considering direct + semi-direct effects
+(IOA: 0.40, ME: 9.22 mm d−1, RMSE: 21.26 mm d−1) in
+Barman and Gokhale (2022). The improvement in perfor-
+mance and decrease in ME show that the indirect effect
+played a major role during this period in controlling and
+suppressing rainfall.
+3
+Results and discussion
+3.1
+PM10 spatial and vertical distribution
+Figure 1 shows the time-averaged spatial distribution of the
+PM10 concentration. The NE India region was divided into
+four regions based on the proximity from the IGP, shown in
+Fig. 1d. Region 1 and region 2 fall along the Brahmaputra
+River valley, with region 1 being the closest to the IGP. Re-
+gion 3 is mostly a mountainous region, and 4 is the south-
+ern region closer to the Bay of Bengal. The spatial distri-
+butions of the geopotential heights of model level 0 and 15
+are shown in Fig. S1, while region-wise (Fig. 1d) concentra-
+tion values within NE India at the two atmospheric heights
+are shown in Table S4. PM10 concentration contours shown
+in Fig. 1a, b, d and e, emanating from the IGP and spread-
+ing into NE India, indicated the transport of aerosols from
+the IGP into NE India. The similarity of these spatial distri-
+butions of No_EMISS_NE to the baseline scenario, NOR-I,
+especially within the NE India region, inferred that most of
+the aerosol mass within NE India was contributed by trans-
+ported aerosols, while PM10 emitted or formed over NE In-
+dia remained mainly conﬁned within the region as shown in
+Fig. 1c, possibly due to the mountainous terrain, as also de-
+scribed in Kundu et al. (2018). The transport of PM10 can
+also be seen from Fig. 2, in which the streamline’s arrow
+from the IGP to NE India shows the transport of air mass,
+and the colour of the streamlines shows the PM10 mass ﬂux
+in µgm−2 s−1. The ﬂux was higher over the IGP.
+Both
+near
+the
+surface
+and
+at
+higher
+atmosphere
+(level 15), No_EMISS_NE showed a higher regional av-
+erage concentration (surface: 14.46 µgm−3, higher atmo-
+sphere: 24.43 µgm−3), which was closer to the baseline
+scenario of NOR-I (surface: 27.43 µgm−3, higher atmo-
+sphere: 34.13 µgm−3), compared to the local emission sce-
+nario of Only_EMISS_NE (surface: 8.07 µgm−3, higher at-
+mosphere: 0.98 µgm−3). Thus, transported aerosols con-
+tributed a higher PM10 concentration (64.18 %) than local
+emissions, and the contribution from local emissions was
+negligible at the higher atmosphere, as also seen in Fig. 1f,
+and 96.14 % of it was contributed by transported aerosols.
+The higher concentration at the higher atmosphere was due
+to transported aerosols developing an elevated PM10 pro-
+ﬁle (Fig. S2) having maximum concentration near 2000 m
+and which shows much greater similarity with the baseline
+scenario. The long-range transport and strong convective ac-
+tive during this season are responsible for the elevated pro-
+ﬁle (Pathak et al., 2016). Hence, transported aerosols con-
+tributed to the bulk of the aerosols over NE India throughout
+the atmospheric column (93.98 %), indicated by the column-
+integrated PM10 mass of 313.97 g m−2 (No_EMISS_NE)
+and 20.08 g m−2 (Only_EMISS_NE). NOR-I had a column-
+integrated PM10 mass of 466.63 g m−2. Further analysis indi-
+cated that transported aerosols accounted for > 50 % of BC,
+organic carbon, sulfate, nitrate, ammonium and dust aerosol
+mass over NE India’s atmosphere, as the column-integrated
+mass for these species in No_EMISS_NE were 4.55, 19.59,
+51.66, 2.20, 13.74 and 207.82 g m−2, respectively, while it
+was 0.94, 6.51, 1.79, 0.12, 0.56 and 6.60 g m−2, respec-
+tively, in Only_EMISS_NE. The spatial distribution of the
+column-integrated mass of these species can be seen in
+Figs. S3, S4, S5, S6, S7 and S8. Region 1, being in close
+proximity to the IGP, as seen in Fig. 1c, received maxi-
+mum near-surface aerosol mass (73.70 %) from transported
+aerosols compared to the other regions, followed by re-
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+https://doi.org/10.5194/acp-23-6197-2023
+
+=== PAGE 5 ===
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+6201
+Figure 1. Spatial distribution of PM10 concentration (µgm−3) in NOR-I (a, d), No_EMISS_NE (b, e) and Only_EMISS_NE (c, f). Upper
+row shows distribution at model level 0 (near surface) and the lower row at model level 15.
+Figure 2. Streamlines showing transport of air mass from the IGP
+to NE India and PM10 mass ﬂux (µgm−2 s−1) at 1300 m above
+terrain.
+gion 2 (66.86 %), 3 (60.48 %) and 4 (57.43 %). However,
+even though No_EMISS_NE and Only_EMISS_NE are the
+bifurcations of NOR-I into two separate emission regions,
+the sum of No_EMISS_NE and Only_EMISS_NE column-
+integrated mass as well as concentrations did not equate to
+NOR-I values and are always less than them. This indicated
+formation of extra aerosol mass is due to the interaction of
+emissions of the two regions.
+3.2
+Aerosol effects of local and transported aerosols on
+radiative forcing
+RF due to different aerosol effects was estimated based on the
+methodology described in Sect. 2. Further details regarding
+its estimation are provided in the Supplement.
+The baseline scenario indicated that direct and indi-
+rect aerosol effects caused net (NET) surface and top-of-
+the-atmosphere (TOA) dimming while causing atmospheric
+heating, as seen in Fig. 3. This is due to the presence of
+aerosols that scatter and absorb solar radiation, reducing
+it at the surface, while increasing it at the top of the at-
+mosphere, as well as causing atmospheric heating. Net di-
+rect surface, TOA and atmospheric RF were −15.34, −7.49
+and 7.85 W m−2 and were mainly contributed by short-wave
+(SW) radiation. The indirect effect had the same effect on
+solar radiation as the direct effect and was due to the forma-
+tion of numerous smaller cloud droplets, which have better
+reﬂectivity to solar radiation, also known as the ﬁrst indirect
+effect or Twomey effect (Twomey, 1977). However, positive
+atmospheric RF (18.20 W m−2) causing atmospheric heating
+(10.06 W m−2) was mainly caused by long-wave (LW) radi-
+ation (16.22 W m−2) at the TOA, contributed by the indirect
+effect. This was due to greater cloud cover (Fig. S9) at 8–
+10 km, which is not seen in the other two scenarios. The indi-
+rect effect also caused warming at the surface (6.17 W m−2),
+as it contributed to greater cloud cover (Nandan et al., 2022)
+and caused heating of the surface through LW radiation.
+The total net surface RF was −27.88 W m−2, out of which
+−23.92 W m−2 or 85.80 % was contributed by indirect forc-
+ing. Indirect SW forcing (−30.08 W m−2) was almost twice
+the direct SW forcing (−15.82 W m−2), while semi-direct
+SW forcing (+11.58 W m−2) was ∼75 % of the direct forc-
+ing. The semi-direct effect showed positive surface RF due
+to cloud cover reduction. Thus, atmospheric heating and the
+subsequent evaporation of clouds compensated to a large ex-
+tent to the reduction in solar radiation due to aerosols. The
+atmospheric RF (0.76 W m−2) due to the semi-direct effect
+was due to LW radiation, which may be due to increased so-
+lar radiation at the surface, which released the heat into the
+atmosphere in the form of LW radiation. However, this value
+https://doi.org/10.5194/acp-23-6197-2023
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+
+=== PAGE 6 ===
+6202
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+Table 3. Changes in rainfall due to different aerosol effects in dif-
+ferent scenarios (mm).
+Total aerosol
+Direct +
+Indirect
+effect
+semi-direct
+NOR-I
+−275.13
+−17.04
+−258.09
+No_EMISS_NE
+−73.06
+−23.95
+−49.11
+Only_EMISS_NE
+−24.45
+−8.42
+−16.04
+was very small. The indirect RF contributed the most to the
+total surface, TOA and atmospheric RF at both SW and LW
+wavelengths and hence was found to be the dominant aerosol
+effect affecting radiation over NE India.
+Quantitatively, No_EMISS_NE provided RF values (sur-
+face:
+−17.02 W m−2,
+TOA:
+−9.99 W m−2
+and
+atmo-
+spheric RF: 7.03 W m−2) that were more similar and
+closer to the baseline scenario (surface: −27.88 W m−2,
+TOA: −9.68 W m−2 and atmospheric RF: 18.20 W m−2)
+than
+Only_EMISS_NE
+(surface:
+−1.21 W m−2,
+TOA:
+−0.24 W m−2 and atmospheric RF: 0.97 W m−2). Con-
+sequently, the No_EMISS_NE net indirect, direct and
+semi-direct surface RF values of −13.12, −13.08 and
+9.19 W m−2 were signiﬁcantly larger than the correspond-
+ing Only_EMISS_NE RF values of −0.24, −1.80 and
+0.83 W m−2. A similar conclusion could also be inferred at
+TOA. Hence transported aerosols were primarily responsi-
+ble for all the different aerosol effects on radiation over NE
+India, as a greater amount of aerosol mass was contributed
+by it. Moreover, No_EMISS_NE net direct atmospheric RF
+(9.32 W m−2) was found to be even higher than the baseline
+scenario (7.85 W m−2). This indicated that the NE India re-
+gion contained more scattering aerosols, while transported
+aerosols contained more absorbing aerosols, as the difference
+in the direct atmospheric RF is mainly driven by changes
+in the TOA RF (−7.49 vs. −3.77 W m−2) than surface RF
+(−15.34 vs. −13.08 W m−2). Region 1 had the highest direct
+and semi-direct net surface RF of −20.41 and 19.20 W m−2,
+respectively, due to its close proximity to the IGP.
+3.3
+Aerosol effects of local and transported aerosols on
+rainfall
+The quantitative changes in regional average rainfall amounts
+over NE India due to the different aerosol effects induced
+by the aerosols in different scenarios are provided in Ta-
+ble 3. Region-wise values can be read from Table S5. Rain-
+fall from region 4 was not considered due to large errors
+being associated with it (Fig. S10). In the baseline scenario
+(NOR-I), the total aerosol effect caused rainfall suppression
+in all three regions, with a regional total of −275.13 mm,
+shown in Table 3. Reductions in rainfall due to the total
+aerosol effect were contributed by suppressions due to both
+the direct + semi-direct and indirect effect and were observed
+in all the considered regions. The highest suppression was
+observed in region 3 (−102.60 mm), followed by region 1
+(−100.60 mm). The role of the direct + semi-direct effect
+was observed to be minimal with a total regional suppres-
+sion of −17.04 mm, while the indirect effect (−258.09 mm)
+was responsible for almost the whole of the suppression of
+−275.13 mm. Region 1 observed the highest suppression of
+−13.21 mm due to the direct + semi-direct effect, as this re-
+gion’s radiation was impacted the most by these effects.
+The direct effect could suppress rainfall by reducing sur-
+face evaporation and convection through surface dimming,
+while the semi-direct effect by the evaporation of clouds
+(Talukdar et al., 2019; Lohmann and Feichter, 2001; Habib
+et al., 2006; Bollasina et al., 2011; Koch and Del Genio,
+2010). However, the surface dimming by the indirect ef-
+fect (−23.92 W m−2) with NOR-I was much larger than the
+combined direct + semi-direct effect (−3.96 W m−2). Hence
+the reduction in the surface moisture ﬂux due to the in-
+direct effect (−6.45 × 10−6 kg m−2 s−1) was much greater
+than due to the combined direct + semi-direct effect (−1.1×
+10−6 kg m−2 s−1) and very similar to the reduction due to
+the total aerosol effect (−7.56×10−6 kg m−2 s−1). This was
+also observed in the case of No_EMISS_NE. The greater
+surface dimming of −17.02 W m−2 in No_EMISS_NE
+caused a much higher negative surface moisture ﬂux change
+of −3.82 × 10−6 kg m−2 s−1 due to the total aerosol ef-
+fect, mostly contributed by the indirect effect (−2.79 ×
+10−6 kg m−2 s−1) compared to the direct + semi-direct ef-
+fect (−1.03×10−6 kg m−2 s−1). Hence, the indirect effect in
+NOR-I and No_EMISS_NE dominated moisture reduction
+through the reduction in the surface moisture ﬂux over most
+areas of NE India at both low- and high-terrain regions, as
+seen in Fig. 4.
+However, the direct + semi-direct effect caused an in-
+crease in moisture in NOR-I and No_EMISS_NE over most
+of NE India in spite of a negative surface moisture ﬂux not
+observed in Only_EMISS_NE. This indicated that the di-
+rect + semi-direct effect caused an increase in the transport
+of moisture from another region, in this case from the Bay
+of Bengal. The equivalent potential temperature (EPT) pro-
+ﬁles in Fig. 5 compared the atmospheric stability due to
+different aerosol effects. The greater surface dimming due
+to the indirect effect in No_EMISS_NE caused not only
+a negative surface moisture ﬂux but also a signiﬁcant in-
+crease in atmospheric stability (indicated by the increasing
+value of the indirect effect EPT proﬁle with height), reduc-
+ing convection, which possibly also contributed to the re-
+duction in rainfall suppression. However, although the di-
+rect + semi-direct EPT proﬁle showed increased atmospheric
+stability below 1 km, it created an overall unstable atmo-
+sphere in the lower atmosphere. This instability, primarily
+caused due to atmospheric heating of BC, created an un-
+stable region over NE India, which facilitated the increased
+transport of moisture from the Bay of Bengal (discussed
+later). Hence, the direct effect reduces rainfall by reducing
+surface moisture ﬂux and convection but also possibly en-
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+https://doi.org/10.5194/acp-23-6197-2023
+
+=== PAGE 7 ===
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+6203
+Figure 3. NE India regional average RF (W m−2) due to different aerosol effects at NET, SW and LW wavelengths in different emission
+scenarios.
+hances it by transporting moisture. This transported mois-
+ture possibly compensated to some extent to the rainfall
+reduction due to a decrease in surface moisture ﬂux, con-
+vection and cloud evaporation caused by direct and semi-
+direct effects. Hence, the rainfall reduction due to the di-
+rect + semi-direct effect (−17.04 mm) was possibly signiﬁ-
+cantly less than in the indirect effect (−258.09 mm). Thus,
+the effect of direct and indirect effects on dynamics was dis-
+tinctly different. The EPT proﬁle of the total aerosol effect
+in No_EMISS_NE showed an unstable lower atmosphere,
+supporting moisture transport. A similar explanation could
+be given for the moisture increase due to the direct + semi-
+direct effect in NOR-I, but the increase in atmospheric sta-
+bility and moisture reduction due to greater surface dim-
+ming by its indirect effect was signiﬁcantly larger, which
+created an overall stable atmosphere due to the total aerosol
+effect in NOR-I. The EPT proﬁles of Only_EMISS_NE
+showed almost zero perturbation throughout the atmosphere
+and hence was unable to affect atmospheric stability and
+cause moisture transport. Thus, the direct + semi-direct ef-
+fect in Only_EMISS_NE did not show signiﬁcant moisture
+change in Fig. 4. Moreover, the signiﬁcantly smaller sur-
+face dimming (−1.21 W m−2) in Only_EMISS_NE caused
+a very small but positive change of 8.15 × 10−8 kg m−2 s−1
+due to the total aerosol effect, and hence similar moisture
+change is observed in Fig. 4. Hence aerosols emitted solely
+from NE India had negligible capability in affecting mois-
+ture through different aerosol effects. Moisture reduction
+over NE India was much greater due to the indirect effect
+in No_EMISS_NE compared to Only_EMISS_NE, while
+moisture increase was much greater in No_EMISS_NE com-
+pared to Only_EMISS_NE due to a higher direct + semi-
+direct effect.
+Moreover, the positive NE India regional average dif-
+ference of the column-integrated cloud condensation nu-
+clei (CCN) number (4.38 × 1010 m−2), cloud droplet num-
+ber (4.42 × 1013 m−2) and cloud water (27.93 g m−2), es-
+timated from No_EMISS_NE–Only_EMISS_NE, indicated
+that transported aerosols had a greater impact through the
+aerosol indirect effect (Zhang et al., 2010). The pres-
+ence of larger aerosol amounts in the form of CCN af-
+fects the cloud lifetime by affecting the conversion from
+cloud water to rainwater, thus, to rainfall, thereby suppress-
+ing rainfall, also known as the second indirect effect (Sh-
+iogama et al., 2010; Cherian et al., 2017). The presence
+of a large amount of CCN facilitates condensation of wa-
+ter vapour on numerous CCN particles, producing numer-
+ous cloud droplets with smaller radii. This restricts small
+cloud droplets from growing in size due to the reduction
+in the interaction with other cloud droplets, which affects
+https://doi.org/10.5194/acp-23-6197-2023
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+
+=== PAGE 8 ===
+6204
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+Figure 4. Spatial distribution of change in near-surface water vapour mixing ratio (g kg−1) due to the total aerosol effect, direct + semi-direct
+effect and indirect effect.
+its conversion to a rain droplet, and thus to rainfall. Due to
+more aerosol mass over NE India (Sect. 3.1), NOR-I and
+No_EMISS_NE had signiﬁcantly higher cloud water com-
+pared to Only_EMISS_NE, as seen in Fig. 6. Consequently,
+NOR-I and No_EMISS_NE had a signiﬁcantly lower rainwa-
+ter mixing ratio than Only_EMISS_NE. Thus, rainfall sup-
+pression due to the indirect effect was the highest in NOR-I,
+followed by No_EMISS_NE and Only_EMISS_NE. Hence,
+the combined effect of reduction in moisture, instability and
+rainfall formation contributed to the reduction in rainfall
+through indirect and total aerosol effects. This could be a pos-
+sible key mechanism associated with the decreasing rainfall
+trend in the region. Reduction in moisture due to the direct ef-
+fect of aerosols and evaporation of clouds by BC were found
+to be possible mechanisms by Barman and Gokhale (2022).
+However, this study shows that the contribution of direct and
+semi-direct effects was very small compared to the indirect
+effect. The indirect effect has been found to be the domi-
+nant aerosol effect in many studies (Wang et al., 2015; Liu et
+al., 2016) and has been found to suppress monsoon rainfall
+over India (Manoj et al., 2012). The aerosol indirect effect
+is mainly dictated by the warm clouds (Christensen et al.,
+2016). Thus, the higher cloud cover associated with NOR-I
+and No_EMISS_NE in the lower atmosphere, which affected
+SW radiation more in Sect. 3.2, was due to a greater amount
+of cloud water in the lower atmosphere.
+Moreover, No_EMISS_NE and Only_EMISS_NE sim-
+ulations were evaluated against the IMD rainfall dataset
+and NOR-I simulation to check whether the local or trans-
+ported aerosols had greater control over the rainfall in
+NE India. No_EMISS_NE showed better regional average
+rainfall statistics than Only_EMISS_NE with higher IOA
+(0.48 vs. 0.47), lower RMSE (18.85 vs. 20.37 mm d−1)
+and lower ME (6.94 vs. 8.22 mm d−1) upon comparing
+with the IMD rainfall dataset. Also, the simulated rain-
+fall of No_EMISS_NE showed a higher rainfall similar-
+ity with NOR-I than Only_EMISS_NE with higher IOA
+(0.65 vs. 0.63), lower RMSE (56.32 vs. 61.92 mm d−1) and
+lower ME (39.30 vs. 39.81 mm d−1). Hence, No_EMISS_NE
+showed more similarity with the baseline scenario as well as
+observed data and had greater control over the region’s rain-
+fall.
+3.4
+Role of local and transported BC
+In Sect. 3.3, the direct effect showed to increase moisture
+over NE India through an increase in atmospheric instabil-
+ity, caused mainly by atmospheric heating of BC (Barman
+and Gokhale, 2022) Hence, to negate the effects of the in-
+direct effect on atmospheric dynamics, scenarios in Table 1
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+https://doi.org/10.5194/acp-23-6197-2023
+
+=== PAGE 9 ===
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+6205
+Figure 5. Perturbation of EPT (K) due to the total aerosol effect
+(Total), direct + semi-direct (D + S) effect and indirect (I) aerosol
+effect in No_EMISS_NE (non-dashed), Only_EMISS_NE (dashed)
+and NOR-I (dashed–dotted line).
+containing only direct and semi-direct effects were used in
+this analysis. Moreover, NOR gave a much better perfor-
+mance with BC concentration estimation (Table S2) than
+when the indirect effect was included (NOR-I). The results
+from No_EMISS_NE, Only_EMISS_NE, No_NE_BCI and
+Only_NE_BCI scenarios were compared and related.
+3.4.1
+Radiative heating
+The regional average vertical proﬁles of NOR, 2NOR,
+No_NE_BC,
+No_NE_2 × BC,
+Only_NE_BC
+and
+Only_NE_2 × BC can be seen from Fig. S11, in which
+the transported BC and local BC proﬁles resemble the
+No_EMISS_NE
+and
+Only_EMISS_NE
+PM10
+proﬁles,
+respectively. IGP was the dominant source of transported
+BC (Fig. S12). In transported BC scenarios, BC was avail-
+able up to a much higher atmospheric height, and proﬁles
+showed elevated concentrations at around 1500 m, indicating
+stronger BC transport at that height. In Only_NE_BC and
+Only_NE_2 × BC, BC was conﬁned near the surface, which
+decreased continuously. The atmospheric heating rate (HR)
+Figure 6. NE India regional average vertical proﬁles of the
+cloud water mixing ratio (non-dashed) and rainwater mixing ratio
+(dashed) in different scenarios (g kg−1).
+was estimated as per Liou (1980).
+HR = g
+Cp
+· 1F
+1P ,
+(4)
+where g is the acceleration due to gravity (9.81 m s−2);
+Cp is the speciﬁc heat capacity of air at constant pressure
+(1.005 kJ K−1 kg−1); 1F is the atmospheric RF; and 1P is
+the atmospheric pressure (300 hPa) difference between the
+surface and 3 km altitude, as most of the BC was present be-
+low this height. Moreover, in order to compare the effective-
+ness of heating by local and transported BC, two parameters,
+heating efﬁciency (HE) and heating slope (HS), were deﬁned
+by Eqs. (5) and (6).
+HE =
+HR
+Column sum of BC concentration within 3 km (CC),
+(5)
+HS = 1HR
+1CC.
+(6)
+HE has units of Kd−1 µg−1 m3, thus measuring the heating
+contributed by per unit concentration of BC below 3 km. HE
+was used to assess the effect of BC vertical distribution on at-
+mospheric heating, while HS was used to assess the response
+of the atmospheric heating rate to BC concentration changes
+and has similar units as HE. CC has units of µgm−3.
+https://doi.org/10.5194/acp-23-6197-2023
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+
+=== PAGE 10 ===
+6206
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+Table 4. NE India region average values of columnar BC concentration (µgm−3) and atmospheric heating parameters in different scenarios.
+No_NE_BC
+No_NE_2 × BC
+Only_NE_BC
+Only_NE_2 × BC
+HR
+0.460
+0.597
+0.123
+0.178
+CC
+12.458
+18.391
+3.905
+7.563
+HE
+0.037
+0.032
+0.032
+0.024
+1HE
+−0.004
+−0.008
+HS
+0.023
+0.015
+The quantitative values of the parameters are provided
+in Table 4. Only_NE_BC had a regional net average HR
+of 0.123 K d−1 compared to 0.460 K d−1 of No_NE_BC.
+This indicated a 3.73 times higher atmospheric heating rate
+by transported BC. An increase in local emissions from
+Only_NE_BC to Only_NE_2 × BC caused a small increase
+in the heating rate of 0.055 K d−1 compared to the increase
+of 0.137 K d−1 from No_NE_BC to No_NE_2 × BC. As per
+the deﬁnition, HE was inversely proportional to CC, and
+this was exactly followed in all regions across all scenar-
+ios (Figs. S13 and S14). However, HE was higher in the
+case of transported BC compared to local BC with values of
+0.037 Kd−1 µg−1 m3 (No_NE_BC) vs. 0.032 Kd−1 µg−1 m3
+(Only_NE_BC) and 0.032 Kd−1 µg−1 m3 (No_NE_2 × BC)
+vs. 0.024 Kd−1 µg−1 m3 (Only_NE_2 × BC), even if CC was
+higher in the case of transported BC. The reason might be
+that transported BC might have undergone a higher amount
+of chemical transformation due to a higher atmospheric time,
+leading to a higher lensing effect on the BC core, resulting in
+enhanced absorption (Liu et al., 2015). Also, it was observed
+that on increasing emissions, the decrease in HE was smaller
+in the case of transported BC (−0.004 Kd−1 µg−1 m3) than in
+local BC (−0.008 Kd−1 µg−1 m3). Hence, with the increase
+in BC emissions, HE decreased more when BC was more
+concentrated near the surface than in the atmosphere. HS in-
+dicated that atmospheric heating increased at a higher rate
+of 0.023 Kd−1 µg−1 m3 with increasing transported BC com-
+pared to 0.015 Kd−1 µg−1 m3. Thus, the increase in trans-
+ported BC emissions had more impact on atmospheric heat-
+ing over NE India than when present near the surface with
+local emissions.
+3.4.2
+Atmospheric stability and moisture
+Barman and Gokhale (2022), as well as Soni et al. (2017),
+showed an increased inﬂux of moisture into the region dur-
+ing the pre-monsoon due to BC. In order to compare and
+separate the effects of local and transported BC on atmo-
+spheric stability through temperature and moisture, poten-
+tial temperature (PT) and EPT were estimated. PT estimates
+atmospheric stability based on temperature, while EPT ac-
+counts for both temperature and moisture and is a more re-
+alistic parameter. In most of the proﬁles in both parameters
+in Fig. 7a and b, positive perturbation was observed approx-
+imately below 10 km and negative above it, which indicated
+an increase in atmospheric instability and vice versa for an
+increase in atmospheric stability (Zhao et al., 2011). The pos-
+itive perturbations below 10 km varied with height and were
+most profound in the proﬁles No_NE_BC–Only_NE_BC,
+No_NE_2 × BC–Only_NE_2 × BC and No_NE_2 × BC–
+Only_NE_BC, each of which was estimated from the
+difference between a transported BC scenario and lo-
+cal BC scenario. These proﬁles showed similarity with
+the corresponding proﬁles of NOR–Only_NE_BC, 2NOR–
+Only_NE_2 × BC and 2NOR–Only_NE_BC in both the pa-
+rameters, indicating that they were closer to the normal atmo-
+spheric scenario. The positive perturbations were, however,
+comparatively smaller with 2NOR–NOR, No_NE_2 × BC–
+No_NE_BC and Only_NE_2 × BC–Only_NE_BC in both
+parameters, each pair being the same scenario with only a
+difference in emission rates. This shows that BC atmospheric
+distribution played an important role in instability. The
+Only_NE_2 × BC–Only_NE_BC proﬁle not only showed
+a smaller increase in instability than the No_NE_2 × BC–
+No_NE_BC proﬁle but also contributed to the smallest in-
+crease in instability in both parameters. Thus, transported BC
+and an increase in transported BC emissions led to higher at-
+mospheric instability than local BC.
+Moreover, EPT proﬁles showed higher positive perturba-
+tions and hence higher instability compared to the corre-
+sponding PT proﬁles with values exceeding 1.25 K. The pos-
+itive difference or additional instability between the corre-
+sponding proﬁles of Fig. 7a and b was due to moisture. The
+difference also indicated that moisture contributed even more
+to the instability than BC. The peaks for EPT existed closer
+to the surface due to most of the moisture also remaining
+near the surface, as shown in Fig. 8. However, there oc-
+curred a region of increased stability from the ground sur-
+face to the ﬁrst peak of transported BC proﬁles at approx-
+imately 1000 m, indicated by increasing temperature with
+height. Thus, transported BC may also be responsible for air
+quality scenarios over NE India by creating a stable bound-
+ary layer. The close qualitative and quantitative similarity be-
+tween No_NE_BC–NOFEED, No_NE_BC–Only_NE_BC
+and NOR–Only_NE_BC proﬁles in Fig. 7a showed that the
+aerosol radiative effect due to transported BC was intricately
+linked with the PT proﬁle, and the positive perturbations in
+each of these proﬁles were also closely linked with BC. This
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+https://doi.org/10.5194/acp-23-6197-2023
+
+=== PAGE 11 ===
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+6207
+Figure 7. Regionally averaged vertical proﬁles showing perturbations in (a) potential temperature (K) and (b) equivalent potential tempera-
+ture (K).
+was also seen in Fig. 7b, but since it also included the effect
+of moisture, larger differences were seen.
+BC, whether transported or emitted locally, caused a pos-
+itive perturbation in moisture at least below 2 km altitude,
+as seen in Fig. 8. The perturbation was much larger in
+proﬁles that had a combination of transported and local
+BC scenarios and which had higher transported BC emis-
+sions and followed a pattern similar to PT and EPT. This
+links BC, instability and moisture in the region; i.e. higher
+transported BC caused higher instability, which brought a
+higher amount of moisture, which would possibly again
+cause higher instability. It was the same for scenarios that
+included the indirect effect, as can be observed from the sim-
+ilarities of the No_NE_BCI–Only_NE_BCI (Fig. S15) and
+No_NE_BC–Only_NE_BC proﬁles in Fig. 8. Furthermore,
+the similarity of No_EMISS_NE–Only_EMISS_NE proﬁles
+with No_NE_BCI–Only_NE_BCI (Fig. S15) inferred that
+the direct radiative effect of transported BC was responsi-
+ble for the moisture increase in Fig. 4. The higher mois-
+ture with transported BC scenarios was due to higher mois-
+ture ﬂux caused by the transported BC scenarios over the
+Bay of Bengal compared to local BC and can be veriﬁed
+from Fig. 9. Quantitatively, No_NE_BC (33.95 kg m−2) and
+No_NE_2 × BC (34.15 kg m−2) had higher region average
+precipitable water vapour than Only_NE_BC (33.49 kg m−2)
+and Only_NE_2 × BC (33.64 kg m−2). Hence transported
+BC in Sect. 3.3 was primarily responsible for transporting
+moisture from the Bay of Bengal by affecting the atmo-
+spheric dynamics. The mechanism is similar to the “heat
+pump” model by Lau et al. (2006).
+3.5
+Rainfall response to emissions
+Similar to NOR-I–NOCHEM, No_BC_ABS–NOCHEM
+gave the rainfall change due to the total aerosol effect
+but without BC absorption. The higher negative rainfall
+change of −275.13 mm with NOR-I–NOCHEM compared
+to −266.78 mm with No_BC_ABS–NOCHEM showed BC
+absorption to reduce rainfall. The higher reduction with
+NOR-I–NOCHEM was mainly due to higher rainfall reduc-
+tion in region 1, where the direct and semi-direct effect was
+maximum. This shows BC initially suppressed rainfall, even
+though moisture increased due to it. However, with the in-
+crease in BC emissions, rainfall increased, and the rainfall
+suppression due to the total aerosol effect reduced substan-
+tially to −64.44 mm with 4NOR-I–NOCHEM compared to
+−275.13 mm with NOR-I–NOCHEM, and similarly, rain-
+fall due to the direct and semi-direct effect with 4NOR-I–
+https://doi.org/10.5194/acp-23-6197-2023
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+
+=== PAGE 12 ===
+6208
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+Figure 8. Regionally averaged vertical proﬁles showing perturba-
+tions in water vapour mixing ratio (g kg−1).
+NOFEED-I showed a positive rainfall change of 193.64 mm
+compared to −17.04 mm with NOR-I–NOFEED. Similarly,
+4NOR-I–NOR-I gave a rainfall enhancement of 225.24 mm.
+Spatial distribution of change in rainfall is shown in Fig. 10a,
+which shows rainfall change primarily occurring over NE In-
+dia and along the valley.
+Aged BC also contributes as CCN (Lambe et al., 2015).
+The enhancement in BC emission did increase the column
+average CCN concentration to 2252 m−3 (4NOR-I) from
+2024 m−3 (NOR-I), but the increase was largely dispropor-
+tionate to the 4 times BC emission increase. The enhance-
+ment over NE India can also be seen from the spatial distri-
+bution of column-integrated CCN in Fig. 11.
+Enhancement of the CCN number concentration generally
+leads to enhancement of the indirect aerosol effect (Yu et al.,
+2013) and is also seen later in the case of sulfate aerosol.
+However, in spite of the increase in CCN, the cloud water
+mixing ratio was lower in 4NOR-I than in NOR-I, as seen in
+Fig. 6, and 4NOR-I caused signiﬁcantly more rainfall forma-
+tion than NOR-I, as can be seen from the rainwater mixing
+ratio proﬁles. This may be related to the suppression of CCN
+activation due to BC, as observed over central India (Jay-
+achandran et al., 2020). Also BC contributes marginally to
+the indirect effect (Kristjánsson, 2002). Thus, the increased
+moisture (Fig. S15) did not remain stored as cloud water,
+even though there was an increase in CCN, but it got con-
+verted to rainwater. The large increase in moisture, caused by
+the increase in atmospheric instability, possibly condensed
+on a relatively smaller number of CCN particles, promot-
+ing larger cloud droplets, which enhanced rainfall. More-
+over, the ratio of the rainwater mixing ratio to rain droplet
+number concentration gave the amount of rain water per rain
+droplet or indirectly the rain droplet size. The vertical proﬁle
+of this ratio is shown in Fig. 12, which shows higher values
+for 4NOR-I.
+Collision is the primary mechanism of rain development
+in warm clouds (Lamb and Verlinde, 2011). Since rain
+droplets are formed from the gathering of cloud droplets,
+the higher value for 4NOR-I indicated larger rain droplet
+formation, possibly through better collisions among the
+cloud droplets, besides higher moisture availability. This
+indicated that the increase in BC emissions did not con-
+tribute to rainfall suppression through the indirect aerosol
+effect, though there was an increase in CCN concentration,
+but rather counteracted the suppression of rainfall due to
+the indirect effect of other aerosol species. The rainfall
+enhancement was due to an increase in moisture, contributed
+by the transported fraction of BC, as explained in Sect. 3.4.2.
+Moreover, rainfall suppression was also more due to
+transported aerosols, mainly contributed by the indirect
+effect (Table 3). Also, among the non-absorbing aerosols,
+sulfate aerosol is an important contributor to CCN and the
+indirect effect (Kristjánsson, 2002). Its concentration was
+found to be the highest among non-absorbing aerosols, and
+most of its mass over NE India was found to be transported
+(Sect. 3.1). Concentration proﬁles can be seen from Fig. S16.
+Hence, the response of rainfall over NE India was checked
+by
+increasing
+(No_EMISS_NE_4SO2)
+and
+decreasing
+(No_EMISS_NE_0.25SO2) SO2 emissions outside NE India
+and compared against the baseline transported scenario
+(No_EMISS_NE), since sulfate is mainly formed within the
+atmosphere by oxidation of SO2 (Wang et al., 2021). Simi-
+larly to the increase in BC emissions, No_EMISS_NE_4SO2
+caused an increase in the column average CCN concentration
+to 3524 m−3 compared to 1753 m−3 in No_EMISS_NE,
+while
+No_EMISS_NE_0.25SO2
+showed
+a
+decrease
+(1390 m−3). However, contrary to BC, an increase in
+SO2
+emissions with No_EMISS_NE_4SO2
+caused an
+increase in the cloud water mixing ratio compared to
+No_EMISS_NE, as seen in Fig. 6, while its decrease
+also caused a decrease. Thus, No_EMISS_NE_4SO2 and
+No_EMISS_NE_0.25SO2 had lower and higher rainwater
+mixing ratios, respectively, compared to No_EMISS_NE.
+Consequently, No_EMISS_NE_4SO2 had higher rainfall
+suppression and gave less rainfall (−22.23 mm) compared
+to No_EMISS_NE_0.25SO2. Spatial distribution is shown
+in Fig. 10b, which shows mainly negative change over the
+region. Thus, an increase in non-absorbing aerosol caused
+rainfall suppression through the indirect effect. The indirect
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+https://doi.org/10.5194/acp-23-6197-2023
+
+=== PAGE 13 ===
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+6209
+Figure 9. Spatial distributions of change in moisture ﬂux (g s−1 m−2) in (a) No_NE_BC–Only_NE_BC, (b) No_NE_2 × BC–Only_NE_BC
+and (c) Only_NE_2 × BC–Only_NE_BC near the surface.
+Figure
+10.
+Spatial
+distributions
+of
+change
+in
+rainfall
+(mm)
+in
+(a)
+4NOR-I–NOR-I
+and
+(b)
+No_EMISS_NE_4SO2–
+No_EMISS_NE_0.25SO2.
+effect was observed to be the dominant aerosol effect for
+suppressing rainfall. However, with an increase in BC,
+suppression of rainfall due to direct and semi-direct effects
+through surface processes (surface moisture ﬂux, convec-
+tion) and cloud evaporation as well as due to the indirect
+aerosol effect (atmospheric stability, surface moisture ﬂux
+and cloud to rainwater conversion) becomes comparatively
+weaker mechanisms than the direct effect of radiative heating
+by BC, enhancing rainfall through the transport of moisture.
+However, the increase in transported SO2 emissions also
+caused further suppression of rainfall. Hence, an increase
+in transported aerosols of an absorbing aerosol (BC) and a
+non-absorbing aerosol (sulfate), both being a contributor to
+CCN, exerted different impacts to indirect effect parameters
+and thus to rainfall and hence most likely controls the
+enhancement and suppression of pre-monsoon rainfall over
+https://doi.org/10.5194/acp-23-6197-2023
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+
+=== PAGE 14 ===
+6210
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+Figure 11. Spatial distribution of the column-integrated CCN num-
+ber (m−2), estimated from 4NOR-I–NOR-I.
+Figure 12. NE India region averaged vertical proﬁles of rain water
+mass per rain droplet.
+NE India, thus counteracting each other. However, since
+a decreasing rainfall trend has been observed, the impacts
+of the indirect aerosol effect could be dominant. Here, the
+response of only one non-absorbing aerosol (sulfate) was
+checked and possibly has contributions from other similar
+species also. Other non-absorbing aerosol species like nitrate
+also contribute to the indirect aerosol effect (Wang et al.,
+2010; Zaveri et al., 2021), which may contribute to rainfall
+suppression as sulfate.
+Moreover, the percentage of the simulation time of dif-
+ferent aerosol effects and BC emissions increased (inc) or
+suppressed (dec) rainfall under different rainfall intensities
+(low: 0–5, medium: 5–10, high: > 10 mm d−1; deﬁned as
+per Raju et al., 2015), and the rainfall amount under those
+intensities was estimated. Regional average values are pro-
+vided in Tables S6 and S7. All aerosol effects caused a
+higher decrease across all rainfall intensities, except the
+indirect effect, which indicated a higher increase in low-
+intensity rainfall (6.52 vs. −6.48 mm; 21.44 % vs. 20.58 %).
+High-intensity rain was primarily responsible for rainfall
+changes across all the scenarios and effects. The indirect
+effect decreased high-intensity rainfall duration (18.85 %
+vs. 12.38 %) and amount (−399.41 vs. 141.62 mm) and was
+primarily responsible for the rainfall suppression in the total
+aerosol effect (−411.34 mm). The total aerosol effect with
+enhanced BC emissions (4NOR-I–NOCHEM) showed a sig-
+niﬁcantly higher increase (275.47 vs. 137.16 mm) as well
+as a signiﬁcantly lower decrease (−337.23 vs. −411.34) in
+high-intensity rainfall compared to the total aerosol effect
+with baseline BC emissions (NOR-I–NOCHEM). Similar re-
+sults in time and rainfall amount between BC increase and
+direct + semi-direct effects with BC-increase scenarios in-
+ferred that enhanced radiative effects due to BC increase
+were mainly responsible for higher high-intensity rainfall du-
+ration and rainfall amount, while the indirect aerosol effect
+was mainly involved in its suppression, possibly due to the
+increased atmospheric stability associated with it. Barman
+and Gokhale (2022) also showed similar results with BC
+emissions increase, but this study veriﬁes the role of direct
+radiative effects of BC in it. Thus, BC increased rainfall over
+NE India but in the form of high-intensity rainfall. Hence,
+relative fractions of BC and the other aerosols contributing to
+the indirect effect possibly decide the amount of rainfall and
+its intensity over the region. However, the indirect effect also
+caused high-intensity rainfall but with a smaller amount than
+its suppression and may be involved in catastrophic ﬂood
+events at local scales (Wang et al., 2022).
+4
+Conclusions
+Transported aerosols, primarily from the IGP, were found to
+be responsible for the bulk of the aerosol mass (93.98 %)
+over NE India, while contributing 64.18 % of near-surface
+PM10 concentration, thus primarily responsible for air pol-
+lution as climatic impacts over the region during the pre-
+monsoon season. The climatic impacts, both with respect
+to RF as well as rainfall, were dominated by the indi-
+rect aerosol effect. The impacts of the indirect aerosol ef-
+fects of transported aerosols were much higher in affect-
+ing radiation (−13.12 vs. −0.24 W m−2 at the surface, 7.30
+Atmos. Chem. Phys., 23, 6197–6215, 2023
+https://doi.org/10.5194/acp-23-6197-2023
+
+=== PAGE 15 ===
+N. Barman and S. Gokhale: Transported aerosols regulate the pre-monsoon rainfall over north-east India
+6211
+vs. 0.97 W m−2 in the atmosphere) as well as suppressing
+rainfall (−49.11 vs. −16.04 mm) compared to local emis-
+sions. The greater surface dimming by transported aerosols
+caused a higher negative change in surface moisture ﬂux
+(−3.82×10−6 vs. 8.15×10−8 kg m−2 s−1) as well as higher-
+aerosol-mass-reduced cloud water to rainwater conversion,
+both of which contributed to higher rainfall suppression.
+Transported aerosols caused 4.42 × 1013 m−2 higher cloud
+droplets than local emissions. The atmospheric instabil-
+ity due to the direct + semi-direct effect and indirect ef-
+fect of transported aerosols was found to be contradictory
+and caused an increase and decrease, respectively. The di-
+rect effect of transported aerosols, though it also caused
+a negative surface moisture ﬂux over NE India (−1.03 ×
+10−6 kg m−2 s−1), increased moisture over NE India, in-
+creasing moisture ﬂux over the Bay of Bengal. Further anal-
+ysis showed that transported BC was more efﬁcient in atmo-
+spheric heating over NE India, and together with the higher
+transported BC mass, an increase in its emissions caused
+higher atmospheric instability over the region, which brought
+more moisture from the Bay of Bengal. The increased mois-
+ture further contributed to higher instability. Hence, the rain-
+fall suppression caused through the different atmospheric
+processes by direct, semi-direct and indirect effects was re-
+duced and nulliﬁed with the increase in BC emissions, but
+the rainfall increase was mainly in the form of high-intensity
+rainfall. The increase in BC did not show a positive change
+in cloud water, though it contributed to CCN. The direct ef-
+fect of BC thus overpowered the other rainfall-suppressing
+processes. The indirect aerosol effect and radiative heating
+were the main rainfall-controlling factors. Hence, changes
+in emissions of aerosols or chemical species contributing to
+these processes will possibly contribute to rainfall suppres-
+sion and enhancement over NE India. Moreover, rainfall sim-
+ulated with transported aerosols were found to be more sim-
+ilar to the IMD observation datasets as well as the baseline
+emission scenario, indicating its possible greater inﬂuence in
+a real-world scenario.
+The study shows that the atmospheric transport of emis-
+sions from the IGP to NE India has a signiﬁcant impact on
+NE India’s rainfall during the pre-monsoon, and the impacts
+are even greater than the emissions within the NE India re-
+gion.
+Data availability. Model outputs are available upon request.
+Supplement. The supplement related to this article is available
+online at: https://doi.org/10.5194/acp-23-6197-2023-supplement.
+Author contributions. NB:
+conceptualisation,
+methodology,
+model simulation, visualisation, manuscript writing; SG: con-
+ceptualisation,
+methodology,
+supervision,
+manuscript
+review,
+editing.
+Competing interests. The contact author has declared that nei-
+ther of the authors has any competing interests.
+Disclaimer. The views expressed in this paper are those of the
+authors.
+Publisher’s note: Copernicus Publications remains neutral with
+regard to jurisdictional claims in published maps and institutional
+afﬁliations.
+Acknowledgements. The simulations were performed on the
+Param-Ishan HPC of the Indian Institute of Technology Guwahati.
+The authors are also grateful to the Air and Noise Pollution Lab of
+the Civil Department IIT Guwahati for their support.
+Review statement. This paper was edited by Manabu Shiraiwa
+and reviewed by two anonymous referees.

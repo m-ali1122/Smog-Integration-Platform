@@ -1,0 +1,1081 @@
+=== PAGE 1 ===
+1
+Improved estimates of ammonia emissions from 
+2
+global croplands
+3
+Xiaoying Zhan1,2, Wulahati Adalibieke1, Xiaoqing Cui1, Wilfried Winiwarter3,4, 
+4
+Stefan Reis5,6, Lin Zhang7, Zhaohai Bai8, Qihui Wang1, Weichen Huang1, Feng 
+5
+Zhou1*
+6
+7
+1College of Urban and Environmental Sciences, and Ministry of Education 
+8
+Laboratory for Earth Surface Processes, Peking University, Beijing 100871, PR 
+9
+China;
+10
+2Agricultural Clean Watershed Research Group, Chinese Academy of Agricultural 
+11
+Sciences, Institute of Environment and Sustainable Development in Agriculture, 
+12
+Beijing 100081, PR China;
+13
+3International Institute for Applied Systems Analysis (IIASA), Laxenburg A-2361, 
+14
+Austria; 
+15
+4The Institute of Environmental Engineering, University of Zielona Góra, Zielona 
+16
+Góra 65-417, Poland;
+17
+5UK Centre for Ecology & Hydrology, Penicuik, EH26 0QB, United Kingdom;
+18
+6University of Exeter Medical School, Knowledge Spa, Truro, TR1 3HD, United 
+19
+Kingdom
+20
+7Laboratory for Climate and Ocean–Atmosphere Studies, Department of Atmospheric 
+21
+and Oceanic Sciences, School of Physics, Peking University, Beijing 100871, PR 
+22
+China;
+23
+8Key Laboratory of Agricultural Water Resources, Center for Agricultural Resources 
+24
+Research, Institute of Genetic and Developmental Biology, The Chinese Academy of 
+25
+Sciences, 286 Huaizhong Road, Shijiazhuang 050021, Hebei, China.
+26
+27
+# X.Y.Z. and W.A. contributed equally to this work.
+28
+* Corresponding author: Phone / fax: +86 10 62756511; Email: zhouf@pku.edu.cn
+Page 1 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 2 ===
+29
+ABSTRACT
+30
+Reducing ammonia (NH3) volatilization from croplands while satisfying food 
+31
+demand is strategically required to mitigate haze pollution. However, the global pattern 
+32
+of NH3 volatilization remains uncertain, primarily due to the episodic nature of NH3 
+33
+volatilization rates and the high variation of fertilization practices. Here, we improve a 
+34
+global estimate of crop-specific NH3 emissions at a high spatial resolution, using an 
+35
+updated data-driven model with a survey-based dataset of fertilization scheme. Our 
+36
+estimate of globally-averaged volatilization rate (12.6% ± 2.1%) is in line with previous 
+37
+data-driven studies (13.3% ± 3.1%), but results in one quarter lower emissions than 
+38
+process-based models (16.5% ± 3.1%). The associated global emissions are estimated 
+39
+at 14.4 ± 2.3 Tg N, with more than 50% of the total stemming from three stable crops 
+40
+or 12.2% of global harvested areas. Nearly three quarters of global cropland-NH3 
+41
+emissions could be reduced by improving fertilization schemes (right rate, right type, 
+42
+and right placement). A small proportion (20%) of global harvested areas, primarily 
+43
+located in China, India, and Pakistan, accounts for 64% of abatement potentials. Our 
+44
+findings provide a critical reference guide for future abatement strategy design when 
+45
+considering locations and crop types.
+Page 2 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 3 ===
+46
+INTRODUCTION
+47
+The food system, including crop and livestock production, is responsible for up to 
+48
+90% of total ammonia (NH3) volatilized from the land to the atmosphere1-3. 
+49
+Atmospheric NH3 facilitates the formation of fine particulate matter (PM2.5, particles 
+50
+with an aerodynamic diameters 2.5 m) containing ammonium sulphate and nitrate 
+51
+compounds4-7, which adversely impacts air quality8 and human health2. Large amounts 
+52
+of NH3 and its aerosol-phase products further lead to nitrogen deposition9 and 
+53
+consequently to soil acidification10, eutrophication11-13, and changes in terrestrial 
+54
+carbon sinks14 and biodiversity15. National policies and private sector commitments 
+55
+now focus on reducing NH3 emissions from the food systems. For instance, abatement 
+56
+options addressing agricultural NH3 volatilization have been adopted in the updated 
+57
+Clean Air Action Plan of China10. In European Union, NH3 emissions are limited for 
+58
+each member country through National Emission Ceilings Directive16. Due to the 
+59
+growing food demand, NH3 abatement strategies targeting fertilization schemes are not 
+60
+only critical to improve crop production and to reduce fertilizer waste, but also 
+61
+important to control PM2.5 pollution and nitrogen depositions17. 
+62
+To assess the abatement potentials of NH3 emissions, it is prerequisite to identify 
+63
+the volatilization rates (VRs) associated with diverse farming systems and fertilization 
+64
+practices. However, the quantification of VR (i.e., NH3-N emission per unit of N 
+65
+fertilizers applied) and relevant emissions remains highly uncertain, primarily 
+66
+attributable to the episodic nature of NH3 volatilization and the highly spatial variability 
+67
+of agricultural practices1,2,18-21. For example, estimates of global cropland-NH3 
+Page 3 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 4 ===
+68
+volatilization 
+from 
+synthetic 
+fertilizer 
+application 
+by 
+various 
+bottom-up 
+69
+approaches2,18,19,21 ranged from 9 to 14 Tg N (Table S1). Such differences were as large 
+70
+as almost two times within the major emitting countries (e.g., China18,22, Pakistan19,23, 
+71
+USA2,21).
+72
+The bottom-up approach is most commonly used approach in research studies and 
+73
+for the compilation of NH3 emission inventories, which is calculated as VRs multiplied 
+74
+by the amount of N-fertilizers applied24,25. Harmonized national NH3 inventories are 
+75
+available for countries in Europe only and the detailed methods were published by the 
+76
+European Environment Agency26. The Intergovernmental Panel on Climate Change 
+77
+(IPCC), focusing to better understand indirect emissions of nitrous oxide as part of 
+78
+greenhouse gas (GHG) accounting, uses less extensive algorithms for NH3 and hence 
+79
+assumed constant VRs (Tier 1 approach). Such constant VRs need to be complemented 
+80
+by detailed approaches. Bouwman et al.27 proposed a data-driven model that simulated 
+81
+NH3 volatilization incorporating the environmental and practice-related controls of 
+82
+VRs. This model has been gradually updated over the past two decades by refining the 
+83
+response of VRs to soil properties and climatic factors as well as fertilization 
+84
+practices1,2,28-30. Another type of approaches, the process-based models (e.g. FAN18,21, 
+85
+DNDC31,32, DLEM-Bi-NH319), were developed to better represent physicochemical 
+86
+processes of NH3 transfer across the cropland-atmosphere interface. Both data-driven 
+87
+and process-based models attempt to simulate the actual emissions situation than a 
+88
+statistically-based Tier 1 approach are still prone to at least two types of shortcomings. 
+89
+Firstly, some crucial environmental factors were not adequately considered in the 
+Page 4 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 5 ===
+90
+models, particularly for diversified farming systems and fertilization practices1,27,28. 
+91
+Secondly, systematic error associated with data-driven and process-based models are 
+92
+partially due to the uncertainties in the data on fertilization schemes (e.g., rate, type, 
+93
+timing, placement)19,21,33. Because high-resolution, crop- and fertilizer-specific data of 
+94
+N inputs are not typically available at regional or global scales from ground 
+95
+observations, disaggregation of national-scale data is usually performed1,18,19,21,27,28. 
+96
+Current models are therefore subject to the uncertainties not only in estimating 
+97
+emissions, but also in identifying global hotspots of abatement potentials.
+98
+Here, we aim to improve the global cropland-NH3 emissions and abatement 
+99
+potentials in the year 2000. NH3 emissions from the application of synthetic fertilizers, 
+100
+manure and crop residues returned to croplands were considered. The data-driven 
+101
+models were first updated by constraining the observed response of crop-specific VRs 
+102
+to soil and climatic attributes and fertilization practices based on globally-distributed 
+103
+field measurements. Its performance depends on the density and representativeness of 
+104
+site-level observations and the quality of gridded predictor data. We then developed 
+105
+global gridded maps of crop-specific fertilization schemes that were disaggregated from 
+106
+sub-national surveys. Our models finally provided a crop-specific, sub-national 
+107
+assessment on how fertilization practices interact with soil and climatic attributes to 
+108
+generate the global patterns of cropland-NH3 emissions and associated abatement 
+109
+potentials. 
+110
+MATERIALS AND METHODS
+111
+We first compiled site-based flux observations to constrain a data-driven model 
+Page 5 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 6 ===
+112
+for NH3 VR by crop. By combining the data-driven model and the new 5-arc-minute 
+113
+resolution data of fertilization schemes, we quantified the VRs and relevant emissions 
+114
+from 21 crop groups, but focused on the top ten crops and regions (nine individual 
+115
+countries plus the European Union) that contribute the most of global NH3 emissions. 
+116
+We further estimated cropland-NH3 emission intensity as total volatilization per total 
+117
+kilocalorie of production proposed by Carlson et al.33, and provided insights into the 
+118
+tradeoffs between food security and air quality improvements. Moreover, we assessed 
+119
+the abatement potentials by crop and location through scenario-based simulations.
+120
+Observations. Cropland-NH3 VRs observations were collected from 171 stations 
+121
+globally from peer-reviewed literatures (Figure S1). Literatures with studies back to 
+122
+1970 were reviewed through Web of Science and Google Scholar. We collected data 
+123
+from croplands (i.e., the FAO's ‘Arable land and permanent crops’), and excluded data 
+124
+from other land-use categories. Data from croplands (i.e., the FAO's ‘Arable land and 
+125
+permanent crops’) with the exclusion from other land-use categories were retrieved. 
+126
+Most of data (99%) were collected from micrometeorological techniques (mass balance 
+127
+methods and integrated horizontal flux method) and chamber-based (static, dynamic 
+128
+and wind tunnel) field studies, and only 1% from laboratory or greenhouse incubation 
+129
+studies (Figure S2). Moreover, data without a zero-N control or using controlled-release 
+130
+fertilizers or nitrification inhibitors or urease inhibitors were excluded. Final datasets 
+131
+include 1165 observations of cropland-NH3 VR, twice the size of previously compiled 
+132
+datasets1,28 (Data S1). VR for each non-zero N application rate (N, kg NH3-N ha1) is 
+133
+defined as the difference between NH3 volatilization at the application rate (VN, kg NH3-
+Page 6 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 7 ===
+134
+N ha1) and control (V0, kg NH3-N ha1) divided by N, i.e., 
+. 
+𝑉𝑅= (𝑉𝑁― 𝑉0)/𝑁
+135
+For each dataset, we recorded information on five broad categories, i.e., crop-
+136
+specific VR, climate (air temperature and air flow rate within the chambers), soil pH 
+137
+for upland crops or ponded water pH for rice paddies, fertilization scheme (rate, type, 
+138
+and placement), and experimental parameters (latitude, longitude, planting and 
+139
+harvesting dates). VR, air flow rate, fertilization, and experimental parameters were 
+140
+either derived based on statements in the literature sources, or supplemented by direct 
+141
+information obtained from authors. The remaining variables were extracted from the 
+142
+global data layers (CRU TS V4.0334, HWSD v1.235) based on geographic coordinates 
+143
+and growing seasons since they were inconsistent from various studies. Note that wind 
+144
+speed (
+, where 0.1 m was assumed as the height of the chambers) was transferred 
+𝑢0.1
+145
+based on the literature mentioned air flow rate using an empirical calibration equation 
+146
+from micrometeorological techniques36. It was further converted to the value at the 
+147
+height of 10 m (
+) based on a power law calculation (i.e. 
+, 
+𝑢10
+𝑢10 = 𝑢0.1 × (10/0.1)
+148
+where  was set as 0.1 and 0.15 for rice paddies and upland due to the different surface 
+149
+roughness37, respectively.
+150
+Model. We estimated NH3 VRs separately for upland crops and rice paddies as a 
+151
+function of meteorological conditions, soil properties, and fertilization scheme. This 
+152
+type of function has been widely applied in previous bottom-up estimates29,30,38 as 
+153
+follows:
+154
+      
+(1a)
+𝑉𝑅𝑖,𝑘= 𝑉𝑅0𝑖× 𝑓(𝑝𝐻𝑖,𝑘) × 𝑓(𝐴𝑖,𝑘) × 𝑓(𝑢𝑖,𝑘) × 𝑓(𝑇𝑖,𝑘) × 𝑓(𝑀𝑖,𝑘),
+155
+=
+                       
+(1b)
+𝑉𝑖.𝑘𝑉𝑅𝑖,𝑘 × 𝑁𝑖,𝑘× 𝐻𝑖,𝑘
+Page 7 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 8 ===
+156
+where 
+ is NH3 volatilization rate for crop i in grid k. i=1 to 21, corresponding to 
+𝑉𝑅𝑖,𝑘
+157
+different crops (Table S2). V, N, and H represent NH3 volatilization, total N application 
+158
+rate and harvested area, respectively. 
+ is averaged from available VR data, roughly 
+𝑉𝑅0
+159
+corresponding to the baseline of VR under reference condition (i.e., chamber-based 
+160
+using urea applied through broadcasting with soil pH of 7 and air temperature of 20C 
+161
+for upland crops or of 26C for paddy rice, Data S1 and Table S3). 
+, 
+, 
+, 
+𝑓(𝑝𝐻) 𝑓(𝐴) 𝑓(𝑢)
+162
+, and 
+ represent the correction coefficients that reflect the effects of pH, air 
+𝑓(𝑇)
+𝑓(𝑀)
+163
+temperature and wind speed (
+) during the period of crop growth, fertilizer type, and 
+𝑢10
+164
+placement on VR, respectively. The form of
+ and 
+ was determined as an 
+ 𝑓(𝑝𝐻)
+𝑓(𝐴)
+165
+exponential function because pH governs the NH4+-aqueous NH3 equilibrium and 
+166
+temperature modulates the reaction velocities related to both equilibrium and transfer 
+167
+across the water-air interface39. The form of
+ was determined as a logarithmic 
+ 𝑓(𝑢)
+168
+function due to the existence of a threshold of NH3 volatilization induced by wind31,40-
+169
+42. The form of
+ and 
+ were determined based on the observations from 
+ 𝑓(𝑇)
+𝑓(𝑀)
+170
+manipulation experiments using the ordinary least-square method, which were in 
+171
+general consistent with previous meta-analysis43,44 (Table S4). More details on the 
+172
+quantification of 
+ and correction coefficients were provided in Text S1, Table S5 
+𝑉𝑅0
+173
+and Figure S3. 
+174
+Mapping. The global patterns of crop-specific NH3 VRs and associated emissions 
+175
+for the year 2000 were simulated using the updated data-driven models and global 
+176
+gridded datasets at 5 arc-minute spatial resolution. A Monte Carlo simulation was used 
+177
+to estimate the overall uncertainty of cropland-NH3 volatilization by varying all of the 
+Page 8 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 9 ===
+178
+input data and parameters (Text S2). Crop-specific harvested areas at 5-arc-minute 
+179
+resolution in 2000 were obtained directly from the EARTHSTAT dataset45. Mean daily 
+180
+air temperature and wind speed (at 10 m) over the growing season were acquired from 
+181
+the CRU TS V4.0334 climate dataset (0.50.5) and TerraClimate dataset (2.52.5)46, 
+182
+respectively, where the growing season in each grid cell was identified as the period 
+183
+between the planting and harvesting dates obtained from Sacks et al47. For crops 
+184
+without a gridded crop calendar, we assumed that they grew throughout the whole year. 
+185
+Soil pH (pHs) were extracted from the Harmonized World Soil Database (HWSD) v1.2 
+186
+(11 km)35. This data can be used directly for upland crops, but has to be converted into 
+187
+pH in ponded water (pHw) for paddy rice. Based on previous observations48, we 
+188
+modeled pHw as a function of pHs and N application rate, i.e., 𝑝𝐻𝑤= 0.0012 +0.0002
+―0.0002
+189
+ (R2=0.51, n=25, p0.01; Figure S4). Both climate and 
+× 𝑁+ 𝑝𝐻𝑠+ 0.2056 +0.0345
+―0.0345
+190
+soil properties were re-gridded to a resolution of 5  5 using a first-order conservative 
+191
+interpolation method49. 
+192
+A global gridded crop-specific fertilization scheme dataset for the year 2000 was 
+193
+specifically developed for this study, including the rate, type, and placement of N inputs. 
+194
+First, we acquired the total N application for 15,790 global administrative units50, 
+195
+mainly based on the sub-national statistics of synthetic fertilizer application rates 
+196
+obtained from local statistical agencies in 38 countries. Gridded data of manure 
+197
+applications from Zhang et al.51, and the country-level statistics of crop residues applied 
+198
+to croplands were taken from FAOSTAT52. It should be noted that all fertilizer inputs 
+199
+represent the amount applied only to croplands, livestock housing and manure storage 
+Page 9 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 10 ===
+200
+are excluded. Second, to calculate the crop-specific N application rates, we allocated 
+201
+total N inputs for 21 specific crops for each administrative unit based on the previously-
+202
+developed proportions of total fertilizer use by crop from the EARTHSTAT dataset 
+203
+(55)45. Third, we further allocated the proportion of 11 types of synthetic fertilizers 
+204
+for all crops based on the 113 provincial or state-level statistics for China53, USA54, and 
+205
+India55 and the IFA’s national statistics for all other countries56 (Figure S5). N 
+206
+application rates by crop and fertilizer were then disaggregated into grid maps at 5-arc-
+207
+minute spatial resolution following the EARTHSTAT’s harvested area distributions 
+208
+within each of the administrative units. To exclude unrealistic values, the maximum 
+209
+combined synthetic + manure + crop residues N-application rate was set to be 1,000 kg 
+210
+N ha–1 based on results from previous studies50.
+211
+Last, we determined the fraction of different placement methods in each grid cell 
+212
+according to fertilizer type and tillage practice. Anhydrous ammonia and N solutions, 
+213
+which are commonly injected, are deeply placed and totally incorporated into soils, 
+214
+respectively, whereas for other synthetic fertilizer application we simply assumed that 
+215
+the broadcasting techniques were applied28. Manure and crop residues are usually 
+216
+applied before sowing or transplanting and afterwards are incorporated linearly in 
+217
+response to tillage fraction1,57. Data of no-tillage fraction by crop and province (or state) 
+218
+were publicly available for China (2000-2008)58 and the USA (1989-2008)59. Country-
+219
+level no-tillage fractions were further obtained for another 46 countries from the 
+220
+FAOSTAT52 and EUROSTAT databases60. For other countries, the no-tillage fraction 
+221
+( ) was estimated by the predictive equation calibrated by abovementioned data, i.e., 
+𝜂𝑖
+Page 10 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 11 ===
+222
+ (n = 70, R2 = 0.802, p < 
+𝜂𝑖= 0.0190 +0.0024
+―0.0024𝑦𝑛
+2 ― 0.0226 +0.0110
+―0.0110𝑦𝑛+ 0.0331 +0.0102
+―0.0102
+223
+0.001), where yn is the cropland area per capita of rural population52,61 in country n that 
+224
+represents the spatial variation of labor availability for tillage activity (Figure S6). All 
+225
+the crops share the same no-tillage proportion at country-level for counties except 
+226
+China and the USA. 
+227
+Abatement potential assessment. We developed three scenarios to identify the 
+228
+global hotspots of NH3 abatement potentials. The three scenarios aimed to assess the 
+229
+effectiveness of improved fertilization schemes (e.g. right quantity, type, and 
+230
+placement): (i) scenario 1 where total N input were reduced to achieve the crop-specific 
+231
+N use efficiency (NUE) targets determined by Zhang et al.62 without decrease in crop 
+232
+yields (S1); (ii) scenario 2 where the proportion of two alkaline fertilizers (i.e., ABC 
+233
+and urea) was capped at the same level as that in the USA in 2000 (i.e., 21.8% of total 
+234
+synthetic fertilizers)54 and all fertilizers except anhydrous ammonia were incorporated 
+235
+in soils (S2); (iii) S1+S2 representing the combination of scenarios 1 and 2. Note that 
+236
+our objective was to assess the abatement potentials, rather than to optimize the 
+237
+measures considering technical or socio-economic barriers. For scenario 1, we first 
+238
+estimated the global cropland N surplus (Nsur) by grid and crop as the sum of N inputs 
+239
+(fertilizers, manure, biological fixation, and atmospheric depositions) minus N outputs 
+240
+(Nyield). Biologically fixed N and Nyield were calculated based on the crop yield data 
+241
+from EUROSTAT databases (0.50.5) and the parameters (nitrogen fixation rate and 
+242
+N content by crop) from previous studies62. Atmospheric depositions of N were 
+243
+extracted from the IGAC/SPARC Chemistry-Climate Model Initiative63 (0.50.5) 
+Page 11 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 12 ===
+244
+over global croplands. Second, we estimated the reduction in N surplus (Nsur) by 
+245
+increasing NUE to be the crop-specific targets (NUEtar), i.e., Nsur = Nsur  Nyield  
+246
+(1/NUEtar  1). We finally used the data-driven model to quantify the NH3 emissions 
+247
+by crop using the reduced N application rate where applicable, i.e., N  Nsur, and 
+248
+thereby the NH3 VR as well as abatement potentials by crop.
+249
+RESULTS
+250
+Emissions. In 2000, globally averaged cropland-NH3 VR was estimated as 12.6 ± 
+251
+2.1% (mean ± standard deviation, Figure 1). Our estimates of VRs were within the 
+252
+range of previous results of data-driven models at both global (9.7% ~17.0%) and 
+253
+regional scales (Figure 1). This is also aligned the Tier 1 default of 2019 refinement to 
+254
+IPCC guidelines (12.1%, VR weighted by fertilizer types, Data S1)24. However, the 
+255
+VRs estimated by our new model were ~24% lower than the mean values of process-
+256
+based models at a global scale. Similar discrepancies were mainly found in the USA 
+257
+and EU, but not in China, India or Pakistan where the estimates were highest in the 
+258
+world (Figure 1). In addition, cotton and rice had the largest VRs (23.7% ± 1.9% and 
+259
+15.1% ± 7.7%, respectively, Figure 2a), followed by sugar crops (13.4% ± 1.2%), wheat 
+260
+(13.3% ± 1.0%), and maize (12.7% ± 1.1%). The smallest VRs were found for oil crops 
+261
+(10.5% ± 0.9%) and other cereals (9.1% ± 2.1%).
+262
+263
+<<Figure 1>>
+264
+265
+Our estimate also suggests that NH3 VRs were significantly different from one 
+Page 12 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 13 ===
+266
+region to another (Figure 2a), yet the patterns were generally similar among major crops 
+267
+(Figure S7). VRs from Pakistan, Iraq, India, and the North China Plain were twice as 
+268
+large as the global average, largely due to the favorable environmental conditions for 
+269
+NH3 volatilization with more alkaline soils and higher air temperature during growing 
+270
+seasons. In contrast, VRs from South America, Southeast Asia, and Oceania were about 
+271
+50% below the global average since the soil pH is quite low (~5.5) in these regions. In 
+272
+other regions like the USA and EU, VRs were relatively small (~6.4% and ~5.0%) 
+273
+mainly due to the wide use of liquid fertilizers (e.g., N solutions and anhydrous 
+274
+ammonia) and acid fertilizers (e.g., ammonium nitrate, calcium ammonium nitrate, and 
+275
+ammonium sulfate), plus the prevalence of acidic soils in these regions (Figure S5).
+276
+277
+<<Figure 2>>
+278
+279
+Our estimate suggests that the global cropland-NH3 emissions (14.4 ± 2.3 Tg N) 
+280
+represented nearly one third (31%) of the total global anthropogenic NH3 emissions in 
+281
+200025. This quantity was equivalent to 13-18% of crop N uptake (including grass) and 
+282
+25%-31% of the N losses through leaching and runoff estimated by previous studies64,65 
+283
+(Table S6). The top ten emitting crops accounted for 93% of global emissions, in which 
+284
+21% of the total were from paddy rice, 21% from wheat, 15% from maize, and 12% 
+285
+from vegetables and fruits (Figure 2b). The spatial distribution of cropland-NH3 
+286
+volatilization by crop was similar to those of VRs (Figure S7 and S8), but emission 
+287
+hotspots were amplified in high-N-rate regions (>150 kg N ha−1). More than 50% of 
+Page 13 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 14 ===
+288
+the global NH3 emissions were from 12.2% of the croplands (Figure S9). The highest 
+289
+emission regions were concentrated in China, India, Pakistan the USA and EU, 
+290
+contributing 71% of global emissions (see details in Table S7).
+291
+Emission intensities. We further defined the global mean emission intensity33 as 
+292
+the cropland-NH3 volatilization divided by total kilocalorie production. The latter was 
+293
+quantified based on the gridded crop production from the EARTHSTAT database45 and 
+294
+the calorie conversion factors by crop and country33. Global mean emission intensity 
+295
+was estimated as 1.28 ± 0.21 mg NH3-N kcal−1. Regions with the highest intensity were 
+296
+Pakistan, India, Iraq, the North China Plain, and those near the border between the 
+297
+United States and Mexico (Figure 2c). We further found that cropping practices 
+298
+contributed disproportionately to NH3 volatilization and crop kilocalories (Figure 3a). 
+299
+In general, crops used for food (e.g., rice, wheat) tend to have high emission intensities, 
+300
+whereas crops mainly for non-food uses (e.g., maize, soybean, barley) are associated 
+301
+with lower emission intensities. For example, rice (1.8 ± 0.93 mg NH3-N kcal−1), which 
+302
+is highly concentrated in Asia accounted for 21% of these cropland emissions, while 
+303
+suppling only 15% of total crop kilocalories. Maize, producing 19% of total crop 
+304
+kilocalories, generated only 15% of cropland emissions. 
+305
+Emission intensity was also dependent on locations (Figure 3b). For example, 
+306
+Pakistan was the third largest emitter, while having the highest emission intensity (6.91 
+307
+± 0.54 mg NH3-N kcal−1). In contrast, the USA and EU supplied one third of total crop 
+308
+kilocalories, but contributed less than 11% of cropland-NH3 emissions. Emissions 
+309
+intensities were at 0.39 ~ 1.59 mg NH3-N kcal−1 in developed countries, but were 
+Page 14 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 15 ===
+310
+substantially larger in developing countries (1.17 ~ 6.91 mg NH3-N kcal−1). We also 
+311
+find considerable subnational heterogeneity of NH3 emission intensities by crop (Figure 
+312
+S10). 
+313
+314
+<<Figure 3>>
+315
+316
+Abatement potentials. Reductions in N inputs and VRs are two approaches to 
+317
+mitigate cropland-NH3 emissions. When achieving the crop-specific NUE targets 
+318
+determined by Zhang et al.62 (S1), global cropland-NH3 emissions would be reduced by 
+319
+7.5 Tg N, accounting for 52.1% of the total (14.4 Tg N) in the year 2000 (Table S8). 
+320
+When conducting fertilizer type adjustment and universal use of deep placement 
+321
+together (S2), global cropland-NH3 emissions would be reduced by 7.1 Tg N (or 49.4% 
+322
+of the total) (Table S8). When combining the measures from both scenarios (S1+S2), 
+323
+the abatement potentials would increase to 10.8 Tg N, contributing to 75.1% of the 
+324
+global cropland-NH3 emissions (Table S8). Based on our spatially-explicit estimates, a 
+325
+small proportion (20%) of global harvested areas accounts for ~63% of global 
+326
+abatement potentials regardless of scenarios (Figure 4a, b, and c). Such 20% of global 
+327
+harvested areas contribute more proportion of abatement potentials for wheat (66-70%) 
+328
+and vegetables and fruits (63-66%), but less for the other crops (<54%). In other words, 
+329
+large NH3 reductions could be achieved in a small part of croplands, depending on the 
+330
+gap between current and targeted fertilization schemes (i.e., rate, type, and placement), 
+331
+crop mix, and local environmental conditions.
+332
+Page 15 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 16 ===
+333
+<<Figure 4>>
+334
+335
+For S1, most of abatement potentials (7.5 Tg N) were concentrated in Asia where 
+336
+the NUE needs to be substantially improved (Figure 5a), with 32% of the potential in 
+337
+China (2.4 Tg N), 26% in India (2.0 Tg N), and 8% in Pakistan (0.6 Tg N). Parts of the 
+338
+croplands in Mongolia, South America and Sub-Saharan Africa may need to reduce 
+339
+NH3 emissions by more than half to meet their crop-specific NUE targets (Figure 5b). 
+340
+The abatement potentials in China increased up to 2.7 Tg N for S2, accounting for 38.7% 
+341
+of the total potentials (7.1 Tg N), while for Pakistan and India, the potential decreased 
+342
+down to 0.37 and 1.5 Tg N, respectively (Figure 5c). Such discrepancies were attributed 
+343
+to larger applications of alkaline fertilizers and surface broadcasting in China, implying 
+344
+that more than a half of NH3 emissions should be reduced primarily in this country 
+345
+(Figure 5d). Despite no significant differences in the spatial patterns of abatement 
+346
+potentials between three scenarios (Figures 5a, c, and e), more than 70% of global 
+347
+harvested areas had the abatement potentials to that are over 50% of their NH3 
+348
+emissions (Figure 5f).
+349
+350
+<<Figure 5>>
+351
+352
+DISCUSSION
+353
+In this study, we demonstrated the potentials of using data-driven VRs and survey-
+354
+based gridded fertilization schemes to accurately estimate global cropland-NH3 
+Page 16 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 17 ===
+355
+emissions. Large discrepancies between our estimates and previous studies may arise 
+356
+from the differences related to model parameterization and input datasets. First, the 
+357
+sensitivities of NH3 fluxes to environmental or management-related variables, either 
+358
+for empirical or process-based approaches, were typically validated by limited 
+359
+observations or manipulation experiments18,19,21. In our study, about 1,000 
+360
+measurements were collected representing a wide range of environmental and 
+361
+management-related conditions to quantify the baseline and correction coefficients of 
+362
+VRs. Second, global dataset of N fertilization schemes have not been accurately 
+363
+quantified in most of previous studies1,18,19,21,27,28. For instance, fertilizer types were 
+364
+either ignored19 or simply took urea as the default fertilizer for N inputs21. Although 
+365
+urea has been widely applied in Asia, it does not in Europe, Sub-Saharan Africa or 
+366
+Brazil where acid fertilizers, manure, and crop residues accounted for more than 50% 
+367
+of total N inputs (Figure S5), which might explain the reason why the FAN v1 model 
+368
+(9%)21 overestimated European NH3 volatilization rates by 80% compared to our results 
+369
+(5%; Figure S11). Fertilizer placement is another key factor influencing the convective 
+370
+and diffusive transport of fertilizers in the soil39, which was often assumed as a 
+371
+universal broadcasting technique for synthetic fertilizers or as an incorporation for 
+372
+manure returned to croplands19,21,28. However, fertilizer broadcasting placement is only 
+373
+popular in Asia, but not in the USA, where ~50% of synthetic fertilizers (anhydrous 
+374
+ammonia and N solutions) are injected into soils (Figure S5). Taking into consideration 
+375
+of the difference in broadcasting method in the USA, our estimates of the cropland-
+376
+NH3 VR in USA was greatly decreased, i.e., 6% [our estimate] compared to 16% [FAN 
+Page 17 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 18 ===
+377
+v121] in previous studies, Figure S11). Third, soil or ponded water pH have not been 
+378
+adequately simulated in some previous studies19,21. For instance, pH values were fixed 
+379
+as a constant value (e.g., 721 or 7.519) within a week after fertilization. This assumption 
+380
+might not be applicable in the North China Plain, India, and Pakistan since the 
+381
+background soil pH is above 7.5 there. To validate our theory, additional sensitivity 
+382
+tests (assuming pH = 7) were performed and the test results well explained the 
+383
+underestimations by the FAN v121 and DLEM-Bi-NH319 models for the aforementioned 
+384
+three countries (Text S3 and Figure S11). 
+385
+Further work needs to be done to determine the reliability of our estimates 
+386
+compared to the state-of-the-art emission inventories. First, our estimate of VR is 
+387
+subject to uncertainties due to not accounting for the effects of soil moisture due to 
+388
+precipitation and irrigation66. Increasing soil moisture would stimulate the rate of 
+389
+hydrolysis and thereby NH3 volatilization39. However, excessive water inputs may, in 
+390
+turn, constrain NH3 volatilization by eluting fertilizers into the deep soil allowing NH4+ 
+391
+to be adsorbed44. Second, our models do not consider the effect of splitting N fertilizer 
+392
+application. One-time fertilizer application was assumed in this study, which might not 
+393
+be the case in China, Europe or USA19. Third, we assumed that synthetic fertilizers, 
+394
+except anhydrous ammonia and N solutions, were applied through surface broadcasting 
+395
+following previous studies1,27,28. While surface broadcasting is common in China, it 
+396
+might not be in developed countries54,67. Last but not the least, we did not differentiate 
+397
+the liquid manure application (usually injected into soil) from the solid manure systems, 
+398
+which may lead to the overestimation of VR. Similarly, we assumed that the VR of crop 
+Page 18 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 19 ===
+399
+residues was comparable to those of manure. Such assumption may result in the 
+400
+overestimation of NH3 emissions, as crop residues carry less inorganic N and slower 
+401
+mineralization rate of organic N39. 
+402
+Despite the aforementioned uncertainties, our assessment provided consistent 
+403
+metrics that are relevant across scales and useful for identifying the global hotspots of 
+404
+NH3 emissions. Such flexibility is valuable for making decisions when abatement 
+405
+measures must be taken for specific regions. Reducing excess N application could not 
+406
+only mitigate NH3 volatilization substantially, but also the other reactive N losses to 
+407
+achieve the targeted NUE. The effective implementation of such measure depends on 
+408
+how reasonable the technical or socio-economic barriers are addressed. Fertilizer type 
+409
+adjustment and deep placement, despite a smaller abatement potentials and a less 
+410
+economic benefits, may be easily accepted to implement in the short term when 
+411
+providing subsidies to the farmers68. The choice of different measures also depends on 
+412
+crop-specific yield response as well as fertilization-related technical support, local 
+413
+policy interventions, and farmers’ perception69. In addition, our assessment highlights 
+414
+that total NH3 volatilization is largely unrelated to crop productions, suggesting the 
+415
+potential conflict between air quality and food security goals (Figure 3). Shift in crop 
+416
+mix based on their emissions intensities could further reduce the overall emission 
+417
+intensity of croplands. Changing patterns of crop mixes could be realized through 
+418
+international and national food trades, considering local climate and edaphic conditions, 
+419
+dietary diversity and the nutritional value of food provision. Targeting abatement 
+420
+efforts at locations with both high intensities and high emissions is therefore likely to 
+Page 19 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 20 ===
+421
+be a more effective strategy than focusing solely on large emitters. 
+422
+Food demand is projected to increase substantially by 205033. The solutions to 
+423
+satisfy the increasing food demand while reducing reactive N losses will require cross-
+424
+disciplinary collaborations, such as: (1) developing innovative technology and 
+425
+management systems for fertilization, irrigation, and tillage to be economically viable 
+426
+and readily adopted by farmers62; (2) conducting field-scale comparative experiments 
+427
+to identify the measures to avoid pollution swapping (a measure designed to address 
+428
+NH3 emission leads to other reactive N losses; for example, fertilizer incorporation can 
+429
+reduce NH3 emissions, but may lead to high nitrate leaching especially for wet 
+430
+climates65); (3) designing large-scale action plan to advance science-based nutrient 
+431
+management such as the application of slow-release N fertilizers, promotion of crop 
+432
+rotation, and sowing of cultivar mixtures70.
+433
+In conclusion, our spatially-explicit cropland-NH3 emission data could be used to 
+434
+support and guide the development of such interventions, which may include farmer 
+435
+education through extension and outreach, scientist-farmer collaboration, national food 
+436
+policies, and national and international food trade. Moreover, it is critical to apply 
+437
+regionally-specific approaches to refine NH3 volatilization models and mitigate 
+438
+measures to specific subnational regions. Producers need supports to better manage N 
+439
+fertilization practice for increasing NUE, and to implement region-specific techniques 
+440
+to avoid favorable environmental conditions for all reactive N losses. Future research 
+441
+evaluating the tradeoffs among NH3 volatilizations, other reactive N release and food 
+442
+security should consider both food production and the nutritional value of the food 
+Page 20 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 21 ===
+443
+production, which is promising to reduce the NH3 emission intensity from croplands 
+444
+globally. 
+445
+SUPPORTING INFORMATION
+446
+Extended explanation of cropland-NH3 VR model, model inputs, uncertainty estimates, 
+447
+comparison with previous estimates, cropland NH3 VRs observations, and associated 
+448
+supplementary Tables and Figures are all available free of charge at http://pubs.acs.org.
+449
+AUTHOR INFORMATION
+450
+Corresponding Author
+451
+* Phone: +86 10 62756511, Fax: +86 10 62756560; Email: zhouf@pku.edu.cn.
+452
+Notes
+453
+The authors declare no competing ﬁnancial interest.
+454
+ACKNOWLEDGMENT
+455
+This study was supported by the National Natural Science Foundation of China 
+456
+(71961137011; 41907087), the National Key Research and Development Program of 
+457
+China (2018YFC0213304), Central Public-interest Scientific Institution Basal 
+458
+Research Fund (BSRF201905) and the Youth Fund of Ministry of Education 
+459
+Laboratory for Earth Surface Processes, Peking University. This publication also 
+460
+contributes to UNCNET, a project funded under the JPI Urban Europe / China 
+461
+collaboration with project numbers UMO-2018/29 / Z / ST10 / 0298 (NCN, Poland) 
+462
+and 870234 (FFG, Austria). The contribution by S.R. was supported by the UK Natural 
+Page 21 of 42
+ACS Paragon Plus Environment
+Environmental Science & Technology
+
+=== PAGE 22 ===
+463
+Environment Research Council (NERC) National Capability award NE/R000131/1, 
+464
+SUNRISE Sustainable Use of Natural Resources, Improve human health and Support 
+465
+Economic development working in partnership with researchers and agencies 
+466
+internationally (https://www.ceh.ac.uk/our-science/projects/sunrise).
+467

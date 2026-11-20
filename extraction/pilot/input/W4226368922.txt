@@ -1,0 +1,5938 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+© Author(s) 2022. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Two-way coupled meteorology and air quality models in
+Asia: a systematic review and meta-analysis of impacts
+of aerosol feedbacks on meteorology and air quality
+Chao Gao1, Aijun Xiu1, Xuelei Zhang1, Qingqing Tong1, Hongmei Zhao1, Shichun Zhang1,
+Guangyi Yang1,2, and Mengduo Zhang1,2
+1Key Laboratory of Wetland Ecology and Environment, Northeast Institute of Geography and Agroecology,
+Chinese Academy of Sciences, Changchun, 130102, China
+2College of Resources and Environment, University of Chinese Academy of Sciences, Beijing, 100049, China
+Correspondence: Aijun Xiu (xiuaijun@iga.ac.cn) and Xuelei Zhang (zhangxuelei@iga.ac.cn)
+Received: 16 October 2021 – Discussion started: 28 October 2021
+Revised: 5 March 2022 – Accepted: 23 March 2022 – Published: 22 April 2022
+Abstract. Atmospheric aerosols can exert an inﬂuence on meteorology and air quality through aerosol–
+radiation interaction (ARI) and aerosol–cloud interaction (ACI), and this two-way feedback has been studied
+by applying two-way coupled meteorology and air quality models. As one of the regions with the highest aerosol
+loading in the world, Asia has attracted many researchers to investigate the aerosol effects with several two-way
+coupled models (WRF-Chem, WRF-CMAQ, GRAPES-CUACE, WRF-NAQPMS, and GATOR-GCMOM) over
+the last decade. This paper attempts to offer a bibliographic analysis regarding the current status of applications
+of two-way coupled models in Asia, related research focuses, model performances, and the effects of ARI and/or
+ACI on meteorology and air quality. There were a total of 160 peer-reviewed articles published between 2010
+and 2019 in Asia meeting the inclusion criteria, with more than 79 % of papers involving the WRF-Chem model.
+The number of relevant publications has an upward trend annually, and East Asia, India, and China, as well as
+the North China Plain are the most studied areas. The effects of ARI and both ARI and ACI induced by natural
+aerosols (particularly mineral dust) and anthropogenic aerosols (bulk aerosols, different chemical compositions,
+and aerosols from different sources) are widely investigated in Asia. Through the meta-analysis of surface me-
+teorological and air quality variables simulated by two-way coupled models, the model performance affected by
+aerosol feedbacks depends on different variables, simulation time lengths, selection of two-way coupled models,
+and study areas. Future research perspectives with respect to the development, improvement, application, and
+evaluation of two-way coupled meteorology and air quality models are proposed.
+1
+Introduction
+Atmospheric pollutants can affect local weather and global
+climate via many mechanisms, as extensively summarized
+in the Intergovernmental Panel on Climate Change (IPCC)
+reports (IPCC, 2007, 2013, 2021), and also exhibit impacts
+on human health and ecosystems (Lelieveld et al., 2015; Wu
+and Zhang, 2018). Atmospheric pollutants can modify the ra-
+diation energy balance, thus inﬂuencing meteorological con-
+ditions (Gray et al., 2010; Yi˘git et al., 2016). Compared to
+other climate agents, short-lived and localized aerosols could
+induce changes in meteorology and climate through aerosol–
+radiation interaction (ARI; Tremback et al., 1986; Satheesh
+and Moorthy, 2005) and aerosol–cloud interaction (ACI;
+Martin and Leight, 1949; Lohmann and Feichter, 2005) or
+both (Sud and Walker, 1990; Haywood and Boucher, 2000).
+ARI (previously known as the direct effect and semi-direct
+effect) is based on scattering and absorbing solar radiation by
+aerosols as well as cloud dissipation by heating (McCormick
+and Ludwig, 1967; Ackerman et al., 2000; Koch and Del Ge-
+nio, 2010; Wilcox, 2012). ACI (known as the indirect effect)
+is concerned with aerosols altering albedo and lifetime of
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+5266
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+clouds (Twomey, 1977; Albrecht, 1989; Lohmann and Fe-
+ichter, 2005). As our knowledge base of aerosol–radiation–
+cloud interactions that involve extremely complex physical
+and chemical processes has been expanding, accurately as-
+sessing the effects of these interactions still remains a big
+challenge (Rosenfeld et al., 2008, 2019; Fan et al., 2016; Ku-
+niyal and Guleria, 2019).
+The interactions between air pollutants and meteorology
+can be investigated by observational analyses and/or air qual-
+ity models. So far, many observational studies using mea-
+surement data from a variety of sources have been conducted
+to analyze these interactions (Wendisch et al., 2002; Bel-
+louin et al., 2008; Groß et al., 2013; Rosenfeld et al., 2019).
+Yu et al. (2006) reviewed research work that adopted satel-
+lite and ground-based measurements to estimate the ARI-
+induced changes in radiative forcing and the associated un-
+certainties in the analysis. Yoon et al. (2019) analyzed the ef-
+fects of aerosols on the radiative forcing based on the Aerosol
+Robotic Network observations and demonstrated that these
+effects depend on aerosol types. On the other hand, since the
+uncertainties in ARI estimations have been associated with
+ACI (Kuniyal and Guleria, 2019), simultaneous assessments
+of both ARI and ACI effects are needed and have gradually
+been conducted via satellite observations (Sekiguchi et al.,
+2003; Quaas et al., 2008; Illingworth et al., 2015; Kant et al.,
+2019). In the early stages, observational studies of ACI ef-
+fects were based on several cloud parameters mainly derived
+from surface-based microwave radiometer (Kim et al., 2003;
+Liu et al., 2003) and cloud radar (Feingold et al., 2003; Pen-
+ner et al., 2004). Later on, with the further development of
+satellite observation technology and enhanced spatial reso-
+lution of satellite measurement compared against traditional
+ground observations, satellite-retrieved cloud parameters (ef-
+fective cloud droplet radius, liquid water path – LWP, and
+cloud cover) were utilized to identify the ACI effects stud-
+ies on a cloud scale (Goren and Rosenfeld, 2014; Rosenfeld
+et al., 2014). Moreover, in order to clarify whether aerosols
+affect precipitation positively or negatively, the effects of
+ACI on cloud properties and precipitation were widely in-
+vestigated but with various answers (Andreae and Rosen-
+feld, 2008; Rosenfeld et al., 2014; Casazza et al., 2018; Fan
+et al., 2018). Analyses of satellite and/or ground observa-
+tions revealed that increased aerosols could suppress (en-
+hance) precipitation in drier (wetter) environments (Rosen-
+feld, 2000; Rosenfeld et al., 2008; Z. Li et al., 2011; Donat
+et al., 2016). Most recently, Rosenfeld et al. (2019) further
+used satellite-derived cloud information (droplet concentra-
+tion and updraft velocity at cloud base, LWP at cloud cores,
+cloud geometrical thickness, and cloud fraction) to single out
+ACI under a certain meteorological condition and found that
+the cloudiness change caused by aerosol in marine low-level
+clouds was much greater than previous analyses (Sato and
+Suzuki, 2019). Despite the fact that the aforementioned stud-
+ies signiﬁcantly improved our understanding of aerosol ef-
+fects, many limitations still exist, such as low temporal reso-
+lution of satellite data, low spatial resolution of ground mon-
+itoring sites, and lack of vertical distribution information on
+aerosol and cloud (Yu et al., 2006; Rosenfeld et al., 2014;
+Sato and Suzuki, 2019).
+Numerical models can also be used to study the inter-
+actions between air pollutants and meteorology. Air qual-
+ity models simulate physical and chemical processes in the
+atmosphere (ATM) and are classiﬁed as ofﬂine and online
+models (El-Harbawi, 2013). Ofﬂine models (also known as
+traditional air quality models) require outputs from mete-
+orological models to subsequently drive chemical models
+(Seaman, 2000; Byun and Schere, 2006; Ramboll Environ-
+ment and Health, 2008). Compared to online models, of-
+ﬂine models are usually computationally efﬁcient but inca-
+pable of capturing two-way feedbacks between chemistry
+and meteorology (North et al., 2014). Online models or cou-
+pled models are designed and developed to consider the
+two-way feedbacks and have attempted to accurately sim-
+ulate both meteorology and air quality (Grell et al., 2005;
+Wong et al., 2012; Briant et al., 2017). Two-way coupled
+models can be generally categorized as integrated and ac-
+cess models based on whether they use a coupler to ex-
+change variables between meteorological and chemical mod-
+ules (Baklanov et al., 2014). As Zhang (2008) pointed out,
+Jacobson (1994, 1997a) and Jacobson et al. (1996a) pio-
+neered the development of a fully coupled model named
+the Gas, Aerosol, Transport, Radiation, General Circulation,
+Mesoscale, and Ocean Model (GATOR-GCMOM) in order
+to investigate all the processes related to ARI and ACI. Cur-
+rently, there are three representative two-way coupled me-
+teorology and air quality models, namely the Weather Re-
+search and Forecasting-Chemistry (WRF-Chem) (Grell et al.,
+2005), WRF coupled with Community Multiscale Air Qual-
+ity (CMAQ) (Wong et al., 2012), and WRF coupled with a
+multi-scale chemistry-transport model for atmospheric com-
+position analysis and forecast (WRF-CHIMERE) (Briant et
+al., 2017). WRF-Chem is an integrated model that includes
+various chemical modules in the meteorological model (i.e.,
+WRF) without using a coupler. For the remaining two mod-
+els, which are access models, WRF-CMAQ uses a subroutine
+called aqprep (Wong et al., 2012) as its coupler, while WRF-
+CHIMERE uses general coupling software named the Ocean
+Atmosphere Sea Ice Soil–Model Coupling Toolkit (Craig et
+al., 2017). With more growing interest in coupled models
+and their developments, applications, and evaluations, two
+review papers thoroughly summarized the related works pub-
+lished before 2008 (Zhang, 2008) and 2014 (Baklanov et al.,
+2014). Zhang (2008) provided an overview of the develop-
+ments and applications of ﬁve coupled models in the United
+States (US) and the treatments of chemical and physical pro-
+cesses in these coupled models with an emphasis on ACI-
+related processes. Another paper presented a systematic re-
+view of the similarities and differences of 18 integrated or
+access models in Europe and discussed the descriptions of
+interactions between meteorological and chemical processes
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 3 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5267
+in these models as well as the model evaluation methodolo-
+gies involved (Baklanov et al., 2014). Some of these coupled
+models can be used to investigate the interactions between air
+quality and meteorology at regional scales but also at global
+and hemispheric scales (Jacobson, 2001; Grell et al., 2011;
+Xing et al., 2015a; Mailler et al., 2017); large-scale studies
+were not included in the two review papers by Zhang (2008)
+and Baklanov et al. (2014). These reviews only focused on
+application and evaluation of coupled models in the US and
+Europe, but there is still no systematic review targeting two-
+way coupled model applications in Asia.
+Compared to the US and Europe, Asia has been suffer-
+ing from more severe air pollution in the past 3 decades
+(Bollasina et al., 2011; Rohde and Muller, 2015; Gurjar et
+al., 2016) due to the rapid industrialization, urbanization,
+and population growth together with unfavorable meteoro-
+logical conditions (Jeong and Park, 2017; Li et al., 2017a;
+Lelieveld et al., 2018). The interactions between atmospheric
+pollution and meteorology in Asia, which have received a
+lot of attention from the scientiﬁc community, are investi-
+gated using extensive observations and a certain number of
+numerical simulations (Wang et al., 2010; Li et al., 2016;
+Nguyen et al., 2019a). Based on airborne, ground-based,
+and satellite-based observations, multiple important experi-
+ments have been carried out to analyze properties of radia-
+tion, cloud, and aerosols in Asia, as brieﬂy reviewed by Lin
+et al. (2014b). Recent observational studies conﬁrmed that
+increasing aerosol loadings play important roles in the radia-
+tion budget (Eck et al., 2018; Benas et al., 2020), cloud prop-
+erties (Dahutia et al., 2019; Yang et al., 2019), and precipita-
+tion intensity along with vertical distributions of precipitation
+types (Guo et al., 2014, 2018). According to previous obser-
+vational studies in Southeast Asia (SEA), Tsay et al. (2013)
+and Lin et al. (2014b) comprehensively summarized the spa-
+tiotemporal characteristics of biomass burning (BB) aerosols
+and clouds as well as their interactions. Li et al. (2016) ana-
+lyzed how ARI or ACI inﬂuenced climate and meteorology
+in Asia utilizing observations and climate models. With re-
+gard to the impacts of aerosols on cloud, precipitation, and
+climate in East Asia (EA), a detailed review of observations
+and modeling simulations has also been presented by Z. Li
+et al. (2019). Since the 2000s, substantial progress has been
+made in climate–air pollution interactions in Asia based on
+regional climate model simulations, which have been sum-
+marized by Li et al. (2016). Moreover, starting from the year
+2010, with the development and availability of two-way cou-
+pled meteorology and air quality models, more and more
+modeling studies have been conducted to explore the ARI
+and/or ACI effects in Asia (H. Wang et al., 2010; J. Wang
+et al., 2014; Sekiguchi et al., 2018; Nguyen et al., 2019a).
+In recent studies, a series of WRF-Chem and WRF-CMAQ
+simulations were performed to assess the consequences of
+ARI for radiative forcing, planetary boundary layer height
+(PBLH), precipitation, and ﬁne particulate matter (PM2.5)
+and ozone concentrations (J. Wang et al., 2014; Huang et
+al., 2016; Sekiguchi et al., 2018; Nguyen et al., 2019b). Dif-
+ferent from the currently released version of WRF-CMAQ
+(based on WRF version 4.3 and CMAQ version 5.3.3) that
+only includes ARI, WRF-Chem with ACI (starting from
+WRF-Chem version 3.0; Chapman et al., 2009) has been
+implemented for analyzing the complicated aerosol effects
+that lead to variations of cloud properties, precipitation, and
+PM2.5 concentrations (Zhao et al., 2017; Z. Liu et al., 2018;
+Park et al., 2018; Bai et al., 2020). To quantify the indi-
+vidual or joint effects of ARI and/or ACI on meteorologi-
+cal variables and pollutant concentrations, several modeling
+studies have been performed in Asia (B. Zhang et al., 2015;
+X. Zhang et al., 2018; Ma et al., 2016; Chen et al., 2019b).
+In addition, model comparisons (including ofﬂine and on-
+line models) targeting EA have been carried out recently un-
+der the Model Inter-Comparison Study for Asia (MICS-Asia)
+Phase III (M. Gao et al., 2018a; Chen et al., 2019a; J. Li et
+al., 2019). As mentioned above, even though there are al-
+ready several reviews regarding observational studies of ARI
+and/or ACI (Tsay et al., 2013; N.-H. Lin et al., 2014; Z. Li et
+al., 2016, 2019) it is necessary to conduct a systematic review
+in Asia focusing on applications of two-way coupled meteo-
+rology and air quality models as well as simulated variations
+of meteorology and air quality induced by aerosol effects.
+This paper is constructed as follows: Sect. 2 describes the
+methodology for literature searching, paper inclusion, and
+analysis; Sect. 3 summarizes the basic information about
+publications as well as developments and applications of
+coupled models in Asia, and Sect. 4 provides the recent
+overviews of their research points. Sections 5 to 6 present a
+systematic review and meta-analysis of the effects of aerosol
+feedbacks on model performance, meteorology, and air qual-
+ity in Asia. The summary and perspective are provided in
+Sect. 7.
+2
+Methodology
+2.1
+Criteria and synthesis
+Since 2010, in Asia, regional studies of aerosol effects on
+meteorology and air quality based on coupled models have
+been increasing gradually; therefore, in this study we per-
+formed a systematic search of the literature to identify rel-
+evant studies from 1 January 2010 to 31 December 2019.
+In order to ﬁnd all the relevant papers in English, Chi-
+nese, Japanese, and Korean, we deployed serval science-
+based search engines, including Google Scholar, the Web
+of Science, the China National Knowledge Infrastructure,
+the Japan Information Platform for S&T Innovation, and
+the Korean Studies Information Service System. The dif-
+ferent keywords and their combinations for paper search-
+ing are as follows: (1) model-related keywords including
+“coupled model”, “two-way”, “WRF”, “NU-WRF”, “WRF-
+Chem”, “CMAQ”, “WRF-CMAQ”, “CAMx”, “CHIMERE”,
+“WRF-CHIMERE” and “GATOR-GCMOM”; (2) effect-
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 4 ===
+5268
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+related keywords including “aerosol radiation interaction”,
+“ARI”, “aerosol cloud interaction”, “ACI”, “aerosol ef-
+fect”, and “aerosol feedback”; (3) air-pollution-related key-
+words including “air quality”, “aerosol”, “PM2.5”, “O3”,
+“CO”, “SO2”, “NO2”, “dust”, “BC”, “black carbon”,
+“blown carbon”, “carbonaceous”, and “primary pollutants”;
+(4) meteorology-related keywords including “meteorology”,
+“radiation”, “wind”, “temperature”, “speciﬁc humidity”,
+“relative humidity”, “planetary boundary layer”, “cloud”,
+and “precipitation”; (5) region-related keywords includ-
+ing “Asia”, “East Asia”, “Northeast Asia”, “South Asia”,
+“Southeast Asia”, “Far East”, “China”, “India”, “Japan”,
+“Korea”, “Singapore”, “Thailand”, “Malaysia”, “Nepal”,
+“North China Plain”, “Yangtze River Delta”, “Pearl River
+Delta”, “middle reaches of the Yangtze River”, “Sichuan
+Basin”, “Guanzhong Plain”, “Northeast China”, “Northwest
+China” “East China”, “Tibet Plateau”, “Taiwan”, “northern
+India”, “southern India”, “Gangetic Basin”, and “Kathmandu
+Valley”.
+After applying the search engines and the keyword com-
+binations mentioned above, we found 946 relevant papers.
+In order to identify which papers should be included or ex-
+cluded in this paper, the following criteria were applied:
+(1) duplicate literature was deleted; (2) studies using cou-
+pled models in Asia with aerosol feedbacks turned on were
+included, and observational studies of aerosol effects were
+excluded; (3) publications involving coupled climate mod-
+els were excluded. According to these criteria, not only re-
+gional studies, but also studies using the coupled models at
+global or hemispheric scales involving Asia or its subregions
+were included. Then, we carefully examined all the included
+papers and further checked the listed references in each pa-
+per to make sure that no related paper was neglected. A
+ﬂowchart that illustrates the detailed procedures applied for
+article identiﬁcation is presented in Fig. A1 (note: although
+the deadline for literature searching is 2019, any literature
+published in 2020 is also included). There were a total of
+160 publications included in our study.
+2.2
+Analysis method
+To summarize the current status of coupled models applied
+in Asia and quantitatively analyze the effects of aerosol feed-
+backs on model performance as well as meteorology and air
+quality, we carried out a series of analyses based on data
+extracted from the selected papers. We ﬁrstly compiled the
+publication information from the included papers as well as
+the information regarding model name, simulated time pe-
+riod, study region, simulation design, and aerosol effects.
+Secondly, we summarized the important ﬁndings of two-way
+coupled model applications in Asia according to different
+aerosol sources and components to clearly determine the ma-
+jor research focuses in past studies. Finally, we gathered all
+the simulated results of meteorological and air quality vari-
+ables with and without aerosol effects and their statistical in-
+dices (SIs). For questionable results, quality assurance was
+conducted after personal communications with the original
+authors to decide whether they were deleted and/or corrected.
+All the extracted publication and statistical information was
+exported into an Excel ﬁle, which is provided in Table S1.
+Moreover, we performed quantitative analyses of the effects
+of aerosol feedbacks through the following steps. (1) We dis-
+cussed whether meteorological and air quality variables were
+overestimated or underestimated based on their SIs. Then,
+variations of the SIs of these variables were further analyzed
+in detail with and without turning on ARI and/or ACI in two-
+way coupled models. (2) We investigated the SIs of simula-
+tion results at different simulation time lengths and spatial
+resolutions in coupled models. (3) More detailed inter-model
+comparisons of model performance based on the compiled
+SIs among different coupled models are conducted. (4) Dif-
+ferences in simulation results with and without aerosol feed-
+backs were grouped by study regions and timescales (yearly,
+seasonal, monthly, daily, and hourly). Toward a better under-
+standing of the complicated interactions between air quality
+and meteorology in Asia, the results sections in this paper are
+organized following the above analysis methods (1)–(3) and
+presented in Sect. 5, and the results following method (4) are
+presented in Sect. 6. In addition, Excel and Python were used
+to conduct data processing and plotting in this study.
+3
+Basic overview
+3.1
+Summary of applications of coupled models in Asia
+A total of 160 articles were selected according to the inclu-
+sion criteria, and their basic information was compiled in
+Table 1. In Asia, ﬁve two-way coupled models are applied
+to study the ARI and ACI effects. These include GATOR-
+GCMOM, two commonly used models, i.e., WRF-Chem and
+WRF-CMAQ, and two locally developed models, i.e., the
+global–regional assimilation and prediction system coupled
+with the Chinese Uniﬁed Atmospheric Chemistry Environ-
+ment forecasting system (GRAPES-CUACE) and WRF cou-
+pled with the nested air quality prediction modeling system
+(WRF-NAQPMS). A total of 127 out of 160 papers involved
+the applications of WRF-Chem in Asia since its two-way
+coupled version was publicly available in 2006 (Fast et al.,
+2006). WRF-CMAQ was applied in only 16 studies due to
+its later initial release in 2012 (Wong et al., 2012). GRAPES-
+CUACE was developed by the China Meteorological Admin-
+istration and introduced in detail in Zhou et al. (2008, 2012,
+2016), then ﬁrstly utilized in Wang et al. (2010) to estimate
+impacts of aerosol feedbacks on meteorology and the dust
+cycle in EA. The coupled version of WRF-NAQPMS was
+developed by the Institute of Atmospheric Physics, Chinese
+Academy of Sciences, and improved the prediction accuracy
+of haze pollution in the North China Plain (NCP) (Z. Wang et
+al., 2014). Note that GRAPES-CUACE and WRF-NAQPMS
+were only applied in China. There were only three published
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 5 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5269
+papers about the applications of GATOR-GCMOM in north-
+eastern Asia (NEA), NCP, and India. In the included papers,
+93, 33, and 31 studies targeted various areas in China, EA,
+and India, respectively. There were 79 papers regarding ef-
+fects of ARI (7 health), 63 for both ARI and ACI (1 health),
+and 18 for ACI. ACI studies were much fewer than ARI-
+related ones, which indicated that ACI-related studies need
+to be paid more attention in the future. Considering that the
+choices of cloud microphysics and radiation schemes can af-
+fect coupled models’ results (Baró et al., 2015; Jimenez et al.,
+2016), the schemes used in the selected studies are also sum-
+marized in Table 1. This table presents a concise overview
+of coupled models’ applications in Asia with the purpose
+of providing basic information regarding models, study pe-
+riods and areas, aerosol effects, scheme selections, and ref-
+erences. More complete information is summarized in Ta-
+ble S1 including model version, horizontal resolution, verti-
+cal layer, aerosol- and gas-phase chemical mechanisms, pho-
+tolysis rate, PBL, land surface, surface layer, cumulus, urban
+canopy schemes, meteorological initial and boundary condi-
+tions (ICs and BCs), chemical ICs and BCs, spin-up time,
+and anthropogenic and natural emissions.
+It should be noted that in Table 1 there are four model
+intercomparison studies that aimed at evaluating model per-
+formance, identifying error sources and uncertainties, and
+providing optimal model setups. By comparing simula-
+tions from two coupled models (WRF-Chem and Spectral
+Radiation-Transport Model for Aerosol Species) (Takemura
+et al., 2003) in India (Govardhan et al., 2016), it was found
+that the spatial distributions of various aerosol species (black
+carbon –BC, mineral dust, and sea salt) were similar with the
+two models. Based on the intercomparisons of WRF-Chem
+simulations in different areas, Yang et al. (2017) revealed
+that aerosol feedbacks could enhance PM2.5 concentrations
+in the Indo-Gangetic Plain but suppress the concentrations in
+the Tibetan Plateau (TP). Targeting China and India, M. Gao
+et al. (2018b) also applied the WRF-Chem model to quantify
+the contributions of different emission sectors to aerosol ra-
+diative forcings, suggesting that reducing the uncertainties in
+emission inventories was critical, especially for India. More-
+over, for the NCP region, M. Gao et al. (2018a) presented
+a comparison study with multiple online models under the
+MICS-Asia Phase III and pointed out noticeable discrep-
+ancies in the simulated secondary inorganic aerosols under
+heavy haze conditions and the importance of accurate pre-
+dictions of wind speed at 10 m above the surface (WS10) by
+these models. Comprehensive comparative studies for Asia
+have been emerging lately but are still limited compared to
+those for North America and Europe, such as the Air Quality
+Model Evaluation International Initiative Phase II (Brunner
+et al., 2015; Campbell et al., 2015; Im et al., 2015a, b; Kong
+et al., 2015; Makar et al., 2015a, b; K. Wang et al., 2015;
+Forkel et al., 2016).
+3.2
+Spatiotemporal distribution of publications
+To gain an overall understanding of applications of coupled
+models in Asia, the spatial distributions of study areas from
+the selected literature and the temporal variations of the an-
+nual publication numbers were extracted from Table 1 and
+summarized. Figure 1 illustrates the spatial distributions of
+study regions as well as the number of papers involving
+coupled models in Asia (Fig. 1a) and China (Fig. 1b). In
+this ﬁgure, the color and number in the pie charts represent
+individual (WRF-Chem, WRF-CMAQ, GRAPES-CUACE,
+WRF-NAQPMS, and GATOR-GCMOM) or multiple cou-
+pled models and the quantity of corresponding articles, re-
+spectively. At subregional scales, most studies targeted EA
+where high anthropogenic aerosol loading occurred in re-
+cent decades, mainly using WRF-Chem and WRF-CMAQ
+(Fig. 1a). For other subregions, such as NEA, SEA, central
+Asia (CA), and western Asia (WA), there were rather lim-
+ited research activities taking into account aerosol feedbacks
+with two-way coupled models. National-scale applications of
+two-way coupled models targeted mostly modeling domains
+covering India and China, but much less work has been car-
+ried out in other countries, such as Japan and Korea, where
+air pollution levels are much lower. With respect to various
+areas in China (Fig. 1b), the research activities concentrated
+mostly in NCP and secondly in eastern China (EC), then in
+the Yangtze River Delta (YRD) and Pearl River Delta (PRD)
+areas. WRF-Chem was the most popular model applied in
+all areas, but there were a few applications of GPRAPES-
+CUACE and WRF-NAQPMS in EC and NCP.
+Figure 2 depicts the temporal variations of research activ-
+ities with two-way coupled models in Asia over the period
+of 2010 to 2019. The total number of papers related to two-
+way coupled models had an obvious upward trend in the past
+decade. Prior to 2014, applications of two-way coupled mod-
+els in Asia were scarce, with about one to six publications
+per year. A noticeable increase in research activities emerged
+starting from 2014, and the growth was rapid from 2014 to
+2016 at a rate of seven to nine more papers per year, espe-
+cially in China. It could be related to the Action Plan on Pre-
+vention and Control of Atmospheric Pollution (2013–2017)
+implemented by the Chinese government. The growth was
+rather ﬂat during 2016–2018 before reaching a peak of 31
+articles in 2019. In addition, the pie charts in Fig. 2 indicate
+that modeling activities had been picking up with a diver-
+siﬁed pattern in the study domain from 2010 to 2019. The
+modeling domains extended from EA to China and India and
+then several subregions in Asia and various areas in China.
+For EA and India, investigations of aerosol feedbacks based
+on two-way coupled models rose from one to two papers per
+year during 2010–2013 to four to eight during 2014–2019.
+Since 2014, most model simulations were carried out with a
+focus on areas with severe air pollution in China, especially
+the NCP area with ﬁve to seven publications per year.
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 6 ===
+5270
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Table 1. Basic information on coupled model applications in Asia during 2010–2019.
+No.
+Model
+Study
+period
+Region
+Aerosol effect
+Shortwave/longwave
+radiation scheme
+Microphysics scheme
+Reference
+1
+WRF-Chem
+2013
+India
+ARI
+Dudhia/RRTM
+Thompson
+Singh et al. (2020)*
+2
+WRF-Chem
+Dec 2015
+India
+ARI
+Goddard/RRTM
+Lin
+Bharali et al. (2019)
+3
+WRF-Chem
+13
+Oct
+2016 to 20
+Nov 2016
+India
+ARI
+RRTMG
+†
+Shahid et al. (2019)
+4
+WRF-Chem
+27
+to
+30
+Dec 2017
+NCP
+ARI
+RRTMG
+Lin
+D. Wang et al. (2019)
+5
+WRF-Chem
+5 Dec 2015
+to
+4
+Jan
+2016
+NCP
+ARI
+Goddard
+WSM 6-class graupel
+Wu et al. (2019a)
+6
+WRF-Chem
+5 Dec 2015
+to
+4
+Jan
+2016
+NCP
+ARI
+Goddard
+WSM 6-class graupel
+Wu et al. (2019b)
+7
+WRF-Chem
+1 Jun 2006
+to 31 Dec
+2011
+NWC
+ARI
+RRTMG
+Morrison
+Yuan et al. (2019)
+8
+WRF-Chem
+Jul
+2016,
+Oct
+2016,
+Jan
+2017,
+Apr 2017
+NCP
+ARI
+Goddard/RRTM
+Lin
+Zhang et al. (2019)
+9
+WRF-Chem
+17
+to
+26
+Feb
+2014,
+21
+to
+25
+Oct 2014, 5
+to 11 Nov
+2014,
+18
+to 24 Dec
+2015
+NCP
+ARI
+RRTMG
+Morrison
+Zhou et al. (2019)
+10
+WRF-Chem
+15
+to
+25
+Mar 2012
+WA
+ARI
+RRTMG
+Morrison
+Bran et al. (2018)
+11
+WRF-Chem
+2013
+China & India
+ARI
+RRTMG
+Lin
+M. Gao et al. (2018a, b)
+12
+WRF-Chem
+1 to 7 May
+2007
+CA
+ARI
+RRTM
+Lin
+Li and Sokolik (2018)
+13
+WRF-Chem
+2 to 15 Jun
+2012
+YRD
+ARI
+RRTMG
+Lin
+M. Li et al. (2018)
+14
+WRF-Chem
+15
+to
+21
+Dec 2016
+NCP
+ARI
+RRTMG
+Morrison
+Q. Liu et al. (2018)
+15
+WRF-Chem
+30 Nov to 4
+Dec 2016
+NCP
+ARI
+RRTMG
+Lin
+Miao et al. (2018)
+16
+WRF-Chem
+2010
+India
+ARI
+RRTMG
+Morrison
+Soni et al. (2018)
+17
+WRF-Chem
+1 to 31 Jan
+2013
+NCP
+ARI
+Goddard/RRTM
+Lin
+L. Wang et al. (2018)
+18
+WRF-Chem
+Dec 2013
+EC
+ARI
+RRTMG
+Lin
+Z. Wang et al. (2018)
+19
+WRF-Chem
+2013
+TP
+ARI
+RRTMG
+Morrison
+Yang et al. (2018)
+20
+WRF-Chem
+11
+to
+26
+Mar 2015
+EA
+ARI
+RRTMG
+Lin
+Zhou et al. (2018)
+21
+WRF-Chem
+Jan 2013
+EC
+ARI
+RRTMG
+Lin
+Gao et al. (2017b)
+22
+WRF-Chem
+15
+to
+17
+Oct 2015
+YRD
+ARI
+Goddard/RRTM
+Lin
+M. M. Li et al. (2017b)
+23
+WRF-Chem
+16
+to
+18
+Mar 2014
+YRD
+ARI
+RRTMG
+Lin
+M. M. Li et al. (2017a)
+24
+WRF-Chem
+21
+to
+27
+Feb 2014
+NCP
+ARI
+RRTMG
+Lin
+Qiu et al. (2017)
+25
+WRF-Chem
+21 Jul 2012
+NCP
+ARI
+RRTMG
+Lin
+Yang and Liu (2017a)
+26
+WRF-Chem
+21 Jul 2012
+NCP
+ARI
+RRTMG
+Lin
+Yang and Liu (2017b)
+27
+WRF-Chem
+30
+May
+to 27 Jun
+2013
+EC
+ARI
+RRTMG
+Lin
+Yao et al. (2017)
+28
+WRF-Chem
+15
+Nov
+to 30 Dec
+2013
+SEC
+ARI
+RRTMG
+Lin
+Zhan et al. (2017)
+29
+WRF-Chem
+Mar 2012
+India
+ARI
+RRTMG
+Thompson
+Feng et al. (2016)
+30
+WRF-Chem
+1960–2010
+NCP
+ARI
+Goddard/RRTM
+Lin
+Gao et al. (2016b)
+31
+WRF-Chem
+Apr 2011
+NCP
+ARI
+RRTMG
+Single-moment 5-class
+L. Liu et al. (2016)
+32
+WRF-Chem
+Jan,
+Apr,
+Jul,
+Oct
+2008
+EA
+ARI
+Goddard/RRTM
+Lin
+X. Liu et al. (2016)
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 7 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5271
+Table 1. Continued.
+No.
+Model
+Study
+period
+Region
+Aerosol effect
+Shortwave/longwave
+radiation scheme
+Microphysics scheme
+Reference
+33
+WRF-Chem
+21
+to
+23
+Sep 2011
+NCP
+ARI
+RRTMG
+Lin
+Miao et al. (2016)
+34
+WRF-Chem
+Mar 2005
+EA
+ARI
+Goddard/RRTM
+Morrison
+Wang et al. (2016)
+35
+WRF-Chem
+23 Jun to 20
+Jul 2008
+NWC
+ARI
+RRTMG
+Morrison
+Yang et al. (2016)
+36
+WRF-Chem
+Jan,
+Apr,
+Jul,
+Oct
+2007
+EA
+ARI
+RRTM
+Lin
+Zhong et al. (2016)
+37
+WRF-Chem
+May,
+Oct
+2011
+India
+ARI
+RRTMG
+Thompson
+Govardhan et al. (2015)
+38
+WRF-Chem
+2006
+China
+ARI
+RRTMG
+Lin
+Huang et al. (2015)
+39
+WRF-Chem
+2007
+to
+2011
+EA
+ARI
+Goddard/RRTM
+Lin
+Chen et al. (2014)
+40
+WRF-Chem
+Nov
+2007
+to
+Dec
+2008
+EA
+ARI
+RRTMG
+Lin
+Gao et al. (2014)
+41
+WRF-Chem
+Oct 2006
+SEA
+ARI
+RRTM
+Lin
+Ge et al. (2014)
+42
+WRF-Chem
+17
+to
+22
+Apr 2010
+India
+ARI
+RRTM
+Thompson
+Kumar et al. (2014)
+43
+WRF-Chem
+11 to 14 Jan
+2013
+NCP
+ARI
+Goddard/RRTM
+Lin
+Li and Liao (2014)
+44
+WRF-Chem
+15
+to
+18
+Mar 2008
+EA
+ARI
+RRTMG
+Morrison
+C.-Y. Lin et al. (2014)
+45
+WRF-Chem
+21 to 30 Jul
+2006
+NWC
+ARI
+RRTMG
+Morrison
+Chen et al. (2013)
+46
+WRF-Chem
+12
+to
+22
+May 2009
+India
+ARI
+Goddard/RRTM
+Milbrandt–Yau
+Dipu et al. (2013)
+47
+WRF-Chem
+2008
+India
+ARI
+Goddard/RRTM
+Thompson
+Kumar et al. (2012b)
+48
+WRF-Chem
+2008
+India
+ARI
+Goddard/RRTM
+Thompson
+Kumar et al. (2012a)
+49
+WRF-Chem
+1999
+India
+ARI
+Goddard/*
+Lin
+Seethala et al. (2011)
+50
+WRF-Chem
+2006
+China
+ARI
+†
+†
+Zhuang et al. (2011)
+51
+WRF-Chem
+14
+to
+16
+Dec 2013
+PRD
+ARI & ACI
+RRTMG
+Morrison
+Liu et al. (2020)*
+52
+WRF-Chem
+30 Nov to 1
+Dec 2009
+NCP
+ARI & ACI
+Goddard/RRTM
+Morrison
+Jia et al. (2019)
+53
+WRF-Chem
+25
+Nov
+to 26 Dec
+2013
+EC
+ARI & ACI
+RRTMG
+Lin
+Z. Wang et al. (2019)
+54
+WRF-Chem
+Jan 2014
+China
+ARI & ACI
+RRTMG
+Morrison
+Archer-Nicholls et al. (2019)
+55
+WRF-Chem
+1 to 9 Dec
+2016,
+19
+to 24 Dec
+2016
+YRD
+ARI & ACI
+RRTMG
+Lin
+M. Li et al. (2019)
+56
+WRF-Chem
+5 to 20 Jun
+2013 & 24
+Aug
+to
+8
+Sep 2014
+India
+ARI & ACI
+RRTM
+Lin
+Kedia et al. (2019b)
+57
+WRF-Chem
+Jun 2010 to
+Sep 2010
+India
+ARI & ACI
+RRTM
+Lin, Morrison, Thompson
+Kedia et al. (2019a)
+58
+WRF-Chem
+Apr 2013
+PRD
+ARI & ACI
+RRTMG
+Lin
+Huang et al. (2019)
+59
+WRF-Chem
+30
+Nov
+to 10 Dec
+2013
+EC
+ARI & ACI
+RRTMG
+Morrison
+Ding et al. (2019)
+60
+WRF-Chem
+1 Dec 2015
+NCP
+ARI & ACI
+RRTMG
+Lin
+L. Chen et al. (2019b)
+61
+WRF-Chem
+4 to 27 Dec
+2015
+EA
+ARI & ACI
+Goddard
+WSM 6-class graupel
+An et al. (2019)
+62
+WRF-Chem
+Jun 2015 to
+Feb 2016
+MRYR
+ARI & ACI
+Goddard/RRTM
+WSM 6-class graupel
+L. Liu et al. (2018)
+63
+WRF-Chem
+Jun
+2008,
+Jun
+2009,
+Jun
+2010,
+Jun
+2011,
+Jun 2012
+PRD
+ARI & ACI
+RRTMG
+Morrison
+Z. Liu et al. (2018)
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 8 ===
+5272
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Table 1. Continued.
+No.
+Model
+Study
+period
+Region
+Aerosol effect
+Shortwave/longwave
+radiation scheme
+Microphysics scheme
+Reference
+64
+WRF-Chem
+Jan,
+Apr
+2014,
+Jul
+2014,
+Oct
+2014
+China
+ARI & ACI
+RRTMG
+Lin
+Zhang et al. (2018)
+65
+WRF-Chem
+1 to 26 Oct
+2015
+YRD
+ARI & ACI
+RRTMG
+Lin
+J. Gao et al. (2018)
+66
+WRF-Chem
+2001, 2006,
+2011
+EA
+ARI & ACI
+RRTMG
+Morrison
+Zhang et al. (2017)
+67
+WRF-Chem
+1 to 6 Jun
+2011
+EC
+ARI & ACI
+Goddard/RRTM
+Lin
+Wu et al. (2017)
+68
+WRF-Chem
+27
+Nov
+to 12 Dec
+2013
+YRD
+ARI & ACI
+Goddard/RRTM
+Single-moment 5-class
+Sun et al. (2017)
+69
+WRF-Chem
+2005
+&
+2009
+YRD
+ARI & ACI
+RRTMG
+Morrison
+Zhong et al. (2017)
+70
+WRF-Chem
+Jan 2013
+NCP
+ARI & ACI
+Goddard/RRTM
+Lin
+Gao et al. (2017a)
+71
+WRF-Chem
+5 to 11 Nov
+2014
+NCP
+ARI & ACI
+Goddard/RRTM
+Lin
+Gao et al. (2017c)
+72
+WRF-Chem
+Jan
+2010,
+Jul 2010
+China
+ARI & ACI
+†
+†
+Ma and Wen (2017)
+73
+WRF-Chem
+1 Jun to 5
+Jul 2008
+India
+ARI & ACI
+†
+†
+Lau et al. (2017)
+74
+WRF-Chem
+Jan 2013
+NCP
+ARI & ACI
+Goddard/RRTM
+Morrison
+Kajino et al. (2017)
+75
+WRF-Chem
+1 to 31 Mar
+2009
+TP & India
+ARI & ACI
+RRTMG
+Morrison
+Yang et al. (2017)
+76
+WRF-Chem
+2001, 2006,
+2011
+EA
+ARI & ACI
+RRTMG
+Morrison
+He et al. (2017)
+77
+WRF-Chem
+May
+2008
+to
+Aug
+2008
+YRD
+ARI & ACI
+†
+†
+Campbell et al. (2017)
+78
+WRF-Chem
+Jan,
+Apr,
+Jul,
+Oct
+2006
+China
+ARI & ACI
+Goddard/RRTM
+Lin
+Ma et al. (2016)
+79
+WRF-Chem
+Jan,
+Apr,
+Jul,
+Oct
+2005
+EC
+ARI & ACI
+Goddard/RRTM
+Lin
+Zhang et al. (2016d)
+80
+WRF-Chem
+Jan,
+Apr,
+Jul,
+Oct
+2005
+EC
+ARI & ACI
+Goddard/RRTM
+Lin
+Zhang et al. (2016c)
+81
+WRF-Chem
+7 to 9 Dec
+2013
+EC
+ARI & ACI
+Goddard/RRTM
+Morrison
+Zhang et al. (2016a)
+82
+WRF-Chem
+Jun 2012
+EC
+ARI & ACI
+RRTMG
+Lin
+Huang et al. (2016)
+83
+WRF-Chem
+Jan,
+Jul
+2010
+YRD
+ARI & ACI
+Goddard/RRTM
+Lin
+Xie et al. (2016)
+84
+WRF-Chem
+12
+to
+16
+Nov 2012,
+2 to 6 Nov
+2013
+India
+ARI & ACI
+Goddard/RRTM
+Lin
+Srinivas et al. (2016)
+85
+WRF-Chem
+Jul 2010
+India
+ARI & ACI
+RRTMG
+Lin
+Kedia et al. (2016)
+86
+WRF-Chem
+20
+May
+2008 to 31
+Aug 2015
+India
+ARI & ACI
+Goddard/RRTM
+Lin
+Jin et al. (2016a)
+87
+WRF-Chem
+20
+May
+2008 to 31
+Aug 2015
+India
+ARI & ACI
+Goddard/RRTM
+Lin
+Jin et al. (2016b)
+88
+WRF-Chem
+01/2010
+NCP
+ARI & ACI
+Goddard/RRTM
+Lin
+Gao et al. (2016a)
+89
+WRF-Chem
+5 to 9 Jan
+2008
+NCP
+ARI & ACI
+RRTMG
+Lin
+Y. Gao et al. (2016)
+90
+WRF-Chem
+Dec 2013
+EC
+ARI & ACI
+RRTMG
+Lin
+Ding et al. (2016)
+91
+WRF-Chem
+15
+to
+17
+Feb 2013
+NCP
+ARI & ACI
+Goddard/RRTM
+†
+Yang et al. (2015)
+92
+WRF-Chem
+Jan,
+Apr,
+Jul,
+Oct
+2010
+NCP
+ARI & ACI
+Goddard/RRTM
+Lin
+Shen et al. (2015)
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 9 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5273
+Table 1. Continued.
+No.
+Model
+Study
+period
+Region
+Aerosol effect
+Shortwave/longwave
+radiation scheme
+Microphysics scheme
+Reference
+93
+WRF-Chem
+2006
+&
+2011
+EA
+ARI & ACI
+RRTMG
+Morrison
+Y. Zhang et al. (2015b)
+94
+WRF-Chem
+2006
+&
+2011
+EA
+ARI & ACI
+RRTMG
+Morrison
+Y. Chen et al. (2015)
+95
+WRF-Chem
+27 to 28 Jun
+2008
+NCP
+ARI & ACI
+RRTM
+Lin
+Zhong et al. (2015)
+96
+WRF-Chem
+20
+May
+2008 to 31
+Aug 2015
+India
+ARI & ACI
+Goddard/RRTM
+Lin
+Jin et al. (2015)
+97
+WRF-Chem
+Mar,
+Apr,
+May 2005
+India
+ARI & ACI
+Goddard/RRTM
+Thompson
+Jena et al. (2015)
+98
+WRF-Chem
+2 to 26 Jan
+2013
+NCP
+ARI & ACI
+RRTMG
+Morrison
+Y. Gao et al. (2015)
+99
+WRF-Chem
+8 to 9 Jul
+2013
+SWC
+ARI & ACI
+RRTMG
+†
+Fan et al. (2015)
+100
+WRF-Chem
+Jan,
+Apr,
+Jul,
+Oct
+2010
+NCP
+ARI & ACI
+Goddard/RRTM
+Lin
+D.-S. Chen et al. (2015)
+101
+WRF-Chem
+Jan 2013
+EC
+ARI & ACI
+Goddard/RRTM
+Lin
+B. Zhang et al. (2015)
+102
+WRF-Chem
+2006
+&
+2007
+EA
+ARI & ACI
+Goddard/†
+Lin
+Wu et al. (2013)
+103
+WRF-Chem
+27
+Sep
+to 22 Oct
+2010
+India
+ARI & ACI
+Goddard/RRTM
+Lin
+Beig et al. (2013)
+104
+WRF-Chem
+12/1/2009
+NCP
+ARI & ACI
+Goddard/RRTM
+Lin
+Jia and Guo (2012)
+105
+WRF-Chem
+Jan,
+Jul
+2001
+EA
+ARI & ACI
+Goddard/RRTM
+Lin
+Zhang et al. (2012)
+106
+WRF-Chem
+10
+Nov
+2007 to 1
+Jan 2008
+China
+ARI & ACI
+RRTMG
+Lin
+Gao et al. (2012)
+107
+WRF-Chem
+18 to 19 Jun
+2018
+MRYR
+ACI
+Goddard/RRTM
+†
+Bai et al. (2020)*
+108
+WRF-Chem
+7 to 12 Jun
+2017
+YRD
+ACI
+RRTMG
+Morrison
+Liu et al. (2019)
+109
+WRF-Chem
+Mar to May
+2010
+EA
+ACI
+RRTMG
+Morrison
+K. Wang et al. (2018)
+110
+WRF-Chem
+9 Mar to 30
+Apr 2012
+EA
+ACI
+RRTMG
+Thompson
+Su and Fung (2018a)
+111
+WRF-Chem
+9 Mar to 30
+Apr 2012
+EA
+ACI
+RRTMG
+Thompson
+Su and Fung (2018b)
+112
+WRF-Chem
+18
+May
+to 13 Jun
+2015
+NEA
+ACI
+RRTMG
+Morrison
+Park et al. (2018)
+113
+WRF-Chem
+Aug 2008
+EC
+ACI
+RRTMG
+Lin
+Gao and Zhang (2018)
+114
+WRF-Chem
+3 to 7 Oct
+2013
+SEC
+ACI
+RRTMG
+Morrison
+Shen et al. (2017)
+115
+WRF-Chem
+Jan,
+Jul
+2013
+China
+ACI
+Fu–Liou–Gu
+Morrison
+Zhao et al. (2017)
+116
+WRF-Chem
+4 Jun to 10
+Jul 2004
+India
+ACI
+Goddard
+Lin
+Bhattacharya et al. (2017)
+117
+WRF-Chem
+20
+to
+23
+Sep 2013
+PRD
+ACI
+RRTMG
+Lin
+Jiang et al. (2016)
+118
+WRF-Chem
+2005
+&
+2010
+EA
+ACI
+RRTMG
+Morrison
+Y. Zhang et al. (2015a)
+119
+WRF-Chem
+20
+to
+29
+Aug 2009
+India
+ACI
+Goddard/RRTM
+Morrison
+Sarangi et al. (2015)
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 10 ===
+5274
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Table 1. Continued.
+No.
+Model
+Study
+period
+Region
+Aerosol effect
+Shortwave/longwave
+radiation scheme
+Microphysics scheme
+Reference
+120
+WRF-Chem
+Jan
+2001,
+Apr
+2001,
+Jul
+2001,
+Oct
+2001,
+Jan
+2005,
+Apr
+2005,
+Jul
+2005,
+Oct
+2005,
+Jan
+2008,
+Apr
+2008,
+Jul
+2008,
+Oct 2008
+EA
+ACI
+†
+†
+Y. Zhang et al. (2014)
+121
+WRF-Chem
+Jul 2008
+EC
+ACI
+RRTMG
+Morrison
+C.-Y. Lin et al. (2014)
+122
+WRF-Chem
+1980
+to
+2010
+SEC
+ACI
+†
+†
+Bennartz et al. (2011)
+123
+WRF-Chem
+2008
+&
+2050
+China
+ARI (health)
+†
+†
+Zhong et al. (2019)
+124
+WRF-Chem
+2014
+India
+ARI (health)
+RRTM
+Thompson
+Conibear et al. (2018a)
+125
+WRF-Chem
+2015
+&
+2050
+India
+ARI (health)
+RRTM
+Thompson
+Conibear et al. (2018b)
+126
+WRF-Chem
+2011
+India
+ARI (health)
+Goddard/RRTM
+Thompson
+Ghude et al. (2016)
+127
+WRF-Chem
+2013
+NCP
+ARI (health)
+RRTMG
+†
+M. Gao et al. (2015)
+128
+WRF-CMAQ
+Mar
+2006
+&
+Apr
+2006
+to
+Mar
+2010
+&
+Apr
+2010
+EA
+ARI
+†
+†
+Dong et al. (2019)
+129
+WRF-CMAQ
+10
+Apr
+to 19 Jun
+2016
+NEA
+ARI
+RRTMG
+Single-moment 3-class
+Jung et al. (2019)
+130
+WRF-CMAQ
+2014
+EA
+ARI
+RRTMG
+Morrison
+Nguyen et al. (2019a)
+131
+WRF-CMAQ
+2014
+SEA
+ARI
+RRTMG
+Morrison
+Nguyen et al. (2019b)
+132
+WRF-CMAQ
+Feb 2015
+NEA
+ARI
+RRTMG
+Single-moment 5-class
+Yoo et al. (2019)
+133
+WRF-CMAQ
+Jan,
+Feb,
+Mar 2014
+EA
+ARI
+RRTMG
+Morrison
+Sekiguchi et al. (2018)
+134
+WRF-CMAQ
+2006
+to
+2010, 2013
+EA
+ARI
+RRTMG
+Morrison
+Hong et al. (2017)
+135
+WRF-CMAQ
+Jan,
+Jul
+2013
+China
+ARI
+RRTMG
+Morrison
+Xing et al. (2017)
+136
+WRF-CMAQ
+1990
+to
+2010
+EA
+ARI
+RRTMG
+Morrison
+Xing et al. (2016)
+137
+WRF-CMAQ
+1990
+to
+2010
+EC
+ARI
+RRTMG
+Morrison
+Xing et al. (2015c)
+138
+WRF-CMAQ
+1990
+to
+2010
+EC
+ARI
+RRTMG
+Morrison
+Xing et al. (2015a)
+139
+WRF-CMAQ
+1990
+to
+2010
+EC
+ARI
+RRTMG
+Morrison
+Xing et al. (2015b)
+140
+WRF-CMAQ
+Jan 2013
+China
+ARI
+RRTMG
+Morrison
+J. Wang et al. (2014)
+141
+WRF-CMAQ
+Jan,
+Apr,
+Jul,
+Oct
+2013
+China
+ACI
+RRTMG
+Morrison
+Chang (2018)
+142
+WRF-CMAQ
+2050
+China
+ARI (health)
+RRTMG
+Morrison
+Hong et al. (2019)
+143
+WRF-CMAQ
+1990
+to
+2010
+EA & India
+ARI (health)
+RRTMG
+Morrison
+Wang et al. (2017)
+144
+GRAPES-CUACE
+15
+to
+24
+Dec 2016
+NCP
+ARI
+Goddard
+†
+H. Wang et al. (2018)
+145
+GRAPES-CUACE
+7 to 11 Jul
+2008
+EC
+ARI
+CLIRAD
+†
+H. Wang et al. (2015a)
+146
+GRAPES-CUACE
+26
+Apr
+2006
+EA
+ARI
+Goddard/†
+†
+Wang and Niu (2013)
+147
+GRAPES-CUACE
+26
+Apr
+2006
+EA
+ARI
+Goddard/†
+†
+Wang et al. (2013)
+148
+GRAPES-CUACE
+13 to 31 Jul
+2008
+NCP
+ARI
+†
+†
+Zhou et al. (2012)
+149
+GRAPES-CUACE
+26
+Apr
+2006
+EA
+ARI
+Goddard/†
+†
+Wang et al. (2010)
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 11 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5275
+Table 1. Continued.
+No.
+Model
+Study
+period
+Region
+Aerosol effect
+Shortwave/longwave
+radiation scheme
+Microphysics scheme
+Reference
+150
+GRAPES-CUACE
+Jan 2013
+EC
+ACI
+†
+Single-moment 6-class
+Zhou et al. (2016)
+151
+WRF-NAQPMS
+2013
+EA
+ARI
+†
+†
+J. Li et al. (2018)
+152
+WRF-NAQPMS
+27 Sep to 1
+Oct 2013
+NCP
+ARI
+Goddard/RRTM
+Lin
+Z. Wang et al. (2014)
+153
+WRF-NAQPMS
+1 Jan 2013
+EC
+ARI
+Goddard/RRTM
+Lin
+Z. Wang et al. (2014)
+154
+GATOR-GCMOM
+2000
+&
+2009
+NEA
+ARI & ACI
+†
+†
+Ten Hoeve and Jacobson (2012)
+155
+GATOR-GCMOM
+2002
+&
+2009
+India
+ARI & ACI
+†
+†
+Jacobson et al. (2019)
+156
+GATOR-GCMOM
+2000
+&
+2009
+NCP
+ARI & ACI
+†
+†
+Jacobson et al. (2015)
+157
+Multi-model comparison
+†
+EA
+ARI & ACI
+†
+†
+L. Chen et al. (2019a)
+158
+Multi-model comparison
+2010
+EA
+ARI & ACI
+†
+†
+J. Li et al. (2019)
+159
+Multi-model comparison
+Jan 2010
+NCP
+ARI & ACI
+†
+†
+Gao et al. (2018b)
+160
+Multi-model comparison
+May 2011
+India
+ARI & ACI
+†
+†
+Govardhan et al. (2016)
+† Unclear; * a preprint version of this study was available online on 31 October 2019 and was formally published on 1 January 2020. (EA: East Asia, NEA: northeastern Asia, SEA: Southeast Asia, EC: eastern
+China, NCP: North China Plain, YRD: Yangtze River Delta, SEC: southeastern China, NWC: northwestern China, TP: Tibetan Plateau, MRYR: middle reaches of the Yangtze River, SWC: southwestern China; PRD:
+Pearl River Delta).
+3.3
+Summary of modeling methodologies
+The physiochemical processes involved with ARI and ACI
+are sophisticated in actual conditions of the atmospheric
+environment, but their representations in two-way coupled
+models can be rather different. Also, simulation results de-
+pend on how these models are conﬁgured and set up. There-
+fore, the treatments of aerosol and cloud microphysics,
+aerosol–radiation–cloud interactions in WRF-Chem, WRF-
+CMAQ, GRAPES-CUACE, WRF-NAQPMS, and GATOR-
+GCMOM applied in Asia, and the various aspects of how the
+modeling studies are set up in the selected papers are summa-
+rized in Tables 2–5, respectively, and outlined in this section.
+Aerosol microphysics processes consist of particle nu-
+cleation, coagulation, condensation and evaporation, gas–
+particle mass transfer, inorganic aerosol thermodynamic
+equilibrium, aqueous chemistry, and formation of secondary
+organic aerosol (SOA). Their representations in a variety
+of aerosol mechanisms offered in the ﬁve two-way cou-
+pled models applied in Asia and relevant references are
+compiled in Table 2. Note that the GOCART scheme in
+WRF-Chem is based on a bulk aerosol mechanism that
+is not able to consider the details of these microphysics
+processes. The binary homogeneous nucleation schemes
+with and without hydration developed by different au-
+thors are applied in the ﬁve coupled models for simu-
+lating new particle formation, and GATOR-GCMOM also
+adopts the ternary nucleation parameterization scheme for
+H2SO4, NH3, and H2O vapors. All ﬁve coupled models cal-
+culate the aerosol–aerosol coagulation rate coefﬁcients based
+on the Brownian coagulation theory, with certain enhance-
+ments in GATOR-GCMOM as stated in detail by Jacobson
+(1999). The dynamic condensation–evaporation approaches
+of inorganic gases (e.g., H2SO4, NH3, HNO3, and HCl)
+and organic gases (VOCs) based on the Fuchs–Sutugin ex-
+pression are implemented in various aerosol mechanisms
+offered by WRF-Chem, WRF-CMAQ, GRAPES-CUACE,
+and WRF-NAQPMS, while GATOR-GCMOM deploys the
+condensation–evaporation approach in which several terms
+of processes are factored in the 3-D equations of discrete
+size-resolved aerosol growth (Jacobson, 2012a). The mass
+transfer between gaseous and aerosol particles is treated
+via two typical methods (i.e., bulk equilibrium and ki-
+netic) in most coupled models, and the hybrid and Henry’s
+law equilibrium methods are also applied in the MADRID
+(WRF-Chem) and the sixth- and seventh-generation CMAQ
+aerosol modules (AERO6/AERO7) (WRF-CMAQ), respec-
+tively. Different versions of the ISORROPIA module, the
+Model for an Aerosol Reacting System-version A (MARS-
+A), the Multicomponent Equilibrium Solver for Aerosols
+with the Multicomponent Taylor Expansion Method (MESA-
+MTEM), and the EQUIlibrium SOLVer version 2 (EQUI-
+SOLV II) modules are implemented for computing the inor-
+ganic aerosol thermodynamic equilibrium in these two-way
+coupled models. For aqueous chemistry, the bulk aqueous
+chemistry scheme and variations of CMAQ’s standard aque-
+ous chemistry module (AQCHEM) are the most applied, and
+the CBM-IV aqueous chemistry scheme, the Regional Acid
+Deposition Model (RADM) aqueous chemistry module, and
+the size-resolved aqueous chemistry module are utilized as
+well. Multiple approaches have been incorporated into the
+ﬁve coupled models for calculating SOA formation and in-
+clude the volatility basis set (VBS) approach, approaches
+considering reversible absorption or combined absorption
+and dissolution, ﬁxed or bulk two-product yield approaches,
+and the approach of time-dependent organic condensation
+and evaporation considering vapor pressure.
+In addition to aerosol microphysics processes, the cloud
+properties included in cloud microphysics schemes and the
+treatment of aerosol–cloud processes in the ﬁve two-way
+coupled models are different in terms of hydrometeor classes,
+cloud droplet size distribution, aerosol water uptake, in- and
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 12 ===
+5276
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Table 2. Treatments of aerosol microphysics processes in two-way coupled models (WRF-Chem, WRF-CMAQ, GRAPES-CUACE, WRF-NAQPMS, and GATOR-GCMOM) applied
+in Asia.
+WRF-Chem
+WRF-CMAQ
+GRAPES-
+CUACE
+WRF-
+NAQPMS
+GATOR-
+GCMOM
+GOCART
+MADE/SORGAM AERO5
+MAM3/MAM7
+MOSAIC
+MADRID
+AERO5
+AERO6
+AERO7
+CUACEa
+AERO5
+GATOR2012b
+New
+particle
+formation/if
+with hydration
+None
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation
+(Kulmala et al.,
+1998)/yes
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation
+(Kulmala et al.,
+1998)/yes
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation
+(Vehkamäki et
+al., 2002)/yes
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation
+(Wexler et al.,
+1994)/yes
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation
+(McMurry and
+Friedlander,
+1979)/unclear
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation
+(Kulmala et al.,
+1998)/yes
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation
+(Vehkamäki et
+al., 2002)yes
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation
+(Vehkamäki et
+al., 2002)/yes
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation
+(Kulmala et al.,
+1998)/yes
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation (Yu,
+2006)/yes
+H2SO4–H2O
+binary
+ho-
+mogeneous
+nucleation
+(Vehkamäki et
+al., 2002)/yes;
+H2SO4–NH3–
+H2O
+ternary
+homogeneous
+nucleation
+(Napari et al.,
+2002)/yes
+Coagulation
+None
+Brownian
+motion
+(Binkowski
+and
+Shankar,
+1995)
+Brownian
+motion
+(Binkowski
+and
+Roselle,
+2003)
+Brownian mo-
+tion
+(Whitby,
+1978)
+Brownian mo-
+tion (Jacobson
+et al., 1994)
+Brownian mo-
+tion (Jacobson
+et al., 1994)
+Brownian
+motion
+(Binkowski
+and
+Roselle,
+2003)
+Brownian
+motion
+(Binkowski
+and
+Roselle,
+2003)
+Brownian
+motion
+(Binkowski
+and
+Roselle,
+2003)
+Brownian mo-
+tion (Jacobson
+et al., 1994)
+Brownian mo-
+tion (Jacobson
+et
+al.,
+1994;
+X. Chen et al.,
+2017)
+Brownian mo-
+tion, Brownian
+diffusion
+en-
+hancement,
+turbulent shear,
+turbulent
+in-
+ertial
+motion,
+gravitational
+setting, Van der
+Waals
+forces,
+viscous forces,
+fractal geome-
+try
+(Jacobson,
+2003)
+Condensation/
+evaporation
+None
+Dynamical
+condensa-
+tion/evapora-
+tion of H2SO4
+vapor
+and
+VOCs based on
+Fuchs–Sutugin
+expression
+(Binkowski and
+Shankar, 1995)
+Dynamical
+condensa-
+tion/evapora-
+tion of H2SO4
+vapor
+and
+VOCs based on
+Fuchs–Sutugin
+expression
+(Binkowski and
+Shankar, 1995);
+Condensation/
+evaporation
+of
+volatile
+inorganic gases
+to/from
+the
+gas-phase con-
+centrations
+of
+coarse particle
+surfaces
+using
+ISORROPIA in
+reverse
+mode
+(CMAQ
+user
+guide)
+Dynamical
+condensation
+of
+H2SO4
+vapor, NH3 (7
+modes),
+and
+semi-volatile
+organics;
+Condensation/
+evaporation
+of
+SOA gas (Liu
+et al., 2012)
+Dynamical
+condensa-
+tion/evap-
+oration
+of
+H2SO4
+vapor,
+methanesul-
+fonic
+acid,
+HNO3,
+HCl,
+and NH3 with
+adaptive
+step
+time–split
+Eu-
+ler
+approach
+(Zaveri et al.,
+2008)
+Dynamical
+condensa-
+tion/evap-
+oration
+of
+semi-volatile
+species for ana-
+lytical predictor
+of condensation
+with
+moving-
+center approach
+(Zhang et al.,
+2010)
+Dynamical
+condensa-
+tion/evapora-
+tion of H2SO4
+vapor
+and
+VOCs based on
+Fuchs–Sutugin
+expression
+(Binkowski
+and
+Shankar,
+1995); Conden-
+sation/evapora-
+tion of volatile
+inorganic gases
+to/from
+the
+gas-phase con-
+centrations
+of
+coarse particle
+surfaces
+using
+ISORROPIA in
+reverse
+mode
+(CMAQ
+user
+guide)
+Same
+as
+in
+AERO5
+Same
+as
+in
+AERO5
+Dynamical
+condensa-
+tion/evapora-
+tion of H2SO4
+vapor
+and
+gaseous
+pre-
+cursors
+based
+on
+modiﬁed
+Fuchs–Sutugin
+expression
+(Jacobson
+et
+al., 1994; Gong
+et al., 2003a)
+Condensation/
+evaporation
+of
+H2SO4
+with advanced
+particle
+mi-
+crophysics
+approach (J. Li
+et
+al.,
+2018;
+Yu
+and
+Luo,
+2009; X. Chen
+et al., 2019; Yu,
+2006)
+Dynamical
+condensation
+of H2O and in-
+volatile species
+with Analytical
+Predictor
+of
+Nucleation,
+Condensation,
+and Dissolution
+scheme
+(Ja-
+cobson, 2002);
+evaporation
+of
+a volatile com-
+ponent over a
+single
+particle
+(Jacobson
+and
+Turco, 1995)
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 13 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5277
+Table 2. Continued.
+WRF-Chem
+WRF-CMAQ
+GRAPES-
+CUACE
+WRF-
+NAQPMS
+GATOR-
+GCMOM
+GOCART
+MADE/SORGAM AERO5
+MAM3/MAM7
+MOSAIC
+MADRID
+AERO5
+AERO6
+AERO7
+CUACEa
+AERO5
+GATOR2012b
+Gas–particle
+mass transfer
+None
+1. Bulk equilib-
+rium approach
+for HNO3 and
+NH3 (Zhang et
+al., 2005)
+2.
+Kinetic
+approach
+for
+H2SO4
+(Y.
+Zhang
+et
+al., 2016c)
+Kinetic
+ap-
+proach for all
+species
+(Foley
+et al., 2010)
+Bulk
+equilib-
+rium approach
+for (NH4)2SO4
+(He and Zhang,
+2014)
+Kinetic
+ap-
+proach for all
+species (Zaveri
+et al., 2008)
+1. Bulk equilib-
+rium approach
+for HNO3 and
+NH3 (Zhang et
+al., 2010)
+2. Kinetic ap-
+proach for all
+species (Zhang
+et al., 2010)
+3. Hybrid ap-
+proach (Zhang
+et al., 2010)
+Kinetic
+ap-
+proach for all
+species
+(Foley
+et al., 2010)
+1. Henry’s law
+equilibrium
+(Fahey
+et
+al.,
+2017)
+2. Kinetic ap-
+proach for all
+species (Fahey
+et al., 2017)
+Same
+as
+in
+AERO6
+Kinetic
+ap-
+proach for all
+species
+(Zhou
+et al., 2021)
+Kinetic for all
+species
+(Chen
+et al., 2021)
+Kinetic
+ap-
+proach
+for
+all
+species
+(Jacobson,
+1999)
+Inorganic
+aerosol
+ther-
+modynamic
+equilibrium
+None
+MARS-A
+(Binkowski and
+Shankar, 1995)
+ISORROPIA
+(Byun
+and
+Schere, 2006)
+ISORROPIA II
+(He and Zhang,
+2014)
+MESA-MTEM
+(Zaveri et al.,
+2008)
+ISORROPIA
+(Zhang et al.,
+2010)
+ISORROPIA
+(Byun
+and
+Schere, 2006)
+ISORROPIA II
+(Appel
+et
+al.,
+2013)
+ISORROPIA II
+(Appel
+et
+al.,
+2013)
+ISORROPIA
+(Zhou
+et
+al.,
+2012)
+ISORROPIA
+(J.
+Li
+et
+al.,
+2011)
+EQUISOLV
+II
+(Jacobson,
+1999)
+Aqueous chem-
+istry
+None
+Bulk
+cloud–
+chemistry
+scheme (Fahey
+and
+Pandis,
+2001; L. Zhang
+et al., 2015)
+AQCHEM (Fa-
+hey et al., 2017)
+Based
+on
+algorithm
+developed
+by
+Barth
+et
+al. (2000) (He
+and
+Zhang,
+2014)
+Same
+as
+in
+MADE/
+SORGAM
+(Fahey
+and
+Pandis,
+2001;
+Chapman et al.,
+2009)
+Same
+as
+in
+MADE/
+SORGAM (Fa-
+hey and Pandis,
+2001; Zhang et
+al., 2004)
+1. AQCHEM
+2.
+AQCHEM-
+KMT (Fahey et
+al., 2017)
+1.
+AQCHEM-
+KMT
+2.
+AQCHEM-
+KMTI
+(Fahey
+et al., 2017)
+1.
+AQCHEM-
+KMT
+2.
+AQCHEM-
+KMTI
+(Fahey
+et al., 2017)
+Based on aque-
+ous
+chemistry
+in
+CBM-IV
+mechanism
+by
+Gery
+et
+al. (1989)
+Based
+on
+the
+RADM
+mech-
+anism used in
+CMAQ
+v4.6
+(AERO5) (J. Li
+et al., 2011)
+Bulk
+or
+size-
+resolved cloud–
+chemistry
+module
+(GATOR2012)
+SOA formation
+None
+1.
+Reversible
+absorption
+of
+8
+classes
+of
+volatile organic
+compounds
+(VOCs)
+based
+on
+Caltech
+smog-chamber
+data
+(Odum
+et
+al.,
+1997;
+Grifﬁn
+et
+al.,
+1999)
+2.
+Based
+on
+volatility basis
+set
+approach
+(Ahmadov
+et
+al., 2012)
+Combined
+absorption and
+dissolution
+approaches
+for
+9
+parent
+VOCs and 32
+SOA
+species
+(Carlton et al.,
+2010)
+Treatment
+of
+SOA from ﬁxed
+mass yields for
+anthropogenic
+and
+biogenic
+precursor
+VOCs (Liu et
+al., 2012)
+1.
+Based
+on
+ambient
+aging
+measurement
+of
+organic
+aerosols
+by
+Hodzic
+and
+Jimenez
+(2011)
+2.
+Based
+on
+volatility basis
+set
+approach
+(Knote
+et
+al.,
+2014)
+1.
+Absorptive
+approach for 14
+parent
+VOCs
+and
+38
+SOA
+species
+2.
+Combined
+absorption and
+dissolution ap-
+proaches for 42
+hydrophilic and
+hydrophobic
+VOCs
+(Zhang
+et al., 2004)
+Combined
+absorption and
+dissolution
+approaches
+for
+9
+parent
+VOCs and 32
+SOA
+species
+(Carlton et al.,
+2010)
+On the basis of
+SOA
+scheme
+in
+AERO5,
+adding param-
+eterization
+of
+in-cloud
+SOA
+formation from
+biogenic VOCs
+(Fahey
+et
+al.,
+2017)
+On the basis of
+SOA scheme in
+AERO5/6,
+updated
+parametrization
+of monoterpene
+SOA
+yielded
+from photoox-
+idation (Appel
+et al., 2021)
+Reversible
+absorption
+of
+8
+classes
+of
+VOCs
+based
+on
+Caltech
+smog-chamber
+data (Zhou et
+al., 2012)
+Bulk
+two-
+product
+yield
+parametrization
+(Fu et al., 2016;
+Odum
+et
+al.,
+1997)
+Using Henry’s
+law
+to
+deter-
+mine vapor
+pressure
+of
+organics
+and
+perform
+either
+time-
+dependent
+condensation
+or
+evaporation
+calculations.
+(Jacobson,
+2002)
+a CUACE is the aerosol mechanism implemented in the GRAPES-CUACE model (Zhou et al., 2012). b GATOR2012 is the aerosol mechanism implemented in the GATOR-GCMOM model (Jacobson, 2012b).
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 14 ===
+5278
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Figure 1. The spatial distributions of study domains as well as the two-way coupled modeling publication numbers in different subregions
+or countries of Asia (a) and areas of China (b). (EA: East Asia, NEA: northeastern Asia, SEA: Southeast Asia, EC: eastern China, NCP:
+North China Plain, YRD: Yangtze River Delta, SEC: southeastern China, NWC: northwestern China, TP: Tibetan Plateau, MRYR: middle
+reaches of the Yangtze River, SWC: southwestern China; PRD: Pearl River Delta).
+below-cloud scavenging, hydrometeor–aerosol coagulations,
+and sedimentation of aerosols and cloud droplets (Table 3).
+Among the microphysics schemes implemented in the ﬁve
+coupled models, mass concentrations of different hydromete-
+ors (including cloud water, rain, ice, snow, or graupel) are in-
+cluded, but their number concentrations are only considered
+if the cloud microphysics schemes are two-moment or three-
+moment. The single modal approach with either lognormal or
+gamma distribution and the sectional approach with discrete
+size distributions for cloud droplets are applied in differ-
+ent microphysics schemes. Based on the Mie theory, WRF-
+Chem, WRF-CMAQ, GRAPES-CUACE, WRF-NAQPMS,
+and GATOR-GCMOM calculate cloud radiative properties
+(including the extinction, scattering, and absorption coefﬁ-
+cients, single-scattering albedo, and asymmetry factor of liq-
+uid and ice clouds) in their radiation schemes (e.g., RRTMG,
+GODDARD, GATOR2012). In the atmosphere, the hygro-
+scopic growth of aerosols due to water uptake is parame-
+terized based on the Köhler or Zdanovskii–Stokes–Robinson
+theory, and the hysteresis effects depending on the deliques-
+cence and crystallization RH are taken into account in the ﬁve
+coupled models. The removal processes of aerosol particles
+include wet removal and sedimentation. Aerosol particles in
+accumulation and coarse modes can act as cloud condensa-
+tion nuclei (CCN) or ice nuclei (IN) via activations in cloud,
+which can further develop to different types of hydrometeors
+(cloud water, rain, ice, snow, and graupel) and then gradu-
+ally form precipitation. These processes are called in-cloud
+scavenging or rainout. The aerosol particles below cloud base
+also can be coagulated with the falling hydrometeors, which
+is known as below-cloud scavenging or washout. Represen-
+tations of both in- and below-cloud scavenging processes are
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 15 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5279
+Figure 2. The temporal variations of study activities adopting two-way coupled models in Asia during 2010–2019. (EA: East Asia, NEA:
+northeastern Asia, SEA: Southeast Asia, EC: eastern China, NCP: North China Plain, YRD: Yangtze River Delta, SEC: southeastern China,
+NWC: northwestern China, TP: Tibetan Plateau, MRYR: middle reaches of the Yangtze River, SWC: southwestern China; PRD: Pearl River
+Delta).
+based on the scavenging rate approach in aerosol mecha-
+nisms of WRF-Chem, WRF-CMAQ, GRAPES-CUACE, and
+WRF-NAQPMS but not GATOR-GCMOM. Size-resolved
+sedimentation of aerosols is computed from one model layer
+to layers below down to the surface layer using setting veloc-
+ity in most coupled models, and the MOSAIC aerosol mech-
+anism in WRF-Chem only considers the sedimentation in the
+lowest model level (Marelle et al., 2017).
+Table 4 further lists various aspects with regards to
+how ARI and ACI are calculated in the ﬁve two-way
+coupled models (WRF-Chem, WRF-CMAQ, GRAPES-
+CUACE, WRF-NAQPMS, and GATOR-GCMOM) applied
+in Asia. Note that the information in this table was ex-
+tracted from the latest released version of WRF-Chem (ver-
+sion 4.3.3) and WRF-CMAQ (based on WRF v4.3 and
+CMAQ v5.3.3) as well as relevant references for GRAPES-
+CUACE (H. Wang et al., 2015), WRF-NAQPMS (Z. Wang et
+al., 2014), and GATOR-GCMOM (Jacobson, 2012a). These
+models all use the Mie theory to compute ARI effects but
+differ in representations of aerosol optical properties and ra-
+diation schemes. To simplify the calculation, aerosol species
+simulated by the chemistry module and/or model are put into
+different groups (Table 4), and the refractive indices of these
+groups are directly from the Optical Properties of Aerosols
+and Clouds (OPAC) database (Hess et al., 1998) in WRF-
+Chem and WRF-CMAQ (Table B6 in Appendix B). In WRF-
+Chem, the aerosol optical properties (AOD, extinction, scat-
+tering, and absorption coefﬁcients, single-scattering albedo,
+and asymmetry factor) are calculated in terms of four spec-
+tral intervals (listed in Table B6 in Appendix B) and then
+interpolated and/or extrapolated to 11 (14) SW intervals de-
+ﬁned in the GODDARD (RRTMG) scheme. For SW and LW
+radiation in both WRF-CMAQ and WRF-Chem, these op-
+tical parameters are computed at each of the corresponding
+spectral intervals in the RRTMG scheme. The aerosol opti-
+cal property for LW radiation is considered only at ﬁve ther-
+mal windows (listed in Table B6) in WRF-CMAQ. No de-
+tailed information regarding how aerosol optical properties
+and relevant parameters are calculated in GRAPES-CUACE
+and WRF-NAQPMS can be found from the relevant refer-
+ences.
+With respect to ACI effects, the simulated aerosol char-
+acteristics (such as mass, size distribution and species)
+are utilized for the calculation of cloud droplet activa-
+tion and aerosol resuspension based on the Köhler the-
+ory (Abdul-Razzak and Ghan, 2002) in several (one) mi-
+crophysics schemes (scheme) in WRF-Chem (GRAPES-
+CUACE). GATOR-GCMOM is the ﬁrst two-way coupled
+model adding IN activation processes including heteroge-
+neous and homogeneous freezing (Jacobson, 2003). None of
+the other four two-way coupled models consider the IN for-
+mation processes (including immersion freezing, deposition
+freezing, contact freezing, and condensation freezing), but
+they have been included in some speciﬁc versions of WRF-
+Chem (Keita et al., 2020; Lee et al., 2020), which are not yet
+in the latest release version 4.3.3 of WRF-Chem.
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 16 ===
+5280
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Table 3. Compilation of cloud properties and aerosol–cloud processes in two-way coupled models (WRF-Chem, WRF-CMAQ, GRAPES-
+CUACE, WRF-NAQPMS, and GATOR-GCMOM) applied in Asia.
+WRF-Chem
+WRF-CMAQ
+GRAPES-CUACE
+WRF-NAQPMS
+GATOR-GCMOM
+Hydrometeor
+(cloud
+mi-
+crophysics
+scheme)
+Mass
+concentra-
+tions:
+cloud water, rain,
+ice,
+snow,
+and
+graupel (Morrison,
+Lin,
+Thompson,
+WSM 6-class, and
+Milbrandt–Yau);
+cloud water, rain,
+ice,
+and
+snow
+(WSM 5-class)
+Number concentra-
+tions:
+rain, ice, snow, and
+graupel
+(Morrison
+and
+Milbrandt–
+Yau);
+rain
+and
+ice
+(Thompson);
+none (Lin,
+WSM
+5-class, and WSM
+6-class)
+Mass
+concentra-
+tions:
+cloud water, rain,
+ice, snow, and grau-
+pel (Morrison);
+cloud water, rain,
+ice,
+and
+snow
+(WSM 5-class);
+cloud
+water
+and
+rain
+(WSM
+3-
+class)
+Number concentra-
+tions:
+rain, ice, snow, and
+graupel
+(Morri-
+son);
+none (WSM 3-class
+and WSM 5-class)
+Mass
+concentra-
+tions:
+cloud water, rain,
+ice,
+snow,
+and
+graupel
+(WSM
+6-class)
+Number concentra-
+tions:
+none
+(WSM
+6-
+class)
+Mass
+concentra-
+tions:
+cloud water, rain,
+ice,
+snow,
+and
+graupel (Lin)
+Number concentra-
+tions:
+none (Lin)
+Mass
+concentra-
+tions:
+cloud
+water,
+ice,
+and
+graupel
+(GATOR2012)
+Number concentra-
+tions:
+cloud
+water,
+ice,
+and
+graupel
+(GATOR2012)
+Cloud
+droplet
+size
+distribu-
+tion
+(cloud
+microphysics
+scheme)
+1. Single, modal ap-
+proach
+with
+log-
+normal distribution
+(Morrison and Lin)
+2. Gamma
+distri-
+bution (Thompson,
+WSM 5-class, and
+WSM 6-class)
+1. Single, modal ap-
+proach
+with
+log-
+normal distribution
+(Morrison)
+2. Gamma distribu-
+tion (WSM 3-class
+and WSM 5-class)
+Gamma
+distri-
+bution
+(WSM
+6-class)
+Single, modal ap-
+proach
+with
+log-
+normal distribution
+(Lin)
+Sectional approach
+with
+multiple
+size
+distributions
+(GATOR2012∗)
+(Jacobson
+et
+al.,
+2007)
+Cloud radiative
+properties
+(ra-
+diation scheme)
+Extinction
+coef-
+ﬁcient,
+single-
+scattering
+albedo,
+and
+asymmetry
+factor of liquid and
+ice
+clouds
+based
+on Mie scattering
+theory
+(RRTMG
+SW);
+absorption
+coefﬁ-
+cient of liquid and
+ice
+clouds
+using
+constant
+values
+(RRTMG LW)
+Extinction
+coef-
+ﬁcient,
+single-
+scattering
+albedo,
+and asymmetry fac-
+tor of liquid and ice
+clouds from lookup
+tables
+(Goddard
+SW and LW)
+Extinction
+coef-
+ﬁcient,
+single-
+scattering
+albedo,
+and
+asymmetry
+factor of liquid and
+ice
+clouds
+based
+on Mie scattering
+theory
+(RRTMG
+SW);
+absorption
+coefﬁ-
+cient of liquid and
+ice
+clouds
+using
+constant
+values
+(RRTMG LW)
+Extinction
+coef-
+ﬁcient,
+single-
+scattering
+albedo,
+and
+asymmetry
+factor
+of
+liquid
+and
+ice
+clouds
+using lookup tables
+(Goddard SW);
+extinction
+coef-
+ﬁcient,
+single-
+scattering
+albedo,
+and
+asymmetry
+factor
+of
+liquid
+and
+ice
+clouds
+from lookup tables
+(Goddard LW)
+Extinction
+coef-
+ﬁcient,
+single-
+scattering
+albedo,
+and
+asymmetry
+factor
+of
+liquid
+and
+ice
+clouds
+using lookup tables
+(Goddard SW);
+clear-sky
+optical
+depth from lookup
+table (RRTM LW)
+Integrating spectral
+optical
+properties
+over each size bin
+of each hydrome-
+teor
+particle
+size
+distribution
+(Toon
+SW and LW) (Ja-
+cobson and Jadhav,
+2018)
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 17 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5281
+Table 3. Continued.
+WRF-Chem
+WRF-CMAQ
+GRAPES-CUACE
+WRF-NAQPMS
+GATOR-GCMOM
+Aerosol water up-
+take
+Equilibrium
+with
+RH based on Köh-
+ler
+theory,
+and
+hysteresis is treated
+(Ghan and Zaveri,
+2007)
+The
+empirical
+equations
+of
+del-
+iquescence
+and
+crystallization
+RH
+developed by Mar-
+tin et al. (2003),
+and
+hysteresis
+is
+treated
+(CMAQ
+source code)
+Equilibrium
+with
+the
+mutual
+del-
+iquescence
+and
+crystallization
+RH
+using
+the
+Zdanovskii–
+Stokes–Robinson
+equation, and hys-
+teresis
+is
+treated
+(Chunhong
+Zhou,
+personal communi-
+cation, 2022)
+Equilibrium
+with
+the
+mutual
+del-
+iquescence
+and
+crystallization
+RH
+using
+the
+Zdanovskii–
+Stokes–Robinson
+equation, and hys-
+teresis
+is
+treated
+(Nenes et al., 1998;
+J. Li et al., 2011)
+Size-resolved equi-
+librium
+with
+the
+mutual
+deliques-
+cence and crystal-
+lization RH using
+the
+Zdanovskii–
+Stokes–Robinson
+equation, and hys-
+teresis
+is
+treated
+(Jacobson
+et
+al.,
+1996b)
+In-cloud
+scav-
+enging
+(aerosol
+mechanism)
+Scavenging
+via
+nucleation,
+Brow-
+nian
+diffusion,
+collection,
+and
+autoconversion
+in both grid-scale
+and
+sub-grid
+clouds
+with
+a
+ﬁrst-order removal
+rate
+(MADE/-
+SORGAM,
+MO-
+SAIC, MAM3, and
+MAM7) (Easter et
+al., 2004)
+Scavenging
+of
+interstitial
+aerosol
+in the Aitken mode
+and
+nucleation
+scavenging
+of
+aerosol
+in
+the
+accumulation
+and
+coarse
+modes
+by
+the cloud droplets
+in both grid-scale
+and sub-grid clouds
+(AERO5, AERO6,
+and
+AERO7)
+(Binkowski
+and
+Roselle,
+2003;
+Fahey et al., 2017)
+Algorithm
+of
+rainout
+removal
+tendency by Giorgi
+and
+Chameides
+(1986)
+Employing a scav-
+enging
+coefﬁcient
+approach
+based
+on
+relationships
+described
+by
+Se-
+infeld and Pandis
+(2008),
+only
+hy-
+drophilic
+particles
+can be scavenged
+(X.
+Chen
+et
+al.,
+2017)
+Size-resolved
+aerosol
+activa-
+tion;
+nucleation
+scavenging
+and
+autoconversion
+for
+size-resolved
+cloud
+droplets
+(GATOR2012)
+(Jacobson, 2003)
+Below-cloud scav-
+enging
+(aerosol
+mechanism)
+Scavenged aerosols
+are
+instantly
+removed
+by
+in-
+terception
+and
+impaction
+but
+not
+resuspended
+by
+evaporating
+rain
+(MADE/-
+SORGAM,
+MO-
+SAIC, MAM3, and
+MAM7)
+(Slinn,
+1984; Easter et al.,
+2004)
+All aqueous species
+are scavenged from
+the
+cloud
+top
+to
+the ground in both
+grid-scale
+and
+sub-grid
+clouds
+(AERO5, AERO6,
+and
+AERO7)
+(CMAQ user guide;
+Fahey et al., 2017)
+Aerosol
+particles
+between
+sizes
+ranging from a 0.5
+to 1 µm radius are
+instantly
+removed
+with
+considering
+cloud fraction, and
+scavenged
+rate
+depends on aerosol
+and
+hydrometeor
+sizes (Slinn, 1984;
+Gong et al., 2003a)
+Employing a scav-
+enging
+coefﬁcient
+approach based on
+relationships
+de-
+scribed by Seinfeld
+and Pandis (2008),
+considering accre-
+tion
+of
+in-cloud
+droplet
+particles
+into
+precipitation
+and
+impaction
+of
+ambient
+particles
+into precipitation
+Discrete
+size-
+resolved
+coagu-
+lation
+between
+hydrometeors
+and
+aerosol
+particles
+(aerosol–liquid,
+aerosol–ice,
+and
+aerosol–graupel)
+(GATOR2012)
+(Jacobson, 2003)
+Sedimentation
+of
+aerosols
+(aerosol
+mecha-
+nism)
+Sedimentation
+with
+considering
+mass and number
+concentrations
+of
+aerosols
+at
+the
+surface (MOSAIC)
+(Marelle
+et
+al.,
+2017)
+Only
+consider-
+ing
+gravitational
+sedimentation
+for
+aerosols
+(AERO5,
+AERO6,
+and
+AERO7)
+Size-resolved
+sedimentation
+of
+aerosol
+particles
+above surface layer
+is computed with
+the setting velocity
+(CUACE) (Gong et
+al., 2003a)
+Using size-resolved
+sedimentation
+ve-
+locity to simulate
+sedimentation
+of
+aerosols (AERO5)
+Sedimentation
+of
+size-resolved
+aerosols
+is
+com-
+puted
+from
+one
+model
+layer
+to
+layers below down
+to the surface, and
+the
+sedimentation
+velocities are cal-
+culated by two-step
+iterative
+method
+(GATOR2012)
+(Beard,
+1976;
+Jacobson,
+1997b,
+2003)
+∗GATOR2012 refers to either the aerosol or cloud microphysics scheme used in Jacobson (2012b).
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 18 ===
+5282
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Table 4. Summary of relevant information regarding calculations of aerosol–radiation interaction (ARI) and aerosol–cloud interaction (ACI)
+in two-way coupled models (WRF-Chem, WRF-CMAQ, GRAPES-CUACE, WRF-NAQPMS, and GATOR-GCMOM) applied in Asia.
+Model
+ARI
+ACI
+Aerosol
+species
+groups
+Aerosol size distri-
+bution
+(aerosol
+mecha-
+nism)
+Mixing statea
+SW scheme
+(no. of spectral
+intervals)
+LW scheme
+(no. of spectral
+intervals)
+CCN
+(mi-
+crophysics
+scheme)
+IN
+(mi-
+crophysics
+scheme)
+WRF-Chem
+1. Water
+2. Dust
+3. BC
+4. OC
+5. Sea salt
+6. Sulfate
+1.
+Bulk
+(GO-
+CART)
+2. Modal (MADE/-
+SORGAM,
+AERO5, MAM3,
+and MAM7)
+3. Sectional (MO-
+SAIC – 4 bins and
+8 bins;
+MADRID – 8 bins)
+Internal
+mix-
+ing
+(volume
+averaging,
+core–shell,
+and
+Maxwell–
+Garnett)
+1.
+Goddard
+(11)
+2.
+RRTMG
+(14)
+RRTMG (16)
+Activation
+under a certain
+supersaturation
+in an air par-
+cel
+based
+on
+Köhler
+theory
+(Morrison,
+Lin,
+Thomp-
+son,
+WSM
+6/5/3-class,
+and Milbrandt–
+Yau)
+Ice
+hetero-
+geneous
+nu-
+cleation
+of
+mineral
+dust
+aerosols based
+on classical nu-
+cleation theory
+(Milbrandt–
+Yau
+and
+Morrison)b
+WRF-CMAQ
+1. Water
+2.
+Water-
+soluble
+3. BC
+4. Insoluble
+5. Sea salt
+Modal
+(AERO5,
+AERO6, and
+AERO7)
+Internal
+mix-
+ing
+(core–shell)
+RRTMG (14)
+RRTMG (16)
+None
+None
+GRAPES-CUACE
+1. Nitrate
+2. Dust
+3. BC
+4. OC
+5. Sea salt
+6. Sulfate
+7. Ammonium
+Sectional (CUACE
+– 12 bins)
+External
+mix-
+ing
+Goddard (11)
+Goddard (10)
+Activation
+under a certain
+supersaturation
+in an air par-
+cel
+based
+on
+Köhler
+theory
+(WSM 6-class)
+None
+WRF-NAQPMS
+1. Nitrate
+2. Dust
+3. BC
+4. OC
+5. Sea salt
+6. Sulfate
+7. Ammonium
+8.
+Other
+pri-
+mary particles
+Modal (AERO5)
+External
+mix-
+ing
+Goddard (11)
+RRTM (16)
+Activation
+under a certain
+supersaturation
+in an air par-
+cel
+based
+on
+Köhler
+theory
+(Lin)
+None
+GATOR-GCMOM
+1. Water
+2. Dust
+3. BC
+4. HCO−
+3
+5. SOA
+6. Sulfate
+. ..
+42. MgCO3(s)
+Sectional
+(GATOR2012c,
+17–30 bins)
+Internal
+mix-
+ing
+(core–shelld)
+Toond (318)
+Toond (376)
+Activation
+under a certain
+supersaturation
+in an air par-
+cel
+based
+on
+Köhler
+theory
+(GATOR2012d)
+Ice
+hetero-
+geneous
+and
+homogeneous
+nucleation
+(GATOR2012d)
+a Speciﬁc versions of WRF-Chem, WRF-NAQPMS and GATOR-GCMOM have the ability to simulate aerosol aging (H. Zhang et al., 2014; X. Chen et al., 2017; J. Li et al., 2018; Jacobson, 2012b). b Some
+speciﬁc versions of WRF-Chem consider IN (Keita et al., 2020; Lee et al., 2020). c The shortwave and longwave radiation calculations in GATOR-GCMOM are based on the algorithm of Toon et al. (1989).
+d GATOR2012 refers to either the aerosol or cloud microphysics scheme used in Jacobson (2012b).
+How accurately ARI and ACI are simulated also relies on
+the representation of aerosol composition and size distribu-
+tion in two-way coupled models. Table 5 presents the treat-
+ments of aerosol compositions and size distributions in the
+ﬁve two-way coupled models applied in Asia. As shown in
+Tables 4 and 5, GATOR-GCMOM considered more detailed
+aerosol species groups with as many as 42 kinds, and other
+coupled models considered different numbers of species
+groups (such as six, ﬁve, seven, and eight aerosol species
+groups in WRF-Chem, CMAQ, NAQPMS, and CUACE, re-
+spectively). Three typical representation approaches of size
+distribution (bulk, modal, and sectional methods) are adopted
+by the ﬁve two-way coupled models, and WRF-Chem offers
+all three approaches, but other models only support one spe-
+ciﬁc option. The Global Ozone Chemistry Aerosol Radiation
+and Transport (GOCART) model (Ginoux et al., 2001) in
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 19 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5283
+WRF-Chem is the only one that is based on a combination of
+bulk (for water, BC, OC, and sulfate aerosols) and sectional
+(for dust and sea salt aerosols) approaches. The widely used
+modal and sectional approaches in ﬁve coupled models and
+their detailed numerical settings of aerosol size distribution
+(namely, geometric diameter and standard deviation for the
+modal approach and bin ranges for the sectional method) are
+listed in Table 5. Regarding the modal method, same param-
+eter values for Aitken and accumulation modes as well as ge-
+ometric diameters for the coarse mode in the latest version of
+WRF-Chem (v4.3.3) and the older version of WRF-CMAQ
+(before v5.2) are set as default, except the standard devia-
+tions for the coarse mode, which are slightly different. In the
+ofﬁcial version of WRF-CMAQ released after v5.2, there are
+some modiﬁcations to the default setting of geometric diam-
+eters in Aitken, accumulation, and coarse modes from 0.01
+to 0.015, 0.07 to 0.08, and 1.0 to 0.6 µm, respectively. For
+the GRAPES-CUACE model, the parameters of size distri-
+bution for certain aerosol species in the accumulation mode
+were updated from its older version (Zhou et al., 2012) to
+the newer one (Zhang et al., 2021). With respect to the sec-
+tional approach, 4 or 8 (from 0.039 to 10 µm), 12 (from 0.005
+to 20.48 µm), and 14 (from 0.002 to 50 µm) particle size bins
+are deﬁned in WRF-Chem, CUACE, and GATOR-GCMOM,
+respectively.
+Not only the choice of methodologies for ARI and ACI
+calculations can impact simulation results, but also the var-
+ious aspects regarding the setup of modeling studies by ap-
+plying two-way coupled models. The extra and/or auxiliary
+information about model conﬁguration, including horizon-
+tal and vertical resolutions, aerosol- and gas-phase chemi-
+cal mechanisms, PBL schemes, meteorological and chemical
+ICs and BCs, and anthropogenic and natural emissions, were
+extracted from the 160 papers and are presented in Table S4
+of the Supplement, which is organized in the same order as
+Table 1.
+For two-way coupled model applications in Asia, horizon-
+tal resolutions were set from a few to several hundred kilo-
+meters, sometimes with nests, and vertical resolutions were
+from 15 to about 50–70 levels, with only one study per-
+formed at 100 levels for studying a fog case (Z. Wang et al.,
+2019). K. Wang et al. (2018) evaluated the impacts of hor-
+izontal resolutions on simulation results and found that sur-
+face meteorological variables were better modeled at ﬁner
+resolution, but there were no signiﬁcant improvements of
+ACI-related meteorological variables and certain chemical
+species between different grid resolutions. By applying a sin-
+gle column model and then WRF-Chem with ARI, Z. Wang
+et al. (2019) revealed that better representation of PBL struc-
+ture and relevant variables with ﬁner vertical resolution from
+the surface to the PBL top could reduce model biases notice-
+ably, but balancing between vertical resolution and computa-
+tional resources was important as well. Among the 160 ap-
+plications of two-way coupled models in Asia, the frequently
+used aerosol module and gas-phase chemistry mechanism
+in WRF-CMAQ (WRF-Chem) were AERO6 (MOSAIC and
+MADE/SORGAM) and CB05 (CBMZ and RADM2), re-
+spectively. For PBL schemes, most studies selected YSU in
+WRF-Chem and ACM2 in WRF-CMAQ. Regarding meteo-
+rological ICs and BCs, the FNL data were the ﬁrst choice,
+and outputs from the Model for Ozone and Related Chem-
+ical Tracer (MOZART) were used to generate chemical ICs
+and BCs by most researchers. Georgiou et al. (2018) also re-
+vealed that boundary conditions of dust and O3 played an
+important role in WRF-Chem simulations. The modeling ap-
+plications in Asia utilized global (EDGAR), regional (e.g.,
+MIX, INTEX-B, and REAS), and national (e.g., MEIC and
+JEI-DB) anthropogenic emission inventories. Natural emis-
+sion sources, such as mineral dust (Shao, 2004), biomass
+burning (FINN, Wiedinmyer et al., 2011, and GFED, Giglio
+et al., 2010), biogenic VOCs (MEGAN; Guenther et al.,
+2006), and sea salt (Gong et al., 1997), were also considered.
+It should be noted that only one paper by Gao et al. (2017c)
+reported that the WRF-Chem model with the Gridpoint Sta-
+tistical Interpolation (GSI) data assimilation could improve
+the simulation accuracy during a wintertime pollution period.
+4
+Overview of research focuses in Asia
+4.1
+Feedbacks of natural aerosols
+4.1.1
+Mineral dust aerosols
+Due to the fact that dust storm events frequently occurred
+over Asia during 2000–2010, the research community has fo-
+cused on dust transportation and associated climatic effects
+(Gong et al., 2003b; Zhang et al., 2003a, b; Yasunari and Ya-
+mazaki, 2009; Lee et al., 2010; Choobari et al., 2014). Also,
+the detailed processes and physiochemical mechanisms of
+dust storms have been well understood and reviewed in de-
+tail (Shao and Dong, 2006; Uno et al., 2006; Huang et al.,
+2014; S. Chen et al., 2017b). To probe the radiative feed-
+backs of dust aerosols in Asia, Wang et al. (2010, 2013) ini-
+tiated modeling studies by a two-way coupled model, i.e., the
+GRAPES-CUACE model, to simulate direct radiative forcing
+(DRF) of dust and revealed that the feedback effects of dust
+aerosols could lead to decreasing surface wind speeds and
+then suppress dust emissions. Further modeling simulations
+by the same model (Wang and Niu, 2013) indicated that con-
+sidering dust radiative effects did not substantially improve
+the model performance of the air temperature at 2 m above
+the surface (T2), even when assimilating data from in situ
+and satellite observations into the model. Subsequently, sev-
+eral similar studies based on another two-way coupled model
+(WRF-Chem with the GOCART scheme) were conducted
+to investigate dust radiative forcing (including shortwave ra-
+diative forcing – SWRF – and longwave radiative forcing –
+LWRF) and ARI effects of dust on meteorological variables
+(PBLH, T2 and WS10) in different regions of Asia (Kumar
+et al., 2014; Chen et al., 2014; Jin et al., 2015, 2016b; L. Liu
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 20 ===
+5284
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Table 5. Summary of numerical representations of aerosol size distribution and composition in two-way coupled models (WRF-Chem, WRF-CMAQ, GRAPES-CUACE, WRF-
+NAQPMS, and GATOR-GCMOM) applied in Asia.
+Model
+Aerosol mecha-
+nism
+Modal approach
+Compositions
+Reference
+Aitken
+Accumulation
+Coarse
+Geometric
+diameters (µm)
+Standard devia-
+tions (µm)
+Geometric
+diameters
+(µm)
+Standard devia-
+tions (µm)
+Geometric
+diameters (µm)
+Standard devia-
+tions
+(µm)
+WRF-Chem
+v4.3.3
+MADE/
+SORGAM
+0.010
+1.7
+0.07
+2.0
+1.0
+2.5
+Water, BC, OC,
+sulfate,
+dust,
+and sea salt
+WRF-Chem codesa
+WRF-Chemb
+MAM3
+0.013
+(sulfate
+and
+secondary
+OM)
+1.6 (sulfate and
+secondary OM)
+0.068
+(sulfate,
+secondary OM,
+primary
+OM,
+BC, dust, and
+sea salt)
+1.8
+(sulfate,
+secondary OM,
+primary
+OM,
+BC, dust, and
+sea salt)
+2.0 (sea salt),
+1.0 (dust)
+1.8 (sea salt and
+dust)
+Sulfate,
+methane
+sulfonic
+acid
+(MSA),
+OM,
+BC,
+sea
+salt,
+and dust
+Easter et al. (2004)
+Liu et al. (2012)
+WRF-Chemb
+MAM7
+0.013
+(sulfate
+and
+secondary
+OM and BC)
+1.6
+(sulfate,
+OM, and BC)
+0.068
+(sulfate
+and BC)
+0.068 (primary
+OM)
+0.2 (sea salt)
+0.11 (dust)
+1.8 (sulfate and
+BC)
+1.6
+(primary
+OM)
+1.8 (sea salt)
+1.8 (dust)
+2.0 (sea salt)
+1.0 (dust)
+2.0 (sea salt)
+1.8 (dust)
+Sulfate,
+methane
+sulfonic
+acid
+(MSA),
+OM,
+BC,
+sea
+salt,
+and dust
+Easter et al. (2004)
+Liu et al. (2012)
+WRF-CMAQ
+(before CMAQ
+v5.2)
+AERO5
+0.010
+1.7
+0.07
+2.0
+1.0
+2.2
+Water,
+water-
+soluble
+BC,
+insoluble,
+sea
+salt
+CMAQ codesc
+WRF-CMAQ
+(after
+CMAQ
+v5.2)
+AERO6
+and
+AERO7
+0.015
+1.7
+0.08
+2.0
+0.60
+2.2
+Water,
+water-
+soluble
+BC,
+insoluble,
+sea
+salt
+CMAQ codesd
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 21 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5285
+Table 5. Continued.
+Model
+Aerosol mecha-
+nism
+Modal approach
+Compositions
+Reference
+Aitken
+Accumulation
+Coarse
+Geometric
+diameters (µm)
+Standard devia-
+tions (µm)
+Geometric
+diameters
+(µm)
+Standard devia-
+tions (µm)
+Geometric
+diameters (µm)
+Standard devia-
+tions
+(µm)
+WRF-
+NAQPMS
+AERO5
+0.052
+1.9
+0.146
+1.8
+0.80
+1.9
+Nitrate,
+dust,
+BC,
+OC,
+sea
+salt,
+sulfate,
+ammonium,
+other
+primary
+particles
+Z. Wang et al. (2014)
+GRAPES-
+CUACE
+CUACE
+0.10 (BC and
+OC)
+1.7
+(BC
+and
+OC)
+0.25
+(sulfate
+and nitrate)
+1.7 (sulfate and
+nitrate)
+3.0 (dust)
+1.7 (dust)
+Nitrate,
+dust,
+BC,
+OC,
+sea
+salt,
+sulfate,
+ammoniumc
+Zhou et al. (2012)
+GRAPES-
+CUACE
+CUACE
+Unclear
+Unclear
+0.37 (BC and
+OC)
+0.42 (BC and
+OC)
+Unclear
+Unclear
+Nitrate,
+dust,
+BC,
+OC,
+sea
+salt,
+sulfate,
+ammoniumf
+Zhang et al. (2021)
+Sectional approach
+WRF-Chem
+v4.3.3
+MOSAIC
+0.039–0.156, 0.156–0.625, 0.625–2.5, 2.5–10.0 µm (4 bins)
+0.039–0.078, 0.078–0.156, 0.156–0.312, 0.312–0.625, 0.625–1.25, 1.25–2.5, 2.5–5.0, 5.0–10.0 µm (8 bins)
+Water, BC, OC,
+sulfate,
+dust,
+and sea salt
+WRF-Chem codesa
+WRF-Chemb
+MADRID
+0.0216–10 µm (8 bins)
+Water, BC, OC,
+sulfate,
+dust,
+and sea salt
+Zhang et al. (2016b)
+WRF-Chem
+v4.3.3
+GOCART
+0.1–1.0, 1.0–1.8, 1.8–3.0, 3.0–6.0, 6.0–10.0 (5 bins for dust)
+0.1–0.5, 0.5–1.5, 1.5–5.0, 5.0–10.0 (4 bins for sea salt)
+Dust
+and
+sea
+salt
+WRF-Chem codesa
+GRAPES-
+CUACE
+CUACE
+0.005–0.01, 0.01–0.02, 0.02–0.04, 0.04–0.08, 0.08–0.16, 0.16–0.32, 0.32–0.64, 0.64–1.28, 1.28–2.56,
+2.56–5.12, 5.12–10.24, 10.24–20.48 µm (12 bins)
+Nitrate,
+dust,
+BC,
+OC,
+sea
+salt,
+sulfate,
+ammonium
+Zhou et al. (2012)
+GATOR-
+GCMOM
+GATOR2012
+0.002–50 µm (14 bins)
+42 speciese
+Jacobson (2002, 2012b)
+a Ofﬁcial released version of WRF-Chem. b Speciﬁc version of WRF-Chem. c https://github.com/USEPA/CMAQ/blob/5.1/models/CCTM/aero/aero6/AERO_DATA.F (last access: 20 March 2022).
+d https://github.com/USEPA/CMAQ/blob/5.2/CCTM/src/aero/aero6/AERO_DATA.F (last access: 20 March 2022). e More detailed components are presented in the ﬁrst column of Table 2. f Initial size distribution is a trimodal lognormal distribution.
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 22 ===
+5286
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+et al., 2016; Bran et al., 2018; Su and Fung, 2018a, b; Zhou
+et al., 2018). These studies demonstrated that dust aerosols
+could induce negative radiative forcing (cooling effect) at the
+top of the atmosphere (TOA) as well as the surface (including
+both Earth’s and sea surfaces) and positive radiative forcing
+(warming effect) in the ATM (Wang et al., 2013; Chen et al.,
+2014; Kumar et al., 2014; M. M. Li et al., 2017a; Bran et al.,
+2018; Li and Sokolik, 2018; Su and Fung, 2018b). More thor-
+ough analyses of the radiative effects of dust in Asia (Wang et
+al., 2013; Li and Sokolik, 2018) pointed out that dust aerosols
+played opposite roles in the shortwave and longwave bands
+so that the dust SWRF at TOA and the surface (cooling ef-
+fects) as well as in the ATM (warming effects) was offset
+partially by the dust LWRF (warming effects at TOA and the
+surface but cooling effects in the ATM). It was noteworthy
+that adding a more detailed mineralogical composition to the
+dust emissions for WRF-Chem could alter the dust SWRF at
+TOA from cooling to warming and then lead to a positive net
+radiative forcing at TOA (Li and Sokolik, 2018). These dif-
+ferent conclusions showed some degree of uncertainty in the
+coupled model simulations of dust aerosols’ radiative forcing
+that needs to be further investigated in the future.
+Dust aerosols can act not only as water-insoluble cloud
+condensation nuclei (CCN) (Kumar et al., 2009) but also as
+ice nuclei (IN) (Lohmann and Diehl, 2006) since they are re-
+ferred to as ice-friendly (Thompson and Eidhammer, 2014).
+Therefore, activation and heterogeneous ice nucleation pa-
+rameterizations (INPTs) with respect to dust aerosols were
+developed and incorporated into WRF-Chem to explore ACI
+effects as well as both ARI and ACI effects of dust aerosols
+in Asia (Jin et al., 2015, 2016b; Y. Zhang et al., 2015a; Su and
+Fung, 2018a, b; K. Wang et al., 2018). During dust storms,
+including the adsorption activation of dust particles played
+vital roles in the simulations of ACI-related cloud properties,
+with a 45 % increase in cloud droplet number concentration
+(CDNC) compared to a simpler aerosol activation scheme
+in WRF-Chem (K. Wang et al., 2018). More sophisticated
+INPTs implemented in WRF-Chem that take dust particles
+into account as IN resulted in substantial modiﬁcations of
+cloud and ice properties as well as surface meteorological
+variables and air pollutant concentrations in model simula-
+tions (Y. Zhang et al., 2015a; Su and Fung, 2018b). Y. Zhang
+et al. (2015a) determined that dust aerosols acting either as
+CCN or IN made model results rather different regarding
+radiation, T2, precipitation, and number concentrations of
+cloud water and ice. Su and Fu (2018b) described the ACI
+effects of dust as having fewer impacts on the radiative forc-
+ing than its ARI effects, and dust particles could promote
+(demote) ice (liquid) clouds in the middle to upper (lower
+to middle) troposphere over EA. With turning on both ARI
+and ACI effects of dust, fewer low-level clouds and more
+mid- and high-level clouds were detected that contributed to
+cooling at the Earth’s surface and in the lower atmosphere as
+well as warming in the middle to upper troposphere (Su and
+Fung, 2018b). Mineral dust particles transported by the west-
+erly and southwesterly winds from the Middle East (ME) af-
+fected the radiative forcing at TOA and the Earth’s surface
+as well as in the ATM by the dust-induced ARI and ACI in
+the Arabian Sea and the Indian subcontinent, subsequently
+changing the circulation patterns, cloud properties, and char-
+acteristics related to the India summer monsoon (ISM; Jin
+et al., 2015, 2016a). Moreover, the effects of dust on pre-
+cipitation are not only complex but also highly uncertain, as
+evidenced by several modeling investigations targeting a va-
+riety of areas in Asia (Jin et al., 2015, 2016a, b; Y. Zhang
+et al., 2015a; Su and Fung, 2018b). Less precipitation from
+model simulations including dust effects was found at EA,
+and dust particles acting mainly as CCN or IN inﬂuenced pre-
+cipitation in a rather different way (Y. Zhang et al., 2015a).
+A positive response of ISM rainfall to dust particles from
+the ME was reported by Jin et al. (2015) and was less af-
+fected by dust storms from local sources and NWC (Jin et
+al., 2016b). Jin et al. (2016a) further elucidated the fact that
+the impacts of ME dust on ISM rainfall were highly sensi-
+tive to the imaginary refractive index of the dust setting in
+the model, so accurate simulations of the dust–rainfall in-
+teraction depended on more precise representation of radia-
+tive absorptions of dust in two-way coupled models. About
+a 20 % increase or decrease in rainfall due to the dust ef-
+fects was detected in different areas over EA from the WRF-
+Chem simulations (Su and Fung, 2018b). However, it should
+be mentioned that a few studies targeting DRF of dust in
+Asia based on WRF-Chem simulations but without enabling
+aerosol–radiation feedbacks (Ashraﬁet al., 2017; S. Chen et
+al., 2017b; Tang et al., 2018) were not included in this paper.
+Along with the modeling research on the effects of dust
+aerosols on meteorology, their impacts on air quality in Asia
+were explored using two-way coupled models (Wang et al.,
+2013; Chen et al., 2014; Kumar et al., 2014; M. M. Li et
+al., 2017a; Li and Sokolik, 2018). Many early modeling re-
+search work involving two-way coupled models with dust
+only looked into the ARI or direct radiative effects of dust
+particles, which are described as follows. Taking a spring-
+time dust storm from the Thar Desert into consideration in
+WRF-Chem, the modeled aerosol optical depth (AOD) and
+Ångström exponent (as indicators of aerosol optical prop-
+erties and unique proxies for the surface particulate matter
+pollution) demonstrated that turning on the ARI effects of
+dust could reduce biases in their simulations, but were un-
+derestimated in northern India (Kumar et al., 2014). Wang
+et al. (2013) pointed out that in EA, including the longwave
+radiative effects of dust in the GRAPES-CUACE dust model
+lowered relative errors of the modeled AOD by 15 % com-
+pared to simulations only considering shortwave effects of
+dust. Comparisons against both satellite and in situ observa-
+tions showed that the WRF-Chem model was able to capture
+the general spatiotemporal variations of the optical proper-
+ties and size distribution of dust particles over the main dust
+sources in EA, such as the Taklimakan and Gobi deserts, but
+overestimated AOD during summer and fall and also exhib-
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 23 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5287
+ited positive (negative) biases in the ﬁne (coarse) mode of
+dust particles (Chen et al., 2014). Besides the ARI effects of
+dust, the heterogeneous chemistry on dust particles’ surface
+added in WRF-Chem accounted for 80 % of the net reduc-
+tions of O3, NO2, NO3, N2O5, HNO3, qOH, HO2 q, and H2O2
+when a springtime dust storm struck the Nanjing megacity of
+EC (M. M. Li et al., 2017a). In CA, AOD was overestimated
+by the WRF-Chem model, but its simulation improved when
+more detailed mineral components of dust particles were in-
+corporated in the model (Li and Sokolik, 2018). Later on,
+more investigations started to focus on both ARI and ACI
+effects of dust aerosols. With consideration of ARI as well
+as both ARI and ACI of dust particles from the ME, dur-
+ing the ISM period, the WRF-Chem model reproduced AOD
+spatial distributions but underpredicted (overpredicted) AOD
+over the Arabian Sea (the Arabian Peninsula) compared with
+satellite observations and AOD reanalysis data (Jin et al.,
+2015, 2016a, b). In EA, K. Wang et al. (2018) demonstrated
+that including both ARI and ACI effects of dust in WRF-
+Chem caused lower O3 concentrations, and by incorporating
+INPTs, the WRF-Chem model simulated the surface PM10
+concentrations (Su and Fung, 2018a) well with reduced (el-
+evated) surface concentrations of OH, O3, SO2−
+4 , and PM2.5
+(CO, NO2, and SO2) (Y. Zhang et al., 2015a). It is worth not-
+ing that how to partition dust particles into the ﬁne mode and
+coarse mode or initialize their size distribution in coupled
+models can affect simulations in many ways and requires
+more detailed measurements at the source areas and further
+modeling studies.
+4.1.2
+Wildﬁre, sea salt, and volcanic ash
+In the maritime SEA region, peat and forest ﬁres triggered
+by El Niño induced drought conditions and released a huge
+amount of smoke particles, which promoted dire air pollu-
+tion problems in the downstream areas, and their ARI ef-
+fects simulated by WRF-Chem enhanced radiative forcing
+at the TOA and the atmospheric stability (Ge et al., 2014).
+Ge et al. (2014) also pointed out that the ARI effects of
+these ﬁres impaired (intensiﬁed) sea breeze during daytime
+(land breeze at nighttime) over this region so that their im-
+pacts on cloud cover could be positive or negative in dif-
+ferent areas and time periods (day or night). Sea salt and
+volcanic ash are also important natural aerosols for regions
+near seashores as are active volcanoes and surrounding ar-
+eas, but modeling studies of their ARI and ACI effects are
+relatively scarce in Asia. Based on WRF-Chem simulations,
+Kedia et al. (2019a) demonstrated that the feedbacks of sea
+salt aerosols impacted convective and non-convective precip-
+itation rather variously in different areas of the Indian sub-
+continent. Jiang et al. (2019a, b) also used WRF-Chem with
+and without sea salt emissions to evaluate the effects of sea
+salt on rainfall in Guangdong Province of China, but unfortu-
+nately, no feedbacks were considered in the simulations. So
+far there has been no investigation targeting aerosol effects of
+volcanic ash from eruptions in Asia using coupled models.
+4.2
+Feedbacks of anthropogenic aerosols
+Atmospheric pollutants from anthropogenic sources are the
+leading causes of heavy pollution events occurring in Asia
+due to the acceleration of urbanization, industrialization, and
+population growth in recent decades, particularly in China
+and India, and their ARI and/or ACI effects on meteorology
+and air quality have been quantitatively examined using two-
+way coupled models (Kumar et al., 2012a, b; Li and Liao,
+2014; J. Wang et al., 2014; B. Zhang et al., 2015; M. Gao
+et al., 2016a; Yao et al., 2017; Z. Wang et al., 2018; Archer-
+Nicholls et al., 2019; Bharali et al., 2019). This modeling
+research work has been primarily focused on the ARI and/or
+ACI effects of anthropogenic aerosols, their speciﬁc chemi-
+cal components (especially the light-absorbing aerosols, i.e.,
+BC and brown carbon – BrC), and aerosols originating from
+different sources. The major ﬁndings are outlined as follows
+with respect to the effects of anthropogenic aerosol feed-
+backs on meteorology and air quality.
+Concerning the meteorological responses, most papers
+treated anthropogenic aerosols as a whole to explore their
+effects on meteorological variables based on coupled model
+simulations by enabling ARI and/or ACI in WRF-Chem,
+WRF-CMAQ, WRF-CMAQ, GRAPES-CUACE, and WRF-
+NAQPMS (Kumar et al., 2012b; J. Wang et al., 2014;
+Z. Wang et al., 2014; H. Wang et al., 2015; B. Zhang et al.,
+2015; X. Zhang et al., 2018; Zhao et al., 2017; Nguyen et al.,
+2019a, b; Bai et al., 2020). Generally, the main ARI effects of
+anthropogenic aerosols resulted in decreases in SWRF, T2,
+WS10, and PBLH, as well as increases in surface relative
+humidity (RH2) and temperature in the ATM, which further
+suppressed PBL development (Y. Gao et al., 2015; Xing et
+al., 2015c; M. M. Li et al., 2017b; Zhang et al., 2018; Nguyen
+et al., 2019a, b). H. Wang et al. (2015) utilized GRAPES-
+CUACE with ARI to study a summer haze case in the NCP
+area and discovered that the ARI effects made the subtropi-
+cal high less intense (−14 hPa) to help pollutants in the area
+dissipate. In Asia, ACI effects of anthropogenic aerosols on
+cloud properties and precipitation are relatively complex. On
+the one hand, anthropogenic aerosols activated as CCN en-
+hanced CDNC and LWP and then slowed down the precipita-
+tion onset, but their impacts on precipitation amounts varied
+in different seasons and areas in China (Zhao et al., 2017).
+Targeting a summertime rainstorm in the middle reaches of
+the Yangtze River (MRYR) in China, sensitivity studies using
+WRF-Chem unveiled that CDNC, cloud water contents, and
+precipitation decreased (increased) with low (high) anthro-
+pogenic emission scenarios due to the ACI effects, and these
+variations tended to depend on atmospheric humidity (Bai
+et al., 2020). The modeling investigations with WRF-Chem
+aiming at the ISM (Kedia et al., 2019a) and a disastrous
+ﬂood event in southwestern China (SWC) (Fan et al., 2015)
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 24 ===
+5288
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+pointed out that the simulated convective process was sup-
+pressed and convective (non-convective) precipitation was
+inhibited (enhanced) by the ARI and ACI effects of accumu-
+lated anthropogenic aerosols, but these effects could invig-
+orate convection and rainfall in the downwind mountainous
+area at nighttime (Fan et al., 2015). On the other hand, how
+anthropogenic aerosols act in the ice nucleation processes
+is still open to debate (Zhao et al., 2019), and these pro-
+cesses need to be represented accurately in two-way coupled
+models. However, until now no study has been performed
+to simulate the ACI effects of anthropogenic aerosol serv-
+ing as IN in Asia using two-way coupled models. Therefore,
+in Asia, further investigations are needed targeting cloud
+and/or ice processes involving anthropogenic aerosols (in-
+cluding their size, composition, and mixing state) in two-way
+coupled models. Meanwhile, several studies not only dis-
+cussed aerosol feedbacks but also focused on the additional
+effects of topography or the urban heat island on meteorol-
+ogy (Zhong et al., 2015, 2017; D. Wang et al., 2019). Utiliz-
+ing the GATOR-GCMOM model at global and local scales,
+Jacobson et al. (2015, 2019) explored the impacts of land use
+changes due to the unprecedented expansions of megacities,
+such as Beijing and New Delhi in Asia, from 2000 to 2009
+on meteorology and air quality.
+Hitherto there were several attempts to ascertain the effects
+of different chemical components of anthropogenic aerosols
+on meteorology in Asia (Huang et al., 2015; Ding et al.,
+2016, 2019; J. Gao et al., 2018; Z. Wang et al., 2018; Archer-
+Nicholls et al., 2019). First of all, Asia is the region in the
+world with the highest BC emissions due to burning of a
+large amount of fossil fuels and biomass, and this has in-
+creasingly attracted many researchers to probe into the ARI
+and/or ACI effects of BC (IPCC, 2013). As the most impor-
+tant absorbing aerosol, BC induced the largest mean DRF at
+the TOA (positive), in the ATM (positive), and at the sur-
+face (negative) over China during 2006 (Huang et al., 2015).
+Ding et al. (2016) and Z. Wang et al. (2018) further applied
+WRF-Chem with feedbacks to investigate how aerosol–PBL
+interactions involving BC suppressed the PBL development,
+which deteriorated air quality in Chinese cities and was de-
+scribed as the “dome effect” (namely, BC warms the atmo-
+sphere and cools the surface, suppresses the PBL develop-
+ment, and eventually results in more accumulation of pollu-
+tants). This dome effect of BC promoted advection–radiation
+fog and fog–haze formation in the YRD area through altering
+the land–sea circulation pattern and increasing the moisture
+level (Ding et al., 2019). J. Gao et al. (2018) also pointed out
+that BC in the ATM modiﬁed the vertical proﬁles of heating
+rate and equivalent potential temperature in Nanjing, China.
+In India, the ARI effects of BC enhanced convective activi-
+ties, meridional ﬂows, and rainfall in northeastern India dur-
+ing the pre-monsoon season but could either enhance or sup-
+press precipitation during the monsoon season in different
+parts of the Indian subcontinent (Soni et al., 2018). More-
+over, the ARI effects of BC on surface meteorological vari-
+ables were larger than its ACI effects in EC (Archer-Nicholls
+et al., 2019; Ding et al., 2019). Besides BC, the BrC por-
+tion of organic aerosol (OA) emitted from agriculture residue
+burning (ARB) was included in WRF-Chem with the param-
+eterization scheme suggested by Saleh et al. (2014), and the
+model simulations in EC revealed that at the TOA, the net
+DRF of OA was −0.22 W m−2 (absorption and scattering
+DRF were +0.21 and −0.43 W m−2, respectively), but the
+BC’s DRF was still the highest (+0.79 W m−2) (Yao et al.,
+2017). As mentioned above, it is obvious that ARI and ACI
+effects of different aerosol components are substantially dis-
+tinctive, and many other aerosol compositions (e.g., sulfate,
+nitrate, and ammonium) besides BC and BrC should be taken
+into considerations in future modeling studies in Asia.
+ARB is a common practice in many Asian countries af-
+ter harvesting and before planting, and it can deteriorate
+air quality quickly as one of the most important sources
+of anthropogenic aerosols, so it has been attracting much
+attention among the public and scientists worldwide (Reid
+et al., 2005; Koch and Del Genio, 2010; J. Chen et al.,
+2017; Yan et al., 2018; Hodshire et al., 2019). Recently, the
+effects of ARB aerosols on meteorology has been widely
+explored using the two-way coupled model (WRF-Chem)
+in many Asian countries and regions, such as EC (Huang
+et al., 2016; Wu et al., 2017; Yao et al., 2017; M. Li et
+al., 2018), southern China (SC) (Huang et al., 2019), and
+South Asia (SA) (Singh et al., 2020). In general, when ARB
+occurred, the WRF-Chem simulations from all the studies
+showed that the changes in radiative forcing induced by ARB
+aerosols were greater than by those from other anthropogenic
+sources, especially in the ATM. Also, all the modeling stud-
+ies indicated that ARB aerosols reduced (increased) radia-
+tive forcing at the surface (in the ATM), cooled (warmed)
+the surface (the atmosphere), and increased (decreased) at-
+mospheric stability (PBLH). Furthermore, the WRF-Chem
+simulations with ARI demonstrated that light-absorbing car-
+bonaceous aerosols (CAs) from ARB caused daytime (night-
+time) precipitation to decrease (increase) over Nanjing in EC
+during a post-harvest ARB event (Huang et al., 2016). Yao et
+al. (2017) pointed out that their WRF-Chem simulations in
+EC exhibited a larger direct radiative effect (DRE) induced
+by BC from ARB at the TOA than previous studies. Lately,
+several modeling studies using WRF-Chem targeted the ef-
+fects of ARI and both ARI and ACI due to ARB aerosols
+from countries in the Indochina, SEA, and SA regions dur-
+ing the planting and harvesting time (Zhou et al., 2018; Dong
+et al., 2019; Huang et al., 2019; Singh et al., 2020). Zhou et
+al. (2018) investigated how ARB aerosols from SEA mixed
+with mineral dust and other anthropogenic aerosols while be-
+ing lifted to the middle to lower troposphere over the source
+region and transported to the YRD area and then affected
+meteorology and air quality there. The inﬂuences of ARI
+and ACI caused by ARB aerosols from Indochina were con-
+trary: namely, the ARI (ACI) effects made the atmosphere
+over SC warmer (cooler) and drier (wetter), and the ARI ef-
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 25 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5289
+fects hindered cloud formation and suppressed precipitation
+there (Huang et al., 2019). Dong et al. (2019) found that the
+warming ARI effects of ARB aerosols were smaller over the
+source region (i.e., SEA) than the downwind region (i.e., SC)
+with cloudier conditions. Annual simulations regarding the
+ARI effects of ARB aerosols from SA (especially Myanmar
+and Punjab) indicated that CAs released by ARB reduced
+the radiative forcing at the TOA but did not change the pre-
+cipitation processes much when only the ARI effects were
+considered in WRF-Chem (Singh et al., 2020).
+Besides ARB, to our best knowledge, there were only a
+few research works quantitatively assessing the effects of an-
+thropogenic aerosols from different emission sources on me-
+teorology using WRF-Chem. M. Gao et al. (2018b) evalu-
+ated the responses of radiative forcing in China and India
+to aerosols from ﬁve emission sectors (power, industry, res-
+idential, BB, and transportation) and found that the power
+(residential) sector was the dominant contributor to the neg-
+ative (positive) DRF at the TOA over both countries due to
+high emissions of sulfate and nitrate precursors (BC), and
+the total sectoral contributions were in the order of power >
+residential > industry > BB > transportation (power > resi-
+dential > transportation > industry > BB) for China (India)
+during 2013. To pinpoint the ARI and ACI effects, Archer-
+Nicholls et al. (2019) reported that during January 2014, the
+aerosols from the residential emission sector induced larger
+SWRF (+1.04 W m−2) than LWRF (+0.18 W m−2) at the
+TOA and their DRF (+0.79 W m−2) was the largest, fol-
+lowed by their semi-direct effects (+0.54 W m−2) and indi-
+rect effects (−0.29 W m−2) over EC. This study further em-
+phasized that a realistic ratio of BC to total carbon from resi-
+dential emissions was critical for accurate simulations of the
+ARI and ACI effects with two-way coupled models.
+In terms of anthropogenic aerosol effects on air quality, the
+responses of PM2.5 have been widely investigated (J. Wang
+et al., 2014; Z. Wang et al., 2014; H. Wang et al., 2015;
+Y. Gao et al., 2015; M. Gao et al., 2016b; J. Gao et al.,
+2018; B. Zhang et al., 2015; X. Zhang et al., 2018; Zhao
+et al., 2017; Chen et al., 2019b; Nguyen et al., 2019a, b;
+Wu et al., 2019a), but fewer studies explored the responses
+of O3 and other species (Kumar et al., 2012b; B. Zhang
+et al., 2015; Xing et al., 2017; J. Li et al., 2018; Nguyen
+et al., 2019a, b). As summarized by Wu et al. (2019a) in
+their Table 1, observations and model simulations with WRF-
+Chem, WRF-CMAQ, WRF-CMAQ, GRAPES-CUACE, and
+WRF-NAQPMS all pointed out that the ARI effects pro-
+moted higher PM2.5 concentrations in China (J. Wang et al.,
+2014; Z. Wang et al., 2014; H. Wang et al., 2015; Y. Gao
+et al., 2015; M. Gao et al., 2016b; B. Zhang et al., 2015;
+X. Zhang et al., 2018; Chen et al., 2019b), and this was
+also true in other areas of Asia (e.g., India, EA, continental
+SEA) (M. Gao et al., 2018b; Nguyen et al., 2019a, b) dur-
+ing different seasons. At the same time, all the modeling in-
+vestigations revealed that the positive aerosol–meteorology
+feedbacks could further exacerbate pollution problems dur-
+ing heavy haze episodes. Based on WRF-Chem simulations,
+the ACI effects on PM2.5 were negligible compared to the
+ARI effects over EC (B. Zhang et al., 2015) but subject to
+a certain degree of uncertainty with no consideration of the
+ACI effects induced by cumulus clouds in the model (Y. Gao
+et al., 2015). Annual WRF-Chem simulations for 2014 by
+Zhang et al. (2018) indicated that even though the ARI ef-
+fects had bigger impacts on PM2.5 during wintertime than
+the ACI effects, the ARI and ACI impacts on PM2.5 were
+similar during other seasons, and the increase in PM2.5 due
+to the ACI effects was more noticeable in the wet season than
+the dry season. Using the process analysis method to distin-
+guish the contributions of different physical and chemical
+processes to PM2.5 over the NCP area, Chen et al. (2019b)
+applied WRF-Chem with ARI and ACI and found that be-
+sides local emissions and regional transport processes, ver-
+tical mixing contributed the most to the accumulation and
+dispersion of PM2.5 compared to chemistry and advection,
+and the ARI effects changed the vertical mixing contribution
+to daily PM2.5 variation from negative to positive. Regarding
+surface O3 concentrations, all the two-way coupled models
+with ARI, ACI, and both ARI and ACI predicted a reduced
+photolysis rate and O3 concentrations under heavy pollu-
+tion conditions through the radiation attenuation induced by
+aerosols and clouds. Further analyses indicated that the ARI
+effects impacted O3 positively through reducing vertical dis-
+persions (WRF-CMAQ, Xing et al., 2017), reducing O3 more
+during wintertime than summertime in EC (WRF-NAQPMS,
+J. Li et al., 2018), and suppressing (enhanced) O3 in the dry
+(wet) season in continental SEA (WRF-CMAQ, Nguyen et
+al., 2019b). Xing et al. (2017) applied the process analysis
+method in WRF-CMAQ with ARI and revealed that the im-
+pacts of ARI on the contributions of atmospheric dynam-
+ics and photochemistry processes to O3 over China varied
+in winter and summer months, and ARI induced the largest
+changes in photochemistry (dry deposition) of surface O3 at
+noontime in January (July). The process analysis in WRF-
+Chem with ARI and ACI indicated that the vertical mix-
+ing process played the most important role among the other
+physical and chemical processes (advection and photochem-
+istry) in surface O3 growth during 10:00–14:00 local time in
+Nanjing, China (Gao et al., 2018a). ARI and ACI not only
+affected PM2.5 and O3, but also other chemical species. For
+instance, CO and SO2 increased due to ARI and ACI over
+EC (B. Zhang et al., 2015), ARI caused midday (daily av-
+erage) OH increase (decrease) in July (January) over China
+(Xing et al., 2017), SO2, NO2, BC, SO2−
+4 , and NO−
+3 were
+enhanced but OH was reduced over China by ACI (Zhao
+et al., 2017), and ARI impacted SO2 and NO2 positively
+over EA (Nguyen et al., 2019a). Wu et al. (2019b) further
+analyzed how the aerosol liquid water involved in ARI and
+chemical processes (i.e., photochemistry and heterogeneous
+reactions) inﬂuenced radiation and PM2.5 (especially sec-
+ondary aerosols) over NCP during an intense haze event.
+Moreover, evaluations and sensitivity studies indicated that
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 26 ===
+5290
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+turning on aerosol feedbacks could improve the model per-
+formance for surface PM2.5, particularly during severe haze
+episodes (B. Zhang et al., 2015; X. Zhang et al., 2018; J. Li
+et al., 2018; H. Wang et al., 2018).
+With reference to the feedback effects of anthropogenic
+aerosol compositions on air quality, most modeling research
+work with WRF-Chem has focused on the ARI and ACI
+effects of BC and BrC, especially the dome effect that
+prompted the accumulation of pollutants (aerosols and O3)
+near the surface and in the PBL (Li and Liao, 2014; Ding
+et al., 2016, 2019; J. Gao et al., 2018; Z. Wang et al., 2018).
+At the same time, the ARI effects of BC undermined the low-
+level wind convergence and then led to a decrease in aerosols
+(sulfate and nitrate) and O3 (Li and Liao, 2014). With the
+process analysis methodology in WRF-Chem, J. Gao et
+al. (2018) indicated that compared to simulations without
+BC, the BC and PBL interaction slowed the O3 growth from
+late morning to early afternoon somewhat before O3 reached
+its maximum value at noon due to less vertical mixing in the
+PBL.
+Studies on the feedback effects of aerosols from different
+emission sectors on air quality were relatively limited and
+mainly involved with ARB emissions and assessments of
+emission controls during certain major air pollution events.
+Jena et al. (2015) applied WRF-Chem with aerosol feedbacks
+and investigated O3 and its precursors in SA due to regional
+ARB. Based on WRF-Chem simulations with enabling ARI
+and ACI, Wu et al. (2017) determined that aerosols emitted
+from ARB could be mixed and/or coated with urban aerosols
+while being transported to cities and contributed to heavy air
+pollution events there, such as in Nanjing, China. The ARI
+effects induced by ARB aerosols on O3 and NO2 concen-
+trations (−1 % and 2 %, respectively) were small compared
+to the contribution of precursors emitted from ARB to O3
+chemistry (40 %) in the ARB zone (M. Li et al., 2018). Pol-
+lutants emitted from natural and anthropogenic BB over In-
+dochina affected pollution levels over SC, and their ACI ef-
+fects removed aerosols more efﬁciently than the ARI effects
+that could make BB aerosols last longer in the ATM (Huang
+et al., 2019). Gao et al. (2017b) and Zhou et al. (2019)
+both utilized WRF-Chem to evaluate what role the ARI ef-
+fects played when dramatic emission reductions were imple-
+mented during the week of the Asia Paciﬁc Economic Co-
+operation Summit and concluded that the ARI reduction in-
+duced by decreased emissions led to a 6.7 %–10.9 % decline
+in PM2.5 concentrations in Beijing.
+4.3
+Human health effects
+Poor air quality poses risks to human health (Brunekreef and
+Holgate, 2002; Manisalidis et al., 2020); therefore, in the
+past several decades, air quality models have been used in
+epidemiology-related research to establish quantitative rela-
+tionships between concentrations of various pollutants and
+the burden of disease (including mortality and/or morbid-
+ity) as well as associated economic loss (Conti et al., 2017).
+In Asia, there were several studies that applied coupled air
+quality models with feedbacks to assess human health ef-
+fects of air pollutants under historical and future scenar-
+ios (M. Gao et al., 2015, 2017c; Ghude et al., 2016; Xing
+et al., 2016; Wang et al., 2017; Conibear et al., 2018a, b;
+Hong et al., 2019; Zhong et al., 2019). By applying WRF-
+Chem with ARI and ACI, M. Gao et al. (2015) estimated
+the health and ﬁnancial impacts induced by an intense air
+pollution event that happened in the NCP area during Jan-
+uary 2013 and concluded that the mortality, morbidity, and
+ﬁnancial losses over the Beijing area were USD 690, 69 070,
+and 253.8 million, respectively. Targeting the same case, Gao
+et al. (2017c) pointed out that turning on the data assimila-
+tion of surface PM2.5 observations in WRF-Chem not only
+improved model simulations but also made the premature
+death numbers increase by 2 % in the NCP area compared
+to simulations without the PM2.5 data assimilation. In In-
+dia, WRF-Chem simulations with aerosol feedbacks and up-
+dated population data revealed that the number of prema-
+ture deaths related to chronic obstructive pulmonary disease
+(COPD) caused by PM2.5 (O3) was 570 000 (12 000), re-
+sulting in shortened life expectancy (3.4 ± 1.1 years) and ﬁ-
+nancial expenses (USD 640 million) during 2011 (Ghude et
+al., 2016). Based on WRF-CMAQ simulations with ARI for
+21 years (1990–2010), Xing et al. (2016) pointed out that
+in EA the population-weighted PM2.5-induced mortality had
+an upward trend from 1990 (+3187) to 2010 (+3548), and
+the mean mortality caused by ARI-enhanced PM2.5 was 3.68
+times more than the decrease by ARI-reduced temperature.
+The same 21-year simulations also showed that from 1990
+to 2010, the PM2.5-related mortalities in EA and SA rose by
+21 % and 85 %, respectively, while they declined in Europe
+and high-income North America by 67 % and 58 %, respec-
+tively (Wang et al., 2017). Conibear et al. (2018a) applied
+WRF-Chem with ARI to study how different emission sec-
+tors affected human health in India and demonstrated that
+the residential energy use sector played the most critical role
+among other sectors and caused 511 000 premature deaths
+in 2014. Furthermore, Conibear et al. (2018b) investigated
+future PM2.5 pollution levels as well as health impacts in In-
+dia under different emission scenarios (business as usual and
+two emission control pathways) and deduced that the burden
+of disease driven by PM2.5 and population factors (growth
+and aging) in 2050 increased by 75 % under the business-as-
+usual scenario but decreased by 9 % and 91 % under the In-
+ternational Energy Agencies New Policy Scenario and Clean
+Air Scenario, respectively, compared with that in 2015. The
+sensitivity study using WRF-Chem with ARI under a variety
+of emission scenarios, population projections, and concen-
+tration response functions (CRFs) for the years of 2008 and
+2050 demonstrated that CRFs (future emission projections)
+were the main sources of uncertainty in the total mortality
+estimations related to PM2.5 (O3) in China (Zhong et al.,
+2019). Applying a suite of models, including WRF-CMAQ
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 27 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5291
+with ARI, climate, and epidemiology, Hong et al. (2019) in-
+ferred that under Representative Concentration Pathway 4.5,
+future mortalities could be 12 100 and 8900 per year in China
+led by PM2.5 and O3, respectively, and the climate-driven
+weather extremes could add 39 % and 6 % to future mortali-
+ties due to a stable atmosphere and heat waves, respectively.
+Ten Hoeve and Jacobson (2012) applied GATOR-GCMOM
+and a human exposure model to estimate the local and world-
+wide health effects induced by the 2011 Fukushima nuclear
+accident and a hypothetical one in California, US.
+5
+Effects of aerosol feedbacks on model
+performance
+Even though there are a certain number of research papers
+using two-way coupled models to quantify the effects of
+aerosol feedbacks on regional meteorology and air quality in
+Asia, model performances impacted by considering aerosol
+effects varied to some extent. This section provides a sum-
+mary of model performance by presenting the SIs of meteo-
+rology and air quality variables as shown in Table S2. These
+SIs were collected from the selected papers supplying these
+indices and deﬁned as papers with SIs (PSIs) (listed in Ta-
+bles B2–B3 of Appendix B). As mentioned in Sect. 3, inves-
+tigations of ACI effects were very limited, and there were no
+former studies simultaneously exploring aerosol feedbacks
+with and without both ARI and ACI turned on. Here, we
+only compared the SIs for simulations with and without ARI
+in the same study, as summarized in Appendix Tables B4–
+B5. It should be pointed out that all the reported evaluation
+results either from individual models or inter-model compar-
+ison studies were extracted and put into Table S2.
+5.1
+Model performance for meteorology variables
+With certain emissions, accurate simulations of meteorolog-
+ical elements are critical to air quality modeling and predic-
+tion (Seaman, 2000; Bauer et al., 2015; Appel et al., 2017;
+Saylor et al., 2019). Targeting meteorological variables, we
+summarized their SIs and further analyzed the variations of
+SIs on different simulated timescales and among multiple
+models.
+5.1.1
+Overall performance
+Figure 3 shows the compiled statistical indicators (correla-
+tion coefﬁcient – R – in black; mean bias – MB – and root
+mean square error – RMSE – in blue) of T2 (◦C), RH2 (%),
+and speciﬁc humidity (SH2, g kg−1) at 2 m, as well as WS10
+(m s−1) from PSIs (a–d) and simulations with and without
+ARI (marked as ARI and NO-ARI in e–h). In this ﬁgure and
+the following ﬁgures, NP and NS are the number of publica-
+tions and samples with SIs, respectively, and are summed up
+in Appendix Table B2. In these two tables, we also listed
+the NS of positive (red upward arrow) and negative (blue
+downward arrow) biases for the meteorological and air qual-
+ity variables in parentheses in the MB column. Note that NS
+in Fig. 3e–h and Appendix Table B4 counted the samples
+of SIs provided by the simulations simultaneously with and
+without ARI. Also, the 5th, 25th, 75th, and 95th percentiles
+of SIs are illustrated in box-and-whisker plots; the dashed
+line in the box is the mean value (not median), and the cir-
+cles are outliers.
+The evaluations for T2 (Fig. 3a) from PSIs revealed that in
+Asia coupled models performed rather well for temperature
+(mean R = 0.90) with RMSE ranging from 0.64 to 5.90 ◦C,
+but 60 % of samples showed the tendency towards tempera-
+ture underestimations (mean value of MB = −0.20 ◦C) with
+the largest average MB (−0.31 ◦) occurring during winter
+months (70 samples). Underestimations of temperature have
+been reported not only from modeling studies by using WRF
+or coupled models, but also in Asia, Europe, and North
+America (García-Díez et al., 2013; Brunner et al., 2015;
+Makar et al., 2015b; Yahya et al., 2015; Gao et al., 2019). The
+WRF simulations in China (Gao et al., 2019) and the US (US
+Environmental Protection Agency, 2019) also showed win-
+tertime cold biases of T2, but in Europe warm biases were re-
+ported (García-Díez et al., 2013). This temperature bias was
+probably related to the impacts of model resolutions (Kuik
+et al., 2016), urban canopies (Liao et al., 2014), and PBL
+schemes (Hu et al., 2013). With the ARI turned on in the
+coupled models, modeled temperatures (limited papers with
+12 samples) were improved somewhat. The mean correlation
+coefﬁcient increased from 0.93 to 0.95, and RMSE decreased
+slightly (Fig. 3e), but average MB of temperature decreased
+from −0.98 to −1.24 ◦C. In short, temperatures from PSIs
+or simulations with and without ARI turned on agreed well
+with observations but were mostly underestimated, and the
+negative bias of T2 simulated by models with ARI turned on
+got worse; the reasons behind it will be explained in Sect. 6.
+Figure 3b and c illustrate that RH2 was simulated reason-
+ably well (mean R = 0.73) and the modeled SH2 was also
+well correlated with observations (R varied between 0.85 and
+1.00). RH2 and SH2 from more than half of the samples had
+slightly positive and negative mean biases with average MB
+values of 0.4 % and −0.01 g kg−1, respectively. The overes-
+timations of RH2 could be caused by the negative bias of T2
+(Cuchiara et al., 2014). Compared with results without ARI
+effects, statistics of RH2 and SH2 from simulations with ARI
+showed better R and RMSE. However, the increased posi-
+tive mean biases (average MBs of RH2 and SH2 were from
+6.4 % to 7.6 % and from 0.07 to 0.11 g kg−1, respectively)
+indicated that turning on ARI could cause further overpre-
+diction of humidity variables. Overall, the modeled RH2 and
+SH2 were in good agreement with observations with slight
+overestimations and underestimations, respectively, and the
+limited studies showed that RH2 and SH2 simulated by mod-
+els with ARI turned on had marginally larger positive biases
+relative to the results without ARI.
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 28 ===
+5292
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Compared with the correlation coefﬁcients of T2, RH2,
+and SH2, mean R (0.59) of WS10 was the smallest with a
+large ﬂuctuation ranging from 0.14 to 0.98 (Fig. 3d). The
+meta-analysis also indicated that most modeled WS10 tended
+to be overestimated (81 % of the samples) with the average
+MB value of 0.79 m s−1, and the mean RMSE value was
+2.76 m s−1. The general overpredictions of WS10 by WRF
+(Mass and Ovens, 2011) and coupled models (Y. Gao et al.,
+2015; M. Gao et al., 2018a) have been explained by possible
+out-of-date geographical data, coarse model resolutions, and
+lack of better representations of urban canopy physics. The
+PSIs with ARI effects suggested that the correlation of wind
+speed was slightly improved (mean R from 0.56 to 0.57), and
+the average RMSE and positive MB decreased by 0.003 and
+0.051 m s−1, respectively (Fig. 3h). The collected SIs indi-
+cated relatively poor performance of modeled WS10 (most
+wind speeds were overestimated) compared to T2 and hu-
+midity, but turning on ARI in coupled models could improve
+WS10 simulations somewhat.
+Besides the SIs discussed above, very limited papers re-
+ported the normalized mean error (NME) (%) of surface me-
+teorological variables (T2, SH2, RH2, and WS10) simulated
+by two-way coupled models (WRF-Chem and WRF-CMAQ)
+in Asia, which is summarized in Table B7. The evaluations
+with two-way coupled models in Asia showed that the over-
+all mean percent errors of T2, SH2, RH2, and WS10 were
+22.71 %, 10.32 %, 13.94 %, and 51.28 %, respectively. The
+ranges of NME (%) values were quite wide for T2 (from
+−0.48 % to 270.20 %) and WS10 (from 0.33 % to 112.28 %)
+reported by the limited studies. Note that no NME of sur-
+face meteorological variables simulated by two-way coupled
+models simultaneously with and without enabling the ARI
+effects was mentioned in these studies.
+5.1.2
+Comparisons of SIs for meteorology using
+different coupled models
+Also, to examine how different coupled models (i.e., WRF-
+Chem, WRF-CMAQ, WRF-NAQPMS, GRAPES-CUACE,
+and GATOR-GCMOM) performed in Asia with respect to
+meteorological variables, the SIs were extracted from PSIs in
+terms of these ﬁve coupled models and displayed in Fig. 4.
+The SIs for T2, RH2, SH2, and WS10 from WRF-NAQPMS,
+GRAPES-CUACE, and GATOR-GCMOM simulations were
+missing or had rather limited samples so that the discus-
+sion here only focuses on the WRF-Chem and WRF-CMAQ
+simulations. Moreover, the SIs sample size from studies in-
+volving WRF-Chem was generally larger than that involving
+WRF-CMAQ, except for SH2.
+As seen in Fig. 4a, the modeled T2 by both WRF-CMAQ
+and WRF-Chem was well correlated with observations, but
+WRF-CMAQ (mean R = 0.95) outperformed WRF-Chem
+(mean R = 0.90) to some extent. On the other hand, WRF-
+CMAQ underestimated T2 (mean MB = −1.39 ◦C), but
+WRF-Chem slightly overestimated it (mean MB = 0.09 C)
+(Fig. 4e). The RMSE of modeled T2 by both models was at
+a similar level with mean RMSE values of 2.51 and 2.31 ◦C
+by WRF-CMAQ and WRF-Chem simulations, respectively
+(Fig. 4i).
+Both WRF-Chem and WRF-CMAQ performed better for
+SH2 (mean R = 0.96 and 0.97, respectively) than RH2
+(mean R = 0.75 and 0.73, respectively) (Fig. 4b and c),
+which might be due to the inﬂuence of temperature on
+RH2 (Bei et al., 2017). Also, the modeled RH2 (SH2) by
+WRF-Chem correlated better (worse) with observations than
+those by WRF-CMAQ. The mean RMSE of modeled RH2
+(Fig. 4j) by WRF-Chem (11.1 %) was lower than that by
+WRF-CMAQ (14.3 %), but the mean RMSE of modeled SH2
+(Fig. 4k) by WRF-Chem (2.25 g kg−1) was higher than that
+by WRF-CMAQ (0.71 g kg−1). It is seen in Fig. 4f and d
+that WRF-CMAQ overestimated RH2 and SH2 (average MB
+were 5.30 % and 0.07 g kg−1, respectively), and WRF-Chem
+underpredicted RH2 (average MB = −0.32 %) and SH2 (av-
+erage MB,= −0.06 g kg−1). Generally, the modeled RH2
+and SH2 were reproduced more reasonably by WRF-Chem
+than by WRF-CMAQ.
+The modeled WS10 by both WRF-Chem and WRF-
+CMAQ (Fig. 4d) correlated with observations on the same
+level with the mean R of 0.56. The mean RMSEs of mod-
+eled WS10 by WRF-Chem and WRF-CMAQ were 1.54 and
+2.28 m s−1, respectively, as depicted in Fig. 4l. Both mod-
+els overpredicted WS10 to some extent with average MBs
+of 0.55 m s−1 (WRF-CAMQ) and 0.84 m s−1 (WRF-Chem),
+respectively. These results demonstrated that overall WRF-
+CMAQ and WRF-Chem had similar model performance for
+WS10.
+In general, WRF-CMAQ performed better than WRF-
+Chem for T2 but worse for humidity (RH2 and SH2),
+and both models’ performance for WS10 was very sim-
+ilar. WRF-Chem overestimated T2, RH2, and WS10 and
+underestimated SH2 slightly, while WRF-CMAQ overpre-
+dicted humidity and WS10 but underpredicted T2. Compared
+to WRF-Chem and WRF-CMAQ, the very few SIs sam-
+ples indicated that for the meteorological variables exclud-
+ing SH2, WRF-NAQPMS simulations matched observations
+better than GRAPES-CUACE simulations, but more applica-
+tions and statistical analyses of these two models are needed
+to make this kind of comparison conclusive.
+5.2
+Model performance for air quality variables
+5.2.1
+Overall performance
+The results of the overall statistical evaluation for the online
+air quality simulations are presented in Fig. 5, and all labels
+and colors indicate that the SIs are the same as those for me-
+teorological variables. In this ﬁgure and following ﬁgures,
+NP and NS are the number of publications and samples with
+SIs, respectively, and are summed up in Table B3. In Fig. 5a,
+the correlation between the simulated and observed PM2.5
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 29 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5293
+Figure 3. Quantile distributions of R, MB, and RMSE for simulated surface meteorological variables by the ﬁve coupled models (WRF-
+Chem, WRF-CMAQ, GRAPES-CUACE, WRF-NAQPMS, and GATOR-GCMOM) (a–d) and comparisons of statistical indices with and
+without ARI (e–h) in Asia.
+Figure 4. Quantile distributions of the statistical indices for simulated surface meteorological variables by WRF-Chem, WRF-CMAQ,
+GRAPES-CUACE, WRF-NAQPMS, and GATOR-GCMOM in Asia.
+concentrations from PSIs shows that in Asia coupled mod-
+els performed relatively well for PM2.5 (mean R = 0.63),
+but RMSE was between −87.60 and 80.90, and more than
+half of the samples of simulated PM2.5 were underestimated
+(mean MB = −2.08 µgm−3). Note that NS in Fig. 5c and d
+and Table B5 counted the samples of SIs provided by the
+simulations simultaneously with and without ARI. With the
+ARI turned on in the coupled models, modeled PM2.5 con-
+centrations (limited papers with 15 samples) were improved
+somewhat. The mean R slightly increased from 0.71 to 0.72,
+and mean absolute MB decreased from 4.10 to 1.33 µgm−3
+(Fig. 5c), but RMSE of PM2.5 concentrations slightly in-
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 30 ===
+5294
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+creased from 35.40 to 36.20 µgm−3. In short, PM2.5 with and
+without ARI agreed well with observations but was mostly
+underestimated, and PM2.5 bias simulated by models became
+overpredicted.
+Compared with PM2.5, mean R (0.59) of O3 was rela-
+tively smaller (Fig. 5b). The statistical analysis also showed
+the most modeled O3 concentrations tended to be overesti-
+mated (76 % of the samples) with the average MB value of
+8.05 µgm−3, and the mean RMSE value was 32.65 µgm−3.
+The 14 PSIs with ARI effects suggested that the correlation
+of O3 was slightly improved (mean R from 0.58 to 0.64),
+and the average RMSE and MB were decreased by 15.93
+and 1.55 µgm−3, respectively (Fig. 5d). The collected studies
+indicated relatively poor performance of modeled O3 com-
+pared to PM2.5, but turning on ARI in coupled models im-
+proved O3 simulations somewhat.
+In addition to the SIs analyzed above and similar to the
+surface meteorological variables, the NME (%) of PM2.5 and
+O3 is listed in Table B7. The limited studies with WRF-
+Chem and WRF-CMAQ indicated that the overall mean per-
+cent errors of PM2.5 and O3 were 47.63 % (from 29.55 %
+to 104.70 %) and 43.03 % (from 21.10 % to 127.00 %), re-
+spectively. With the ARI effects enabled in WRF-Chem in
+different seasons over the China domain, the NME (%) of
+PM2.5 increased slightly during most seasons, except during
+a spring month with little change (Zhang et al., 2018). An-
+other study by Nguyen et al. (2019b) revealed that the NME
+(%) of PM2.5 and O3 simulated by WRF-CMAQ became a
+little worse in SEA compared to the simulations without ARI.
+5.2.2
+Comparisons of SIs for air quality using different
+coupled models
+Figure 6 shows the SIs for PM2.5 and O3 from different cou-
+pled models, and only WRF-Chem and WRF-CMAQ simu-
+lations are discussed for the same reason as in Sect. 5.1.2.
+The modeled PM2.5 by WRF-CMAQ (mean R = 0.69) out-
+performed WRF-Chem (mean R = 0.62) to some extent
+(Fig. 6a), and the RMSE of modeled PM2.5 by WRF-
+CMAQ (33.24 µgm−3) was smaller than that by WRF-Chem
+(56.16 µgm−3). With respect to MB, WRF-CMAQ over-
+estimated PM2.5 (mean MB = +1.60 µgm−3), but WRF-
+Chem slightly underestimated it (mean R = −3.12 µgm−3)
+(Fig. 6c). Figure 6b shows that the modeled O3 by WRF-
+CMAQ (0.60) correlated better with observations than those
+by WRF-Chem (0.47), but the mean RMSE of modeled O3
+(Fig. 6f) by WRF-Chem (27.13 µgm−3) was lower than that
+by WRF-CMAQ (35.19 µgm−3). It is seen in Fig. 6d that
+both WRF-CMAQ and WRF-Chem overestimated O3, with
+mean MBs of 11.98 and 7.21 µgm−3, respectively. Gener-
+ally, the modeled PM2.5 and O3 were reproduced more rea-
+sonably by WRF-CMAQ than by WRF-Chem, even though
+there were many more samples available from WRF-Chem
+simulations than WRF-CMAQ simulations.
+6
+Impacts of aerosol feedbacks in Asia
+Aerosol feedbacks not only impact the performances of two-
+way coupled models but also the simulated meteorological
+and air quality variables to a certain extent. In this sec-
+tion, we collected and quantiﬁed the variations (Table S3)
+of these variables induced by ARI and/or ACI from the mod-
+eling studies in Asia. Due to limited sample sizes in the col-
+lected papers, the target variables only include radiative forc-
+ing, surface meteorological parameters (T2, RH2, SH2, and
+WS10), PBLH, cloud, precipitation, and PM2.5 and gaseous
+pollutants.
+6.1
+Impacts of aerosol feedbacks on meteorology
+6.1.1
+Radiative forcing
+With regard to radiative forcing, most studies with two-
+way coupled models in Asia focused on the effects of dust
+aerosols (Dust), BC emitted from ARB (ARB_BC) and an-
+thropogenic sources (Anthro_BC), and total anthropogenic
+aerosols (Anthro). Figure 7 presents the variations of sim-
+ulated SWRF and LWRF at the bottom of the atmosphere
+(BOT), TOA, and in the ATM due to aerosol feedbacks, and
+detailed information on these variations is compiled in Ta-
+ble S5. In this ﬁgure, the color bars show the range of ra-
+diative forcing variations, and the black tick marks inside
+the color bars represent these variations extracted from all
+the collected papers. It should be noted that in this ﬁgure
+all the radiative forcing variations were plotted regardless of
+temporal resolutions of data reporting and simulation dura-
+tions. Apparently in Asia, most studies targeted the SWRF
+variations induced by anthropogenic aerosols at the BOT
+that exhibited the largest differences ranging from −140.00
+to −0.45 W m−2, with the most variations (88 % of sam-
+ples) concentrated in the range of −50.00 to −0.45 W m−2.
+The SWRF variations due to anthropogenic aerosols in the
+ATM and at the TOA were −2.00 to +120.00 and −6.50
+to 20.00 W m−2, respectively. There were many fewer stud-
+ies reporting LWRF variations caused by anthropogenic
+aerosols, which ranged from −10.00 to +5.78, −1.91 to
++3.94, and −4.26 to +1.21 W m−2 at the BOT, TOA, and
+in the ATM, respectively.
+Considering BC from anthropogenic sources and ARB,
+they both led to positive SWRF at the TOA (with mean
+values of 2.69 and 7.55 W m−2, respectively) and in the
+ATM (with mean values of 11.70 and 25.45 W m−2, respec-
+tively) but negative SWRF at the BOT (with mean values
+of −18.43 and −14.39 W m−2, respectively). The responses
+of LWRF to Anthro_BC and ARB_BC at the BOT (in the
+ATM) on average were 4.01 and 0.72 W m−2 (−1.89 and
+−3.24 W m−2), respectively, and weak at the TOA (+0.92
+and −0.53 W m−2, respectively). The SWRF variations in-
+duced by dust were in the range of −233.00 to −1.94,
+−140.00 to +25.70 W m−2, and +1.44 to +164.80 W m−2
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 31 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5295
+Figure 5. Quantile distributions of statistical indices for simulated PM2.5 and O3 (a, b) by the ﬁve two-way coupled models (WRF-Chem,
+WRF-CMAQ, GRAPES-CUACE, WRF-NAQPMS, and GATOR-GCMOM) and comparisons of statistical indices with and without ARI (c,
+d) in Asia.
+Figure 6. Quantile distributions of R, MB, and RMSE of PM2.5 and O3 simulated by WRF-Chem, WRF-CMAQ, GRAPES-CUACE,
+WRF-NAQPMS, and GATOR-GCMOM in Asia.
+at the BOT, TOA, and in the ATM, respectively. The LWRF
+variations caused by dust were the largest (with mean values
+of 22.83, +5.20, and −22.12 W m−2 at the BOT, TOA, and
+in the ATM, respectively) compared to the ones caused by
+anthropogenic aerosols and BC aerosols from anthropogenic
+sources and ARB.
+As shown in Fig. 7, SWRF variations at the BOT caused
+by total aerosols (sum of Anthro, Anthro_BC, ARB_BC,
+and dust) have been widely assessed in Asia. Therefore,
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 32 ===
+5296
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Figure 7. Variations of shortwave and longwave radiative forcing (SWRF and LWRF) simulated by two-way coupled models (WRF-Chem,
+WRF-CMAQ, GRAPES-CUACE, WRF-NAQPMS, and GATOR-GCMOM) with aerosol feedbacks at the bottom and top of the atmosphere
+(BOT and TOA) as well as in the atmosphere (ATM) in Asia.
+we further analyzed their spatiotemporal distributions and
+inter-regional differences, which are displayed in Fig. 8.
+Figure 8a presents the SWRF variations over different ar-
+eas of Asia (the acronyms used in Fig. 8 are listed in Ta-
+ble B1) at different timescales. In Asia, almost 41 % of the
+selected papers investigated SWRF in terms of its monthly
+variations, 36 % its hourly and daily variations, and 23 %
+its seasonal and yearly variations. Most studies reported
+that aerosol-induced SWRF variations primarily occurred in
+NCP, EA, China, and India. At the hourly scale, the range of
+SWRF decrease was from −350.00 to −5.90 W m−2 (mean
+value of −106.92 W m−2) during typical pollution episodes,
+and signiﬁcant variations occurred in EA. The daily and
+monthly mean SWRF reductions varied from −73.71 to
+−5.58 W m−2 and −82.20 to −0.45 W m−2, respectively,
+with relatively large perturbations in NCP. At the seasonal
+and yearly scales, the SWRF changes ranged from −22.54
+to −3.30 and −30.00 to −2.90 W m−2 with mean values
+of −11.28 and −11.82 W m−2, respectively, with EA as the
+most researched area.
+To identify the differences of aerosol-induced SWRF vari-
+ations between high- (Asia) and low-polluted regions (Eu-
+rope and North America), their inter-regional comparisons
+are depicted in Fig. 8b. This ﬁgure does not include informa-
+tion about temporal resolutions of data reporting and dura-
+tions of model simulations with ARI and/or ACI, but it in-
+tends to delineate the range of SWRF changes due to aerosol
+feedbacks. The SWRF variations ﬂuctuated from −233.00 to
+−0.45, −100.00 to −1.00, and −600.00 to −1.00 W m−2 in
+Asia, Europe, and North America, respectively. It should be
+pointed out that the two extreme values were caused by dust
+(−233.00 W m−2) in Asia and wildﬁres (−600.00 W m−2) in
+North America. Overall, the median value of SWRF reduc-
+tions due to ARI and/or ACI in Asia (−15.92 W m−2) was
+larger than those in North America (−10.50 W m−2) and Eu-
+rope (−7.00 W m−2).
+6.1.2
+Temperature, wind speed, humidity, and PBLH
+The impact of aerosols on radiation can inﬂuence the en-
+ergy balance, which eventually alters other meteorological
+variables. The summary of aerosol-induced variations of T2,
+WS10, RH2, SH2, and PBLH in different regions of Asia as
+well as at different temporal scales is provided in Table 6. In
+this table, the minimum and maximum values were collected
+from the corresponding papers, and the mean values were
+calculated by adding all the variations from these papers and
+then dividing by the number of samples.
+Overall, aerosol effects led to decreases in T2, WS10,
+and PBLH with average changes of −0.65 ◦C, −0.13 m s−1,
+and −60.70 m, respectively, as well as increases in humidity
+(mean 1RH2 = 2.56 %) in most regions of Asia. On aver-
+age, the hourly aerosol-induced changes in surface meteo-
+rological variables (T2, WS10, and RH2) and PBLH were
+the largest among the different timescales. At the hourly
+timescale, the mean variations of T2, WS10, RH2, and PBLH
+due to ARI and/or ACI were −1.85 ◦C, −0.32 m s−1, 4.60 %,
+and −165.84 m, respectively, with their absolute maximum
+values in EC, YRD, NCP, and NCP, respectively. Compared
+to variations at the hourly timescale, smaller daily variations
+of T2, WS10, RH2, and PBLH were caused by aerosol ef-
+fects, and their mean values were −0.63 ◦C, −0.15 m s−1,
++2.89 %, and −34.61 m, respectively. The largest daily vari-
+ations of T2, WS10, RH2, and PBLH occurred in NCP, EC,
+EC, and SEC, respectively. For other timescales (monthly,
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 33 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5297
+Figure 8. Responses of shortwave radiation forcing to aerosol feedbacks in different areas and periods in Asia (a) and the inter-regional
+comparisons of its variations in Asia, Europe, and North America (b).
+seasonal, and yearly), the respective mean variations of T2,
+RH2, and PBLH induced by aerosol effects were com-
+parable. However, the WS10 perturbations at the monthly
+timescale were about 2 to 3 times higher than those at the sea-
+sonal and yearly timescales. High variations at the monthly,
+seasonal, and yearly timescales were reported in NCP (T2,
+RH2, and PBLH), EA (T2, WS10, and PBLH), and PRD
+(T2 and PBLH). In addition, compared to T2 and PBLH, the
+aerosol-induced variations of WS10 and humidity were less
+revealed.
+6.1.3
+Cloud and precipitation
+In the included publications, only a few papers focused on
+the effects of aerosol feedbacks on cloud properties (cloud
+fraction, LWP, ice water path - IWP, CDNC and cloud effec-
+tive radius) and precipitation characteristics (amount, spatial
+distribution, peak occurrence, and onset time) using two-way
+coupled models in Asia, as shown in Table 7. In this table, the
+abbreviations representing aerosol emission sources (dust,
+ARB_BC, Anthro_BC, and Anthro) and regions in Asia are
+deﬁned in Table B1. The plus and minus signs indicate in-
+crease and decrease, respectively.
+The variations of cloud properties and precipitation char-
+acteristics induced by ARI and/or ACI are rather complex
+and not uniform in different parts of Asia and time peri-
+ods. BC from both ARB and anthropogenic sources reduced
+cloud fraction through ARI and both ARI and ACI in several
+areas in China. ARI and/or ACI induced by anthropogenic
+aerosols could increase or decrease cloud fraction and affect
+cloud fraction differently in various atmospheric layers and
+time periods. Considering EA and subareas in China, anthro-
+pogenic aerosols tended to increase LWP through ARI and
+ACI as well as ACI alone but decrease LWP in some areas
+of SC (ARI and ACI) at noon and in the afternoon during
+summertime and NC (ACI) in winter. ARI and ACI induced
+by anthropogenic BC aerosols had negative effects on LWP
+except during daytime in CC. Dust aerosols increased both
+LWP and IWP through ACI in EA, which was reported only
+by one study. The increase (decrease) in CDNC caused by the
+ARI and ACI effects of anthropogenic (anthropogenic BC)
+aerosols in EC during summertime was reported. Through
+ACI, anthropogenic aerosols affected CDNC positively in
+EA and China. Compared to anthropogenic aerosols, dust
+aerosols could have much larger positive impacts on CDNC
+via ACI in springtime over EA. The ACI effects of an-
+thropogenic aerosols reduced the cloud effective radius over
+China (January) and EA (July).
+Among all the variables describing cloud properties and
+precipitation characteristics, the variations of precipitation
+amount were studied the most using two-way coupled mod-
+els in Asia. How turning on ARI and/or ACI in coupled mod-
+els can change precipitation amount is not unidirectional and
+depends on many factors, including different aerosol sources,
+areas, emission levels, atmospheric humidity, precipitation
+types, seasons, and time of a day. Under high emission levels
+as well as at slightly different humidity levels of RH > 85 %
+with increasing emissions, the ACI effects of anthropogenic
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 34 ===
+5298
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Table 6. Summary of variations of surface meteorological variables and planetary boundary layer height (PBLH) caused by aerosol feedbacks
+simulated by two-way coupled models (WRF-Chem, WRF-CMAQ, GRAPES-CUACE, WRF-NAQPMS, and GATOR-GCMOM) in different
+regions of Asia and at different temporal scales.
+Region
+Timescale
+1T2 [mean] (◦C)
+1WS10 [mean] (m s−1)
+1RH2/SH2 [mean]
+1PBLH [mean] (m)
+EC
+hours
+−8.00 to −0.20 [−2.68]
+−300.00 to −50.00 [−175.00]
+EA
+hours
+−3.00 to −2.00 [−2.50]
+YRD
+hours
+−1.40 to −1.00 [−1.15]
+−0.80 to −0.10 [−0.41]
+−276.00 to −29.90 [−105.42]
+NCP
+hours
+−2.80 to −0.20 [−1.05]
+−0.30 to −0.10 [−0.23]
+1.00 % to 12.00 % [4.60 %]
+−287.20 to −147.00 [−217.10]
+Hourly mean
+−1.85
+−0.32
+4.60 %
+−165.84
+NCP
+days
+−2.00 to −0.10 [−0.88]
+−0.4 to −0.01 [−0.17]
+0.51 % to 4.10 % [2.52 %]
+−111.40 to −10.00 [−49.07]
+EC
+days
+−0.94 to −0.65 [−0.79]
+−0.52 to −0.37 [−0.45]
+1.92 % to 9.75 % [5.84 %]
+India
+days
+−1.60 to 0.10 [−0.75]
+SEC
+days
+−1.38 to −0.18 [−0.70]
+−0.07 to 0.05 [−0.023]
+−0.37 % to 6.57 % [2.63 %]
+−84.1 to −27.55 [−53.62]
+NEA
+days
+−0.52
+−0.08
+−46.39
+MRYR
+days
+−0.16
+−0.01
+0.56 %
+−16.46
+India
+days
+−6.90
+Daily mean
+−0.63
+−0.15
+2.89 %
+−34.61
+India
+months
+−0.45
+NCP
+months
+−1.30 to −0.06 [−0.43]
+1.30 % to 4.70 % [2.53 %]
+−109.00 to −5.48 [−36.01]
+NEA
+months
+−0.30
+−0.10
+−50.00
+PRD
+months
+−0.60 to 0.13 [−0.16]
+EA
+months
+−0.45 to −0.03 [−0.13]
+−35.70 to −13.00 [−24.35]
+China
+months
+−0.89 to 0.60 [−0.12]
+−66.60 to −2.30 [−25.67]
+EC
+months
+−0.30 to −0.05 [−0.11]
+−13.10 to −6.20 [−9.65]
+Monthly mean
+−0.24
+−0.10
+2.53 %
+−29.13
+EA
+seasons
+−0.58 to −0.30 [−0.40]
+−0.05 to −0.02 [−0.035]
+−64.62 to −30.70 [−43.27]
+SEA
+seasons
+−0.39 to −0.03 [−0.21]
+−0.06 to −0.01 [−0.035]
+−48.33 to −6.71 [−27.52]
+Seasonal mean
+−0.31
+−0.035
+−34.61
+PRD
+years
+−0.27
+−45.00
+TP
+years
+−0.24
+SEA
+years
+−0.21
+−0.03
+−27.25
+EA
+years
+−0.03
+0.13 g kg−1
+−46.47 to −45.00 [−45.74]
+EC
+years
+−0.014
+0.21 %
+Yearly mean
+−0.24
+−0.025
+0.21 %
+−39.33
+aerosols induced precipitation increase in the MRYR area of
+China. Over the same area, precipitation decreased due to
+the ACI effects of anthropogenic aerosols with low emission
+levels and RH < 80 %. In PRD, wintertime precipitation was
+enhanced by the ACI effects of anthropogenic aerosols but
+inhibited by ARI. In South Korea (SK), summertime pre-
+cipitation was both enhanced and inhibited by the ACI and
+ARI effects of anthropogenic aerosols. In locations upwind
+(downwind) of Beijing, rainfall amount was raised (low-
+ered) by the ARI effects of anthropogenic aerosols but low-
+ered (raised) by ACI. Both ARI and ACI induced by anthro-
+pogenic aerosols had positive impacts on total, convective,
+and stratiform rain in India during the summer season, and
+the increase in convective rain was larger than those of strati-
+form. Summertime precipitation amounts could be enhanced
+or inhibited at various subareas inside simulation domains
+over India, China, and Korea and during daytime or night-
+time due to ARI and ACI of anthropogenic aerosols. Over
+China, dust-induced ACI decreased (increased) springtime
+precipitation in CC (western part of NC), and over India, dust
+aerosols from local sources and ME had positive impacts on
+total, convective, and stratiform rain through ARI and ACI.
+Simulations in India also revealed that precipitation could be
+increased in some subareas but decreased in another, and ab-
+sorptive (non-absorptive) dust enhanced (inhibited) summer-
+time precipitation via ARI and ACI. The ARI (ACI) effects
+of BC from ARB caused precipitation reduction (increase) in
+SEC, but CAs emitted from ARB (ARB_CAs) caused rain-
+fall enhancement in Myanmar. During the pre-monsoon sea-
+son, ARI induced by anthropogenic BC could lead to +42 %
+variations of precipitation in northeastern India (NEI) and
+−5 % to −8 % in southern India (SI) during the monsoon sea-
+son. Considering both ARI and ACI effects, BC from ARB
+and sea salt aerosols enhanced or inhibited precipitation in
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+https://doi.org/10.5194/acp-22-5265-2022
+
+=== PAGE 35 ===
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+5299
+different parts of India, and BC from anthropogenic sources
+enhanced (inhibited) nighttime (daytime) rainfall in CC (NC
+and SC) at the rate of +1 to +4 mm d−1 (−2 to −6 mm d−1)
+during the summer season. With respect to spatial variations,
+6.5 % larger rainfall area in PRD was caused by ARI and ACI
+effects under 50 % reduced anthropogenic emissions. ACI in-
+duced by anthropogenic aerosols tended to delay the peak
+occurrence time and onset time of precipitation by 1 to 9 h in
+China and South Korea.
+6.2
+Impacts of aerosol feedbacks on air quality
+Aerosol effects not only gave rise to changes in meteorologi-
+cal variables but also air quality. Table 8 (the minimum, max-
+imum, and mean values were deﬁned in the same way as in
+Table 6) summarizes the variations of atmospheric pollutant
+concentrations induced by aerosol effects in different regions
+of Asia and at different timescales. In Asia, most modeling
+studies with coupled models targeted the impacts of aerosol
+feedbacks on surface PM2.5 and O3 concentrations, with only
+a few focusing on other gaseous pollutants.
+Simulation results showed that turning on aerosol feed-
+backs in coupled models generally made PM2.5 concen-
+trations increase in different regions of Asia at various
+timescales, which stemmed from a decrease in shortwave
+radiation, T2, WS10, and PBLH and an increase in RH2.
+Some studies did show negative impacts of aerosol effects
+on hourly, daily, and seasonal PM2.5 at some areas that
+could be attributed to ACI effects, changes in transport and
+dispersion patterns, reductions in humidity levels, and sec-
+ondary aerosol formation (B. Zhang et al., 2015; Yang et
+al., 2017; Zhan et al., 2017; K. Wang et al., 2018). Simi-
+lar to the perturbations of surface meteorological variables
+due to aerosol effects, the hourly PM2.5 variations and the
+range were the largest compared to those at other timescales.
+The largest PM2.5 increases were reported in NCP, SEC, EA,
+SEA, and PRD at the hourly, daily, monthly, seasonal, and
+yearly timescales with average values of 23.48, 14.73, 16.50,
+1.12, and 2.90 µgm−3, respectively.
+In addition to PM2.5, gaseous pollutants (O3, NO2, SO2,
+CO, and NH3) are impacted by ARI and/or ACI effects
+as well. As shown in Table 8, general reductions of ozone
+concentrations were reported in Asia across all the mod-
+eling domains and timescales based on coupled models’
+simulations. However, the inﬂuences of aerosol feedbacks
+on atmospheric dynamics and stability, as well as photo-
+chemistry (photolysis rate and ozone formation regimes)
+could make ozone concentrations increase somewhat in
+summer months or during the wet season (Xing et al.,
+2017; Jung et al., 2019; Nguyen et al., 2019b). The largest
+hourly, daily, monthly, seasonal, and annual variations of
+O3 occurred in YRD (−32.80 µgm−3), EC (−5.97 µgm−3),
+China
+(−23.90 µgm−3),
+EA
+(−4.48 µgm−3),
+and
+EA
+(−2.76 µgm−3). Along with reduced O3 due to ARI and/or
+ACI, NO2 concentrations were enhanced with average
+changes of +12.30 µgm−3 (YRD) at the hourly scale and
++0.66 µgm−3 (EA) at both the seasonal and yearly scales,
+which could be attributed to slower photochemical reactions,
+strengthened atmospheric stability, and O3 titration (Nguyen
+et al., 2019b). Regarding other gaseous pollutants, limited
+studies pointed out that daily and annual SO2 concentra-
+tions increased in NEA and EA due to lower PBLH induced
+by the ARI effects of anthropogenic aerosols (Jung et al.,
+2019; Nguyen et al., 2019b). The seasonal SO2 reduction
+was rather large, which is related to higher PBLH induced
+by the ACI effects of dust aerosols in the NCP area of EA
+(K. Wang et al., 2018). The slight increase in seasonal SO2
+was reported in the whole domain of EA due to lower PBLH
+caused by ARI effects of anthropogenic aerosols (Nguyen et
+al., 2019b). There was only one study that depicted an in-
+creased CO (NH3) concentration in EC (NEA) due to both
+the ARI and ACI (ARI) effects of anthropogenic aerosols,
+but these results may not be conclusive.
+7
+Conclusions
+Two-way coupled models have been applied in the US and
+Europe extensively and then in Asia due to frequent occur-
+rences of severe air pollution events accompanied by rapid
+economic growth in the region. Until now, no comprehensive
+study has been conducted to elucidate the recent advances in
+two-way coupled models’ applications in Asia. This paper
+provides a critical overview of the current status and research
+focuses of related modeling studies using two-way coupled
+models in Asia between 2010 and 2019, and it summarizes
+the effects of aerosol feedbacks on meteorological and air
+quality variables from these studies.
+By systematically searching peer-reviewed publications
+with several scientiﬁcally based search engines along with a
+variety of keyword combinations and applying certain selec-
+tion criteria, 160 relevant papers were identiﬁed. Our biblio-
+metric analysis results (as schematically illustrated in Fig. 9)
+showed that in Asia, research activities with two-way cou-
+pled models have increased gradually in the past decade,
+and ﬁve two-way coupled models (WRF-Chem, WRF-
+CMAQ, WRF-NAQPMS, GRAPES-CUACE, and GATOR-
+GCMOM) were extensively utilized to explore the ARI
+and/or ACI effects in Asia focusing on several high aerosol
+loading areas (e.g., EA, India, China, and NCP) during win-
+tertime and/or severe pollution events, with fewer investiga-
+tions looking into other areas and seasons with low pollution
+levels. Among the 160 papers, nearly 82 % of them focused
+on ARI (72 papers) and both ARI and ACI effects (60 pa-
+pers), but papers only considering ACI effects were relatively
+limited. The ARI and/or ACI effects of natural mineral dust,
+BC and BrC from anthropogenic sources, and BC from ARB
+were mostly investigated, while a few studies quantitatively
+assessed the health impacts induced by aerosol effects.
+https://doi.org/10.5194/acp-22-5265-2022
+Atmos. Chem. Phys., 22, 5265–5329, 2022
+
+=== PAGE 36 ===
+5300
+C. Gao et al.: Two-way coupled meteorology and air quality models in Asia
+Table 7. Summary of changes in cloud properties and precipitation characteristics due to aerosol feedbacks simulated by two-way coupled
+models (WRF-Chem, WRF-CMAQ, GRAPES-CUACE, WRF-NAQPMS, and GATOR-GCMOM) in Asia.
+Variables
+Variations (aerosol effects)
+Simulation
+time period
+Regions

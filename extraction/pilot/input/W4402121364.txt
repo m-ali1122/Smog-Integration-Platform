@@ -1,0 +1,1038 @@
+=== PAGE 1 ===
+1
+Vol.:(0123456789)
+Scientific Reports |        (2024) 14:20412  
+| https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports
+Transforming air pollution 
+management in India with AI 
+and machine learning technologies
+Kuldeep Singh Rautela  & Manish Kumar Goyal *
+A comprehensive approach is essential in India’s ongoing battle against air pollution, combining 
+technological advancements, regulatory reinforcement, and widespread societal engagement. 
+Bridging technological gaps involves deploying sophisticated pollution control technologies and 
+addressing the rural–urban disparity through innovative solutions.  The review found that integrating 
+Artificial Intelligence and Machine Learning (AI&ML) in air quality forecasting demonstrates promising 
+results with a remarkable model efficiency. In this study, initially, we compute the PM2.5 concentration 
+over India using a surface mass concentration of 5 key aerosols such as black carbon (BC), dust (DU), 
+organic carbon (OC), sea salt (SS) and sulphates (SU), respectively. The study identifies several regions 
+highly vulnerable to PM2.5 pollution due to specific sources. The Indo-Gangetic Plains are notably 
+impacted by high concentrations of BC, OC, and SU resulting from anthropogenic activities. Western 
+India experiences higher DU concentrations due to its proximity to the Sahara Desert. Additionally, 
+certain areas in northeast India show significant contributions of OC from biogenic activities. 
+Moreover, an AI&ML model based on convolutional autoencoder architecture underwent rigorous 
+training, testing, and validation to forecast PM2.5 concentrations across India. The results reveal its 
+exceptional precision in PM2.5 prediction, as demonstrated by model evaluation metrics, including a 
+Structural Similarity Index exceeding 0.60, Peak Signal-to-Noise Ratio ranging from 28–30 dB and 
+Mean Square Error below 10 μg/m3. However, regulatory challenges persist, necessitating robust 
+frameworks and consistent enforcement mechanisms, as evidenced by the complexities in predicting 
+PM2.5 concentrations. Implementing tailored regional pollution control strategies, integrating 
+AI&ML technologies, strengthening regulatory frameworks, promoting sustainable practices, and 
+encouraging international collaboration are essential policy measures to mitigate air pollution in India.
+Keywords  Air pollution, Technological innovation, Regulatory frameworks, Societal engagement, Global 
+collaboration
+Air pollution has emerged as a critical global environmental health issue, with 92% of the world’s population 
+exposed to pollutant levels exceeding air quality guidelines1,2. This widespread exposure poses significant health 
+risks, including increased incidence of respiratory diseases, cardiovascular problems, and premature mortality3,4. 
+In India specifically, ambient particulate matter (PM) exposure has been linked to an estimated 1.1 million 
+premature deaths annually, with air pollution becoming the fourth leading cause of mortality nationwide5,6. The 
+economic impact is also substantial, with the World Bank estimating that air pollution costs India 3–8% of its 
+GDP due to healthcare expenses, reduced productivity, and premature deaths7.
+Atmospheric aerosols, particularly black carbon, organic carbon, dust, sea salt, and sulfates, have been exten-
+sively researched in South and Southeast Asia over the past two decades8. However, the magnitude of these 
+impacts is largely influenced by spatio-temporal variability and the composition of these aerosols9. Aerosols, 
+including, are significant constituents of atmospheric PM and account for approximately 30–70% of the fine aero-
+sol mass over urban areas in India5,10. However, in recent decades, this concern has increased notably, primarily 
+attributed to the rapid surge in population, unplanned urban development, and the expansion of industries11,12. 
+India, home to the world’s largest population share at 17.76%, faces a significant environmental challenge, with 
+many of its cities (eg; Delhi, Mumbai, Kolkata) ranking among the most polluted on the global scale13,14. An 
+investigation based on World Health Organization (WHO) data from 2008–2013 brought attention to India’s 
+status among the most polluted nations15. India has faced alarming and extensive air pollution incidents in the 
+OPEN
+Department of Civil Engineering, Indian Institute of Technology Indore, Simrol, Indore 453552, Madhya Pradesh, 
+India. *email: mkgoyal@iiti.ac.in
+
+=== PAGE 2 ===
+2
+Vol:.(1234567890)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+last twenty years, prompting substantial concern among regulatory authorities. The Indo-Gangetic Plain (IGP) 
+is highly susceptible to severe pollution incidents, notably prevalent in the post-monsoon and winter period16. 
+Similarly, in many metropolitan cities across India, such as Delhi, air quality has deteriorated to hazardous levels. 
+Concentrations of particulate matter (PM2.5 and PM10) have surged beyond 500 µg/m3, while nitrogen oxides 
+(NO2) have exceeded 10 µg/m3. Additionally, ozone (O3) and sulfur dioxide (SO2) levels have surpassed 5 µg/
+m3, alongside other pollutants17. The concentration of these pollutants, often surpassing 500 µg/m3, far exceeds 
+WHO’s safe annual limit of 10 µg/m3 and India’s national ambient air quality standards (NAAQS) of 40 µg/m3 
+during winters18. According to the Economic Times, 12.25 million vehicles are registered in Delhi, growing at 
+a rate of 7% per annum, and they account for 67% of the total pollution19,20. Additionally, Coal-based thermal 
+power plants and small-scale industries each contribute 12% to the pollution, including emissions from vari-
+ous industrial units followed by the agricultural and biomass burning in Delhi and surrounding areas20. This 
+increased pollution level has raised considerable concern among authorities and stakeholders, prompting focused 
+efforts towards addressing this critical issue9. The urgency of addressing air pollution in India is evident through 
+compelling data illustrating its significant impact across various sectors.
+AI & ML have become pivotal in addressing air pollution by harnessing big data analytics, utilising advanced 
+computing systems, scalable storage, and parallel processing technologies21–23. These innovations enable compre-
+hensive management and mitigation strategies for various air pollutants, bridging the gap between atmospheric 
+and climate sciences through sophisticated data-driven approaches. Previous studies have proposed various 
+AI&ML-based models as pivotal components for air pollution and aerosol transport5,8,24–26. Initially, research-
+ers have introduced succinct and efficient statistical models for practical applications. These statistical models 
+primarily encompass multiple linear regression (MLR)27 and autoregression moving average (ARMA)28 methods. 
+The predominant use of linear hypotheses in developing statistical models contrasts with the inherent nonlinear 
+properties exhibited by pollutant concentrations. Consequently, researchers have advocated for integrating data 
+mining methods29 and machine learning models30–32 designed to accommodate nonlinear predictions in study-
+ing air pollutants. However, the notably nonlinear and non-stationary nature of pollutants poses challenges for 
+achieving high prediction accuracy with these models. As a result, several studies have turned to various deep 
+learning techniques8,33–36 to enhance the prediction of air pollutant levels.
+Despite numerous efforts to forecast concentration of major pollutants, comprehending the complex relation-
+ship among diverse influencing factors remains a persistently challenging task. Studies exploring the relevance of 
+these factors in predicting pollutants have been scarce and constrained in scope37,38. Typically, researchers tend 
+to utilize all accessible features and input them into prediction models. While it holds true that AI&ML models 
+exhibit superior performance in scenarios with abundant data availability, the effectiveness of these models in 
+pollutant prediction hinges on understanding and incorporating the most influential factors. Figure 1 illustrates 
+the comprehensive AI/ML model development workflow for environmental or traffic-related predictions. The 
+process includes data collection across various domains, preprocessing, algorithm selection, model development, 
+training, testing, and validation. The process completes with prediction, incorporating a feedback loop for model 
+refinement if needed, ensuring adaptability and continuous improvement in predictive accuracy.
+Previous studies have conducted comparative analyses between AI&ML-based methodologies for forecast-
+ing concentrations of various pollutants. Initially, Mc Kendry39 evaluated Artificial Neural Networks (ANN) 
+with MLR for simulating the concentrations of PM2.5 and PM10. Similarly, Dutta and Jinsart40 compared the 
+Fig. 1.   Charting the sequential steps of AI and ML involvement in predicting air pollution concentrations.
+
+=== PAGE 3 ===
+3
+Vol.:(0123456789)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+performances of decision tree and ANN algorithms in estimating PM10 concentrations. Other comparisons 
+include Turias et al.41 pitting back-propagation based ANN against ARIMA for predicting the Sulfur Dioxide 
+(SO2), concentrations of Carbon Monoxide (CO) and Suspended Particulate Matter (SPM), over an industrialized 
+region. Shang and He42 formulated an innovative prediction method by coupling of ANN and Random forest 
+(RF) to forecast hourly PM2.5 concentrations. Bozdağ et al.43 presented a comprehensive analysis for the simula-
+tion of PM10 concentrations by comparing various modelling approaches—ANN, KNN (K-Nearest Neighbour 
+Algorithm), SVM (Support Vector Machine) , LASSO (Least Absolute Shrinkage and Selection Operator), RF, 
+and xGBoost.
+This study systematically explores the consequences of severe air pollution in India, focusing on contributors 
+like PM, Organic Aerosols (OAs), BC, Water-Soluble Brown Carbon (WS-BrC), and Volatile Organic Compounds 
+(VOCs). Remediation techniques, including legislation, NAAQS, and an Air Quality Index (AQI), are inspected 
+alongside the evolution of emission load studies and management strategies. Additionally, the study investigates 
+the integration of AI&ML in mitigating and predicting air pollution. It details the application of AI&ML models 
+and underscores the potential of deep learning algorithms, exemplified through a case study predicting PM2.5 
+concentrations over India. Identifying challenges like technological barriers, regulatory hurdles, public aware-
+ness gaps, agricultural practices, urbanization impacts, cross-border pollution, climate change interlinkages, and 
+socio-economic disparities, the study emphasizes the urgency of comprehensive solutions. Looking forward, the 
+study discusses prospects involving emerging technologies and global collaborations. The study emphasizes the 
+imperative to address air pollution in India holistically, leveraging AI&ML advancements, global cooperation, 
+and technological innovations to formulate effective strategies for combatting the multifaceted challenges posed 
+by air pollution in the region.
+Results and discussion
+Consequences of air pollution in India
+Air pollution in India specially in metropolitan cities has dire consequences for public health, stemming from 
+increased levels of particulate matter, nitrogen oxides, and various pollutants. This increase pollution level is 
+consistently linked to increased respiratory diseases, particularly asthma, chronic obstructive pulmonary dis-
+ease (COPD), and bronchitis7,44. Children, with developing respiratory systems, are particularly vulnerable to 
+irreversible health issues upon prolonged exposure, while the elderly, with compromised immune systems, 
+face pre-eminent risks, including deep lung penetration, inflammation, and enduring damage caused by PM2.5. 
+Beyond respiratory implications, air pollution has severe cardiovascular consequences, with nitrogen oxides 
+significantly contributing to an increased risk of heart attacks and strokes, leading to heightened cardiovascular 
+mortality with prolonged exposur7. The significant study conducted by the CPCB in Delhi highlighted robust 
+correlations between air quality levels and negative health effects. Comparative analysis against a rural control 
+population in West Bengal indicated a 1.7-fold higher occurrence of respiratory symptoms in Delhi, emphasizing 
+the direct impact of air quality on public health20,45–47. Odds ratios for upper and lower respiratory symptoms 
+were 1.59 and 1.67, respectively, emphasizing the profound impact of air pollution. The study also highlighted a 
+significantly higher prevalence of current and physician-diagnosed asthma in Delhi, with lung function notably 
+reduced in 40.3% of Delhi’s participants compared to 20.1% in the control group20.
+In addition to respiratory effects, non-respiratory impacts were observed in the cities as compared to rural 
+controls. The prevalence of hypertension was notably higher in cities (36% vs. 9.5% in controls), correlating 
+positively with respirable suspended particulate matter (PM10) levels in ambient air48. Chronic headaches, eye 
+irritation, and skin irritation were significantly more pronounced in most of the cities. Community-based studies 
+consistently affirm the association between air pollution and respiratory morbidity. Studies focusing on indoor 
+air pollution reveal similar correlations with respiratory morbidity, extending to conditions such as attention-
+deficit hyperactivity disorder in children, increased blood levels of lead, and decreased serum concentration of 
+vitamin D metabolites49. Beyond health impacts, the environmental consequences of air pollution are profound. 
+Pollutants harm plants and animals, disrupt ecosystems, and lead to biodiversity loss50. The issue extends beyond 
+health and the environment, impacting economics and society, straining healthcare, productivity, and social 
+equity, demanding holistic strategies spanning economic, social, and environmental facets making it imperative, 
+in this crisis, to understand the existing and potential remediation techniques51.
+The economic and social ramifications are substantial, with healthcare costs soaring as the incidence of 
+pollution-related illnesses rises7. Treating respiratory and cardiovascular diseases places a significant burden 
+on the healthcare system, affecting both public and private healthcare expenditures44. Air pollution in India 
+incurred an estimated economic toll of $95 billion in 2019, amounting to 3% of the country’s GDP, attributable 
+to decreased productivity, increased work absences, and premature fatalities52. The economic implications of 
+air pollution extend beyond direct healthcare costs, affecting labor markets and overall productivity53. Social 
+disparities are accentuated by air pollution, with vulnerable communities facing disproportionate exposure to 
+pollutants. Factors such as socio-economic status, access to healthcare, and geographic location contribute to 
+disparities in exposure and health outcomes54. Addressing these social dimensions is crucial for devising equitable 
+solutions that prioritize environmental justice. As India grapples with the immediate consequences of air pollu-
+tion, emerging challenges require attention. Also, climate change exacerbates existing issues, influencing weather 
+patterns and contributing to the persistence of stagnant air masses that trap pollutants and their transportation 
+mechanism8. The increasing frequency of extreme weather events further complicates pollution dynamics55. 
+Moreover, the complex interplay of indoor and outdoor air pollution adds another layer of complexity, with 
+indoor air pollution often stemming from household activities such as cooking with solid fuels, compounding 
+the overall burden on public health49. However, government policies and initiatives take center stage in this 
+exploration, with regulatory measures, such as emission standards and vehicle restrictions, scrutinized for their
+
+=== PAGE 4 ===
+4
+Vol:.(1234567890)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+effectiveness and implementation challenges12. Sustainable urban planning, including the creation of green 
+spaces and transportation planning for pollution reduction, is examined as a proactive approach to mitigate 
+pollution at its source56. Technological solutions, ranging from air purifiers to pollution monitoring devices, are 
+also evaluated57. The challenges of scalability, accessibility, and integration into existing infrastructure are dis-
+sected to discern the practicality and potential impact of these technologies. Emerging technologies and global 
+collaborations are explored as potential catalysts for change57,58.
+Contributors to air pollution in India
+Air pollution in India is a complex issue with multiple sources and contributors, as highlighted by various studies 
+conducted by Lalchandani et al.59, Tobler et al.60, Rai et al.61, Talukdar et al.62 and Wang et al.63. The sources and 
+contributors to air pollution can be broadly categorized into particulate matter (PM2.5 and PM10), organic aerosols 
+(OAs) including black carbon (BC), water-soluble brown carbon (WS-BrC), and volatile organic compounds 
+(VOCs). Each of these components plays a signifsicant role in the overall air quality of the region.
+Particulate matter (PM)
+Particulate matter is a key component of air pollution, and Lalchandani et al.59 conducted studies using the 
+Positive Matrix Factorization (PMF) model to identify and apportion different sources of PM. The sources 
+identified included traffic-related emissions, dust transportation, solid-fuel burning emissions, and secondary 
+factors62,64. Traffic-related emissions in metropolitan cities were found to be the significant contributor to the 
+total concentration of PM, for example, at the IIT Delhi site, emphasizing the impact of vehicular activities on air 
+quality. Additionally, solid fuel burning emissions, often associated with residential cooking and heating, were 
+identified as a major contributor to PM, particularly at night62. Rai et al.61 conducted source apportionment of 
+elements in PM10 and PM2.5, identifying nine source profiles/factors, including dust, non-exhaust sources, solid 
+fuel combustion, and industrial/combustion aerosol plume events. The contribution of anthropogenic sources to 
+elements associated with health risks, such as carcinogenic elements. The geographical origins of these sources 
+were also determined, emphasizing the regional and local influences on element concentrations in atmosphere65.
+Organic aerosols (OAs)
+Organic aerosols are another crucial component of air pollution, and studies by Tobler et al.60 and Lalchandani 
+et al.62 revealed three main components of OAs: solid fuel combustion OAs (SFC OAs), hydrocarbon-like OA 
+(HOAs) from vehicular emissions, and oxygenated OAs (OOAs). Lalchandani et al.65 further categorized these 
+components into sub-factors, providing a detailed understanding of the OA composition. Emissions stemming 
+from traffic emerged as the primary contributor to the overall OA mass, underscoring the profound influence 
+of vehicular pollution59.
+Black carbon (BC)
+BC, a product of incomplete combustion, was studied by Using the Absorption Ångström Exponent (AAE) 
+method, contributions from biomass burning and vehicular emissions were apportioned66. Vehicular emissions 
+were found to be a dominant source of BC, contributing around 67.5% 62,67. The distinction between BC and 
+brown carbon (BrC), which absorbs light in the near-UV to visible region, was also discussed, highlighting the 
+need to consider multiple light-absorbing aerosols in air quality assessments.
+Water‑soluble brown carbon (WS‑BrC)
+Rastogi et al.68 performed a PMF analysis of WS-BrC spectra, identifying six factors representing specific sources 
+of BrC. The study revealed diurnal variability in BrC absorption, with factors associated with different emission 
+sources. The presence of secondary BrC was indicated, suggesting the importance of atmospheric processes in 
+the formation of brown carbon. This finding adds another layer of complexity to the sources of light-absorbing 
+aerosols in the atmosphere69.
+Volatile organic compounds (VOCs)
+Wang et al.63 investigated the characteristics and sources of VOCs, identifying six factors related to traffic, solid 
+fuel combustion, and secondary sources. Traffic-related emissions were found to be the dominant source of 
+VOCs at the urban site, while at the suburban site (MRIIRS), contributions from secondary formation and solid 
+fuel combustion were more significant. The study highlighted the major role of anthropogenic sources in VOC 
+pollution70.
+Current remediation techniques
+India has faced escalating challenges in managing air pollution over the years, necessitating the implementation 
+of diverse remediation techniques. Figure 2 illustrates the legislative evolution of air quality management in India 
+across three eras: Pre-Internet (1905–89), Transition (1990–99), and Internet Era (2000 onwards). This timeline 
+showcases key acts and regulations implemented over time to address air pollution. The bottom timeline high-
+lights the progression of NAAQS in India, from monitoring just 3 pollutants in 1982 to 7 in 1994, and 12 in 2009. 
+The latest phase (2019–24) involves a comprehensive review of air quality standards under the National Clean Air 
+Programme (NCAP) in 2019, demonstrating India’s ongoing commitment to improving air quality management.
+
+=== PAGE 5 ===
+5
+Vol.:(0123456789)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+Legislation and regulatory measures
+India’s legislative landscape has evolved significantly to address air pollution. The introduction of key acts such as 
+the Air (Prevention and Control of Air Pollution) Act in 1981 and subsequent amendments empowered central 
+and state pollution control boards to handle severe air pollution emergencies71. The Environment (Protection) Act 
+of 1986 served as an umbrella act for environmental protection, while the Motor Vehicles Act has been periodi-
+cally amended to regulate vehicular pollution72. Recent developments include the Motor Vehicles (Amendment) 
+Bill of 2019, allowing the government to recall vehicles causing environmental harm73. The establishment of 
+institutions like the National Green Tribunal (NGT) and the National Environment Tribunal reflects a commit-
+ment to environmental accountability74.
+National ambient air quality standards (NAAQS) and air quality index (AQI)
+The formulation and periodic revision of National Ambient Air Quality Standards (NAAQS) have been pivotal 
+in regulating air quality18. Beginning in 1982, the Central Pollution Control Board (CPCB) introduced NAAQS, 
+initially covering SO2, NO2, and SPM47. Subsequent amendments expanded the list to include RSPM, Pb, NH3, 
+and CO75. The National Air Quality Index (NAQI) was introduced to enhance public awareness, categorizing 
+air quality into six levels from ’Good’ to ’Severe’76. This index, based on the concentration of eight pollutants, 
+guides interventions for improved air quality.
+Air pollution monitoring network
+India’s air quality monitoring network has witnessed substantial growth. The initiation of the National Ambi-
+ent Air Quality Monitoring (NAAQM) Network in 1984, expanded to the National Air Quality Monitoring 
+Programme (NAMP), marked a critical step77. The network, comprising both manual and Continuous Ambient 
+Air Quality Monitoring System (CAAQMS) stations, now stands at 1082 locations78,79. Real-time monitoring, 
+as exemplified by CAAQMS, provides valuable data for prompt decision-making. The introduction of the Sys-
+tem of Air Quality and Weather Forecasting and Research (SAFAR) further enhances forecasting capabilities80.
+Evolution of studies on emission load
+Emission inventories, critical for formulating air pollution control policies, have evolved over time. Initiatives by 
+CSIR-NEERI and CPCB in the late twentieth century laid the foundation12. Emission inventory data, collected 
+through GIS, has become integral in mapping pollution sources and understanding spatial distribution81. The 
+Air Pollution Knowledge Assessments (APnA) city program and organizations like TERI contribute to city-
+specific inventories82. The emphasis on utilizing secondary data streamlines the process, enabling the creation 
+of comprehensive databases for national and urban pollution inventories. The secondary data refers to datasets 
+that include emission loads from various sources such as vehicular emissions, industrial outputs, construction 
+activities, residential heating, and biomass burning83.
+Management strategies and control policies
+India’s air pollution management strategies encompass a multifaceted approach, with a blend of judicial inter-
+ventions and executive actions.
+Fig. 2.   Legalisation and Evaluation of NAAQS in India12.
+
+=== PAGE 6 ===
+6
+Vol:.(1234567890)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+Judicial interventions
+The judiciary, particularly through petitions filed by M.C. Mehta, has been instrumental in setting guidelines and 
+policies84. For instance, interventions in the Taj Trapezium Zone and the oversight of air quality management 
+plans for non-attainment cities by the National Green Tribunal (NGT) are notable74. The judiciary has played a 
+significant role in shaping policies for better governance and legislation.
+Executive actions
+Several executive measures contribute to air pollution control. The Auto Fuel Policy, initiated in 2003 and 
+updated in 2014, addresses vehicular emissions85. Emphasis on alternative fuels, as seen in the National Auto 
+Fuel Policy and the Pradhan Mantri Ujwala Yojana (PMUY) for subsidized LPG connections, aligns with cleaner 
+fuel initiatives86. Stricter emission standards for thermal power plants and the push for Hybrid and Electric 
+Vehicles (EVs) under schemes like Faster Adoption and Manufacturing of Hybrid & Electric Vehicles (FAMHE) 
+contribute to pollution reductions87.
+AI&ML Techniques for addressing and forecasting air pollution
+Overview of AI&ML models
+Various AI&ML techniques, such as ANN, Fuzzy logic (FL), Support Vector Machine (SVM), Convolutional 
+Neural Network (CNN), Recurrence Neural Network (RNN), Long Short-Term Memory (LSTM), Convolutional 
+Autoencoder (CA) etc., are commonly used in previous studies to predict and forecast earth and atmospheric 
+variables8,25,88–91 (Table 1). AI&ML models have become pivotal in processing and simulating non-linear infor-
+mation, with a notable focus on ANNs92. ANNs emulate the human nervous system, comprising intercon-
+nected neurons that collectively address a spectrum of challenges, from function approximation to clustering 
+and optimization93. The three-stage process involved in ANN modelling, encompassing design, training, and 
+validation, underscores its versatility92. During the design phase, crucial parameters such as architecture, layers, 
+neurons, and learning algorithms are thoroughly chosen94. Training involves iterative adjustments of synaptic 
+weights to minimize errors, while validation gauges the network’s generalization performance for unknown data.
+Multilayer Perceptron (MLPs), a prominent type of ANN, have proven effective in predicting atmospheric 
+pollution events. Typically featuring input, hidden, and output layers, MLPs can adapt to complex patterns by 
+incorporating multiple hidden layers92. Configuring neurons in the hidden layers is of utmost importance, as an 
+incorrect count can lead to over-fitting or under-fitting. Techniques like thumb rule and trial and error, network 
+reduction offer solutions to optimize neuron numbers. FL, another AI technique, operates on a different paradigm 
+by assigning truth values in a range. Developed from fuzzy set theory, it accommodates linguistic variables, mak-
+ing it adept at handling uncertainty in natural language statements. Fuzzy logic’s three main phases—fuzzifica-
+tion, inference, and defuzzification—form a robust modelling system capable of addressing nuanced problems. 
+SVM are popular for supervised learning, excelling in classification, prediction, density estimation, and pattern 
+recognition. SVM seeks an optimal hyperplane to segregate data into predefined classes, with kernel functions 
+playing a pivotal role in introducing non-linearity.
+Deep Neural Networks (DNNs) represent an advanced version of ANNs, characterized by structural depth 
+and scalability8. DNNs, with more than three layers, can automatically extract features from raw inputs, known 
+as feature learning. Notable architectures within DNNs, such as CA, LSTM, CNNs and RNNs have demonstrated 
+superior performance, especially in air pollution forecasting. The training of DNNs demands significant compu-
+tational power, leading to advancements in processing capabilities and the development of sophisticated algo-
+rithms. Overcoming challenges like vanishing gradient and overfitting has prompted the application of advanced 
+algorithms like SVM, RF, Greedy layer-wise, and Dropout. The application of these models extends across various 
+domains due to their versatility and robust performance. The modelling of complex atmospheric variables such 
+as air pollution forecasting, LSTM, CA, and CNNs emerge as particularly effective and popular architectures.
+Application of AI&ML in addressing and forecasting air pollution
+The application of AI&ML models, particularly ANNs, FL, SVM and DL models, have emerged as a crucial tool 
+in addressing and forecasting air pollution. ANNs have helped in a transformative era in air pollution forecasting, 
+with a diverse range of applications capturing the attention of researchers. Numerous studies attest to the success 
+of ANNs in predicting both particulate and gaseous pollutants with desired accuracy over various spatio-tem-
+poral resolution. The early forays into air pollution forecasting by Mlakar et al.95 marked a significant milestone, 
+employing a trained nonlinear three-layered back propagation feed forward network. This model successfully 
+predicted the concentration of SO2 over a thermal power plant, showcasing the potential of ANNs. Subsequent 
+research expanded the scope and sophistication of ANN applications. Similarly, Arena et al.96 demonstrated the 
+efficacy of multi-layer perceptron in predicting concentration of SO2 over an industrial area, emphasizing the 
+model’s accuracy across diverse weather conditions. Sohn et al.97 extended the ANN approach to model multi-
+ple pollutants, including NO, SO2, NO2, CO, O3, CH4 and total hydrocarbons. The results indicated reasonable 
+accuracy within a limited prediction range, highlighting the need for further optimization by incorporating addi-
+tional weather-related input parameters. The application of ANNs in gaseous pollutants forecasting continued 
+with studies by Slini et al.98 and Kandya99 both emphasizing the importance of optimizing input parameters for 
+improved accuracy. Comparative assessments with other forecasting techniques consistently positioned ANNs 
+as superior for gaseous pollutants. Chaloulakou et al.100 found that ANN outperformed Multiple Linear Regres-
+sion (MLR) in predicting ozone concentrations, showcasing the model’s superior accuracy. Similar findings 
+were reported by Mishra and Goyal101, compared Principal Component Analysis (PCA)-based ANN model 
+with MLR for estimating the concentrations of NO2. In the realm of particulate matter forecasting, ANNs have 
+proven equally effective. Fernando et al.102 successfully used multi-layered MLP to predict PM10 concentrations,
+
+=== PAGE 7 ===
+7
+Vol.:(0123456789)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+S. No
+Authors
+AI&ML Model
+Target Pollutants
+Network Type
+Outcomes
+1
+Mlakar et al.95
+MLP-ANN
+SO2
+Feed-forward, three layered, 
+nonlinear MLP trained by 
+backpropagation
+Successfully predicted SO2 con-
+centrations at a thermal power 
+plant in Sostanj
+2
+Arena et al.96
+MLP
+SO2
+Explained MLP efficacy in 
+predicting SO2 concentrations 
+across varied climates
+Highlighted model accuracy in 
+diverse climatic conditions
+3
+Sohn et al.97
+ANN
+Multiple pollutants
+Extended ANN approach for 
+multiple pollutants, achieving 
+reasonable accuracy within a 
+limited range
+Highlighted the need for 
+optimization by incorporat-
+ing additional weather-related 
+parameters
+4
+Slini et al.98, Kandya99
+ANN
+Gaseous pollutants
+Highlighted the significance of 
+optimizing input parameters to 
+achieve enhanced accuracy
+Consistent preference for ANNs 
+in modelling gaseous pollutants
+5
+Chaloulakou et al.100 Mishra and 
+Goyal101
+MLR, ANN
+Ozone (O3), nitrogen dioxide 
+(NO2)
+ANN showed better accuracy 
+than MLR in predicting O3 and 
+NO2 concentrations
+Highlighted better accuracy of 
+ANN in predictions of O3 and 
+NO2
+6
+Fernando et al.102, Grivas and 
+Chaloulakou103
+ANN
+PM10
+Successfully predicted PM10 
+levels with consistent accuracy, 
+even in noisy datasets
+Showcased ANN versatility in 
+predicting roadside contributions 
+to PM10 concentrations
+7
+Paschalidou et al.106, Zhang 
+et al.105, Suleiman et al.104
+BP-ANN, MLP-NN, MLP
+PM10
+Used BP-ANN to predict PM10 
+levels, surpassing other models 
+in accuracy
+Showed MLP-based NN’s superi-
+ority in achieving accurate PM10 
+levels predictions
+8
+Liu et al.109
+Ensemble model (WPD, PSO, 
+BPNN)
+PM2.5
+Ensembled WPD-PSO-BPNN 
+for forecasting PM2.5 concentra-
+tions
+Showed better accuracy com-
+pared to separate models
+9
+Chen et al.110, Jain and Khare111
+Fuzzy logic (FL) and neuro-
+fuzzy time series
+O3, CO
+Introduced enhanced FL and 
+neuro-fuzzy models for precise 
+pollutant estimation
+Exhibited precise forecasts of 
+intricate urban CO concentra-
+tions; focused on enhanced O3 
+prediction
+10
+Carbajal-Hernández et al.112, 
+Al-Shammari113
+FL
+Air quality in Mexico City
+Used FL with signal processing 
+and autoregression for air qual-
+ity predictions
+Compared models, favouring FL 
+for estimating daily maximum 
+ozone concentrations during 
+extreme pollution events
+11
+Song et al. 115 , Bougoudis 
+et al.114
+FIE, adaptive neuro-fuzzy inter-
+face system (ANFIS)
+Air pollution forecasting
+Implemented FIE for precise 
+pollution forecasts, emphasized 
+ANFIS
+Emphasized the role of density 
+functions in tackling uncertainty 
+in upcoming PM trends
+12
+Wang et al.116, Arbabsiar et al.118
+FL and ANFIS
+NO2, PM
+Developed hybrid models 
+combining FL and ANFIS with 
+uncertainty analysis for pollut-
+ant prediction
+Shown accuracy in predicting 
+NO2 and PM concentrations 
+using hybrid techniques
+13
+Feng et al.119, Yeganeh et al.120
+SVM, hybrid (SVM and PLS)
+O3, CO
+Compared SVM with other 
+models for ozone predictions; 
+showcased stable performance
+Evaluated SVM-PLS for accurate 
+CO predictions, indicating 
+favourable results
+14
+Nieto et al.121, Luna et al.122
+SVM, PCA with ANN and SVM
+PM10
+Compared models for 
+PM10predictions; SVM was most 
+accurate and robust
+Applied PCA with ANN and 
+SVM for ozone forecasts, consid-
+ering meteorological impacts on 
+concentrations
+15
+Wang et al.123, Behal and 
+Singh117
+Hybrid adaptive models (SVM 
+and ANN), FL
+PM10, SO2
+Proposed superior hybrid mod-
+els combining SVM and ANN 
+for accurate predictions
+Utilized fuzzy logic for benzene 
+monitoring, displaying accept-
+able statistical performance
+16
+Freeman et al.124, Wang and 
+Song125
+RNN, LSTM, ensemble LSTM 
+with FL-c-means (FcM) cluster-
+ing
+O3
+Used RNN, LSTM, and LSTM 
+with FcM clustering to predict 
+O3 concentrations, focusing on 
+refinement
+Established an ensemble method 
+combining LSTM and FcM for 
+air quality forecasting, achieving 
+better performance than indi-
+vidual models
+17
+Li et al.131, Zhou et al.126
+LSTM, DL algorithms
+PM2.5, PM10, NOx
+Used LSTM and DL for multi-
+step forecasting, resulting in 
+excellent performance
+Used different DL algorithms 
+for spatiotemporal modelling of 
+pollutants, demonstrating high 
+accuracy
+18
+Soh et al.127, Qi et al.128
+Spatio-Temporal (ST)-DNN 
+(ANN, CNN, LSTM), GC-LSTM PM2.5
+Advanced ST- DNN for air 
+quality, showcasing short-term 
+consistency
+Suggested improvements for 
+long-term PM2.5 predictions in 
+spatial–temporal modelling
+19
+Fan et al.91, Li et al.129, Zhang 
+et al.132
+CNN, LSTM, deep–RNN
+PM2.5
+Developed an LSTM-based deep 
+RNN for PM2.5 prediction, out-
+performing baseline models
+Used large-scale graphical 
+datasets with CNN to enhance 
+air pollution estimation
+20
+Akhtar et al.32
+MLP, SVM, Naïve Bayes
+PM10
+Used multiple ML models for 
+PM10 predictions, improving 
+forecast accuracy
+Enhanced predictions using dif-
+ferent statistical metrics
+21
+Qiu et al.133
+DL framework, Pollution-Pre-
+dicting Net with WRF-Chem
+PM2.5
+Used encoder-decoder setup 
+for PM2.5
+predictions, demonstrating 
+improved performance in severe 
+events
+Highlighted significant mete-
+orological parameter impact on 
+prediction accuracy
+
+=== PAGE 8 ===
+8
+Vol:.(1234567890)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+considering parameters such as hourly meteorological data, particulate, matter with statistical indicators. Grivas 
+and Chaloulakou103 employed an ANN model for hourly PM10 predictions, showcasing consistent accuracy even 
+in the presence of noisy datasets. The versatility of ANNs extends to predicting roadside contributions to PM10 
+concentrations, as demonstrated by Suleiman et al.104. Comparative studies with other models have affirmed the 
+efficacy of ANNs in particulate matter forecasting. Zhang et al.105 utilized BPANN to forecast the concentrations 
+of PM10 and found BPANN outperforming other models in predictive accuracy. Paschalidou et al.106 evaluated the 
+multi-layer perceptron-based ANN those models provided superior results compared to Radial Basis Function 
+models, establishing the former’s dominance in terms of forecasting capability. Contrasting trends were observed 
+in certain studies, such as those by Mishra et al.107 and Moisan et al.108, where alternative models outperformed 
+ANN during extreme events. This highlights the nuanced nature of model performance, with specific conditions 
+favouring different approaches. However, recent progress has witnessed researchers utilizing ensemble methods 
+to improve both the stability and accuracy of ANN models. Liu et al.109 combined Wavelet Packet Decomposi-
+tion (WPD), Particle Swarm Optimization (PSO), and BPNN to create an ensemble model for PM2.5 forecasting, 
+demonstrating superior precision compared to individual models.
+FL, renowned for its capacity to manage uncertainty, enhanced fault tolerance, and adeptness in handling 
+highly complex nonlinear functions, has garnered extensive adoption in the realm of air pollution prediction. 
+The advantages of FL are exemplified in various studies. For example, Chen et al.110 innovatively introduced a 
+novel fuzzy time series model specifically for O3 prediction, showcasing its superior performance when com-
+pared to traditional fuzzy time series models. Jain and Khare111 applied a neuro-fuzzy model to predicts the 
+concentration of CO in Delhi, achieving accurate estimates at complex urban levels. Carbajal-Hernández et al.112 
+predicts air quality in Mexico City by utilising FL model alongside autoregression model and signal processing. 
+The introduction of a novel algorithm, the "Sigma operator," allowed for precise evaluation of air quality vari-
+ables, showcasing the effectiveness of fuzzy-based models. Moreover, Al-Shammari et al.113, evaluates stochastic 
+and FL-driven models to estimate the daily maximum concentrations of O3. The findings indicated that the 
+FL-based model exhibited a marginal superiority over the statistical model particularly in instances of severe 
+pollution events. Innovative approaches like the Fuzzy Inference Ensemble (FIE), as proposed by Bougoudis 
+et al.114, demonstrated high accuracy in air pollution forecasting for Athens. Another significant application was 
+presented by Song et al.115, where different probability density functions were employed to enhance particulate 
+matter (PM) forecasting. They developed an adaptive neuro-fuzzy model, emphasizing the importance of density 
+functions in addressing uncertainty associated with future PM trends. Furthermore, Wang et al.116 presented 
+a hybrid model for forecasting air pollution. This model merges uncertainty analysis with fuzzy time series, 
+demonstrating precision in predicting PM and NO2 concentrations. Behal and Singh117 leveraged FL within an 
+intelligent IoT sensor framework to monitor and simulate benzene, demonstrating satisfactory statistical efficacy 
+in recent advancements. The versatility of fuzzy logic extends to unconventional pollutants as demonstrated by 
+Arbabsiar et al.118, who modelled the leakage of CH4 and H2S using a fuzzy inference technique. The suggested 
+model demonstrated satisfactory performance when evaluating these contaminants.
+Support Vector Machines (SVM), when combined with other machine learning algorithms, have been helpful 
+in forecasting diverse types of pollutants. Feng et al.119 compared SVM with other models for forecasting daily 
+maximum concentrations of O3 in Beijing, highlighting its stable and accurate performance. Yeganeh et al.120 
+assessed the efficacy of a forecasting model utilizing SVM integrated with Partial Least Squares (PLS) for the 
+prediction of CO concentrations, demonstrating positive outcomes. García Nieto et al.121 conducted a compara-
+tive analysis of various prediction models for PM10 concentrations, determining that the SVM method exhibited 
+superior accuracy and robustness. Luna et al.122 utilized Principal PCA in combination with SVM and ANN for 
+the prediction of O3 levels in Rio de Janeiro. Their study specifically investigated the influence of meteorological 
+parameters on the concentrations of O3. Wang et al.123 proposed hybrid adaptive forecasting models combin-
+ing SVM and ANN for predicting PM10 and SO2, demonstrating superior performance compared to individual 
+models. FL and SVM in the forecasting air pollution levels have proven to be highly effective in addressing the 
+complexities and uncertainties associated with predicting pollutant concentrations.
+While still in its early stages, the potential of DNNs in this domain is evident from a review of various applica-
+tions such as forecasting of variables in earth and atmospheric sciences. Early on, Freeman et al. (2018) employed 
+a combination of Long Short-Term Memory (LSTM) and Recurrent Neural Networks (RNN) to predict ozone 
+concentrations in an urban area. While showing strong predictability in 8 h average ozone concentrations, various 
+model runs revealed overfitting concerns, underscoring the necessity for further refinement. Wang and Song125 
+introduced an ensemble method using a deep LSTM network with fuzzy c-means clustering for air quality fore-
+casting. This ensemble approach outperformed individual models, showcasing its efficacy in both short-term 
+and long-term predictions. Zhou et al.126 explored the application of LSTM and deep learning algorithms for 
+multi-step ahead forecasting of PM2.5, PM10, and NOx. Their deep learning architecture, integrating dropout 
+neurons and L2 regularization, demonstrated exceptional capabilities in capturing variations in the processes of 
+air pollutant generation. Recent research highlights the growing preference for employing deep neural networks 
+S. No
+Authors
+AI&ML Model
+Target Pollutants
+Network Type
+Outcomes
+22
+Rautela and Goyal
+(Present Study)
+Convolutional autoencoders
+PM2.5
+Used encoder-decoder archi-
+tecture for PM2.5 predictions via 
+key aerosols
+Enhanced forecasting perfor-
+mance with fine spatio-temporal 
+resolutions using SSIM, PSNR, 
+RMSE, and MSE
+Table 1.   Different AI&ML models with target pollutants.
+
+=== PAGE 9 ===
+9
+Vol.:(0123456789)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+to capture dynamic spatiotemporal features from historical air quality and climatological datasets. Fan et al.91 
+introduced stacked LSTM (LSTME), spatiotemporal deep learning (STDL), time delay neural network (TDNN), 
+autoregressive moving average (ARMA), and support vector regression (SVR) for modelling of air pollutants 
+over different spatiotemporal resolutions. The inclusion of auxiliary inputs resulted in a model with exceptional 
+performance, outshining other machine learning techniques. Soh et al.127 proposed a STDL integrating ANN, 
+CNN, and LSTM for PM2.5 prediction. The model exhibited stability over extended time periods, with noise 
+reduction achieved through Airbox sensor source models, further enhancing prediction accuracy. Qi et al.128 
+presented a novel forecasting approach employing a fusion of Graph Convolutional and LSTM (GC-LSTM) 
+neural networks, aiming to investigate spatial interdependence within air quality data. The spatial correlation 
+modelling highlighted the consistency of the GC-LSTM model for short-term forecasting, suggesting potential 
+improvements for long-term predictions with enhanced spatiotemporal considerations. Fan et al.91 developed 
+a LSTM-based deep–RNN for predicting PM2.5 for different spatiotemporal frames showcasing superior speci-
+ficity measures compared to baseline models. In a novel approach, Li et al.129 and Zhang et al.130 incorporated 
+large-scale datasets of graphical images for air pollution estimation, utilizing CNN. The models, trained on 
+images capturing various atmospheric conditions, demonstrated improved prediction accuracy, emphasizing 
+the adaptability of deep learning to diverse data types. These models offer robust solutions, demonstrating 
+superior performance in various studies and showcasing their potential to contribute significantly to the field of 
+environmental monitoring and public health.
+Performance analysis
+The evaluation is based on the comparison of their performances using statistical measures such as RMSE and R2, 
+widely accepted metrics in air pollution forecasting studies. Previous research, utilizing a range of datasets, has 
+yielded disparate results134. While certain studies advocate for ensemble methods, others find negligible dispari-
+ties in the overall accuracy of the outcomes. The efficacy of AI and ML-driven methodologies relies heavily on the 
+precise curation of influential parameters, especially when addressing various pollutants such as PM, O3, NO2, 
+SO2, and CO29. For example, for PM forecasting, critical elements such as precipitation, pressure, humidity, land 
+utilization, wind speed and direction, traffic flow on roads, and population density exert significant influence. 
+Similarly, different influential parameters are identified for SO2, NO2, O3, and CO, emphasizing the importance of 
+tailoring models to specific pollutants. The precision of the methods is notably impacted by the direct correlation 
+between these factors and forecasted levels of pollutants. Additionally, the efficacy of AI&ML models hinges upon 
+variables including network structure, intricacy, learning algorithms, correspondence between input and output 
+information, and the presence of data interference. A comprehensive analysis shows the varying performances 
+of DNN, SVM, ANN, and Fuzzy techniques across different pollutants. DNNs emerge as particularly effective 
+in forecasting PM concentrations, outperforming other techniques with R2 and mean RMSE values of 0.96 and 
+7.27 μg/m3, respectively91,126,133. In O3 prediction, SVM, FL and DNN exhibit superior accuracy, with DNNs once 
+again leading with R2 and mean RMSE values of 0.92 and 3.51 μg/m3, respectively119,120. SVM excels in forecast-
+ing NO2 concentrations, although Fuzzy and DNN techniques also demonstrate reasonable accuracy116,118,131. 
+Notably, the DNN approach consistently stands out, showcasing the best statistical performance for O3 and CO 
+categories. For CO, DNN achieves an exceptional RMSE of 0.69 × 10–5 ppm and an R2 of 0.95119,120,124,125. The 
+overall analysis represents the superiority of DNN across all pollutants, with the lowest overall RMSE score of 
+5.68. However, despite DNN’s dominance, it is crucial to note the underdeveloped application of ensemble meth-
+odologies based on DL models for the forecasting of air pollution131,135,136. These approaches, involving multiscale 
+spatiotemporal predictions, have untapped potential to further advance the field, incorporating more explanatory 
+variables to represent air pollution episodes with robust dynamical forcing. The DNN emerges as the leading 
+AI&ML system for the forecasting and prediction of air pollution based on statistical evidence, the exploration 
+of ensemble approaches presents an avenue for future developments in enhancing predictive accuracy.
+Prediction of PM2.5 concentrations
+The study used a  convolutional autoencoder (CA) for analysing PM2.5 concentrations. The dataset was divided 
+into training (70%), testing (20%), and validation (10%) sets, trained over 30 epochs (Fig. 3). This PM2.5-focused 
+CA processes sequences of ten consecutive images, using acquired features to reconstruct subsequent images. The 
+visual representation of the model’s capabilities includes sequences of 10 input images, their corresponding 11th 
+ground truth, and the model’s predictions (Fig. 4). The model demonstrates promising performance in predicting 
+PM2.5 concentration patterns across India. Comparing the actual 11th image with the predicted one reveals that 
+the model successfully captures the broad spatial distribution of PM2.5 concentrations. Key findings show that 
+the model accurately predicts high concentration areas in the northern regions, particularly in the IGP (Fig. 4). 
+It also effectively represents lower concentrations in southern and eastern coastal areas. The model captures the 
+general gradient from northwest to southeast quite effectively. The prediction tends to slightly overestimate PM2.5 
+levels in the northwestern region. Additionally, some localized high-concentration areas in central India are not 
+fully captured in the prediction. Furthermore, the model’s prediction shows a smoother distribution compared 
+to the more granular actual data. (Fig. 4). Performance evaluation employed established image quality metrics: 
+Structural Similarity Index (SSIM), Peak Signal-to-Noise Ratio (PSNR) and Mean Squared Error (MSE) (Fig. 5). 
+SSIM, which assesses image similarity, predominantly ranged from 0.50 to 0.70 during training, slightly lowering 
+to 0.45 to 0.55 during testing, and stabilizing at 0.50 to 0.60 in validation. PSNR peaked at 25 to 30 dB during 
+training, followed by 24 to 28 dB in testing, and 28 to 30 dB in validation. Lower MSE values (10 to 15 µg/m3 in 
+training, 10 to 20 µg/m3 in testing, and 8 to 11 µg/m3 in validation) signify improved accuracy at the pixel level.
+These metrics offer insights into image quality, indicating some variation between training, testing, and valida-
+tion, yet within acceptable ranges. Consistently higher SSIM and PSNR values and lower MSE values highlight
+
+=== PAGE 10 ===
+10
+Vol:.(1234567890)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+Fig. 3.   RMSE loss during the training, testing and validation phase.
+Fig. 4.   Example set for predicting the 11th image of PM2.5 by providing a batch of 10 images of concentration 
+and comparing with the 11th actual image. The maps were generated using Python in a Jupyter Notebook with 
+Matplotlib (v3.3.4) and Basemap (v1.2.2) libraries (https://matplotlib.org/ and https://matplotlib.org/basemap/).
+
+=== PAGE 11 ===
+11
+Vol.:(0123456789)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+the model’s exceptional precision compared to benchmarks. The model’s excellence traces back to its ability 
+to capture complex spatio-temporal features through Autoencoder-based models and strategic integration of 
+Conv2d, Batch Normalization, and Upsampling layers. The model outperforms prior methodologies in predict-
+ing PM2.5 concentrations, achieving precise and high-quality predictions across phases. Attempting to forecast 
+PM2.5 levels for the next 4 days led to efficiency parameter decreases (SSIM, PSNR, MSE) with increased time 
+frames, suggesting the need for more parameters for model efficiency improvement (Fig. 6). Predicting PM2.5 
+concentrations remains challenging due to intricate spatiotemporal features, where DL models offer promise. 
+Leveraging deep learning architectures and transfer learning, this study fine-tuned models, achieving promis-
+ing PM2.5 prediction results. Despite ongoing challenges in precise location predictions due to PM2.5’s dynamic 
+nature, the model demonstrated spatial distribution prediction abilities, evident in visual comparisons between 
+predicted and actual PM2.5 concentration maps.
+Challenges and limitations
+Technological barriers
+One of the primary challenges lies in overcoming technological barriers. While advanced pollution control 
+technologies exist, their widespread adoption is hindered by factors such as high costs and limited access to 
+cutting-edge solutions. Many regions, particularly in rural areas, lack the infrastructure necessary to deploy 
+and maintain sophisticated air quality monitoring and purification systems. Bridging this technological divide 
+is essential for comprehensive pollution control.
+Regulatory and enforcement challenges
+India grapples with the challenge of implementing and enforcing air quality regulations consistently. While the 
+country has established regulatory frameworks to curb emissions from industries, vehicles, and other pollution 
+sources, enforcement remains uneven. This inconsistency is often compounded by resource constraints, bureau-
+cratic hurdles, and the need for stronger mechanisms to penalize non-compliance. Strengthening regulatory 
+frameworks and enhancing enforcement mechanisms are critical steps in addressing this challenge.
+Fig. 5.   Model evaluation parameters used for prediction the PM2.5 concentrations.
+
+=== PAGE 12 ===
+12
+Vol:.(1234567890)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+Public awareness and participation
+Creating widespread awareness and fostering public participation are essential components of any successful 
+pollution control strategy. However, there is a considerable gap in public awareness regarding the causes and 
+consequences of air pollution. Engaging citizens in proactive measures, such as adopting sustainable practices and 
+reducing individual carbon footprints, requires comprehensive educational campaigns and community involve-
+ment. Overcoming societal inertia and instigating behavioral change are significant challenges in this regard.
+Agricultural practices and crop burning
+Agricultural practices, particularly the prevalent practice of crop burning, contribute significantly to air pollu-
+tion. The burning of crop residues releases substantial amounts of particulate matter and pollutants into the air. 
+Farmers resort to this practice due to a lack of viable alternatives and time constraints between harvest seasons. 
+Developing and promoting sustainable agricultural practices, coupled with providing farmers with effective 
+alternatives to crop burning, is a complex challenge that requires a holistic approach.
+Urbanization and infrastructure development
+Rapid urbanization and infrastructure development, while essential for economic growth, often contribute to 
+increased pollution levels. The construction industry, in particular, releases pollutants into the air. Balancing the 
+need for development with sustainable and environmentally conscious practices poses a significant challenge. 
+Implementing green building technologies, stringent emission norms for construction activities, and incorporat-
+ing urban planning strategies that prioritize air quality are vital steps in addressing this challenge.
+Cross‑border pollution
+Air pollution knows no boundaries, and India contends with the impact of cross-border pollution. Transbound-
+ary movement of pollutants, especially during crop burning seasons, contributes to elevated pollution levels in 
+various regions. Collaborative efforts with neighbouring countries are necessary to address this challenge effec-
+tively. Developing joint strategies, sharing data, and fostering regional cooperation are imperative for tackling 
+the transboundary dimension of air pollution.
+Climate change interlinkages
+The interlinkages between air pollution and climate change present a complex challenge. Mitigating air pollution 
+often aligns with climate action goals, but there are trade-offs and synergies that need careful consideration. 
+Striking a balance between addressing immediate air quality concerns and contributing to long-term climate 
+resilience requires integrated policies and strategic planning.
+Fig. 6.   Example set of predictions of PM2.5 for next 4 days compared with their actual images. The maps were 
+generated using Python in a Jupyter Notebook with Matplotlib (v3.3.4) and Basemap (v1.2.2) libraries (https://
+matplotlib.org/ and https://matplotlib.org/basemap/).
+
+=== PAGE 13 ===
+13
+Vol.:(0123456789)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+Socio‑economic disparities
+Air pollution disproportionately affects vulnerable communities, exacerbating existing socio-economic dispari-
+ties. The challenge lies in designing interventions that address environmental concerns and promote social equity. 
+Ensuring that pollution control measures do not inadvertently burden marginalized communities and providing 
+equitable access to clean technologies are critical to overcoming this challenge.
+Future prospects
+India stands at the cusp of a pivotal moment in its battle against air pollution, with promising avenues emerging 
+on both technological and collaborative fronts.
+Emerging technoloagies
+The integration of cutting-edge technologies offers hope for India’s future in pollution control. Advancements 
+in AI&ML, when coupled with sophisticated numerical weather prediction models, present a potent toolset for 
+predicting and managing air pollution. These technologies can enhance real-time monitoring, improve predictive 
+capabilities, and facilitate data-driven decision-making, allowing for more precise and targeted interventions. 
+Additionally, the fusion of AI&ML with numerical weather prediction (NWP) models can refine pollution con-
+trol strategies by providing a deeper understanding of atmospheric dynamics and pollutant dispersion patterns. 
+Furthermore, exploring potential breakthroughs in sustainable energy sources offers a transformative pathway. 
+Shifting from traditional, pollutant-intensive energy sources to sustainable alternatives is crucial for reducing the 
+overall carbon footprint. Investments in research and development, coupled with policy incentives, can acceler-
+ate the adoption of clean and renewable energy solutions, fostering a paradigm shift in India’s energy landscape.
+Global collaborations
+Recognizing that air pollution transcends national boundaries, India looks toward global collaborations as a key 
+driver for progress. International efforts in combating air pollution gain significance as countries join forces to 
+address shared challenges. Collaborative platforms provide opportunities for knowledge sharing, exchange of best 
+practices, and collective research initiatives. India’s participation in these global endeavours not only enriches its 
+own understanding of air pollution dynamics but also contributes to the global pool of knowledge. By fostering 
+partnerships with other nations, India can access expertise, technologies, and resources that augment its capacity 
+to implement effective pollution control measures. Knowledge sharing and collaborative research initiatives form 
+the cornerstone of global efforts. Platforms that facilitate the exchange of data, research findings, and innovative 
+solutions enable nations to collectively tackle the intricate and interconnected challenges of air pollution. As 
+India engages in these collaborative endeavours, it not only benefits from the collective wisdom of the global 
+community but also contributes its unique insights and experiences, enriching the collective understanding of 
+air pollution dynamics.
+India’s strategic focus on emerging technologies and global collaborations holds immense promise in navigat-
+ing the future. By harnessing the power of advanced technologies and participating in international initiatives, 
+India can chart a course toward a cleaner, more sustainable future where the skies are clear, and the air is a testa-
+ment to the collective commitment to environmental well-being.
+Materials and methods
+Maintaining fresh air quality is a complex undertaking influenced by various factors over time. These elements 
+encompass air pollutant emissions, deposition, weather patterns, traffic dynamics, and human activities, among 
+others8,64. The complexity of these interrelated factors makes it challenging for traditional shallow models to 
+offer precise portrayals of air quality attributes. Based on the above review, deep learning algorithms were found 
+most suitable for predicting air quality variables without needing prior knowledge. This capability enhances the 
+potential for more accurate predictions regarding air quality, signifying a valuable contribution to addressing 
+the intricacies associated with sustaining optimal air quality levels.
+Fig. 7.   Surface PM2.5 concentration over India during (a) Winters and (b) Summers; Maps were generated 
+using R Studio (v4.3.3, https://www.rstudio.com/).
+
+=== PAGE 14 ===
+14
+Vol:.(1234567890)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+Dataset
+The case study utilized MERRA-2 reanalysis data from the NASA GESDISC DATA ARCHIVE application137,138. 
+This dataset, spanning from January 1, 2015, to December 31, 2022, features a spatial resolution of 0.5° × 0.625° 
+and a temporal resolution of 1 h (Fig. 7). It includes five key variables: black carbon surface mass concentration 
+(BCSMASS), dust surface mass concentration—PM2.5 (DUSMASS25), organic carbon surface mass concentration 
+(OCSMASS), sea salt surface mass concentration—PM2.5 (SSSMASS25), and SO4 surface mass concentration 
+(SO4SMASS). These variables are analysed across three dimensions: latitude, longitude, and time. The concentra-
+tion of the PM2.5 (µg/m3) for each grid cell was computed as139,140:
+Convolutional Autoencoder model
+Air quality monitoring and predicting PM2.5 concentrations accurately stands crucial for public health and envi-
+ronmental management8. The case study explores an innovative approach employing an Autoencoder-based DL 
+model for forecasting PM2.5 concentrations from spatiotemporal data over India. The study begins by complexly 
+handling the datasets, leveraging PyTorch’s Dataset and data loader classes. The ATMriver Dataset class is crafted 
+to capture the dataset, enabling sequential data handling9. The data, formatted into tensors and split into train-
+ing, testing, and validation subsets in a ratio of 70, 20 and 10, respectively, undergoes a custom transformation 
+via the tensor class, ensuring compatibility with the neural network model8,141. The core of this methodology 
+lies in the architecture of the Autoencoder, a neural network comprising convolutional and transposed con-
+volutional layers. Specifically, the model comprises convolutional layers (conv1, conv2, conv3) responsible for 
+feature extraction and transposed convolutional layers (conv1_d, conv2_d, conv3_d) for data reconstruction 
+(Fig. 8). Each convolutional layer is paired with batch normalization and dropout (set at 25%) to regularize the 
+network and prevent overfitting. The use of five layers in this Autoencoder architecture allows for hierarchi-
+cal feature extraction and reconstruction, enhancing the model’s ability to learn complex representations. The 
+learning rate, a critical hyperparameter governing the magnitude of parameter updates during optimization, is 
+set to 0.0025 for the Adam optimizer. This value influences the convergence speed and stability of the training 
+process. A higher learning rate might lead to faster convergence but risks overshooting the optimal parameters, 
+while a lower rate might result in slower convergence. The chosen learning rate balances the trade-off between 
+convergence speed and stability, aiming to facilitate efficient model training while preventing divergence or 
+oscillation in the optimization process.
+To train the Autoencoder, a custom root mean squared error (RMSE) loss function is defined. This loss func-
+tion quantifies the disparity between predicted and actual PM2.5 concentrations, guiding the model toward more 
+accurate predictions. The training process iterates through the dataset multiple times (epochs), optimizing the 
+model parameters using the Adam optimizer. The evaluation phase of the model involves assessing its predictive 
+capabilities on separate testing and validation sets. The model’s outputs are compared against the original images 
+PM2.5 concentrations, and the RMSE loss is computed. The best-performing model, based on its performance 
+on the testing set, is identified and saved for the prediction. Further the records and reports the losses incurred 
+PM2.5 = (BCSMASS + DUSMASS25 + OCSMASS + SSSMASS25 + 1.375 × SO4SMASS)
+Encoding 1
+Encoding 2
+Encoding 3
+Decoding 1
+Decoding 2
+Autoencoder
+(64, 118, 238)
+Kernel size = 3x3
+Batch Normalization
+Max pooling Layer
+Dropout
+Autoencoder
+(128, 57, 117)
+Kernel size = 3x3
+Batch Normalization
+Max pooling Layer
+Dropout
+Autoencoder
+(256, 26, 56)
+Kernel size = 3x3
+Batch Normalization
+Max pooling Layer
+Dropout
+ConvTranspose
+(128, 28, 58)
+Kernel size = 3x3
+upSampling
+ConvTranspose
+(64, 59, 119)
+Kernel size = 3x3
+upSampling
+ConvTranspose
+(1, 60, 46)
+Kernel size = 3x3
+upSampling Sigmoid
+Predicted PM2.5
+(1, 60, 46)
+PM2.5 Frames for
+India (10, 60, 46)
+Encoding phase
+Decoding phase
+Fig. 8.   Convolution autoencoder architecture for PM2.5 data processing with model features an encoding phase 
+with three autoencoder stages, followed by a decoding phase with two transpose convolution stages; structure 
+enables dimensionality reduction and subsequent reconstruction of PM2.5 concentration maps.
+
+=== PAGE 15 ===
+15
+Vol.:(0123456789)
+Scientific Reports |        (2024) 14:20412  | 
+https://doi.org/10.1038/s41598-024-71269-7
+www.nature.com/scientificreports/
+during training, testing, and validation across epochs, providing insights into the model’s loss curve and perfor-
+mance stability. Additionally, the best model’s loss metric is highlighted, signifying its capability to accurately 
+predict PM2.5 concentrations. The evaluation of the trained model’s predictive capability in this study primarily 
+relied on two widely accepted image quality metrics: Structural Similarity Index (SSIM) and Peak Signal-to-
+Noise Ratio (PSNR). The Structural Similarity Index (SSIM) serves as a measure to assess the similarity between 
+the predicted and actual images142. SSIM evaluates the perceived change in structural information, including 
+luminance, contrast, and structure, between the predicted and actual images. A higher SSIM score, closer to 1, 
+indicates a greater similarity between the two images, implying better predictive performance of the model. Peak 
+Signal-to-Noise Ratio (PSNR) is another commonly used metric for quantifying the quality of reconstructed or 
+predicted images. PSNR measures the ratio between the maximum possible power of a signal and the power of 
+corrupting noise that affects the fidelity of its representation. Higher PSNR values signify lower image distor-
+tion or higher image fidelity, implying better prediction accuracy in capturing the details of the actual images.
+Conclusion
+Addressing the complex challenges of air pollution in India necessitates a multifaceted and technically informed 
+approach. The existing impediments, including technological barriers and limited access to advanced pollution 
+control technologies, underline the urgency of bridging the technological divide, particularly in rural areas. 
+While regulatory frameworks are in place, inconsistent enforcement due to resource constraints and bureaucratic 
+hurdles requires strategic strengthening. Public awareness and participation, integral components of effective 
+pollution control, demand targeted educational campaigns to instigate behavioural change. Agricultural prac-
+tices, notably crop burning, pose a significant challenge, and resolving this requires not only viable alternatives 
+but a holistic approach that integrates sustainable agricultural practices. Rapid urbanization and infrastructure 
+development, while essential for economic growth, necessitate the incorporation of green building technologies, 
+stringent emission norms, and urban planning strategies prioritizing air quality. Cross-border pollution adds a 
+transboundary dimension, demanding collaborative efforts with neighbouring countries. The intricate interlink-
+ages between air pollution and climate change underscore the need for carefully balanced policies that address 
+immediate air quality concerns while contributing to long-term climate resilience. Moreover, the disproportionate 
+impact of air pollution on vulnerable communities emphasizes the importance of interventions that promote 
+social equity alongside environmental considerations. Looking towards the future, the convergence of emerging 
+technologies offers a beacon of hope. The integration of AI&ML with numerical weather prediction models pre-
+sents a potent toolset for real-time monitoring, precise predictive capabilities, and data-driven decision-making. 
+This amalgamation not only enhances our understanding of atmospheric dynamics and pollutant dispersion 
+patterns but also refines pollution control strategies. Exploring breakthroughs in sustainable energy sources 
+becomes imperative for reducing the overall carbon footprint. Shifting from traditional, pollutant-intensive 
+energy sources to clean and renewable alternatives require concerted efforts through research, development, 
+and policy incentives.
+Furthermore, global collaborations stand out as a key driver for progress, given the transboundary nature of 
+air pollution. Participating in international efforts fosters knowledge sharing, exchange of best practices, and col-
+lective research initiatives. By engaging in these collaborative activities, India not only enriches its understanding 
+of air pollution dynamics but contributes to the global pool of knowledge. Platforms facilitating data exchange, 
+research findings, and innovative solutions enable nations to collectively tackle the complex challenges of air 
+pollution. In navigating the future, India’s strategic focus on emerging technologies and global collaborations 
+holds immense promise. The careful harnessing of advanced technologies and participation in international 
+initiatives can chart a course toward a cleaner, more sustainable future. The fusion of AI&ML with numerical 
+weather prediction (NWP) models positions India to proactively manage air quality, with the skies serving as 
+a testament to the collective commitment to environmental well-being. As India progresses, the synergy of 
+technological advancements and global cooperation emerges as the cornerstone for effective, informed, and 
+sustainable solutions to combat air pollution.
+Data availability
+Data will be made online on a reasonable request to the corresponding author.
+Received: 11 March 2024; Accepted: 26 August 2024

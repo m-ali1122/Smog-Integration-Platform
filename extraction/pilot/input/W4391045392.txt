@@ -1,0 +1,1179 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 24, 789–806, 2024
+https://doi.org/10.5194/acp-24-789-2024
+© Author(s) 2024. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Quantifying effects of long-range transport of NO2
+over Delhi using back trajectories and satellite data
+Ailish M. Graham1,2, Richard J. Pope1,2, Martyn P. Chipperﬁeld1,2, Sandip S. Dhomse1,2,
+Matilda Pimlott1, Wuhu Feng1,3, Vikas Singh4, Ying Chen5,6, Oliver Wild7, Ranjeet Sokhi8, and
+Gufran Beig9
+1School of Earth and Environment, University of Leeds, Leeds, LS2 9JT, UK
+2National Centre for Earth Observation, University of Leeds, Leeds, LS2 9JT, UK
+3National Centre for Atmospheric Science, University of Leeds, Leeds, LS2 9PH, UK
+4National Atmospheric Research Laboratory, Gadanki, India
+5Laboratory of Atmospheric Chemistry, Paul Scherrer Institute, 5232 Villigen PSI, Switzerland
+6School of Geography, Earth and Environmental Sciences,
+University of Birmingham, Birmingham, B15 2TT, UK
+7Lancaster Environment Centre, Lancaster University, Lancaster, LA1 4QY, UK
+8Centre for Climate Change Research (C3R), School of Physics, Engineering and Computer Science,
+University of Hertfordshire, Hatﬁeld, AL10 9AB, UK
+9National Institute of Advanced Studies, Indian Institute of Science Campus, Bangalore, 560012, India
+Correspondence: Ailish M. Graham (a.m.graham@leeds.ac.uk)
+Received: 2 March 2023 – Discussion started: 5 April 2023
+Revised: 29 November 2023 – Accepted: 30 November 2023 – Published: 19 January 2024
+Abstract. Exposure to air pollution is a leading public health risk factor in India, especially over densely pop-
+ulated Delhi and the surrounding Indo-Gangetic Plain. During the post-monsoon seasons, the prevailing north-
+westerly winds are known to inﬂuence aerosol pollution events in Delhi by advecting pollutants from agricultural
+ﬁres as well as from local sources. Here we investigate the year-round impact of meteorology on gaseous nitro-
+gen oxides (NOx = NO+NO2). We use bottom-up NOx emission inventories (anthropogenic and ﬁre) and high-
+resolution satellite measurement based tropospheric column NO2 (TCNO2) data, from S5P aboard TROPOMI,
+alongside a back-trajectory model (ROTRAJ) to investigate the balance of local and external sources inﬂuencing
+air pollution changes in Delhi, with a focus on different emissions sectors. Our analysis shows that accumu-
+lated emissions (i.e. integrated along the trajectory path, allowing for chemical loss) are highest under westerly,
+north-westerly and northerly ﬂow during pre-monsoon (February–May) and post-monsoon (October–February)
+seasons. According to this analysis, during the pre-monsoon season, the highest accumulated satellite TCNO2
+trajectories come from the east and north-west of Delhi. TCNO2 is elevated within Delhi and the Indo-Gangetic
+Plain (IGP) to the east of city. The accumulated NOx emission trajectories indicate that the transport and industry
+sectors together account for more than 80 % of the total accumulated emissions, which are dominated by local
+sources (> 70 %) under easterly winds and north-westerly winds. The high accumulated emissions estimated
+during the pre-monsoon season under north-westerly wind directions are likely to be driven by high NOx emis-
+sions locally and in nearby regions (since NOx lifetime is reduced and the boundary layer is relatively deeper
+in this season). During the post-monsoon season the highest accumulated satellite TCNO2 trajectories are ad-
+vected from Punjab and Haryana, where satellite TCNO2 is elevated, indicating the potential for the long-range
+transport of agricultural burning emissions to Delhi. However, accumulated NOx emissions indicate local (70 %)
+emissions from the transport sector are the largest contributor to the total accumulated emissions. High local
+emissions, coupled with a relatively long NOx atmospheric lifetime and shallow boundary layer, aid the build-
+up of emissions locally and along the trajectory path. This indicates the possibility that ﬁre emissions datasets
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+790
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+may not capture emissions from agricultural waste burning in the north-west sufﬁciently to accurately quantify
+their inﬂuence on Delhi air quality (AQ). Analysis of daily ground-based NO2 observations indicates that high-
+pollution episodes (> 90th percentile) occur predominantly in the post-monsoon season, and more than 75 % of
+high-pollution events are primarily caused by local sources. But there is also a considerable inﬂuence from non-
+local (30 %) emissions from the transport sector during the post-monsoon season. Overall, we ﬁnd that in the
+post-monsoon season, there is substantial accumulation of high local NOx emissions from the transport sector
+(70 % of total emissions, 70 % local), alongside the import of NOx pollution into Delhi (30 % non-local). This
+work indicates that both high local NOx emissions from the transport sector and the advection of highly polluted
+air originating from outside Delhi are of concern for the population. As a result, air quality mitigation strategies
+need to be adopted not only in Delhi but in the surrounding regions to successfully control this issue. In addition,
+our analysis suggests that the largest beneﬁts to Delhi NOx air quality would be seen with targeted reductions
+in emissions from the transport and agricultural waste burning sectors, particularly during the post-monsoon
+season.
+1
+Introduction
+The Indo-Gangetic Plain (IGP) covers ∼20 % of the Indian
+subcontinent’s geographical area and houses almost 40 % of
+the population, producing > 40 % of the total food grain
+(Badarinath et al., 2009). Within the region, much of the
+agricultural land is used for rice and wheat production, with
+∼12×106 ha in a wheat–rice crop pattern (Badarinath et al.,
+2009). Each year there are two major growing seasons: rice
+is grown from May–September, with harvesting in October–
+November, and wheat is grown from November–April, with
+harvesting in April–May. Since the 1980s there has been a
+shift towards machine harvesting of crops (Badarinath et al.,
+2009; Jethva et al., 2019). However, this method leaves a
+large portion of the crop stem root-bound and difﬁcult to re-
+move quickly before sowing the next crop. Wheat stubble
+is valued for animal feed, and a considerable fraction is re-
+moved for this purpose before burning. However, rice stubble
+is generally burned to clear the land quickly as the high silica
+content of rice stubble means it is not suitable for animal con-
+sumption, and burning is both more economically viable and
+quicker than manual removal (Ahmed et al., 2015). Recently
+Kumar et al. (2021) estimated that a total of ∼17000 Tg of
+rice stubble is burnt each year in India. As a result, burning
+of rice stubble in the north-west IGP alone accounts for al-
+most 85 % of biomass burning in India seasonally and almost
+20 % annually (Jethva et al., 2019).
+The timing of agricultural waste burning has shifted over
+the past decade due to the introduction of the Subsoil Wa-
+ter Act (SSWA). The SSWA was passed by the government
+of Punjab in 2009 and requires farmers to delay sowing
+and transplantation of rice until mid-May and mid-June, re-
+spectively (Singh, 2009). The law was introduced to reduce
+ground water demand by bringing the rice-growing season
+into line with the arrival of the summer monsoon rainfall
+(Singh, 2009). However, the SSWA shortened the time pe-
+riod between rice harvest and wheat sowing, resulting in an
+increased reliance on rice stubble burning to clear land more
+quickly (Jethva et al., 2019). This has been observed through
+shifts in the timing of burning from early to late October and
+an increase in the prevalence of ﬁres (Sembhi et al., 2020;
+Liu et al., 2021; Kant et al., 2022).
+During the post-monsoon season of October and Novem-
+ber synoptic meteorology is favourable for the advection of
+air pollution from agricultural burning towards Delhi and sur-
+rounding areas (e.g. Jethva et al., 2018; Mor et al., 2022).
+Bikkina et al. (2019) performed cluster analysis of back tra-
+jectories released from Delhi and found that north-west IGP
+emissions have a large (80 %–100 %) inﬂuence on air quality
+in Delhi during autumn (October–November) and winter sea-
+sons (January–February). Additionally, a shallow boundary
+layer over Delhi and the surrounding IGP region during au-
+tumn and winter seasons, low wind speeds (1–3 ms−1), and
+poor ventilation and mixing means air pollutants from the
+IGP advected towards Delhi remain close to the surface, aid-
+ing the build-up of pollutants. Previous studies have found
+that ∼40 % of black carbon loadings in Delhi originate from
+crop residue and other biomass burning sources in October
+and November (e.g. Bikkina et al., 2019; Kanawade et al.,
+2020).
+Delhi is one of the world’s largest cities, with a popula-
+tion exceeding 11 million (Census of India, 2011), experi-
+encing some of the poorest air quality in the world (Pandey
+et al., 2021). A rapid population growth coinciding with
+the ever-expanding transportation and city infrastructure has
+made Delhi one of the most polluted megacities in India
+(Singh et al., 2021), and indeed the world (Kumar et al.,
+2017; Hama et al., 2020), suffering ∼10000 cases of pre-
+mature mortality per year caused by air pollution (Chen et
+al., 2020). Winter air pollutant concentrations are particu-
+larly high, with daily mean particulate matter with a diameter
+less than 2.5 µm (PM2.5) concentrations of 100–200 µgm−3
+(Singh et al., 2021) and hourly concentrations peaking at over
+1000 µgm−3 (Bikkina et al., 2019). The high pollution levels
+in Delhi are also apparent in long-term satellite observations
+of tropospheric column NO2 (TCNO2) (Vohra et al., 2021).
+Atmos. Chem. Phys., 24, 789–806, 2024
+https://doi.org/10.5194/acp-24-789-2024
+
+=== PAGE 3 ===
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+791
+As a result of the high pollution levels in Delhi, several poli-
+cies have been implemented over the past few decades (Gut-
+tikunda et al., 2023). For example, an odd–even trafﬁc inter-
+vention was brought in during winter and summer in 2016,
+allowing only odd and even number plates to be used on al-
+ternate days. However, analysis of surface observational data
+did not show any clear concentration reduction in PM2.5 (Ku-
+mar et al., 2017), highlighting one of the key challenges in
+this region: a lack of understanding surrounding the impacts
+of emissions from the wider region on air quality in Delhi,
+which prevents effective policy implementation.
+Several previous studies have used back trajectories and
+chemical transport models to link high pollutant concentra-
+tions in selected cities to the arrival of air masses which
+had passed over high-emission regions (Wehner et al., 2008;
+Reddington et al., 2014; dos Santos and Hoinaski, 2021).
+Reddington et al. (2014) found that during high-pollution
+episodes linked with biomass burning, increased concentra-
+tions of related tracer species (e.g. levoglucosan) were ob-
+served (Atwood et al., 2013; Engling et al., 2014). Simi-
+larly, back-trajectory methods and weather typing have also
+been applied to assess the contribution of local emissions
+and long-range transport to regional and city-level air pol-
+lution in many European regions (Pope et al., 2014, 2016;
+Graham et al., 2020; Stirling et al., 2020). For example, Pope
+et al. (2014) sampled satellite NO2 under different synop-
+tic weather patterns (Lamb weather types, LWTs) to show
+that UK NO2 is generally increased under wintertime anti-
+cyclonic conditions through pollutant accumulation. NO2
+was also enhanced under south-easterly ﬂow due to long-
+range transport of pollutants from continental Europe. The
+wintertime increase was attributed to the combined effect of
+increased emissions, more stable meteorological conditions
+and decreased photolysis, allowing accumulation over emis-
+sion sources. Subsequently, Stirling et al. (2020) and Gra-
+ham et al. (2020) developed this methodology further, in-
+cluding the accumulation of emissions along the trajectory
+path by combining back trajectories with bottom-up emis-
+sions inventories, to analyse changes in NOx and PM2.5 con-
+centrations. They found that long-range transport of NOx and
+PM2.5 played a larger role in cities in the south of the UK
+than the north, with the highest contribution from long-range
+transport under easterly, south-easterly and southerly ﬂows.
+Here our approach is similar to Stirling et al. (2020) and
+Graham et al. (2020). Our method can be split into three
+parts. For the ﬁrst time we combine satellite tropospheric
+column NO2 (TCNO2) (top-down) with back trajectories (re-
+leased from Delhi during 2017 and 2018). Secondly, we com-
+bine anthropogenic and ﬁre emissions of NOx (bottom-up)
+with back trajectories, in the same way as Stirling et al.
+(2020) and Graham et al. (2020). Both steps allow us to quan-
+tify the contribution of local and non-local emissions sources
+to poor NOx air quality (AQ) in Delhi. And thirdly, we ex-
+clude sectors from the bottom-up anthropogenic emissions
+dataset in order to identify key source sectors contributing
+to poor NOx AQ in Delhi. This develops the methodology
+of Stirling et al. (2020) and Graham et al. (2020) further.
+Section 2 describes the datasets and method used, Sect. 3
+presents our results, and Sect. 4 summarises the implications
+of our ﬁndings.
+2
+Methods
+2.1
+Anthropogenic NOx emissions
+We created a merged emissions dataset for India containing
+both anthropogenic and daily ﬁre emissions (Fig. 1f). Table 1
+summarises the datasets used to generate this dataset.
+2.1.1
+Global emissions
+Global monthly NOx emissions are from the Emission
+Database for Global Atmospheric Research with Task
+Force on Hemispheric Transport of Air Pollution (EDGAR-
+HTAP2) 2010 dataset (Janssens-Maenhout et al., 2015),
+which are at 10 km resolution (Fig. 1c). A comparison be-
+tween emissions over Delhi from the SAFAR and EDGAR-
+HTAP2 emissions datasets is also shown in Fig. 1a and b.
+This clearly demonstrates the SAFAR dataset provides more
+spatial detail than EDGAR-HTAP2. EDGAR-HTAP2 is a
+global, gridded air pollution emission inventory compiled
+using ofﬁcially reported, national gridded inventories; if
+national emissions datasets for speciﬁc sectors were not
+available EDGAR v4.3 grid maps were used. The result-
+ing EDGAR-HTAP2 dataset provides a monthly and annual
+emission distribution along with emission factors that are
+fuel-, technology-, process- and human-activity-dependent.
+Emissions include all anthropogenic emissions except large-
+scale biomass burning (e.g. wildﬁres).
+2.1.2
+Delhi emissions
+Monthly anthropogenic NOx emissions for Delhi are taken
+from the 2018 System of Air Quality and Weather Fore-
+casting and Research (SAFAR) dataset (Beig et al., 2018)
+(Fig. 1a). Data for the SAFAR emission inventory were
+collected during a 37 500 h campaign and are provided at
+very high (400 m) resolution over a region covering 70km ×
+65km. Emissions are provided for 26 different source sec-
+tors. Emissions are very detailed; for example, emissions for
+transport were calculated using trafﬁc volume collected by
+click counters across the region. Collected data were then
+converted into emissions using a Geographical Information
+System (GIS)-based statistical model. Since SAFAR pro-
+vides a much more detailed and up-to-date inventory of emis-
+sions in Delhi, we regrid SAFAR emissions to 10 km and
+then replace all EDGAR-HTAP2 emissions (see Sect. 2.1.1
+for more details) in Delhi with SAFAR emissions using a
+simple mask method. We create an empty 10 km global grid
+and ﬁrst add SAFAR emissions. Then we add EDGAR-
+https://doi.org/10.5194/acp-24-789-2024
+Atmos. Chem. Phys., 24, 789–806, 2024
+
+=== PAGE 4 ===
+792
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+Figure 1. (a) NOx emissions (kgm−2 s−1) within Delhi from the System of Air Quality and Weather Forecasting and Research (SAFAR)
+(Beig et al., 2018) for 2018 regridded from 400 m to 10 km resolution. (b) NOx emissions within Delhi from the Emission Database for Global
+Atmospheric Research with Task Force on Hemispheric Transport of Air Pollution version 2.2 (EDGAR-HTAP2) (Janssens-Maenhout et al.,
+2015) emissions for 2010 at 10 km resolution. (c) Global NOx emissions from EDGAR-HTAP2 for 2010 at 10 km resolution. (d) Merged
+EDGAR-HTAP2 and SAFAR NOx emissions, where EDGAR-HTAP2 NOx emissions within Delhi have been replaced with NOx emissions
+from SAFAR. (e) Global ﬁre emissions provided by the FINNv2.5 dataset for 2018 at 10 km resolution. (e) Merged anthropogenic and ﬁre
+NOx emissions dataset, where SAFAR, EDGAR-HTAP2 and FINNv2.5 emissions have been combined.
+HTAP2 emissions where the grid is still empty (i.e. where
+no SAFAR emissions were added). The combined dataset is
+resampled to daily resolution by interpolating monthly val-
+ues to daily temporal resolution.
+2.1.3
+Fire emissions
+Wildﬁre NOx emissions for 2018 are taken from the Fire In-
+ventory from NCAR (FINNv2.5) dataset (Wiedinmyer et al.,
+2023) at 10 km resolution (Fig. 1e) and added to the anthro-
+pogenic emissions dataset (to generate Fig. 1f). FINNv2.5
+combines data from the Moderate Resolution Imaging Spec-
+Atmos. Chem. Phys., 24, 789–806, 2024
+https://doi.org/10.5194/acp-24-789-2024
+
+=== PAGE 5 ===
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+793
+Table 1. Details of the anthropogenic and ﬁre emissions datasets used in this study. These were combined to generate daily emissions for
+India and the surrounding region.
+Dataset
+Year
+Resolution
+Region
+Dataset info
+(km)
+EDGAR-HTAP2
+2010
+10
+Global
+Anthropogenic emissions, monthly
+SAFAR
+2018
+0.4
+Delhi
+Anthropogenic emissions, monthly
+FINNv2.5 (MODIS VIIRS)
+2018
+10
+Global
+Wildﬁre emissions, daily
+troradiometer (MODIS) sensors on NASA’s Terra and Aqua
+satellites with the Visible Infrared Imaging Radiometer Suite
+(VIIRS) on Suomi NPP. We chose to use FINNv2.5 because
+of its improved ability to detect small, low-temperature ﬁres,
+which are likely to be important in India (e.g. agricultural
+burning). Both MODIS and VIIRS use a thermal anomalies
+product to provide detections of active ﬁres. MODIS detec-
+tions are provided at 1 km resolution, while VIIRS has a
+resolution of 375 m. In FINN, ﬁre hotspot detections from
+MODIS and VIIRS are combined with land cover, biomass
+consumption estimates and emission factors to calculate
+daily ﬁre emissions globally at 1 km resolution. The burned
+area is assumed to be 1 or 0.14 km2 for each ﬁre identiﬁed by
+MODIS or VIIRS, respectively, and scaled back based on the
+density of vegetation from the MODIS Vegetation Continu-
+ous Fields (VCF) (i.e. if 50 % bare = 0.5 or 0.07 km2 burned
+area). The type of vegetation burned during a detected ﬁre is
+determined using the MODIS Collection 5 Land Cover Type
+(LCT). Each ﬁre pixel is assigned to 1 of 16 possible land
+cover/land use types. The 16 land cover types are then ag-
+gregated into eight generic categories to which fuel loadings
+are applied (Wiedinmyer et al., 2011). Fuel loadings are from
+Hoelzemann et al. (2004), and emission factors are from An-
+dreae and Merlet (2001), McMeeking (2008) and Akagi et al.
+(2011). FINN includes all emissions from above-ground veg-
+etation but not from the combustion of peat (Kiely et al.,
+2019). Fire types included are wildﬁres and prescribed and
+agricultural burning. However, trash burning or biofuel use
+are not included.
+The merged emission dataset described above provides the
+control scenario in which all sectors are included (Fig. 1f).
+Additionally, a further six emissions ﬁles were generated
+where individual sectors are excluded (transport, industry,
+power, residential, other and ﬁres) to quantify their contri-
+bution to accumulated NOx along the trajectory path.
+2.2
+Satellite data
+We use tropospheric column nitrogen dioxide (TCNO2)
+measurements for February 2018 to January 2020 from
+the TROPOMI instrument aboard ESA’s Sentinel-5 Precur-
+sor (S5P) satellite that was launched on 13 October 2017.
+TROPOMI is a hyper-spectral nadir-viewing imager with an
+Equator overpass time at an ascending node of 13:30 LT.
+The NO2 columns are derived using TROPOMI’s UVIS
+spectrometer backscattered solar radiation measurements in
+the 405–465 nm wavelength range (van Geffen et al., 2015,
+2022). The swath is divided into 450 individual measurement
+pixels, which results in a near-nadir resolution of 7.0km ×
+3.5km. The total NO2 slant column density is retrieved from
+the level-1b UVIS radiance and solar irradiance spectra using
+differential optical absorption spectroscopy (van Geffen et
+al., 2022). Tropospheric and stratospheric slant column den-
+sities are separated from the total slant column using a data
+assimilation system based on the TM5-MP chemical trans-
+port model, after which they are converted into vertical col-
+umn densities using a lookup table of altitude-dependent air
+mass factors. As data were available from February 2018 on-
+wards, we selected the 2 years (2018–2019) closest to the
+back trajectories (2017–2018) and anthropogenic (2010/18)
+and ﬁre emissions (2018) for our analysis. We follow the
+approach of Pope et al. (2018) to map TROPOMI TCNO2
+data onto a 0.05◦× 0.05◦grid over India. The approach of
+Pope et al. (2018) uses an oversampling methodology where
+TROPOMI pixels are sliced into sub-pixels and mapped onto
+a high-resolution level-3 grid. Individual retrievals are ﬁl-
+tered for a geometric cloud fraction < 0.2 and a quality con-
+trol ﬂag > 75 using all the available daily TROPOMI data
+for both years.
+2.3
+Back trajectories
+Our approach is to combine back trajectories with top-down
+satellite TCNO2 or bottom-up NOx emission estimates to in-
+vestigate the inﬂuence of long-range transport (advection) of
+NOx on Delhi AQ under different wind directions. In the fol-
+lowing section we refer to bottom-up NOx emissions; how-
+ever, the method is the same when using satellite TCNO2.
+We use primary NOx emissions integrated over air mass
+back trajectories to determine the relative inﬂuence of di-
+rect NOx emissions on those air masses. Back trajectories
+are calculated using the Reading Ofﬂine Trajectory (RO-
+TRAJ) Lagrangian transport model (Methven et al., 2003).
+The model uses dynamical ﬁelds from ERA-Interim reanal-
+ysis from the European Centre for Medium-Range Weather
+Forecasts (ECMWF) to calculate trajectories at 1.125◦hori-
+zontal resolution. After a trajectory parcel is released, its lo-
+cation is calculated every 6 h; for vertical interpolation the
+model uses cubic Lagrangian interpolation, and horizontal
+ﬁelds are calculated using bilinear interpolation. This ap-
+https://doi.org/10.5194/acp-24-789-2024
+Atmos. Chem. Phys., 24, 789–806, 2024
+
+=== PAGE 6 ===
+794
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+Figure 2. Back-trajectory method used in this study. Gridded emis-
+sions from a bottom-up inventory (Fig. 1e) are summed every
+15 min (15 min) along the back-trajectory path (arrows) when the
+air parcel is within the boundary layer (indicated by boxes). NOx
+accumulates along the trajectory path towards Delhi (indicated by
+line shading). Satellite tropospheric column NO2 (TCNO2) is also
+summed in a similar way.
+proach primarily focuses on large-scale advection and does
+not resolve small-scale sub-grid turbulent transport or con-
+vection.
+In this study, ROTRAJ back trajectories were released
+from just above the surface (0.99 sigma level; a terrain-
+following coordinate system where 1 is the surface) in central
+Delhi at 06:00 UTC (11:30 LT) for the years 2017 and 2018,
+extending back 4 d in 6 h time steps. We choose 06:00 UTC
+(11:30 LT) as this is close to midday local time and so
+matches the time of the satellite overpass time (13:30 LT)
+most closely. We are restricted to using ROTRAJ back trajec-
+tories for 2017 and 2018, while using satellite data for 2018
+and 2019, as the ECMWF ERA-Interim reanalysis dataset
+was terminated in August 2019 and satellite data are not
+available until 2018. NOx emissions were accumulated along
+each trajectory over 4 d at 15 min time intervals (interpolated
+linearly from 6-hourly position output) (Fig. 2).
+NOx emissions were only accumulated if the trajectory
+path was within the boundary layer (which we determine
+based on ERA-Interim reanalysis). At each location, we ac-
+cumulate the entire emission within an emission grid box
+(TCNO2: ∼5 km; emissions: ∼10 km) over which the tra-
+jectory passes. The surface area of each grid box that the tra-
+jectory points passed over is also accumulated over time.
+The along-trajectory emission accumulation can be repre-
+sented by Eq. (1):
+E =
+N
+X
+i=1
+
+Ei−1 + φi · 1t · αi
+
+e−1t/τi,
+(1)
+where N (= 384) and E0 = 0.0.
+Ei is the accumulated NOx (kg) at any given point i along
+the trajectory (with E at point 0 [E0] being equal to 0), φi
+is the emissions ﬂux of NOx (kgm−2 s−1) at point i, 1t is
+the 15 min time step, α at point i is the surface area of the
+grid box (m2) and τ at point i is the speciﬁed NOx lifetime
+(τ). Therefore, E is total accumulated NOx mass (kg) and N
+is the number of 15 min time steps within the 4 d trajectory
+(384).
+To account for chemical loss of NOx along the trajectory
+path, the lifetime of NO2 was calculated at each time step
+from TOMCAT (Chipperﬁeld, 2006; Monks et al., 2017) 3-
+D hourly hydroxyl radical (OH), pressure and temperature
+ﬁelds, assuming the main loss pathway in Eq. (2), where
+NO2 is oxidised by OH to form nitric acid (HNO3) (which
+dominates over photolysis within the boundary layer). The
+NOx lifetime (τ) (Eq. 3) was calculated using a temperature
+and pressure-dependent rate constant (k) (IUPAC, 2021). The
+calculated lifetime (τ) was then applied to the total NOx ac-
+cumulated emission in the air parcel in Eq. (1).
+OH + NO2 + M →HNO3 + M
+(2)
+τ = 1/(k · [OH])
+(3)
+To remove the dependence of the accumulated emissions
+calculated in Eq. (1) on emission grid resolution (since we
+assumed the air mass has the same width as the emission
+grid box), the total accumulated NOx mass (E) was divided
+by accumulated surface area (S) and then scaled by 109 to
+give E units of µgm−2. S is given by Eq. (4):
+S =
+N
+X
+i=1
+ai.
+(4)
+Emissions accumulated within Delhi (EDelhi) were also
+determined using the same approach but only implemented
+when the trajectories enter the Delhi region, which we de-
+ﬁne using a bounding box (28.1–28.9◦N, 76.8–77.5◦E). To
+derive EDelhi in units of µgm−2, the accumulated NOx mass
+from Delhi was divided by the accumulated surface area (S)
+over the full trajectory path. The ratio between EDelhi/E rep-
+resents the fractional contribution of Delhi sources towards
+the total accumulated NOx emissions.
+Finally, the daily (06:00 UTC) total accumulated emission
+and EDelhi/E ratios from all sites were binned by eight wind
+directions (north through to north-westerly) based on their
+end point in relation to Delhi. This methodology provides a
+powerful tool to identify which ﬂow directions are the most
+polluted and to derive the proportion of pollutant emissions
+from long-range transport versus local sources.
+2.4
+Observational data
+Hourly averaged surface NO2 concentrations from 36 sites
+across the Delhi region for 2018 and 2019 (Fig. 3) were ob-
+tained from the CAAQMS (Continuous Ambient Air Qual-
+ity Monitoring Stations) portal (https://app.cpcbccr.com/ccr/
+Atmos. Chem. Phys., 24, 789–806, 2024
+https://doi.org/10.5194/acp-24-789-2024
+
+=== PAGE 7 ===
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+795
+Figure 3. Map showing the location of NO2 monitoring sites
+across the Delhi region (n_sites = 36). In this study we use the
+daily 07:30–08:30 UTC (13:00–14:00 LT) median NO2 concentra-
+tion (calculated using all sites shown) to determine the timing of
+high-pollution days in Delhi. We deﬁne high-pollution days as days
+where the NO2 concentration exceeds the 90th percentile of NO2
+concentrations between 2018 and 2019.
+#/caaqm-dashboard-all/caaqm-landing, last access: 7 Octo-
+ber 2022) of the Central Pollution Control Board (CPCB) of
+India. The ambient NO2 concentration was measured based
+on the gas phase chemiluminescence methodology; the tech-
+nical details of monitoring can be found in CPCB (2019).
+The data were further quality controlled to remove outliers
+and missing values (Singh et al., 2020). As TROPOMI has
+a local overpass time of approximately 13:30, the average
+NO2 between 13:00–14:00 LT was calculated for each site
+to represent the daily NO2 corresponding to the overpass of
+TROPOMI. From this, the daily median NO2 concentration
+across all sites was calculated to represent daily NO2 levels
+over Delhi in 2018 and 2019.
+3
+Results
+3.1
+TCNO2 back-trajectory analysis
+The contribution of local and non-local sources to NO2 lev-
+els in Delhi is controlled by primary emissions, the chemical
+lifetime of NO2 and advection by meteorology (i.e. accumu-
+lation/advection of pollutants under stable conditions or ven-
+tilation of source emissions downwind). Figure 4b–d show
+the annual average TCNO2, surface NO2 lifetime and bound-
+ary layer height (BLH) over India along with the anoma-
+lies for the pre-monsoon (February–May), monsoon (May–
+October) and post-monsoon (October–February) seasons.
+Peak
+annual
+TCNO2
+ranges
+between
+4000
+and
+5000 µgm−2 over the source regions (e.g. Delhi, Kolkata,
+Nagpur and industrial sources in the east (approximately
+20–25◦N, 80–85◦E)) (Fig. 4b). Smaller urban NO2 hotspots
+range between 3000 and 4000 µgm−2, higher than values
+across large European hotspots, which peak at 3500 µgm−2
+(Pope et al., 2019). In the seasonal anomaly, the pre-monsoon
+TCNO2 values increase by approximately 500–1000 µgm−2
+around Delhi but with similar decreases to the north-west.
+However, the majority of the country experiences TCNO2
+increases greater than 2000 µgm−2. During the monsoon
+season there is a decrease in TCNO2 by 1000–1500 µgm−2
+over Delhi, which is reﬂected in most other urban centres and
+industrial regions. The post-monsoon season experiences
+the largest degradation in NO2-related air quality as all
+hotspots increase by > 2000 µgm−2 (e.g. for Delhi), with
+peak enhancements over the industrialised region in the
+east of India and to the north-west of Delhi in Punjab and
+Haryana, where agricultural burning is common during this
+time.
+The calculated NO2 lifetime (based on modelled OH, tem-
+perature and pressure) typically ranges between 1.5 and 15 h
+over India (between 20 and 24 h over Bangladesh and Myan-
+mar) and between 8 and 12 h over Delhi (Fig. 4c). During the
+pre-monsoon season, there is little change from the annual
+average, decreasing by 1 to 2 h over Delhi. Along the east
+Indian coastline, there is a general decrease of 3–5 h. During
+the monsoon season, there are large reductions in the NO2
+lifetime over the northern segment of the domain, decreas-
+ing by 5 to 10 h and propagating southwards to Delhi with a
+decrease of approximately 3–5 h. Central India remains sim-
+ilar to the annual average, while the east coastline now ex-
+periences increases in the NO2 lifetime of 3 to 5 h. In the
+post-monsoon season, while southern India experiences little
+change, Delhi and the north of India see an increase in the
+lifetime by 3–7 h.
+Western India has an annual average BLH ranging be-
+tween 800 and 1100 m (400–800 m over eastern India), while
+the Delhi BLH is between 400 and 600 m (Fig. 4d). In the
+pre-monsoon season, the Indian boundary layer is well venti-
+lated with an increase in BLH by ∼200 to 400 m (50–100 m
+for Delhi). In the monsoon season, the boundary layer re-
+mains well ventilated with enhancements of typically 100
+to 200 m (although with some regions of reduction in the
+BLH), relative to the annual average. In the post-monsoon
+season, colder temperatures cause countrywide shallowing of
+the boundary layer by 200 to 400 m, including Delhi, peaking
+at over 500 m in central India.
+During the pre-monsoon and, especially, post-monsoon
+seasons, conditions are favourable for the degradation of
+NO2 air quality. In the pre- and post-monsoon seasons, pri-
+mary NOx emissions (e.g. from increased domestic heating,
+power demands and agriculture burning) are typically larger,
+and there is a longer NO2 lifetime (i.e. less chemical loss) and
+a shallower boundary layer, trapping emissions over Delhi
+https://doi.org/10.5194/acp-24-789-2024
+Atmos. Chem. Phys., 24, 789–806, 2024
+
+=== PAGE 8 ===
+796
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+Figure 4. (a) Total annual (and seasonal) accumulated TROPOMI TCNO2 (µgm−2) arriving in Delhi along 4 d back trajectories. Trajec-
+tories are coloured by their total accumulated TCNO2, with darker trajectories indicating higher levels of accumulated TCNO2. (b) Mean
+annual (and seasonal) TCNO2 (anomaly) (µgm−2), (c) mean annual (and seasonal) NO2 lifetime (anomaly) (h) and (d) mean annual (and
+seasonal) boundary layer height (BLH) (anomaly) (hPa) compared to all seasons. All panels show the time period of 2017 and 2018 annu-
+ally and seasonally – during the pre-monsoon (February–May), monsoon (May–October) and post-monsoon (October–February) seasons,
+respectively.
+and the wider IGP. This effect is largest in the post-monsoon
+season, though it is also apparent in the pre-monsoon sea-
+son. In contrast, during the monsoon there are lower primary
+NOx emissions, a shorter NO2 lifetime and increased atmo-
+spheric ventilation of the boundary layer, all of which yield
+lower pollution levels during the monsoon season. We have
+thus demonstrated the seasonal inﬂuences on NO2 levels in
+Delhi and the surrounding region but now exploit the back-
+trajectory integrated emissions methodology (see Sect. 2) to
+determine the balance of local versus non-local sources of
+NOx in Delhi air quality. Here, we accumulate TCNO2 from
+TROPOMI under the back trajectories to investigate the sea-
+sonal inﬂuence of wind direction on the advection of TCNO2
+into Delhi. As discussed above, there is a clear seasonal in-
+ﬂuence of the monsoon circulation on the back-trajectory in-
+tegrated emission totals.
+On average, the back trajectories arrive in Delhi at the
+surface from the south-west, east and north-west (Fig. 4a).
+Trajectories from the south-west have the lowest accumu-
+lated TCNO2 levels (0–200 µgm−2), largely originating over
+the Arabian Sea (i.e. fewer NOx sources) before arriving in
+Delhi. Trajectories originating from east India pass over sev-
+eral large urban centres and industrial regions, yielding in-
+tegrated TCNO2 trajectories with TCNO2 levels that range
+between 400 and 900 µgm−2 before arriving in Delhi. The
+trajectories from the north-west are the most polluted, with
+peak TCNO2 levels of > 1500 µgm−2. When split season-
+ally, the pre-monsoon season shows trajectories approach-
+ing Delhi from the north-west (200–>1000 µgm−2) and east
+Atmos. Chem. Phys., 24, 789–806, 2024
+https://doi.org/10.5194/acp-24-789-2024
+
+=== PAGE 9 ===
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+797
+(200–900 µgm−2). In the monsoon, cleaner air masses (0–
+200 µgm−2) originate from the south-west, while many east-
+ern air masses remain polluted similarly to the pre-monsoon
+season (200–900 µgm−2). During the post-monsoon season,
+most trajectories are from the north-west of India and show
+the largest seasonal pollution levels (i.e. integrated TCNO2
+back trajectories of typically 600 to > 1500 µgm−2), sug-
+gesting that agricultural waste burning in north-west India
+contributes to poor AQ in Delhi during this time.
+3.2
+NOx emissions back-trajectory analysis
+We repeated this approach using the bottom-up emissions in-
+ventory (Fig. 5), ﬁnding that the results are generally in close
+agreement to the TCNO2 results, with the highest accumu-
+lated emissions being observed in the pre- and post-monsoon
+seasons. In the pre-monsoon season, the integrated emission
+back trajectories range between 100 and 800 µgm−2 from
+both the east and north-west. Note that the emission trajec-
+tory values are lower than the equivalent TCNO2 values as
+they are emission ﬂuxes and not the tropospheric integrated
+column. In terms of altitude, the trajectories range from the
+near-surface to 400 hPa. At t = 96 h before arrival at Delhi,
+the median trajectory position is near 800 hPa before de-
+scending below 950 hPa at approximately 30 h from Delhi
+(t = 30 h). In the vertical distribution, there is no clear link
+between the integrated emission trajectory values and alti-
+tude. During the monsoon season, there are two limbs of in-
+tegrated emission trajectories, with TCNO2 ranging between
+0 and 400 µgm−2 from the south-west and between 300 and
+500 µgm−2 from the east. The average trajectory position is
+lower in altitude, starting at approximately 950 hPa and re-
+maining below this pressure level. There appears to be a split
+in the trajectory origins and altitudes with south-western tra-
+jectories coming from the Arabian Sea near the surface with
+few emissions sources (air masses will be inﬂuenced to some
+extent by shipping emissions, but the short NO2 lifetime will
+yield limited impact in Delhi), while more polluted trajecto-
+ries (i.e. substantial upwind sources) from the east are typi-
+cally 900–600 hPa in altitude. During the post-monsoon sea-
+son, the median trajectory altitude is approximately 875 hPa
+at t = 96 h before arrival in Delhi. For the ﬁnal 24 h or so,
+the trajectories converge on Delhi below 950 hPa. As a result,
+while all seasons experience trajectories 1 d out from Delhi
+below 950 hPa, the post-monsoon trajectories are closer to
+the surface than the pre-monsoon equivalent throughout the
+4 d and are exposed to larger emission ﬂuxes than those
+during the monsoon. Secondly, as these post-monsoon tra-
+jectories originate from the north-west and are trapped in
+the IGP by the Himalayas, there is the opportunity for re-
+circulation of the trajectory over upwind NOx sources. Over-
+all, the meteorological, chemical and emission factors, all
+trapped against the Himalayas, in the post-monsoon season
+are key for the substantial degradation in the air quality.
+The integrated emission trajectories also provide the op-
+portunity to gain better insight about the proportion of lo-
+cal vs. non-local sources (i.e. integrated trajectories over the
+full 4 d vs. integrated trajectories just over Delhi). Figure 6
+shows this, but note that we only plot wind directions where
+the sample size is greater than or equal to 10. We ﬁnd that
+during the pre-monsoon season, the grouped integrated emis-
+sions trajectories are moderately polluted (south-west, west
+and north-west) and range between 30 and 120 µgm−2, with
+peak average north-westerly and easterly values of approxi-
+mately 300 µgm−2. In terms of local contributions, all ﬂows
+are dominated by local sources (i.e. 75 %–100 %). During the
+monsoon, all wind directions (easterly, south-easterly, south-
+westerly, westerly and north-westerly) have lower integrated
+emission back trajectories (integrated NOx emissions peak-
+ing at approximately 200 µgm−2), with 80 %–95 % of emis-
+sions coming from local sources. For poor air quality, as
+discussed above, the post-monsoon season is the most im-
+portant, as integrated emission trajectory values from the
+north (sample size (n) = 17), north-west (n = 179), north-
+east (n = 10) and east (n = 21) range between 300 and >
+400 µgm−2 on average. Despite the larger integrated emis-
+sions trajectory median values, the key factor is the local con-
+tribution is much lower, ranging from 65 %–80 %. The north-
+westerly trajectory median accumulated NOx emissions are
+the largest and most frequent (i.e. 73 % of trajectories orig-
+inate from the north-west) during the post-monsoon season,
+with approximately 35 % of emission contributions coming
+from outside of Delhi. Thus, we ﬁnd that the advection of
+highly polluted air originating from both inside and outside
+Delhi is an important contributor to the Delhi population, and
+air quality mitigation strategies need to be adopted not only
+in Delhi but also in the surrounding regions to successfully
+control this issue.
+3.2.1
+Contribution of individual emissions sectors
+Next, we quantify the inﬂuence of individual sectoral emis-
+sions on the total accumulated emissions by running the
+back-trajectory analysis without individual emissions source
+sectors and analysing accumulated emissions (Fig. 7; note
+that only wind directions with a sample size greater than or
+equal to 10 are shown). During the pre-monsoon season, ac-
+cumulated emissions from the transport sector are the dom-
+inant contributor (> 70 %), and, though local sources dom-
+inate (> 70 %), non-local sources are also important (30 %)
+under the most frequent north-westerly and westerly wind di-
+rections. Trajectories travel close to the surface, within the
+boundary layer, in the ﬁnal 24 h, and the NOx lifetime is
+short. This indicates that a large fraction of the total inte-
+grated emissions reaching Delhi are likely to have originated
+in the region surrounding the city, where the NOx burden
+from transport is high. Additionally, the contribution of local
+industrial and other emissions is evident.
+https://doi.org/10.5194/acp-24-789-2024
+Atmos. Chem. Phys., 24, 789–806, 2024
+
+=== PAGE 10 ===
+798
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+Figure 5. (a) Total accumulated NOx emissions (µgm−2) arriving in Delhi in 2017 and 2018 and (b) pressure level of air parcels as they
+converge on Delhi, just above the surface (∼1000 hPa) at hour 0 in pre-monsoon (February–May), monsoon (May–October) and post-
+monsoon (October–February) seasons. Median (black/white line) and 25th and 75th percentiles (black/white dashed lines) of the trajectory
+pressure are also indicated. Trajectories are coloured by their total accumulated emissions, with darker trajectories indicating higher levels
+of accumulated NOx.
+During the monsoon season, easterly (easterly and south-
+easterly) and westerly (south-westerly and north-westerly)
+winds dominate. Under all directions, local accumulated
+emissions show nearly similar contribution (> 90 %) for all
+sectors. Although many trajectories travel from distant re-
+gions, remaining close to the surface, there are few sources
+over the ocean (apart from shipping) and the NOx lifetime is
+short, so the advection of accumulated emissions concentra-
+tion is much lower. Therefore, the small contribution of non-
+local sources is likely from nearby regions within the pol-
+luted IGP. Overall, transport emissions have the highest con-
+tribution to overall accumulated emissions (> 70 %), which
+is likely driven by transport emissions dominating the NOx
+burden in Delhi. In addition, contributions from local power
+and industrial emissions are also important under easterly
+and south-easterly (and north-westerly) wind directions, with
+only a small non-local contribution to the overall emissions
+(< 10 %), and are likely to originate from the large industrial
+region to the east of Delhi and from power generation to the
+north-west.
+During the post-monsoon season, winds are primarily
+north-westerly and are associated with high contributions
+from transport emissions (> 70 % transport, 70 % local
+emissions), with non-negligible contributions from industry,
+other, power and residential emissions (and negligible con-
+tributions from ﬁres). Again, local sources generally domi-
+nate for these sectors, except residential and power (85 % and
+100 % non-local), which have the largest probable contribu-
+tion from within the IGP region surrounding Delhi, where
+residential emissions are high, and to the north-west, where
+many power stations are located. This suggests the increase
+in accumulated NOx emissions during the post-monsoon sea-
+son is driven by a combination of several factors. First, a
+longer NOx lifetime, arising from OH being less abundant
+(to react with NOx), enables accumulated emissions to be
+advected over long (and short) distances from high-emission
+regions north-west of Delhi, increasing the contribution of
+Atmos. Chem. Phys., 24, 789–806, 2024
+https://doi.org/10.5194/acp-24-789-2024
+
+=== PAGE 11 ===
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+799
+Figure 6. Wind rose of median accumulated NOx emissions (µgm−2) from 4 d back trajectories with 6 h time steps arriving at Delhi in 2017
+and 2018 for pre-monsoon (February–May), monsoon (May–October) and post-monsoon (October–February) seasons. Total accumulated
+emissions are indicated by the shading of the segments. The area of the segment indicates the non-local contribution to the total integrated
+emissions. The percentage of local emissions is indicated on the circles. The number of days on which each wind direction occurs in each
+season is also indicated in brackets. For example, NW in the post-monsoon season is very polluted (∼350 µgm−2), 65 % of total integrated
+emissions are non-local and this wind direction occurs on 179 d.
+non-local sources to AQ in Delhi. Second, a shallow bound-
+ary layer traps emissions close to the surface, allowing lo-
+cal emissions to accumulate, as well as allowing the accu-
+mulation of emissions along the trajectory path. Third, there
+is an increase in emissions during winter months due to in-
+creased demand for heating (residential sector) and power
+(power sector).
+3.2.2
+High-pollution events
+Finally, we apply the same back-trajectory emissions method
+to the high-pollution days in Delhi to investigate the drivers
+of high-pollution events in the city. We use daily median
+ground-based NO2 observations from sites in Delhi and the
+surrounding region to identify high-pollution days, deﬁned
+as days where daily median NO2 concentrations are above
+the 90th percentile of daily median NO2 concentrations (>
+37 µgm−3) between 1 January 2017 and 31 December 2018
+(Fig. 8a). We then subsample the trajectories using these
+high-pollution days and attribute the accumulated emissions
+to speciﬁc emissions sectors.
+There is a clear seasonal cycle in NO2 concentrations
+in Delhi, with maximum NO2 values occurring during pre-
+and post-monsoon seasons that peak in December (up to
+∼60 µgm−3) and minima during monsoon seasons (20 to
+∼30 µgm−3) (Fig. 8a). We also ﬁnd that BLH is inversely re-
+lated with median NO2 concentrations, indicating a shallow
+boundary layer (< 600 m) during the pre- and post-monsoon
+seasons and a higher boundary layer (600–1500 m) during
+the monsoon (Fig. 8b). Additionally, the atmospheric lifetime
+of NOx is highest in pre- and post-monsoon seasons (> 10–
+70 h) and is lowest during the monsoon season (∼10 h)
+(Fig. 8c). Finally, NOx emissions are also highest during the
+pre- and post-monsoon seasons (∼0.05–0.07 kgm−2 s−1)
+and lowest during the monsoon season (< 0.055 kgm−2 s−1
+Fig. 8d). The combination of these factors aids the accumu-
+lation of increased local emissions during the pre- and post-
+monsoon seasons and the dispersal of the decreased emis-
+sions during the monsoon. Thus, the non-monsoon seasons,
+especially in the post-monsoon season, experience a substan-
+tial degradation in air quality.
+The back-trajectory emissions analysis indicates that high-
+NO2-pollution days are associated with trajectories from
+the north-west of Delhi (Fig. 9a) in both the pre-monsoon
+(n = 12 d) and post-monsoon (n = 60 d) seasons. Note that
+we only include wind directions with a sample size greater
+than or equal to 5 (easterly and north-westerly). Trajectories
+gradually descend towards the surface between 90 and 20 h
+out from Delhi, remaining close to the surface (> 950 hPa)
+until they reach Delhi (Fig. 9b). However, during the post-
+monsoon season, trajectories are much closer to the surface
+from hour 90 (910–810 hPa) compared with the pre-monsoon
+season (840–770 hPa), likely allowing increased accumula-
+tion of emissions. During post-monsoon high-pollution days,
+local (∼70 % local) transport emissions dominate (> 75 %)
+the total accumulated emissions (Fig. 10). This is likely due
+to the trajectories remaining close to the surface for the ﬁnal
+24 h, within a shallow boundary layer, at a period when the
+NOx atmospheric lifetime and emissions are increased. The
+contribution of other sectors to the remaining accumulated
+emissions (residential, industrial, other and power) is smaller,
+https://doi.org/10.5194/acp-24-789-2024
+Atmos. Chem. Phys., 24, 789–806, 2024
+
+=== PAGE 12 ===
+800
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+Figure 7. Sector-speciﬁc accumulated NOx emissions (µgm−2) from 4 d back trajectories with 6 h time steps arriving in Delhi in 2017
+and 2018 in the pre-monsoon (pre) (February–May), monsoon (mon) (May–October) and post-monsoon (post) (October–February) seasons.
+Light shading indicates accumulated NOx emissions originating within Delhi, and darker shading indicates accumulated NOx emissions
+originating from outside of Delhi. Sectors included are ﬁre (FIRES) (red), industrial (IND) (green), other (OTHER) (black), power generation
+(POW) (gold), residential (RES) (magenta) and transportation (TRANS) (cyan) emissions. The number of days for which each wind direction
+occurs in each season is indicated in brackets. For example, north-westerly winds occur on 179 d during the post-monsoon season and
+transport emissions dominate (∼80 µgm−2). The contribution from transport is split into ∼55 µgm−2 for non-local (India) and ∼25 µgm−2
+for local (Delhi).
+Figure 8. (a) Daily median NO2 concentrations (µgm−3) in Delhi (blue). Concentrations above the 90th percentile of observations are
+indicated in red. (b) Daily mean boundary layer height (BLH) (m) in Delhi from ERA5 re-analysis, (c) daily mean NOx lifetime (h) in
+Delhi and (d) monthly mean NOx emissions (kgm−2 s−1) from the SAFAR emissions inventory. All panels show the time period between
+1 January 2017 and 31 December 2018.
+Atmos. Chem. Phys., 24, 789–806, 2024
+https://doi.org/10.5194/acp-24-789-2024
+
+=== PAGE 13 ===
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+801
+but local emissions remain important (25 %–100 %). There
+is also a negligible contribution (< 2 µgm−3) from non-local
+(100 %) ﬁres under north-westerly winds. Overall, this sug-
+gests that non-local NOx emissions from long-range trans-
+port (advection) contribute to poor NO2 AQ in Delhi, but the
+accumulation of local emissions under a shallow boundary
+layer dominates.
+4
+Discussion and conclusions
+4.1
+Seasonal wind ﬂow regimes
+In this study we have used high-resolution satellite tro-
+pospheric column NO2 (TCNO2) data from TROPOMI
+and bottom-up NOx emission inventories alongside a back-
+trajectory model to investigate the relative contribution of lo-
+cal and non-local pollutants to air quality in Delhi throughout
+the year. We also performed sensitivity simulations to sepa-
+rate the inﬂuence of various sectoral emissions on the accu-
+mulated pollution by removing individual emission source
+sectors. We summarise our ﬁndings in Table 2, which gives
+the dominant wind direction(s) in each season as a percent-
+age of days in the season, the source sectors with the largest
+contribution to the accumulated emissions under that wind
+direction, and ﬁnally the contribution of local (Delhi) or non-
+local (rest of India) accumulated emissions to the total accu-
+mulated emissions. Our analysis indicates that both TCNO2
+and emissions accumulated over 4 d are highest under east-
+erly, northerly and north-westerly directions during the pre-
+monsoon (TCNO2: 200–1000 µgm−2; emissions: ∼300–
+800 µgm−2) and post-monsoon (TCNO2: 600–1500 µgm−2;
+emissions: ∼200–>1000 µgm−2) seasons. During the pre-
+monsoon season, north-westerly wind directions dominate
+(54 %). The seasonal satellite TCNO2 anomaly indicates de-
+creased TCNO2 in the north-west of Delhi but increased
+TCNO2 locally in Delhi, suggesting that local emissions are
+the dominant inﬂuence on AQ in Delhi during this time. In
+agreement with this, accumulated NOx emissions indicate
+that emissions from the transport sector account for > 70 %
+of the total accumulated emissions but indicate ∼70 % con-
+tribution from local emissions. The high accumulated emis-
+sions observed under these wind directions are likely driven
+by high local NOx emissions during the pre-monsoon sea-
+son (since NOx lifetime is relatively short and the boundary
+layer is relatively deep). During the post-monsoon season,
+north-westerly wind dominates (73 %). The seasonal satellite
+TCNO2 anomaly indicates increased TCNO2 over Haryana,
+Punjab and Delhi, suggesting that agricultural waste burning
+and local emissions are likely to inﬂuence AQ in Delhi during
+this time. In contrast, accumulated NOx emissions indicate
+that transport emissions (> 70 %), which are predominantly
+local (70 %), are most important. During the post-monsoon
+season high emissions are accompanied by a longer NOx at-
+mospheric lifetime and shallow boundary layer. These two
+mechanisms aid the build-up of emissions along the trajec-
+tory path and lead to increased advection of NOx into the
+city under north-westerly ﬂow. In addition, the accumula-
+tion of local emissions increases too. Alongside this, local
+and non-local (50 %–100 %) residential, other and industrial
+emissions also contribute to the total accumulated emissions
+under north-westerly winds during the post-monsoon season.
+Emissions are likely due to increased demand for heating
+and energy during the colder post-monsoon season in nearby
+states, such as Uttar Pradesh, where there is a strong reliance
+on open stoves and ﬁres for cooking and heating.
+It should be noted that the mismatch between the spa-
+tial pattern of TCNO2 anomalies, which clearly indicate in-
+creased TCNO2 over agricultural waste burning regions in
+the post-monsoon season, and the NOx emissions sectoral
+analysis may suggest ﬁre emissions are underestimated in the
+ﬁre emissions dataset. The reasons for this are discussed fur-
+ther in Sect. 4.3.
+4.2
+Source attribution during high-pollution episodes
+We also applied the back-trajectory method to high-pollution
+days, deﬁned as days where median NO2 concentrations
+(from ground-based observations) are above the 90th per-
+centile. The ground-based observations indicate that high-
+pollution episodes are most common in the post-monsoon
+season (> 80 % of occurrences) and are dominated by days
+where winds were from the north-west (> 75 %). On these
+days (north-westerly winds during the post-monsoon season)
+local (70 %) transport emissions dominate (> 75 %). The
+large contribution of local transport emissions is likely driven
+by high NOx emissions in a shallow boundary layer, which
+acts to trap pollutants at the surface, while the increased
+non-local contribution of transport emissions (30 %) is likely
+driven by trajectories (air masses) that travel towards Delhi,
+remaining close to the surface, accumulating increased emis-
+sions that are not quickly lost due to decreased sunlight and
+therefore less abundant OH during winter months.
+4.3
+Comparison to previous work
+The results of this study are in line with previous work by
+Jethva et al. (2018) and Sembhi et al. (2020). Jethva et al.
+(2018) used 3 d HYSPLIT back trajectories which were re-
+leased from three different altitudes (100, 500 and 1500 m)
+in Delhi each day between October–November 2013–2016
+at 13:30 LT. Trajectories were grouped according to the 24 h
+averaged PM2.5 concentration at the US embassy in Delhi (0
+to < 100, 100 to < 200, 200 to < 300 and > 300 µgm−3).
+In most cases, near-surface trajectories passed over crop
+burning regions in north-west India (Punjab and Haryana)
+(52 %, 81 %, 89 % and 84 %, respectively). Thus, indicating
+air masses passing over crop burning regions are associated
+with increased PM2.5 concentrations in Delhi. In addition,
+Jethva et al. (2018) estimated that trajectories took around
+14–22 h to be advected from Punjab and Haryana to Delhi,
+https://doi.org/10.5194/acp-24-789-2024
+Atmos. Chem. Phys., 24, 789–806, 2024
+
+=== PAGE 14 ===
+802
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+Figure 9. (a) Total accumulated NOx emissions (µgm−2) arriving at Delhi during high-pollution events in 2017 and 2018, (b) pressure
+level of air parcels as they converge on Delhi just above the surface (∼1000 hPa) at hour 0 in pre-monsoon (February–May), monsoon
+(May–October) and post-monsoon (October–February) seasons. Median (black line) and 25th and 75th percentiles (black dashed lines) of
+the trajectory pressure are also indicated. Trajectories are coloured by their total accumulated emissions, with darker trajectories indicating
+higher levels of accumulated NOx.
+Figure 10. Sector-speciﬁc accumulated NOx emissions (µgm−2) from 4 d back trajectories with 6 h time steps arriving at Delhi during
+high-pollution events in 2017 and 2018 in the pre-monsoon (pre) (February–May), monsoon (mon) (May–October) and post-monsoon (post)
+(October–February) seasons. Light shading indicates accumulated NOx emissions originating within Delhi and darker shading accumulated
+NOx emissions from outside of Delhi. Sectors included are ﬁre (FIRES) (red), industrial (IND) (green), other (OTHER) (black), power
+generation (POW) (gold), residential (RES) (magenta) and transportation (TRANS) (cyan) emissions. The number of days for which each
+wind direction occurs in each season is indicated in brackets. For example, north-westerly winds occur on 45 d during high-pollution days in
+the post-monsoon season, and transport emissions dominate (> 250 µgm−2). The contribution from transport is split into ∼80 µgm−2 for
+non-local (trans India) and ∼200 µgm−2 for local (trans Delhi).
+Atmos. Chem. Phys., 24, 789–806, 2024
+https://doi.org/10.5194/acp-24-789-2024
+
+=== PAGE 15 ===
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+803
+Table 2. Summary of key wind directions in the pre-monsoon (February–April), monsoon (May–September) and post-monsoon (October–
+January) seasons (as percent of total days in each season). The key source sectors with the largest contribution to the overall total accumulated
+emissions are also indicated (as percent contribution) alongside the contribution of local (Delhi) and non-local (rest of India) accumulated
+emissions to overall accumulated emissions for that sector. For example, in the post-monsoon season NW winds occur in 73 % of days,
+transport emissions contribute 77 % of the overall integrated emissions, and 72 % of transport emissions are local while 28 % are non-local.
+Seasonal sector-speciﬁc accumulated NOx emissions (µgm−2) are calculated from 4 d back trajectories with 6 h time steps arriving in Delhi
+in 2017 and 2018 in pre-monsoon, monsoon and post-monsoon seasons.
+Season
+Dominant wind direction
+(percent of days)
+Key source sectors
+(percent contribution)
+Local/non-local contribution to accumulated
+emissions for key source sector
+(percent contribution)
+Pre-monsoon
+NW (54 %)
+Transport (78 %)
+Local (30 %)/non-local (70 %)
+Monsoon
+E (31 %)
+Transport (61 %)
+Industry (34 %)
+Local (> 99 %)/non-local (< 1 %)
+Local (> 99 %)/non-local (< 1 %)
+SW (27 %)
+Transport (81 %)
+Industry (13 %)
+Local (96 %)/non-local (4 %)
+Local (97 %)/non-local (3 %)
+NW (20 %)
+Transport (76 %)
+Industry (15 %)
+Local (8 %)/non-local (92 %)
+Local (96 %)/non-local (4 %)
+Post-monsoon
+NW (73 %)
+Transport (77 %)
+Industry (12 %)
+Local (72 %)/non-local (28 %)
+Local (88 %)/non-local (12 %)
+indicating the potential for the advection of NOx emissions
+to Delhi too. Sembhi et al. (2020) used a model to simulate
+air quality in Delhi during a poor AQ episode in 2016 with
+and without the implementation of the SSWA. They found
+that timing shift in agricultural burning in north-west India
+caused by the introduction of the SSWA contributed only
+around 3 % to the poor AQ observed, indicating that this
+was largely driven by other factors. We also ﬁnd that trajec-
+tories originating from the north-west during post-monsoon
+seasons have a polluted footprint in our analysis of satellite
+data and emissions. Both previous studies from Jethva et al.
+(2018) and Sembhi et al. (2020) suggest the potential for the
+advection of NOx ﬁre emissions towards Delhi from source
+regions. However, within our work we do not see an impact
+from the advection of NOx ﬁre emissions, which could be
+due to several reasons. Firstly, Jethva et al. (2018) do not
+consider the interaction of boundary layer height and tra-
+jectory height when including trajectories in their analysis,
+whereas, in this study, ﬁre (and anthropogenic) emissions
+are only accumulated if the trajectory is within the boundary
+layer, which is very shallow during the post-monsoon sea-
+son. As a result, few trajectories are accumulated. Since ﬁre
+emissions are buoyant and create plumes, which often extend
+above the boundary layer, the inﬂuence of ﬁres may be un-
+derestimated in this study. Secondly, Sembhi et al. (2020) fo-
+cussed on PM2.5, which has a much longer atmospheric life-
+time than NOx (days to weeks compared with hours to days).
+In our results, the shorter atmospheric lifetime of NOx, rela-
+tive to PM2.5, leads to a smaller contribution in the advection
+of NOx from ﬁres, occurring in north-west India during the
+post-monsoon season, towards Delhi. Finally, and arguably
+most importantly, ﬁre emissions inventories are generated
+using polar-orbiting satellites which have a single daytime
+overpass and thus may miss ﬁres which have a short burn
+time; ﬁre emissions inventories currently struggle to detect
+agricultural waste burning ﬁres due to their small size and
+often short burn times (Zhang et al., 2020; Liu et al., 2020).
+Although we have used VIIRS in this study (which is able
+to detect smaller, lower-temperature ﬁres than MODIS), the
+total emissions from agricultural waste burning may still be
+underestimated (Zhang et al., 2020; Liu et al., 2020). In ad-
+dition, inventories struggle with ﬁre detection during hazy
+periods, particularly those which use active ﬁre detection
+(such as FINNv2.5 used in this study), leading to underes-
+timations in ﬁre emissions. This is supported by the large
+range in ﬁre emissions estimates for November 2018, rang-
+ing from 0.63 to 5.52 Tg. To accurately quantify the inﬂuence
+of ﬁre emissions on Delhi AQ in the post-monsoon season,
+ﬁre emissions inventories need to overcome these known is-
+sues. However, with the introduction of geostationary satel-
+lites and sensors which can continuously detect smaller ﬁres
+(e.g. Himawari) it should be easier to constrain the emissions
+from agricultural waste burning in the future.
+4.4
+Implications for policy to control air pollution over
+Delhi
+The post-monsoon season is most polluted. During this time,
+trajectories arrive in Delhi from the north-west. Satellite
+TCNO2 indicates this is likely due to a combination of high
+emissions from agricultural burning in Haryana and Punjab
+alongside high local emissions in Delhi, whereas NOx emis-
+sions datasets indicate that transport emissions dominate un-
+der all wind directions and seasons, indicating that emissions
+reductions in this sector would lead to the largest beneﬁts. To
+https://doi.org/10.5194/acp-24-789-2024
+Atmos. Chem. Phys., 24, 789–806, 2024
+
+=== PAGE 16 ===
+804
+A. M. Graham et al.: Quantifying effects of long-range transport of NO2 over Delhi
+improve local AQ in Delhi, both local and regional transport
+and agricultural waste burning emissions would need to be
+reduced.
+Code availability. Code used to generate the ﬁgures in this paper
+is available on request.
+Data availability. Data used in this paper are available on request.
+Author contributions. AMG
+processed
+emissions
+datasets;
+adapted and ran back-trajectory code, previously written by RJP;
+and created all ﬁgures. RJP downloaded and processed satel-
+lite data. SSD downloaded and processed ERA-Interim data.
+AMG wrote the manuscript with input from RJP, SSD and MPC.
+MP provided TOMCAT 3D OH ﬁelds from model simulations
+which WF helped set up. VS provided ground-based NO2 ob-
+servations from Delhi. YC and OW helped with NO2 lifetime
+calculations. RS provided guidance and feedback on the work.
+GB provided SAFAR NOx emissions.
+Competing interests. The contact author has declared that none
+of the authors has any competing interests.
+Disclaimer. Publisher’s note: Copernicus Publications remains
+neutral with regard to jurisdictional claims made in the text, pub-
+lished maps, institutional afﬁliations, or any other geographical rep-
+resentation in this paper. While Copernicus Publications makes ev-
+ery effort to include appropriate place names, the ﬁnal responsibility
+lies with the authors.
+Acknowledgements. This work was supported by the UK Nat-
+ural Environment Research Council (NERC) (NE/P016391/1
+and NE/R001782/1) and by UK Research and Innovation through
+the Science and Technology Fund (ST/V00266X/1).
+Financial support. This research has been supported by the Nat-
+ural Environment Research Council (grant nos. NE/P016391/1
+and NE/R001782/1) and UK Research and Innovation (grant
+no. ST/V00266X/1).
+Review statement. This paper was edited by Ilse Aben and re-
+viewed by two anonymous referees.

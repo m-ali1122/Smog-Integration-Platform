@@ -1,0 +1,1451 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+https://doi.org/10.5194/acp-19-8339-2019
+© Author(s) 2019. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Exploring 2016–2017 surface ozone pollution over China: source
+contributions and meteorological inﬂuences
+Xiao Lu1, Lin Zhang1, Youfan Chen1, Mi Zhou1, Bo Zheng2, Ke Li3, Yiming Liu4, Jintai Lin1, Tzung-May Fu5,6, and
+Qiang Zhang7
+1Laboratory for Climate and Ocean–Atmosphere Studies, Department of Atmospheric and Oceanic Sciences, School of
+Physics, Peking University, Beijing 100871, China
+2Laboratoire des Sciences du Climat et de l’Environnement, CEA-CNRS-UVSQ, UMR8212, Gif-sur-Yvette, France
+3John A. Paulson School of Engineering and Applied Sciences, Harvard University, Cambridge, MA 02138, USA
+4Department of Civil and Environmental Engineering, The Hong Kong Polytechnic University, Hong Kong 99907, China
+5State Environmental Protection Key Laboratory of Integrated Surface Water–Groundwater Pollution Control,
+School of Environmental Science and Engineering, Southern University of Science and Technology,
+Shenzhen, Guangdong Province, China
+6Shenzhen Institute of Sustainable Development, Southern University of Science and Technology,
+Shenzhen, Guangdong Province, China
+7Ministry of Education Key Laboratory for Earth System Modeling, Department of Earth System Science,
+Tsinghua University, Beijing, China
+Correspondence: Lin Zhang (zhanglg@pku.edu.cn) and Xiao Lu (luxiao_atchem@pku.edu.cn)
+Received: 31 January 2019 – Discussion started: 11 March 2019
+Revised: 31 May 2019 – Accepted: 6 June 2019 – Published: 28 June 2019
+Abstract. Severe surface ozone pollution over major Chi-
+nese cities has become an emerging air quality concern, rais-
+ing a new challenge for emission control measures in China.
+In this study, we explore the source contributions to surface
+daily maximum 8 h average (MDA8) ozone over China in
+2016 and 2017, the 2 years with the highest surface ozone av-
+eraged over Chinese cities in record. We estimate the contri-
+butions of anthropogenic, background, and individual natural
+sources to surface ozone over China using the GEOS-Chem
+chemical transport model at 0.25◦×0.3125◦horizontal reso-
+lution with the most up-to-date Chinese anthropogenic emis-
+sion inventory. Model results are evaluated with concurrent
+surface ozone measurements at 169 cities over China and
+show generally good agreement. We ﬁnd that background
+ozone (deﬁned as ozone that would be present in the ab-
+sence of all Chinese anthropogenic emissions) accounts for
+90 % (49.4 ppbv) of the national March–April mean surface
+MDA8 ozone over China and 80 % (44.5 ppbv) for May–
+August. It includes large contributions from natural sources
+(80 % in March–April and 72 % in May–August). Among
+them, biogenic volatile organic compound (BVOC) emis-
+sions enhance MDA8 ozone by more than 15 ppbv in east-
+ern China during July–August, while lightning NOx emis-
+sions and ozone transport from the stratosphere both lead
+to ozone enhancements of over 20 ppbv in western China
+during March–April. Over major Chinese city clusters, do-
+mestic anthropogenic sources account for about 30 % of
+the May–August mean surface MDA8 ozone and reach 39–
+73 ppbv (38 %–69 %) for days with simulated MDA8 ozone
+>100 ppbv in the North China Plain, Fenwei Plain, Yangtze
+River Delta, and Pearl River Delta city clusters. These high
+ozone episodes are usually associated with high temper-
+atures, which induce large BVOC emissions and enhance
+ozone chemical production. Our results indicate that there
+would be no days with MDA8 ozone >80 ppbv in these ma-
+jor Chinese cities in the absence of domestic anthropogenic
+emissions. We ﬁnd that the 2017 ozone increases relative to
+2016 are largely due to higher background ozone driven by
+hotter and drier weather conditions, while changes in domes-
+tic anthropogenic emissions alone would have led to ozone
+decreases in 2017. Meteorological conditions in 2017 fa-
+vor natural source contributions (particularly soil NOx and
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+8340
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+BVOC ozone enhancements) and ozone chemical produc-
+tion, increase the thermal decomposition of peroxyacetyl ni-
+trate (PAN), and further decrease ozone dry deposition ve-
+locity. More stringent emission control measures are thus re-
+quired to offset the adverse effects of unfavorable meteorol-
+ogy, such as high temperature, on surface ozone air quality.
+1
+Introduction
+Ozone near the surface is a major air pollutant that harms
+human health and vegetation growth (Monks et al., 2015).
+China has become a global hot spot of urban ozone pollu-
+tion (Wang et al., 2017; Lu et al., 2018a). The present-day
+(2013–2017) summertime fourth-highest daily maximum 8 h
+average (MDA8) ozone levels over eastern China are typi-
+cally higher than 100 ppbv, inducing signiﬁcantly larger hu-
+man health and vegetation damage than those in other indus-
+trialized regions (i.e., Japan, Korea, Europe, and the United
+States) as estimated by different ozone exposure metrics
+(Fleming et al., 2018; Lu et al., 2018a). In particular, 2016
+and 2017 witnessed the most severe surface ozone pollution
+in record over most Chinese cities. The summertime surface
+MDA8 ozone levels in 2016–2017 averaged over the major
+Chinese cities increased by about 20 % compared to 2013–
+2014 (Lu et al., 2018a), despite the fact that the Chinese
+Action Plan on Air Pollution Prevention and Control im-
+plemented in 2013 has signiﬁcantly reduced anthropogenic
+emissions of nitrogen oxides (NOx = NO + NO2) and alle-
+viated winter haze pollution (Cheng et al., 2019; Zheng et
+al., 2018). Exploring source attributions to surface ozone in
+China is therefore critical to understanding the recent ozone
+increase and to reexamining the air pollution control strategy.
+Surface ozone is mainly produced by the sunlight-driven
+photochemical oxidation of volatile organic compounds
+(VOCs) and carbon monoxide (CO) in the presence of NOx.
+These ozone precursors are emitted intensively in China from
+anthropogenic sources, including emissions from industry,
+plant powers, residential areas, and transportation (Li et al.,
+2017a; Zheng et al., 2018; Wang et al., 2019). Signiﬁcant
+ozone production driven by intense anthropogenic emissions
+has been observed and modeled in many urban regions in
+China (Wang et al., 2006; Ran et al., 2009; Xue et al., 2014;
+Li et al., 2017b; Tan et al., 2018a). While anthropogenic
+contribution can be reduced by emission control measures,
+background ozone, deﬁned as ozone concentration in the ab-
+sence of domestic anthropogenic sources, presents a base be-
+low which ozone air quality cannot be improved by domes-
+tic emission controls. Background ozone includes ozone pro-
+duced from natural emissions or originated from the strato-
+sphere (together referred to as natural background ozone) and
+ozone produced from foreign anthropogenic emissions via
+long-range transport, as described in previous studies in the
+context of North American background ozone (McDonald-
+Buller et al., 2011; Zhang et al., 2011; Jaffe et al., 2018).
+Both natural emissions (e.g., from the biosphere or lightning)
+and transport processes are sensitive to meteorological con-
+ditions, such as temperature and wind, and can therefore sig-
+niﬁcantly alter the spatiotemporal variability of ozone (Lin et
+al., 2008; Jacob and Winner, 2009; Fiore et al., 2012).
+Source contributions are not observable and are there-
+fore preferably quantiﬁed through modeling studies. Li et
+al. (2017a), using regional chemical models, estimated that
+anthropogenic emissions from industry, residential areas,
+and transportation together contributed up to 80 ppbv ozone
+(more than half of total ozone) during a severe ozone pollu-
+tion episode over eastern China in May 2015. For the sea-
+sonal and nationwide average, however, background sources
+typically have a larger contribution. Wang et al. (2011) es-
+timated that annual background sources contributed 89 %
+(44.1 ppbv) of mean surface ozone over China in 2006. Ni et
+al. (2018) also showed a large contribution from background
+sources to springtime surface ozone in 2008, with more than
+40 ppbv over the North China Plain and 70 ppbv over west-
+ern China. Long-range transport of ozone from Southeast
+Asia, Europe, and North America can enhance regional sur-
+face ozone by more than 2 ppbv in China (Ni et al., 2018).
+Several recent studies also examined the contribution from
+biogenic VOC emissions to regional surface ozone (Li et al.,
+2018a; Mo et al., 2018). No previous studies so far, however,
+provide a comprehensive view of anthropogenic vs. individ-
+ual natural source contributions to present-day surface ozone
+levels in China. Their contributions to recent surface ozone
+increases over China remain unexplored.
+In this study, we explore the sources contributing to
+surface ozone over China in 2016–2017 using the high-
+resolution (0.25◦latitude × 0.3125◦longitude) GEOS-Chem
+chemical transport model with the most up-to-date year-
+speciﬁc Chinese anthropogenic emission inventory to in-
+terpret nationwide hourly ozone observations over Chinese
+cities. We estimate ozone contributions from background,
+natural, and anthropogenic sources and further decompose
+the individual contributions from major natural sources.
+These include biogenic emissions, soil emissions, lightning
+emissions, biomass burning emissions, and stratospheric
+ozone transport. The source attributions and their interac-
+tions with meteorology are analyzed both seasonally from
+a nationwide perspective and at a daily scale in individual
+cities for high ozone episodes. We further compare model
+results for the 2 years (2016 vs. 2017) to investigate changes
+in source attributions contributing to recent ozone changes
+over China.
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+www.atmos-chem-phys.net/19/8339/2019/
+
+=== PAGE 3 ===
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+8341
+2
+Observations and model description
+2.1
+Surface ozone monitoring network
+We obtain nationwide hourly ozone observations from the
+China National Environmental Monitoring Center (CNEMC)
+(http://www.cnemc.cn/en/, last access: 22 June 2019). The
+observational network became operational in 2013, and by
+2017 it was monitoring six surface air pollutants (including
+ozone and particulate matter with an aerodynamic diameter
+less than or equal to 2.5 µm, PM2.5) in 454 cities (in total
+1597 non-rural sites) in mainland China (Fig. 1). The datasets
+have been widely used to examine urban air quality issues
+over China in recent studies (Hu et al., 2017; Li et al., 2017b;
+Gao et al., 2018; Shen et al., 2019; Li et al., 2019). Quality
+controls to remove unreliable hourly observations are applied
+following our previous work (Lu et al., 2018a).
+The Chinese Ministry of Environmental Protection (now
+the Chinese Ministry of Ecology and Environment) catego-
+rized a total of 74 major cities (provincial capital cities and
+major cities in the North China Plain (NCP), Yangtze River
+Delta (YRD), and Pearl River Delta (PRD); these are three
+well-developed city clusters in China with severe air pol-
+lution) as State I key cities for air pollution monitoring in
+2013. The number of key cities for air pollution monitor-
+ing has expanded to 169 since July 2018 (CNEMC, 2018).
+The list not only includes more cities in the NCP (now
+55 cities), YRD (41 cities), and PRD (9 cities), but also
+covers regions where air pollution is emerging. As shown
+in Table 1 and Fig. 1, they are the Fenwei Plain city clus-
+ter (FWP, 11 cities), Chengdu–Chongqing city cluster (or
+Sichuan Basin, SCB, 16 cities), central Yangtze River city
+cluster (CYR, 22 cities), and other provincial capital cities in
+northeastern China (NECH, 4 cities), western China (WCH,
+7 cities), and southern China (SCH, 4 cities). We focus the
+analyses on these 169 cities grouped into 9 city clusters (Ta-
+ble 1) in this study. Each city contains several monitoring
+sites, and we average them hourly to represent air quality at
+the city level.
+2.2
+Model description
+We use the GEOS-Chem chemical transport model (CTM)
+(v11-02rc; http://geos-chem.org, last access: 22 June 2019)
+to interpret surface ozone measurements in China. The model
+is driven by assimilated meteorological data obtained from
+the Goddard Earth Observing System (GEOS) of the NASA
+Global Modeling and Assimilation Ofﬁce (GMAO). The
+GEOS-FP datasets are available at a native horizontal resolu-
+tion of 0.25◦latitude by 0.3125◦longitude, a temporal reso-
+lution of 1 h for surface variables, and boundary layer height
+and 3 h for others. We use the nested-grid version of GEOS-
+Chem that has 0.25◦× 0.3125◦horizontal resolution over
+East Asia (70–140◦E, 15–55◦N) (Chen et al., 2009; Zhang
+et al., 2016; Shao et al., 2019), with boundary conditions
+archived from the global simulation at 2◦latitude × 2.5◦lon-
+gitude resolution.
+The model includes a detailed mechanism of tropospheric
+HOx–NOx–VOC–ozone–halogen–aerosol chemistry (Wang
+et al., 1998; Bey et al., 2001; Park et al., 2004; Mao et
+al., 2013). The chemical kinetics are obtained from the Jet
+Propulsion Laboratory (JPL) and International Union of Pure
+and Applied Chemistry (IUPAC) (Sander et al., 2011; IU-
+PAC, 2013). Photolysis rates are calculated using the Fast-
+JX scheme (Bian and Prather, 2002). The linearized ozone
+parameterization (LINOZ) is used to simulate stratospheric
+ozone as described by McLinden et al. (2000). Other species
+in the stratosphere are calculated in the model based on
+archived monthly mean production and loss rates provided by
+the Global Modeling Initiative (GMI; Murray et al., 2013).
+Dry deposition of both gas and aerosols are calculated online
+based on the resistance-in-series algorithm (Wesely, 1989;
+Zhang et al., 2001). The wet deposition for water-soluble
+aerosols and gas in GEOS-Chem is described by Liu et
+al. (2001) and Amos et al. (2012). The non-local scheme for
+the boundary layer mixing process and the relaxed Arakawa–
+Schubert scheme for cloud convection are described in Lin
+and McElroy (2010) and Moorthi and Suarez (1992), respec-
+tively.
+Emissions in GEOS-Chem are processed through the
+Harvard–NASA Emission Component (HEMCO) (Keller et
+al., 2014). Global anthropogenic emissions in this study are
+from the Community Emissions Data System (CEDS; the lat-
+est 2014 condition is used for the model simulation) (Hosely
+et al., 2018) overwritten by regional emission inventories
+over the US (National Emission Inventory, NEI), Canada
+(Canadian Criteria Air Contaminant), Mexico (Kuhns et al.,
+2005), Europe (European Monitoring and Evaluation Pro-
+gram, EMEP), Africa (DICE-Africa inventory) (Marais and
+Wiedinmyer, 2016), and East Asia and South Asia (MIX in-
+ventory) (Li et al., 2017a). In particular, we apply the latest
+Chinese anthropogenic emissions for 2016 and 2017 from the
+Multi-resolution Emission Inventory for China (MEIC; http:
+//www.meicmodel.org, last access: 22 June 2019) (Zheng
+et al., 2018). The MEIC is a bottom-up emission inventory
+with particular improvements in the accuracy of unit-based
+power plant emission estimates (Liu et al., 2015), vehicle
+emission modeling (Zheng et al., 2014), and the NMVOC
+speciation method (Li et al., 2014). The bimonthly spa-
+tiotemporal distributions of anthropogenic NOx, CO, and
+non-methane VOC (NMVOC) emissions averaged for 2016–
+2017 are shown in Fig. S1 in the Supplement. The highest
+emissions are in the populated city clusters in central east-
+ern China (typically includes NCP, FWP, YRD, CYR, and
+adjacent regions) with little seasonal variation. Total annual
+Chinese anthropogenic emissions of NOx, NMVOC, and CO
+are, respectively, 22.5, 28.4, and 141.9 Tg in 2016 and 22.0,
+28.6, and 136.2 Tg in 2017 (Zheng et al., 2018). The annual
+Chinese NOx and CO emissions both decrease by approx-
+imately 20 % in 2017 compared to 2013 when the Chinese
+www.atmos-chem-phys.net/19/8339/2019/
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+
+=== PAGE 4 ===
+8342
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+Table 1. List of the 169 “key cities” for air pollution monitoring in China categorized by different regions. This city list was updated in July
+2018 and can be accessed from http://www.mee.gov.cn/hjzl/dqhj/cskqzlzkyb/201809/P020180905326235405574.pdf (in Chinese). Locations
+of the cites are shown in Fig. 1. Abbreviations are NCP: North China Plain, YRD: Yangtze River Delta, FWP: Fenwei Plain, SCB: Sichuan
+Basin, CYR: central Yangtze River Plain, PRD: Pearl River Delta, NECH: northeastern China, WCH: western China, SCH: southern China.
+The number of cities for each region or province is shown in parentheses.
+Region
+Province
+City
+NCP (55)
+Beijing (1)
+Beijing
+Tianjin (1)
+Tianjin
+Hebei (11)
+Shijiazhuang, Tangshan, Qinhuangdao, Handan; Xingtai, Baoding, Zhangjiakou, Chengde,
+Cangzhou, Langfang, Hengshui
+Shanxi (7)
+Taiyuan, Datong, Shuozhou, Xinzhou, Yangquan, Changzhi, Jincheng
+Shandong (15)
+Jinan, Qingdao, Zibo, Zaozhuang, Dongying, Weifang, Jining, Tai’an, Rizhao, Laiwu, Linyi,
+Dezhou, Liaocheng, Binzhou, Heze
+Henan (15)
+Zhengzhou, Kaifeng, Pingdingshan, Anyang, Hebi, Xinxiang, Jiaozuo, Puyang, Xuchang, Lu-
+ohe, Nanyang, Shangqiu, Xinyang, Zhoukou, Zhumadian
+Inner Mongolia (2)
+Huhehaote, Baotou
+Liaoning (3)
+Chaoyang, Jinzhou, Huludao
+YRD (41)
+Shanghai (1)
+Shanghai
+Jiangsu (13)
+Nanjing, Wuxi, Xuzhou, Changzhou, Suzhou, Nantong, Lianyungang, Huaian, Yancheng,
+Yangzhou, Zhenjiang, Taizhou, Suqian
+Zhejiang (11)
+Hangzhou, Ningbo, Wenzhou, Shaoxing, Huzhou, Jiaxing, Jinhua, Quzhou, Taizhou, Lishui,
+Zhoushan
+Anhui (16)
+Hefei, Wuhu, Bengbu, Huaian, Maanshan, Huaibei, Tongling, Anqing, Huangshan, Fuyang,
+Suzhou, Chuzhou, Lu’an, Xuancheng, Chizhou, Bozhou
+FWP (11)
+Shanxi (4)
+Lvliang, Jinzhong, Linfen, Yuncheng
+Henan (2)
+Luoyang, Sanmenxia
+Shaanxi (5)
+Xi’an, Xianyang, Baoji, Tongchuan, Weinan
+SCB (16)
+Chongqing (1)
+Chongqing
+Sichuan (15)
+Chengdu, Zigong, Luzhou, Deyang, Mianyang, Suining, Neijiang, Leshan, Meishan, Yibin,
+Ya’an, Ziyang, Nanchong, Guangan, Dazhou
+CYR (22)
+Hubei (11)
+Wuhan, Xianning, Xiaogan, Huanggang, Huangshi, Ezhou, Xiangyang, Yichang, Jingmen,
+Jingzhou, Suizhou
+Jiangxi (5)
+Nanchang, Pingxiang, Xinyu, Yichun, Jiujiang
+Hunan (6)
+Changsha, Zhuzhou, Xiangtan, Yueyang, Changde, Yiyang
+PRD (9)
+Guangdong (9)
+Guangzhou, Shenzhen, Foshan, Zhuhai, Jiangmen, Zhaoqing, Huizhou, Dongguan, Zhongshan
+NECH (4)
+Liaoning (2)
+Shenyang, Dalian
+Jilin (1)
+Changchun
+Heilongjiang (1)
+Harbin
+WCH (7)
+Xinjiang (1)
+Urumqi
+Qinghai (1)
+Xining
+Ningxia (1)
+Yinchuan
+Gansu (1)
+Lanzhou
+Tibet (1)
+Lasa
+Guizhou (1)
+Guiyang
+Yunnan (1)
+Kunming
+SCH (4)
+Fujian (2)
+Fuzhou, Xiamen
+Guangxi (1)
+Nanning
+Hainan (1)
+Haikou
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+www.atmos-chem-phys.net/19/8339/2019/
+
+=== PAGE 5 ===
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+8343
+Figure 1. Site locations (black dots) of the China National Environmental Monitoring Center (CNEMC) network. Also shown are the
+locations of 169 major cities grouped to 9 city clusters (Table 1): the North China Plain (NCP; red pluses) cluster, the Yangtze River Delta
+(YRD; blue pluses) cluster, the Fenwei Plain (FWP; blue crosses) cluster, the Sichuan Basin (SCB; red crosses) cluster, the central Yangtze
+River (CYR; purple crosses) cluster, the Pearl River Delta (PRD; purple pluses) cluster, the northeastern China (NECH; blue triangles)
+cluster, the western China (WCH; purple triangles) cluster, and southern China (SCH; black pluses). The provinces mentioned in the text are
+labeled in black, and the three cities analyzed in Figs. 7–9 are labeled in red. The underlying ﬁgure shows terrain elevation (m).
+State Council initiated the Action Plan on Air Pollution Pre-
+vention and Control, but NMVOC emissions show a slight
+increase of 2 % (Zheng et al., 2018). All anthropogenic emis-
+sions are emitted at the lowest layer in the model with a
+thickness of 120 m. A recent study found that uncertainties
+in industrial emission injection heights could affect surface
+SO2 concentrations by about 80 % (Yang et al., 2019); this
+may further affect surface ozone concentrations and requires
+further study.
+GEOS-Chem has implemented a number of natural emis-
+sions, some of which are calculated online in the model.
+Lightning NOx emissions are parameterized as a function
+of cloud-top height (Price and Rind, 1992), vertically dis-
+tributed following Ott et al. (2010), and spatially constrained
+by climatological observations of lightning ﬂash rates from
+the Lightning Imaging Sensor (LIS) and the Optical Tran-
+sient Detector (OTD) satellite instruments (Murray et al.,
+2012). Following previous studies (Hudman et al., 2007;
+Zhang et al. 2014), the amount of NO released per ﬂash
+is 500 moles for the lightning north of 35◦N in Eura-
+sia and 23◦N in North America; it is 260 moles for the
+rest of the world. Soil NOx emissions are calculated based
+on nitrogen (N) availability in soil and edaphic conditions
+such as soil temperature and moisture as described in Hud-
+man et al. (2010, 2012). Biogenic VOC (BVOC) emissions
+are calculated following the Model of Emissions of Gases
+and Aerosols from Nature (MEGAN version v2.1) algo-
+rithm (Guenther et al., 2012). Monthly mean biomass burn-
+ing emissions for the year 2014 from the Global Fire Emis-
+sions Database version 4 (GFED4) are used in the simulation
+(van der Werf et al., 2017). Bimonthly mean total emissions
+of these natural processes averaged over China are summa-
+rized in Table 2. Mixing ratios of methane are prescribed in
+the model based on spatially interpolated monthly mean sur-
+face methane observations from the NOAA Global Monitor-
+ing Division for 1983–2016 and are extended to 2020 using
+the linear extrapolation of local 2011–2016 trends (Murray,
+2016). We ﬁnd that it leads to an approximate 1 % increase
+in methane concentration over eastern China in 2017 relative
+to 2016.
+2.3
+Model conﬁgurations
+Model conﬁgurations are summarized in Table 3. The stan-
+dard simulation (BASE) includes all anthropogenic and nat-
+ural emissions as described above. We then conduct sensi-
+www.atmos-chem-phys.net/19/8339/2019/
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+
+=== PAGE 6 ===
+8344
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+Table 2. Bimonthly mean anthropogenic and natural sources over China used in the model.
+Mar–Apr
+May–Jun
+Jul–Aug
+Sep–Oct
+Anthropogenic emissions (Tg)
+NO
+2016
+2.45
+2.41
+2.43
+2.44
+2017
+2.39
+2.35
+2.37
+2.39
+change
+−2.6 %
+−2.6 %
+−2.6 %
+−2.1 %
+CO
+2016
+23.17
+19.58
+19.39
+20.01
+2017
+22.25
+18.86
+18.67
+19.30
+change
+−4.4 %
+−5.2 %
+−3.7 %
+−3.5 %
+NMVOC
+2016
+4.67
+4.66
+4.48
+4.68
+2017
+4.71
+4.73
+4.53
+4.74
+change
++8.6 %
++1.5 %
++1.1 %
++1.2 %
+Natural emissions (Tg)
+Soil NO
+2016
+0.08
+0.19
+0.20
+0.10
+2017
+0.08
+0.24
+0.25
+0.11
+change
+0.0 %
++26.3 %
++25.0 %
++10.0 %
+Lightning NO
+2016
+0.04
+0.12
+0.20
+0.03
+2017
+0.01
+0.06
+0.15
+0.02
+change
+−25.0 %
+−50.0 %
+−25.0 %
+−33.3 %
+Biogenic isoprene
+2016
+1.91
+7.11
+10.53
+3.60
+2017
+1.84
+7.50
+11.50
+3.82
+change
+−3.7 %
++5.5 %
++9.2 %
++6.1 %
+Biomass burning CO
+2014
+2.12
+0.62
+0.72
+0.78
+tivity simulations (1) with all anthropogenic emissions (all
+emitted pollutants except methane, which is prescribed in
+all simulations here) turned off over China (noCH) and
+(2) with all anthropogenic emissions turned off globally
+(noGLOBE). Ozone concentrations in noCH therefore repre-
+sent total background ozone in China (hereafter called back-
+ground ozone), and those in noGLOBE represent natural
+background ozone (hereafter called natural ozone). The dif-
+ferences in ozone concentration between BASE and noCH
+denote the domestic anthropogenic ozone enhancements (CH
+anthropogenic ozone).
+We also conduct several additional sensitivity simulations
+by turning off individual sources to estimate their ozone en-
+hancements in the presence of all other sources. The ozone
+contribution from each source can therefore be estimated
+as the ozone difference between the BASE simulation and
+each sensitivity simulation. This difference quantiﬁes the
+source contributions to present-day surface ozone, which in-
+cludes the interaction of each speciﬁc source with all other
+sources rather than the pure impact from the speciﬁc source
+alone (Li et al., 2018a). Four such sensitivity simulations are
+conducted by turning off (1) BVOC emissions (noBVOC),
+(2) lightning NOx emissions (noLIGHT), (3) soil NOx emis-
+sions (noSOIL), and (4) biomass burning emissions (noBB).
+Due to the long lifetime of ozone in the lower strato-
+sphere (approximately years; Wang et al., 1998), the strato-
+spheric contribution to tropospheric ozone is typically quan-
+tiﬁed using the tagged ozone simulation (TagO3) (Wang
+et al., 1998; Zhang et al., 2014) instead of perturbing the
+stratospheric ozone chemistry, which requires a long spin-
+up time. The tagged ozone simulation labels ozone produced
+above the tropopause from the photolysis of molecular oxy-
+gen as stratospheric ozone and then simulates its transport
+and chemical loss in the troposphere (Lu et al., 2019). This
+tagged stratospheric ozone is calculated based on ozone pro-
+duction and loss frequency archived from the BASE simula-
+tion.
+For all simulations (except for the TagO3 simulation,
+which was spun up for 3 years), the global simulation (2◦lat-
+itude × 2.5◦longitude) was ﬁrst conducted from April 2015
+to November 2017. The results on 1 February 2016 were then
+interpolated to high resolution (0.25◦latitude × 0.3125◦lon-
+gitude) over the nested domain and were used to initialize the
+nested model simulation. Results from the nested model for
+March–October in both 2016 and 2017 are analyzed.
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+www.atmos-chem-phys.net/19/8339/2019/
+
+=== PAGE 7 ===
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+8345
+Table 3. Conﬁgurations of GEOS-Chem simulations in this study.
+Simulation
+Description
+BASE
+Full chemistry with year-speciﬁc anthropogenic and natural emissions as described in the text
+noGLOBE
+Same as BASE but without global anthropogenic emissions; ozone concentrations from this
+simulation are deﬁned as natural background ozone (natural ozone)
+noCH
+Same as BASE but without domestic anthropogenic emissions over China; ozone concentrations
+from this simulation are deﬁned as Chinese background ozone (background ozone)
+noSOIL
+Same as BASE but without soil emissions
+noBVOC
+Same as BASE but without biogenic VOCs emissions
+noLIGHT
+Same as BASE but without lightning emissions
+noBB
+Same as BASE but without biomass burning emissions
+TagO3
+The simulation labels stratospheric ozone (ozone produced in the stratosphere from the photol-
+ysis of molecular oxygen) as a tagged tracer. The simulation is driven by ozone production rates
+and loss frequencies archived from the BASE simulation.
+3
+Sources contributing to surface ozone pollution in
+China
+3.1
+Model evaluation
+Figure 2 compares the spatial distributions of observed and
+simulated bimonthly mean surface MDA8 ozone concentra-
+tions at the 169 cities (Fig. 1) averaged for the 2 years (2016–
+2017). Figures S2–S3 further compare daily MDA8 values in
+the nine city clusters and in individual cities. We use MDA8
+throughout the analysis as it is the ozone air quality standard
+in China and also an important metric of human health expo-
+sure (Turner et al., 2016).
+The model reproduces the spatial distribution of observed
+surface MDA8 ozone in the warm season (May–August) with
+a high spatial correlation coefﬁcient (r) of 0.81–0.82 and
+a relatively small positive mean bias of 4.5–7.4 ppbv (7 %–
+13 %) in the 169 cities. In particular, the model captures the
+ozone hot spots over eastern China (including the NCP, YRD,
+FWP, and CYR city clusters) in May–June when both obser-
+vations and model results show MDA8 ozone >60 ppbv in
+a number of cities (Fig. 2). In spring (March–April) and au-
+tumn (September–October), model results have larger pos-
+itive biases (5.3–9.2 ppbv, 12 %–20 %) while still capturing
+the higher surface ozone in eastern China (r = 0.32–0.46 for
+all 169 cities). The simulated daily MDA8 values are in good
+agreement with the observed values, with r ranging from
+0.53 to 0.75 in the nine city clusters (Fig. S2). The model cap-
+tures 57 % of the days with observed MDA8 >75 ppbv (ap-
+proximately the grade II Chinese national air quality standard
+for the protection of residential areas) for all nine city clus-
+ters (and more than 60 % for NCP, YRD, and FWP cities).
+The model also reproduces the seasonal variation of surface
+ozone over mainland China, i.e., the peak in summertime
+and lower values in other months (Fig. 2). The seasonality
+of surface ozone typically reﬂects the dominant role of tem-
+perature and solar radiation in enhancing natural emissions
+of ozone precursors and accelerating photochemical ozone
+production under high precursor concentrations, with mod-
+ulations by the arrival of the summer monsoon (Ding et al.,
+2013; Li et al., 2018b; Lu et al., 2018a).
+Surface ozone levels at Chinese urban sites typically show
+large day-to-day variations driven by intense regional anthro-
+pogenic emissions, rapid chemical conversion, and shifts of
+meteorological patterns (Wang et al., 2006; Lu et al., 2010;
+Tan et al., 2018b). We ﬁnd in Fig. S3 that observed MDA8
+ozone concentrations in many cities can shift by more than
+60 ppbv in 2 d. Such variations, however, are challenging
+for Eulerian chemical models to capture due to numerical
+diffusion, even at 10 km grid resolution, and representative
+issues when comparing gridded simulated results to obser-
+vations at urban sites (Young et al., 2018). Artiﬁcial mix-
+ing of ozone precursors in model grids may cause higher
+ozone production efﬁciency and therefore positive ozone bi-
+ases (Wild and Prather, 2006; Yu et al., 2016; Young et al,
+2018). In addition, models have limited skills in presenting
+local emissions and meteorological conditions, particularly
+over complex terrain (e.g., in WCH and SCB cities) (Zhang
+et al., 2011; Ni et al., 2018). These limitations largely ex-
+plain the ozone overestimates at Chinese urban sites and the
+deﬁciencies in capturing extremely high ozone values in our
+model, as well as many other modeling studies using GEOS-
+Chem at coarser resolutions (e.g., Wang et al., 2011; Ni et al.,
+2018) and regional models such as the Community Multi-
+scale Air Quality (CMAQ) model (Chen et al., 2018; Liu
+et al., 2018). We ﬁnd that by increasing the resolution from
+2◦× 2.5◦to 0.25◦× 0.3125◦, model results show signiﬁcant
+improvements in capturing the ozone daily variability and
+summertime high ozone episodes (model vs. observation cor-
+www.atmos-chem-phys.net/19/8339/2019/
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+
+=== PAGE 8 ===
+8346
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+Figure 2. Spatial distribution of observed (circles) and simulated (shaded) bimonthly mean surface daily maximum 8 h average (MDA8)
+ozone concentrations over China averaged for 2016–2017. Observations at the 169 major cities are plotted over the GEOS-Chem model
+results. Observed (OBS) and simulated (CTM) bimonthly mean values averaged for the 169 cities and their correlation coefﬁcients (r) are
+inset.
+relation coefﬁcients increase from 0.41–0.85 to 0.64–0.88 in
+individual cities), yet they are still not sufﬁcient to reduce the
+high biases in spring and autumn (Fig. S3).
+3.2
+Anthropogenic vs. background ozone contributions
+over China
+Figure 3 explores the contributions of anthropogenic, back-
+ground, and natural sources to the bimonthly mean sur-
+face MDA8 ozone concentration in China averaged for
+2016–2017. For the national average (averages of the model
+grids over the terrestrial land of China), we ﬁnd that back-
+ground ozone is the dominant source of present-day surface
+MDA8 ozone. Background contributions to surface ozone
+over China are as high as 90 % (49.4 ppbv) in March–April,
+followed by 84 % (43.2 ppbv) in September–October, 84 %
+(49.7 ppbv) in May–June, and 76 % (39.2 ppbv) in July–
+August (Fig. 3b). Natural sources contribute on average 80 %
+(44.1 ppbv) of the surface MDA8 ozone in March–April and
+71 % (39.6 ppbv) in May–August (Fig. 3c). Higher back-
+ground ozone concentrations are distributed in western and
+northern China where both natural ozone and ozone im-
+ported from foreign anthropogenic sources have larger inﬂu-
+ences than in eastern and southern China. The peak back-
+ground contribution in spring reﬂects a mixed effect of larger
+transboundary transport from foreign anthropogenic sources
+driven by strong westerly winds (Zhang et al., 2008; HTAP,
+2010; Ni et al., 2018) and larger transport from the strato-
+sphere, as will be discussed in Sect. 3.3.
+In contrast, ozone contributions from domestic anthro-
+pogenic sources are much smaller when averaged over
+China, with a peak contribution of about 24 % (12.1 ppbv) in
+July–August and less than 15 % (5–9 ppbv) in other months
+(Fig. 3d). The largest anthropogenic ozone enhancements are
+spatially centered in central eastern China following the hot
+spots of anthropogenic emissions (Fig. S1) and population
+density; they seasonally peak in summer due to active pho-
+tochemistry at higher temperature and solar radiation con-
+ditions (Fig. S4). There is over 30 ppbv of ozone enhance-
+ment by domestic anthropogenic sources in central eastern
+China during July–August, which is comparable to back-
+ground ozone there. Figure 3e shows the spatial distribution
+of foreign anthropogenic ozone enhancements estimated as
+the difference between the background ozone (Fig. 3b) and
+natural ozone (Fig. 3c). Larger contributions are found near
+the national borders and in the springtime. The foreign an-
+thropogenic contributions we estimate here (∼5 ppbv for all
+seasons averaged over China), however, may underestimate
+their true contribution, since they are derived in the absence
+of Chinese domestic anthropogenic emissions and thus do
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+www.atmos-chem-phys.net/19/8339/2019/
+
+=== PAGE 9 ===
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+8347
+Figure 3. Simulated bimonthly mean ± standard deviation of surface MDA8 ozone over China and the source attributions averaged for
+2016–2017. Plots are (a) surface MDA8 ozone from the BASE simulation, (b) Chinese background MDA8 ozone estimated from the noCH
+simulation in which Chinese anthropogenic emissions are turned off in the model, (c) natural MDA8 ozone estimated from the noGLOBAL
+simulation in which global anthropogenic emissions are turned off in the model, (d) Chinese anthropogenic MDA8 ozone enhancement di-
+agnosed as the difference between the BASE simulation and the noCH simulation, and (e) foreign anthropogenic MDA8 ozone enhancement
+diagnosed as the difference between the noCH simulation and the noGLOBAL simulation. The mean values averaged over China are inset.
+not consider possible interactions with domestic emissions,
+e.g., ozone produced by foreign precursor enhancements re-
+acted with domestic anthropogenic emissions.
+Wang et al. (2011) estimated the contribution of back-
+ground and anthropogenic sources to surface ozone over
+China in 2006 with an earlier version of GEOS-Chem (v8-
+01-01) at 0.5◦× 0.667◦resolution. They used daily mean
+ozone as a metric and found that background ozone ac-
+counted for about 93 % of total ozone in March–May and
+80 % in June–August. In good agreement with Wang et
+al. (2011), our model results when converting to daily mean
+ozone as a metric estimate background ozone contributions
+of 95 % in March–April and 80 % in July–August. These
+are slightly higher than values derived from the MDA8 met-
+ric, reﬂecting higher domestic anthropogenic contributions
+to surface ozone at higher ozone levels as will be discussed
+later.
+3.3
+Identifying ozone enhancements from individual
+natural sources
+We now illustrate in Fig. 4 the impacts of individual natural
+sources on surface MDA8 ozone concentrations in China, in-
+cluding ozone enhancements from BVOC emissions, light-
+ning NOx emissions, soil NOx emissions, biomass burning
+emissions, and ozone transported from the stratosphere. Here
+we focus on the source contributions to bimonthly means av-
+eraged over China and will present the daily variations at the
+city level in Sect. 3.4.
+BVOC emissions enhance surface MDA8 ozone by
+5.1 ppbv in July–August and 2.7–4.1 ppbv in other months
+www.atmos-chem-phys.net/19/8339/2019/
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+
+=== PAGE 10 ===
+8348
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+Figure 4. Same as Fig. 3 but for ozone enhancements from (a) biogenic volatile organic compound emissions, (b) lightning NOx emis-
+sions, (c) the stratosphere, (d) soil NOx emissions, and (e) biomass burning emissions. The source attributions are diagnosed as the differ-
+ence between the BASE simulation and a simulation with the speciﬁc source turned off, expect for ozone from the stratosphere, which is
+diagnosed by the TagO3 simulation as described in the text.
+averaged over China (Fig. 4a). The enhancements are par-
+ticularly large over central eastern China where BVOCs en-
+hance surface MDA8 ozone by more than 10 ppbv in July–
+August. These values are considered to be the actual contri-
+butions of BVOCs to ozone, which include the pure contribu-
+tions, i.e., contributions of BVOCs to ozone in the absence of
+all other sources and the interactional effects of BVOCs with
+other sources. Li et al. (2018a) decomposed interactional and
+pure contributions and found that the interactional contri-
+butions of BVOCs and anthropogenic emissions enhanced
+summertime (August 2011) surface ozone in urban Xi’an
+by 14.3 ppbv, which is comparable with our results in this
+city, while the pure BVOC contributions alone are only about
+2.6 ppbv. The seasonal and spatial variations of BVOC ozone
+enhancements (Fig. 4a) are mainly driven by the exponential
+dependency of BVOC emissions on temperature. As shown
+in Figs. S4 and S5, high biogenic isoprene emissions occur
+over central eastern China in July–August when daily max-
+imum 2 m air temperature (TMAX) generally exceeds 30 ◦C.
+Previous studies have shown that estimates of BVOC ozone
+enhancements can be inﬂuenced by the model simulation of
+yields and fates of organic nitrates (RONO2), a by-product
+from the oxidation of isoprene and its carbonyl (Ito et al.,
+2009; Fu et al., 2015). Here the GEOS-Chem model assumes
+a 9 % yield of RONO2 from the reaction of isoprene peroxy
+radicals with NO, following recent laboratory observations
+(Paulot et al., 2012; Lee et al., 2014).
+Lightning NOx emissions increase bimonthly mean sur-
+face MDA8 ozone by 6.5–9.9 ppbv averaged over China,
+with the largest contributions (typically more than 12 ppbv)
+found over the Tibetan Plateau (Fig. 4b). The large light-
+ning ozone enhancements over western China (annual mean
+>7 ppbv) were also simulated by Murray (2016), and these
+values were higher than those over the western US (annual
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+www.atmos-chem-phys.net/19/8339/2019/
+
+=== PAGE 11 ===
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+8349
+Figure 5. Simulated MDA8 ozone and the source attributions in nine city clusters in 2016–2017 averaged for (a) March to October
+and (b) May to August. The black pluses denote the observed mean ozone MDA8 values. The bars present simulated mean ozone MDA8
+values, with the domestic anthropogenic ozone contribution in red, the background ozone contribution in light blue, and the natural sources
+in dark blue. The percentage of domestic anthropogenic contribution (red) and natural contribution (dark blue) for each cluster is inset.
+mean of 3–5 ppbv). However, the model may overestimate
+springtime lightning ozone enhancements over the Tibetan
+Plateau as the model shows high surface ozone biases of
+more than 15 ppbv in spring over this region (Fig. 2). In cen-
+tral eastern China, lightning activities also enhance surface
+MDA8 ozone by about 2–8 ppbv for all seasons. The spa-
+tiotemporal patterns of lightning ozone enhancements, how-
+ever, do not follow the lightning NOx emission patterns that
+typically peak in summer over central eastern China in the
+middle troposphere (600–400 hPa) driven by strong convec-
+tion (Figs. S5–S6). The large lightning ozone enhancements
+for all seasons over the Tibetan Plateau and the Altai Moun-
+tains (in western Mongolia) are mainly due to their high
+elevations. Although lightning NOx emissions are larger in
+July–August, the shorter ozone lifetime and stronger upward
+transport over central eastern China in these months can sup-
+press downward mixing of lightning ozone enhancements to
+the surface (Fig. S4), resulting in their minimum inﬂuences
+there in the period. This also partly explains the decreases
+in surface ozone from spring to summer in western China as
+shown in Fig. 2.
+Stratosphere–troposphere exchange (STE) is typically ac-
+tive in the boreal spring at northern midlatitudes associ-
+ated with synoptic-scale and mesoscale processes, such as
+tropopause folds, gravity wave breaking, and deep convec-
+tion (Stohl et al., 2003). We show in Fig. 4c that stratospheric
+ozone contributions at the surface are 8.7 ppbv in March–
+April and 6.7 ppbv in May–June averaged for China. Western
+China, particularly the Tibetan Plateau, is strongly inﬂuenced
+by deep stratospheric intrusions with more than 20 ppbv of
+surface MDA8 ozone originating from the stratosphere, con-
+sistent with the estimate of Xu et al. (2018) using a differ-
+ent CTM. We also ﬁnd important stratospheric inﬂuences (6–
+10 ppbv) on surface ozone over the NCP and FWP regions in
+March–June. Stratospheric contributions to surface ozone are
+at a minimum in summer when STE is weakest and upward
+transport is strongest, limiting downward mixing of strato-
+spheric ozone.
+Soil NOx emissions increase national mean surface MDA8
+ozone by 1.6 to 3.1 ppbv (Fig. 4d). Figure S5 shows that the
+model simulates the highest soil NOx emissions in May–
+August over central eastern China and northern Asia, consis-
+tent with those derived from satellite observations (Vinken
+et al., 2014). Large emissions in these regions can be ex-
+plained by the combined effect of high temperature and fre-
+quent pulsing emissions of soil NOx after rainfall (Hudman
+et al., 2012). The largest soil ozone enhancements are not
+colocated with the emission hot spots but in regions such
+as northern China (2–6 ppbv in May–August) where surface
+ozone production is more sensitive to NOx as indicated by
+the modeled H2O2/HNO3 values (Fig. S7). The lower bi-
+monthly mean soil NOx ozone contributions in central east-
+ern China compared to other regions are due to averaging
+some negative daily values, as will be discussed in Sect. 3.4.
+Compared to other natural sources, biomass burning emis-
+sions lead to lower ozone enhancements averaged over China
+(less than 2 ppbv). This is because biomass burning emis-
+sions are generally small over China (less than 2 % of the
+total NOx emissions over China) (Wang et al., 2007; Lin,
+2012). Larger inﬂuences are found during boreal spring
+(March–April) in southwestern China than other seasons and
+regions in China. The enhancements are particularly large in
+the southern part of Yunnan Province with over 15 ppbv of
+ozone enhancement driven by intense ﬁres in Southeast Asia
+(Fig. S5d). Previous studies have shown that Eulerian chem-
+ical models such as GEOS-Chem tend to overestimate ozone
+enhancements from biomass burning emissions in regions
+adjacent to emission sources (i.e., in southwestern China)
+but underestimate them in downwind regions (Zhang et al.,
+2014; Lu et al., 2016). This can reﬂect a number of limita-
+tions, including inadequate representation of wildﬁre emis-
+sion and chemistry (e.g., missed short-lived VOCs, fewer
+PAN emissions, and improper emission height), as well as
+the stretched-ﬂow numerical diffusion of narrow plumes in
+the model even at ﬁne resolutions (Lu et al., 2016; Eastham
+et al., 2017).
+www.atmos-chem-phys.net/19/8339/2019/
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+
+=== PAGE 12 ===
+8350
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+Figure 6. Simulated daily MDA8 ozone (x axis) and corresponding background contributions (y axis) in the nine city clusters for March–
+October 2017 with different months denoted in different colors. Also shown are box-and-whisker plots (minimum, 25th, 50th, and 75th
+percentiles, and maximum) of domestic anthropogenic ozone enhancements (y axis) over 10 ppbv bins of simulated ozone concentrations.
+The 1 : 1 line and number of cities in each cluster are inset.
+It should be noted that the total contributions of the above
+individual natural sources (sum of Fig. 4) together account
+for about half (from 47.4 % in September–October to 53.4 %
+in July–August) of natural ozone levels (Fig. 3c). The miss-
+ing rest can be largely attributed to contributions from global
+methane. Fiore et al. (2008) found that 1 Tg of methane emis-
+sions would lead to an increase in global mean surface ozone
+by about 15 pptv (∼9 ppbv with present-day annual emis-
+sions of 600 Tg), and such sensitivity doubled at high NOx
+levels. Further analyses are therefore needed to quantify the
+contributions of global methane levels to background ozone
+in China. The discrepancies may also be due to nonlinear
+interactional effects between different sources that are not
+captured by sensitivity simulations with individual emissions
+turned off.
+3.4
+Sources contributing to surface ozone in city
+clusters
+It is of particular importance to assess sources contribut-
+ing to surface MDA8 ozone in major Chinese cities. Fig-
+ure 5 shows the ozone contributions from background, an-
+thropogenic, and natural sources in nine city clusters (Fig. 1,
+Table 1) averaged for March–October (Fig. 5a) and for May–
+August (Fig. 5b) 2016–2017. For city-cluster averages in
+both time periods, background sources (and dominantly nat-
+ural sources) have larger contributions than domestic an-
+thropogenic sources to surface ozone. Averaged for March–
+October, domestic anthropogenic contributions are 23 %,
+34 %, and 27 % for NCP, YRD, FWP city clusters, respec-
+tively. The smallest domestic anthropogenic contributions
+are found over northeastern China (NECH, 10 %) and west-
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+www.atmos-chem-phys.net/19/8339/2019/
+
+=== PAGE 13 ===
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+8351
+ern China (WCH, 18 %), where anthropogenic emissions
+are low and natural source inﬂuences from the stratosphere,
+lightning, and soil are relatively high. For the city clusters in
+central (CYR, SCB) and southern China (PRD, SCH), Chi-
+nese anthropogenic contributions account for 35 %–42 % in
+March–October. In May–August (Fig. 5b), the domestic an-
+thropogenic contribution fractions increase by about 6 %–
+9 % in all city clusters except PRD and reach 31 % in the
+NCP, 43 % in the YRD, and 32 % in the FWP, reﬂecting the
+increasing importance of domestic anthropogenic contribu-
+tions to surface ozone in the peak ozone season. The domes-
+tic anthropogenic contribution fractions in PRD remain the
+same for the March–October and May–August averages as
+surface ozone there typically peaks in September–October
+(Fig. 2).
+In Fig. 6, we present the source contributions to daily
+MDA8 surface ozone in 2017 categorized by different sur-
+face ozone levels, which further illustrates the higher con-
+tributions of domestic anthropogenic sources to higher daily
+MDA8 ozone values in Chinese cities. For all city clusters,
+domestic anthropogenic contributions are much smaller (typ-
+ically less than 15 % of the total simulated ozone) when sim-
+ulated MDA8 ozone concentrations are lower than 50 ppbv.
+These lower contributions are more prevalent during non-
+summer seasons when ozone is dominantly controlled by
+background ozone, except for PRD and SCH. Figure 6
+also shows that domestic anthropogenic emissions can cause
+ozone decreases over central eastern China and northern
+China due to the NOx-saturated chemical regime in spring
+and fall (Fig. S7), leading to conditions with background
+ozone higher than simulated total ozone.
+When simulated MDA8 ozone levels are higher than
+75 ppbv, domestic anthropogenic contributions signiﬁcantly
+increase to 28.8 ± 6.8 ppbv (35 %) in NCP, 27.8 ± 7.1 ppbv
+(33 %) in FWP, 38.8 ± 10.7 ppbv (46 %) in YRD, 37.7 ±
+6.7 ppbv (46 %) in SCB, and 54.7 ± 11.8 ppbv (61 %) in
+PRD. For the extremely high ozone episodes (simulated
+MDA8 ozone >100 ppbv), their contributions are as high
+as 42.0 ± 5.3 ppbv (41 %) in NCP, 39.1 ± 4.8 ppbv (38 %)
+in FWP, 61.4 ± 7.7 ppbv (58 %) in YRD, 52.4 ± 10.7 ppbv
+(48 %) in SCB, and 73.2 ± 7.0 ppbv (69 %) in PRD. We
+also ﬁnd in Fig. 6 that there would be no days with MDA8
+>80 ppbv if there were no domestic anthropogenic inﬂu-
+ences in all 169 major Chinese cities. Our results show that
+background ozone has a dominant role in the monthly mean
+surface ozone, on top of which domestic anthropogenic con-
+tributions are of particular signiﬁcance in ozone pollution
+episodes. Reducing anthropogenic contributions can there-
+fore be effective in alleviating surface ozone pollution. One
+exception is the WCH region, where background ozone con-
+tributions are dominant for all seasons and even lead to high
+MDA8 ozone concentrations approaching 80 ppbv.
+Figures 7–9 further show the time series of observed vs.
+simulated daily MDA8 ozone and the source contributions in
+representative cities from the three most polluted city clusters
+(Beijing in NCP, Shanghai in YRD, and Xi’an in FWP) in
+March–October 2017. The model is able to capture the daily
+variability of MDA8 ozone as well as the ozone peaks in
+Shanghai and Xi’an (r = 0.78 and 0.87, respectively). How-
+ever, it fails to reproduce the high ozone episodes in Beijing
+during May–June 2017, although still with a high temporal
+correlation coefﬁcient (r = 0.78), reﬂecting some model lim-
+itations as discussed in Sect. 3.1.
+Analyses of the daily MDA8 ozone concentrations in
+the three cities indicate that both background and domestic
+anthropogenic ozone enhancements are signiﬁcantly higher
+during high ozone episodes than clean days, consistent with
+Fig. 6. This may reﬂect their common correlations with me-
+teorological parameters such as temperature. As shown in
+Figs. 7–9, the deseasonalized summertime (May–August)
+daily TMAX values are strongly correlated with both observed
+and simulated ozone, with r (TMAX vs. observed ozone) of
+0.72 in Beijing, 0.54 in Shanghai, and 0.75 in Xi’an. We ﬁnd
+that such positive temperature–ozone correlations (r >0.60)
+are widespread in the cities over central eastern China in both
+observations and model results, as shown in Fig. 10. High
+summertime temperatures in China are typically associated
+with anticyclone systems (e.g., the West Paciﬁc Subtropical
+High) that bring a clear sky with strong solar radiation and
+increased air stagnancy (Pu et al., 2017; Zhao et al., 2017).
+Such weather conditions tend to enhance ozone chemical
+production, weaken pollution ventilation, and favor natural
+emissions of ozone precursors. We ﬁnd large temperature-
+driven daily variations of BVOC ozone enhancements during
+May–August in all three cities (Figs. 7–9). Taking Shanghai
+(Fig. 8) as an example, observed and simulated high ozone
+episodes are usually associated with large BVOC ozone en-
+hancements of over 20 ppbv. Nevertheless, in the absence
+of anthropogenic emissions, the total MDA8 ozone would
+be below 70 ppbv despite high temperatures and background
+ozone in those cities. Implementing emission control mea-
+sures under high temperature conditions can be effective to
+avoid ozone exceedance in Chinese cities.
+Other natural processes such as lightning, soil emissions,
+and stratospheric transport also contribute to MDA8 ozone
+daily variations and can episodically lead to large ozone
+enhancements. For example, in Xi’an, a stratospheric in-
+trusion enhanced surface ozone by over 25 ppbv in early
+May 2017 and pushed the observed MDA8 ozone to ap-
+proach 80 ppbv (Fig. 9). Surface ozone enhancements by
+lightning are episodically higher than 10 ppbv and show a
+similar temporal evolution as stratospheric ozone enhance-
+ments, as downward air motion delivers both ozone enhance-
+ments originating from high altitudes. Ozone enhancements
+from soil NOx emissions become notable when there are
+pulsing soil emissions after rainfall (e.g., ∼10 ppbv in mid-
+August in Xi’an). They can be either positive or negative,
+reﬂecting the monthly or even daily shifts of the ozone chem-
+ical production regime, as also reported from satellite obser-
+vations (Jin and Holloway, 2015) and several ﬁeld campaigns
+www.atmos-chem-phys.net/19/8339/2019/
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+
+=== PAGE 14 ===
+8352
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+Figure 7. Time series of observed and simulated daily MDA8 ozone concentrations and source attributions at Beijing in March–October 2017.
+Panel (a) shows observed MDA8 ozone (OBS, black), simulated ozone (BASE, red), estimated background ozone (BKGD, blue), natural
+ozone (NATL, purple), and domestic anthropogenic ozone (CHANTH, grey). Panel (b) shows the ozone enhancement from biogenic VOCs
+(BVOCs, black), lightning NOx (LITNO, red), soil NOx (SOILNO, blue), and the stratosphere (STRAT, purple). The estimation of ozone
+source attributions is described in the text. Also shown is daily maximum 2 m air temperature (TMAX, grey, right y axis) from the GEOS-FP
+data. The black pluses denote days with precipitation recorded from GEOS-FP data.
+Figure 8. Same as Fig. 7 but for Shanghai.
+in urban China (e.g., Lu et al., 2010). Biomass burning con-
+tributions to surface MDA8 ozone are generally small (less
+than 2 ppbv, not shown) in the three cities.
+4
+Factors contributing to the ozone increase from 2016
+to 2017
+The 2-year model results allow us to compare the surface
+ozone concentrations and their source contributions between
+2016 and 2017. Here we focus on the warm season (May–
+August) when most cities in eastern China show high surface
+ozone levels (Fig. 2). We examine the differences in anthro-
+pogenic and natural emissions, meteorological conditions,
+and their roles in the surface ozone changes. As shown in
+Table 2, domestic anthropogenic emissions of NO and CO in
+May–August decline by 0.12 Tg (2.6 %) and 1.44 Tg (3.7 %)
+in 2017 compared to 2016, respectively. The decreases in
+NO and CO emissions are widespread over eastern China,
+with the largest reductions in Hebei, Shandong, and Jiangsu
+provinces, except in Beijing, Shaanxi, and Ningxia provinces
+where both NO and CO emissions show slight increases
+(Fig. 11a and b). On the other hand, anthropogenic NMVOC
+emissions increase by 0.1 Tg (1.1 %) averaged over China,
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+www.atmos-chem-phys.net/19/8339/2019/
+
+=== PAGE 15 ===
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+8353
+Figure 9. Same as Fig. 7 but for Xi’an.
+Figure 10. Observed (circles) and simulated (shaded) correlation
+coefﬁcients between deseasonalized surface daily MDA8 values
+and maximum 2 m air temperature (TMAX) for May–August 2016–
+2017.
+which is up to 4 % in the NCP (except in Hebei Province)
+and FWP regions (Fig. 11c).
+Figure 12 presents differences in May–August mean me-
+teorological conditions between the 2 years. TMAX in central
+eastern China averaged for May–August is distinctly higher
+(>2 K) in 2017 than 2016, together with drier air and more
+frequent clear sky as indicated by lower speciﬁc humidity
+and cloud cover fraction in 2017. Such warmer and drier
+weather conditions in 2017 are favorable for higher natu-
+ral emissions of BVOCs and soil NOx. We can see that the
+model calculates larger biogenic isoprene (1.36 Tg larger)
+and soil NO (0.1 Tg larger) emissions in May–August 2017
+than those in 2016 over China (Table 2), mainly over eastern
+China (Fig. 11d and f) following the spatial pattern of tem-
+perature differences. We ﬁnd that regionally in eastern China
+the magnitude of soil NO emission enhancement exceeds
+the decrease in anthropogenic NO emissions, and their to-
+tal changes over China are also comparable (Table 2). Light-
+ning NOx emissions in 2017 are lower than those in 2016
+(Fig. 11e).
+We show in Fig. 13 the observed and simulated May–
+August mean surface MDA8 ozone differences between
+2016 and 2017. Observed May–August mean surface ozone
+concentrations show signiﬁcant increases in 2017 in the cities
+over central eastern China (Fig. 13a). The regional increases
+are 7.5 ± 6.7 ppbv (mean ± standard deviation) averaged for
+NCP cities, 12.3 ± 6.7 ppbv for YRD cities, and 12.2 ±
+12.2 ppbv for FWP cities. Several cities in PRD show ozone
+decreases during this period. Although the positive changes
+are widely distributed in eastern China, there are large vari-
+abilities among cities, indicating some local characteristics
+of ozone changes. Model results with year-speciﬁc mete-
+orology and Chinese anthropogenic emissions successfully
+reproduce the pattern of ozone increases in central eastern
+China, yet the magnitudes (about 2–6 ppbv) are signiﬁcantly
+lower than observations (Fig. 13a). This is likely due to the
+model limitations, as discussed in Sect. 3.1, and uncertain-
+ties in meteorological inputs and anthropogenic emissions.
+In western China and PRD cities, model results show that
+ozone decreases by about 2 ppbv in 2017 relative to 2016.
+Figure 13 also shows the surface ozone changes con-
+tributed from different sources as estimated by the model. We
+ﬁnd that changes in background ozone alone lead to ozone
+increases in eastern China, particularly in the NCP, FWP,
+and YRD regions, and decreases in western China (Fig. 13b).
+The changes in background ozone concentrations are in good
+agreement with the changes in total ozone for both the spa-
+tial pattern and magnitude and are therefore identiﬁed as the
+main driver of surface ozone changes in 2017 from the 2016
+levels. The changes in background ozone are entirely due
+www.atmos-chem-phys.net/19/8339/2019/
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+
+=== PAGE 16 ===
+8354
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+Figure 11. Differences in May–August mean (a) anthropogenic NO emissions, (b) anthropogenic CO emissions, (c) anthropogenic NMVOC
+emissions, (d) soil NO emissions, (e) column-integrated lightning NO emissions, and (f) biogenic isoprene emissions between 2017 and
+2016 (2017 minus 2016 conditions).
+Figure 12. Differences in May–August mean (a) daily maximum
+2 m air temperature with 850 hPa wind vectors over-plotted, (b) spe-
+ciﬁc humidity, (c) cloud cover faction, and (d) 500 hPa vertical ve-
+locity between 2017 and 2016.
+to changes in meteorological conditions between the 2 years
+(except for slight increases in prescribed methane concentra-
+tions that are not addressed in the present study). By contrast,
+changes in domestic anthropogenic emissions generally lead
+to slight ozone decreases in central eastern China and in the
+PRD, except for some regions in the Shandong, Hubei, Fu-
+jian, and Sichuan provinces (Fig. 13c).
+The higher background ozone concentrations in China
+in May–August 2017 than 2016 can be partly explained
+by higher contributions from natural sources. Figure 13d
+and e show that the larger emissions of biogenic VOCs and
+soil NOx driven by the warmer weather (Figs. 11–12) each
+could have enhanced surface ozone by 1–2 ppbv over cen-
+tral eastern China in 2017. We ﬁnd that the soil ozone en-
+hancements are more important in driving the surface ozone
+changes in northern Asia (e.g., Mongolia and Inner Mongo-
+lia), where ozone chemical regimes are highly NOx sensi-
+tive (Fig. S7), while both soil and biogenic emissions en-
+hance surface ozone in central eastern China where ozone
+production is sensitive to both NOx and VOCs during May–
+August. In addition, the abnormal northwestern winds over
+Mongolia in 2017 (Fig. 12a) promote the transport of large
+meteorology-driven soil ozone enhancement to the NCP re-
+gions. Although lightning NOx emissions are smaller in
+2017 than 2016, stronger subsidence in the lower troposphere
+(Fig. 12d) in 2017 allows for stronger transport of lightning-
+produced ozone from the middle–upper troposphere to the
+surface, contributing slightly higher surface ozone in the
+NCP and FWP regions by about 1 ppbv (Fig. 13f). This also
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+www.atmos-chem-phys.net/19/8339/2019/
+
+=== PAGE 17 ===
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+8355
+Figure 13. Differences in May–August mean (a) observed (circles) and simulated (shaded) surface MDA8 ozone concentration, (b) back-
+ground ozone, (c) domestic anthropogenic ozone contribution, (d) biogenic VOC ozone contribution, (e) soil NOx ozone contribution,
+and (f) lightning NOx ozone enhancement between 2017 and 2016.
+leads to slightly higher stratospheric contributions to surface
+ozone by 0.6 ppbv in 2017.
+Furthermore, changes in meteorology can alter tropo-
+spheric ozone by modulating the chemical kinetics as dis-
+cussed in Sect. 3.4. The warmer and drier weather conditions
+in May–August 2017 are expected to accelerate ozone pro-
+duction rates and also favor the thermal decomposition of
+peroxyacetyl nitrate (PAN, a NOx reservoir species whose
+decomposition is strongly temperature dependent), provid-
+ing additional NOx to produce ozone (Steiner et al., 2010;
+Doherty et al., 2013). This is evident from the lower back-
+ground PAN concentrations (model results in noCH only re-
+ﬂect changes in meteorology) over eastern China simulated
+in 2017 (Fig. 14a), which follow the spatial pattern of higher
+temperature (Fig. 12a). Additional inﬂuences can come from
+changes in ozone dry deposition. The model parametrization
+of dry deposition includes suppression of the stomatal uptake
+of ozone and thus the suppression of ozone dry deposition
+due to the closure of stomata to protect plants from desic-
+cation in warm air and soil temperature (typically >293 K)
+(Wesely, 1989). We show in Fig. 14b that the ozone dry de-
+position velocities decrease by about 2–10 % in May–August
+2017 compared to 2016, so more ozone can remain in the sur-
+face layer.
+The changes in Chinese anthropogenic ozone as shown
+in Fig. 13c result from the combined effects of changes in
+domestic anthropogenic emissions and meteorological con-
+ditions. While the overall decreases in CH anthropogenic
+ozone mainly reﬂect decreasing anthropogenic NO emis-
+sions in 2017, the expected ozone reductions due to domes-
+tic anthropogenic emission controls may have been largely
+offset by the higher production rates and lower deposition
+velocities induced by meteorology as discussed above. Fig-
+ure 13c also accounts for the impact of decreasing anthro-
+Figure 14. Differences in May–August mean (a) background PAN
+concentration and (b) ozone dry deposition velocity between 2017
+and 2016.
+pogenic PM2.5 on ozone by affecting heterogeneous chem-
+istry on the aerosol surface (i.e., reactive uptake of HO2,
+N2O5, NO2, and NO3) and photolysis rates (Lou et al., 2014;
+Li et al., 2019). A recent study by Li et al. (2019) shows that
+reducing PM2.5 levels by 30–50 µg m−3 (observed changes in
+2017 compared to 2013), as well as the associated aerosol op-
+tical depths and surface areas in GEOS-Chem, leads to about
+3–5 ppbv of ozone enhancement in eastern China. We ﬁnd
+in Fig. S8 that modeled May–August mean anthropogenic
+PM2.5 levels decrease by about 4–10 µg m−3 in central east-
+ern China in 2017 from 2016 levels, which may then lead
+to about 0.4–1 ppbv of ozone enhancement. The above re-
+sults reﬂect strong interannual variability of ozone induced
+by changes in meteorological conditions and also indicate
+that more stringent emissions controls on ozone precursors
+are required in the summertime to attain the air quality stan-
+dard under unfavorable weather conditions.
+www.atmos-chem-phys.net/19/8339/2019/
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+
+=== PAGE 18 ===
+8356
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+5
+Discussion and conclusion
+In this study, we have estimated the sources contributing to
+surface MDA8 ozone over China in 2016–2017 using the
+state-of-art GEOS-Chem CTM at the 0.25◦× 0.3125◦hori-
+zontal resolution with the latest Chinese anthropogenic emis-
+sion inventory. These 2 years show the highest surface ozone
+concentrations in record over many major Chinese cities,
+and ozone increases are observed in most Chinese cities in
+2017 compared to 2016. We show that with the latest anthro-
+pogenic emission inventory and high horizontal resolution,
+the model captures the spatial variability of surface ozone
+in Chinese cities well, particularly in the peak ozone season
+(May–August, r = 0.81–0.82), with a small positive mean
+bias (6.6 ppbv), although it has some limitations in reproduc-
+ing the large daily variability in individual cities.
+We quantify the contributions from background, natural,
+and anthropogenic sources and examine their relative roles
+in driving MDA8 ozone changes. We ﬁnd that at the na-
+tional scale the model identiﬁes large contributions from
+background sources to surface MDA8 ozone concentrations,
+i.e., 90 % (49.4 ppbv) in March–April and 80 % (44.5 ppbv)
+in May–August averaged over China, including large pro-
+portions from natural sources (80 % in March–April and
+72 % in May–August). Further diagnosing the major natu-
+ral sources affecting background ozone, we ﬁnd that bio-
+genic VOC emissions alone enhance surface MDA8 ozone
+by more than 15 ppbv over central eastern China in July–
+August, mainly driven by high temperature. Lightning and
+stratospheric contributions are large (together over 20 ppbv
+of ozone on average during springtime) in western China due
+to the high elevation and can also enhance ozone in north-
+ern China by over 8 ppbv. Their contributions to ground-level
+ozone are linked to large-scale vertical transport and are less
+important in summer than other seasons. Soil emissions can
+lead to surface ozone increases by more than 5 ppbv in north-
+ern China during May–August. Biomass burning emissions
+are an important ozone contributor in southwestern China (up
+to 10 ppbv in Yunnan Province) during March–April but have
+low ozone enhancements (less than 2 ppbv) in other regions.
+In general, we ﬁnd higher background ozone concentrations
+in western and northern China during springtime (March–
+April) due to the combined effect of larger natural contribu-
+tions from the stratosphere, lightning emissions, and higher
+ozone imported from foreign anthropogenic sources.
+MDA8 ozone contributions from domestic anthropogenic
+sources are about 19.5 % (10.8 ppbv) in May–August and
+less than 15 % in other months averaged over China. For the
+NCP, YRD, and FWP city clusters, domestic anthropogenic
+contributions are, respectively, 23.0 %, 34.1 %, and 26.5 %
+averaged for March–October. The contributions increase to
+30.7 % in the NCP, 43.1 % in the YRD, and 32.2 % in the
+FWP in May–August, reﬂecting the increasing importance
+of domestic anthropogenic contributions to urban surface
+ozone in peak ozone seasons. For the extremely high ozone
+episodes with simulated MDA8 ozone >100 ppbv, domes-
+tic anthropogenic contributions reach 42.0±5.3 ppbv (41 %)
+in NCP, 39.1 ± 4.8 ppbv (38 %) in FWP, 61.4 ± 7.7 ppbv
+(58 %) in YRD, and 73.2 ± 7.0 ppbv (69 %) in PRD. Our
+model would predict no days with MDA8 ozone >80 ppbv
+in the absence of domestic anthropogenic emissions in all
+169 major Chinese cities. We also ﬁnd that day-to-day ozone
+evolution in Beijing, Shanghai, and Xi’an shows signiﬁcant
+positive correlations with the daily maximum temperature,
+and such signiﬁcant correlations are widespread over cen-
+tral eastern China. The high ozone episodes in these cities
+are typically associated with high temperature conditions,
+which cause intensive biogenic VOC emissions and accel-
+erate ozone production from both background and anthro-
+pogenic sources.
+We further examine the relative contributions from differ-
+ent sources to surface MDA8 ozone changes in May–August
+2017 compared to 2016. The model successfully reproduces
+the MDA8 ozone increases over central eastern China by 2–
+5 ppbv, although it underestimates the absolute change com-
+pared to the observation. The model attributes the ozone in-
+creases to background ozone changes. Higher background
+ozone concentrations are found in 2017 driven by hotter
+and drier weather conditions, which accelerate ozone chem-
+ical production and increase ozone enhancements from both
+natural soil NOx and BVOC emissions by 1–2 ppbv. Ad-
+ditional impacts of the 2017 meteorology include increas-
+ing air subsidence (therefore enhancing lightning and strato-
+spheric ozone contributions), increasing thermal decomposi-
+tion of PAN, and decreasing ozone dry deposition velocity.
+The 2017–2016 changes in anthropogenic emissions would
+have decreased surface MDA8 ozone by about 1 ppbv over
+central eastern China and 2 ppbv in the PRD regions. Our re-
+sults indicate that more stringent emission control measures
+on both NOx and NMVOCs are needed to reduce present-day
+surface ozone pollution over China, particularly on days and
+in years with unfavorable meteorological conditions.
+The focus of this study is to understand the sources con-
+tributing to surface ozone over China at present-day (2016
+and 2017) emission levels, and it does not address the non-
+linear changes in source attribution and the effect on surface
+ozone when anthropogenic emissions levels change in the
+future. To further estimate the nonlinear response of ozone
+to changes in sources, we conduct an additional sensitivity
+simulation with Chinese domestic anthropogenic emissions
+reduced by 20 % in the model for July 2017. As shown in
+Fig. S9, compared to the zero-out method, the 20 % pertur-
+bation method estimates much lower domestic anthropogenic
+contributions (6.8 ppbv vs. 11.8 ppbv averaged over China in
+July 2017) with similar spatial distributions, which is consis-
+tent with Ni et al. (2018). Such strong nonlinear responses
+of ozone to precursor emissions in China reﬂect the fact that
+more stringent anthropogenic emission control measures are
+required to mitigate ozone pollution. Although the 2016–
+2017 period is warmer than 2013–2015 over most regions
+Atmos. Chem. Phys., 19, 8339–8361, 2019
+www.atmos-chem-phys.net/19/8339/2019/
+
+=== PAGE 19 ===
+X. Lu et al.: Exploring 2016–2017 surface ozone pollution over China
+8357
+in China (Fig. S10), we do not see continuous increases in
+temperature over central eastern China from 2013 to 2017.
+This implies that temperature changes alone are not enough
+to explain the continuously increasing ozone trends in Chi-
+nese cities over 2013–2017 (Lu et al., 2018a). Other mete-
+orological factors and modes, such as the summer monsoon
+(Yang et al., 2014; Lu et al., 2018b) and the West Paciﬁc
+Subtropical High (Zhao et al., 2017), may also modulate the
+interannual variability of ozone over China. More modeling
+studies are still needed to better understand ozone changes
+over China in a longer time period and to evaluate emission
+control strategies.
+Data availability. The
+datasets,
+including
+measurements
+and
+model simulations, used in this study can be accessed by contacting
+the corresponding authors (Lin Zhang, zhanglg@pku.edu.cn; Xiao
+Lu, luxiao_atchem@pku.edu.cn).
+Supplement. The supplement related to this article is available
+online at: https://doi.org/10.5194/acp-19-8339-2019-supplement.
+Author contributions. LZ and XL designed the study. XL per-
+formed model simulations and conducted data analysis with the as-
+sistance of YFC, MZ, BZ, KL, and YML. JTL and TMF assisted in
+the interpretation of the results. BZ and QZ provided the Chinese
+anthropogenic emissions inventories. XL and LZ wrote the paper.
+All authors contributed to the discussion and improvement of the
+paper.
+Competing interests. The authors declare that they have no conﬂict
+of interest.
+Acknowledgements. This work is supported by the National Key
+Research and Development Program of China (2017YFC0210102)
+and the National Natural Science Foundation of China (41475112).
+Financial support. This research has been supported by the Na-
+tional Key Research and Development Program of China (grant
+no. 2017YFC0210102) and the National Natural Science Founda-
+tion of China (grant no. 41475112).
+Review statement. This paper was edited by Dwayne Heard and re-
+viewed by two anonymous referees.

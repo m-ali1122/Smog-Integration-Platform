@@ -1,0 +1,1564 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+https://doi.org/10.5194/acp-18-18123-2018
+© Author(s) 2018. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Source sector and region contributions to black carbon
+and PM2.5 in the Arctic
+Negin Sobhani1,2, Sarika Kulkarni2,3, and Gregory R. Carmichael2
+1National Center for Atmospheric Research (NCAR), Boulder, CO, USA
+2Center for Global and Regional Environmental Research (CGRER), University of Iowa, Iowa City, IA, USA
+3California Air Resources Board (CARB), Sacramento, CA, USA
+Correspondence: Negin Sobhani (negins@ucar.edu)
+Received: 22 January 2018 – Discussion started: 14 February 2018
+Revised: 23 August 2018 – Accepted: 20 September 2018 – Published: 21 December 2018
+Abstract. The impacts of black carbon (BC) and partic-
+ulate matter with aerodynamic diameters less than 2.5 µm
+(PM2.5) emissions from different source sectors (e.g., trans-
+portation, power, industry, residential, and biomass burning)
+and geographic source regions (e.g., Europe, North Amer-
+ica, China, Russia, central Asia, south Asia, and the Mid-
+dle East) to Arctic BC and PM2.5 concentrations are inves-
+tigated through a series of annual sensitivity simulations us-
+ing the Weather Research and Forecasting – sulfur transport
+and deposition model (WRF-STEM) modeling framework.
+The simulations are validated using observations at two Arc-
+tic sites (Alert and Barrow Atmospheric Baseline Observa-
+tory), the Interagency Monitoring of Protected Visual En-
+vironments (IMPROVE) surface sites over the US, and air-
+craft observations over the Arctic during spring and summer
+2008. Emissions from power, industrial, and biomass burning
+sectors are found to be the main contributors to the Arctic
+PM2.5 surface concentration, with contributions of ∼30 %,
+∼25 %, and ∼20 %, respectively. In contrast, the residential
+and transportation sectors are identiﬁed as the major contrib-
+utors to Arctic BC, with contributions of ∼38 % and ∼30 %.
+Anthropogenic emissions are the most dominant contribu-
+tors (∼88 %) to the BC surface concentration over the Arc-
+tic annually; however, the contribution from biomass burn-
+ing is signiﬁcant over the summer (up to ∼50 %). Among
+all geographical regions, Europe and China have the highest
+contributions to the BC surface concentrations, with contri-
+butions of ∼46 % and ∼25 %, respectively. Industrial and
+power emissions had the highest contributions to the Arc-
+tic sulfate (SO4) surface concentration, with annual contribu-
+tions of ∼43 % and ∼41 %, respectively. Further sensitivity
+runs show that, among various economic sectors of all ge-
+ographic regions, European and Chinese residential sectors
+contribute to ∼25 % and ∼14 % of the Arctic average sur-
+face BC concentration. Emissions from the Chinese indus-
+try sector and European power sector contribute ∼12 % and
+∼18 % of the Arctic surface sulfate concentration. For Arctic
+PM2.5, the anthropogenic emissions contribute > ∼75 % at
+the surface annually, with contributions of ∼25 % from Eu-
+rope and ∼20 % from China; however, the contributions of
+biomass burning emissions are signiﬁcant in particular dur-
+ing spring and summer. The contributions of each geographi-
+cal region to the Arctic PM2.5 and BC vary signiﬁcantly with
+altitude. The simulations show that the BC from China is
+transported to the Arctic in the midtroposphere, while BC
+from European emission sources are transported near the sur-
+face under 5 km, especially during winter.
+1
+Introduction
+Arctic temperature has increased more than the mean global
+surface air temperature over the past century due to vari-
+ous positive feedbacks and ampliﬁcation mechanisms such
+as albedo feedback caused by black carbon (BC) deposition
+(AMAP, 2011a, b, 2015; Cohen et al., 2012; IPCC, 2013;
+Screen and Simmonds, 2010). Long-range transport of atmo-
+spheric particulate matter (PM) from midlatitudes to the Arc-
+tic is the main contributor to the Arctic aerosol load (AMAP,
+2011b; Law and Stohl, 2007; Quinn et al., 2007). Several
+studies, as early as the 1980s, reported a distinctive seasonal
+cycle in the Arctic aerosol and BC concentration and visi-
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+18124
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+bility (Barrie, 1986; Quinn et al., 2007; Rosen et al., 1981;
+Schnell, 1984; Wang et al., 2011). The so-called Arctic haze
+phenomenon in the winter–spring period has been attributed
+to increased levels of transported PM from anthropogenic
+emission sources at lower latitudes and slower wet deposi-
+tion removal processes (Barrie et al., 1981; Law and Stohl,
+2007; Quinn et al., 2002, 2007).
+BC is a critical component of the Arctic haze, and in-
+ﬂuences global climate and water cycles in various ways
+(AMAP, 2011b; Bond et al., 2013; Shindell et al., 2008). BC
+particles in the atmosphere absorb solar radiation and warm
+the surrounding air. When deposited on snow and ice, BC re-
+duces the surface albedo and absorbs more solar radiation;
+hence, it increases the temperature of snow and accelerates
+the snow melting process (Clarke and Noone, 1985; Flan-
+ner et al., 2007; Hansen and Nazarenko, 2004; Koch et al.,
+2007; Wiscombe and Warren, 1980). Although BC is a mi-
+nor contributor to aerosol loading (∼10 %), it has been iden-
+tiﬁed as the second largest contributor to global warming af-
+ter carbon dioxide (CO2) (Bond et al., 2013; Ramanathan
+and Carmichael, 2008). Studies suggest that BC has caused
+∼25 % of the 20th century warming over the Arctic (Bond
+and Sun, 2005; Koch and Hansen, 2005; Ramanathan and
+Carmichael, 2008). Although BC plays a signiﬁcant role in
+global climate, there is high uncertainty in assessing the mag-
+nitude of BC effects on radiative forcing and climate (Bond
+et al., 2013; Flanner et al., 2007). Considering the short atmo-
+spheric lifetime of BC and its signiﬁcant impact on the Arctic
+climate, mitigating BC emissions provides us with an oppor-
+tunity to decrease BC concentration in the atmosphere imme-
+diately to reduce near-term climate impacts (Bond and Sun,
+2005; Hansen and Sato, 2001; Jacobson, 2002; Ramanathan
+and Carmichael, 2008). To devise effective global BC emis-
+sion abatement policies, it is necessary to quantify the contri-
+bution of each geographical source region and source sector,
+and to identify the major transport pathways to the Arctic
+(AMAP, 2011b).
+BC in the Arctic has both natural (e.g., biomass burning)
+and anthropogenic sources (e.g., smelter emissions from No-
+rilsk or the Kola Peninsula) (Schmale et al., 2011), but there
+are very few emission sources locally within the Arctic re-
+gion (AMAP, 2011b; Law and Stohl, 2007). Hence, the main
+contributor to BC in the Arctic atmosphere is the long-range
+transport of particles from mid- and high-latitude regions
+(AMAP, 2011b; Bond et al., 2013; Law et al., 2014; Law
+and Stohl, 2007). Several studies have shown that transport
+of aerosols from midlatitudes is the most signiﬁcant transport
+mechanism to the Arctic pollution (AMAP, 2011b; Law and
+Stohl, 2007). Previous studies in literature have identiﬁed Eu-
+rope as the major source region contributor to the Arctic BC
+concentrations (Barrie, 1986; Quinn et al., 2007, 2008; Raatz
+and Shaw, 1984; Shaw, 1995). However, during the past two
+decades, emissions from east Asia have increased rapidly due
+to the vast economic growth, while the emissions from Eu-
+rope have declined during the same time period (Streets et
+al., 2009). Recent studies have shown the signiﬁcant contri-
+bution of Asian emissions to the Arctic, especially during
+winter–spring (Breider et al., 2014; Fisher et al., 2010; Ikeda
+et al., 2017; Koch and Hansen, 2005; Sharma et al., 2013;
+Shindell et al., 2008; Stohl, 2006; Wang et al., 2011, 2014).
+However, there are signiﬁcant uncertainties associated with
+these estimates (Fisher et al., 2010; Koch and Hansen, 2005;
+Sharma et al., 2013; Stohl et al., 2006; Wang et al., 2011),
+due to uncertainties in emissions, and the complicated trans-
+port pathways from midlatitudes to the Arctic (Bian et al.,
+2013; Fuelberg et al., 2010).
+Modeling BC concentrations over the Arctic is considered
+a challenging task for chemical transport models (Eckhardt
+et al., 2015; Koch et al., 2009; Shindell et al., 2008; Wang
+et al., 2011). Previous model intercomparison studies have
+shown an order of magnitude differences between simulated
+and observed BC over the Arctic (Bond and Sun, 2005; Wang
+et al., 2011). The studies by Shindell et al. (2008) and Koch
+et al. (2009) have shown negative bias between model and
+observations. However, Shwartz et al. (2010) shows positive
+bias comparing global models with observation. These dif-
+ferences between model performance are primarily due to
+the high uncertainties in emissions, Arctic meteorology, and
+scavenging efﬁciency for calculating wet deposition (Bour-
+geois and Bey, 2011; Browse et al., 2012; Eckhardt et al.,
+2015; Garrett et al., 2010, 2011; Liu et al., 2011, 2015;
+Marelle et al., 2017; Qi et al., 2017a). The modeling inter-
+comparison study by Eckhardt et al. (2015) showed that cur-
+rent models (including both atmospheric chemistry transport
+and climate models) were unable to reproduce the observed
+BC seasonality at the surface. There are also high discrepan-
+cies among different models in capturing BC concentrations
+over the Arctic (Eckhardt et al., 2015; Shindell et al., 2008),
+which is caused by various factors including emissions, me-
+teorology, and transport patterns. The uncertainties associ-
+ated with emissions are a key component of this inter-model
+variability and differences between simulations and observa-
+tions. According to Ramanathan and Carmichael (2008), re-
+gional emissions can have a factor of 2 to 5 uncertainty. For
+example, while previous studies estimated that oil and natu-
+ral gas ﬂaring is an important sector contributor to the Arc-
+tic (AMAP, 2015; Eckhardt et al., 2015; Huang et al., 2014,
+2015; Sand et al., 2015; Stohl et al., 2013; Xu et al., 2017),
+a recent paper (Winiger et al., 2017) showed that emissions
+from oil and gas ﬂaring contribute to only ∼6 % of Arctic BC
+concentration, indicating an overestimation that is 6.25 times
+that of ﬂaring emissions in the previous studies.
+Other factors that also contribute to the model–observation
+offset in the Arctic region are the uncertainties and errors in
+meteorology and transport mechanism (Jiao et al., 2014). Fi-
+nally, the representation of the particle processes in the at-
+mosphere is another major source of uncertainty in the inter-
+model variability. Errors and uncertainties in dry and wet re-
+moval processes (including in-cloud and below-cloud mech-
+anisms) at high altitudes are a major source of uncertainty.
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+www.atmos-chem-phys.net/18/18123/2018/
+
+=== PAGE 3 ===
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+18125
+The Mahmood et al. (2016) study indicates that scavenging
+of BC in convective clouds outside the Arctic substantially
+inﬂuences BC vertical distributions and overall wet deposi-
+tion efﬁciency within the Arctic; hence, it is one of the ma-
+jor causes of discrepancies in Arctic BC burdens among dif-
+ferent models used in Eckhardt et al. (2015). The study of
+Marelle et al. (2017) indicates that both surface and tropo-
+spheric BC in the Arctic are highly sensitive to the represen-
+tation of cumulus cloud processes impacting aerosols.
+It is crucial to identify the sources of Arctic pollution in
+order to devise effective control strategies for mitigating the
+Arctic air quality, climate change, and radiation imbalances.
+The primary goal of this study is to quantify the relative con-
+tributions of different source sectors and source regions to
+the Arctic aerosol concentration (surface and column abun-
+dances) and its impact on Arctic air quality through a se-
+ries of model sensitivity simulations. Although the aerosol
+vertical proﬁles and column abundances are discussed, ad-
+dressing the aerosol radiative and climate impacts is be-
+yond the scope of this work. In this study, we designed
+a modeling framework, Weather Research and Forecasting
+– sulfur transport and deposition model (WRF-STEM), for
+analyzing BC, organic carbon (OC), sulfate (SO4), PM2.5,
+and PM10 concentrations over the Arctic from April 2008
+to July 2009. We utilize this system to study the seasonal
+variations in the contributions of emissions from different
+source sectors (e.g., transportation, power, industry, residen-
+tial, and biomass burning) and geographic source regions
+(e.g., Europe, North America, China, Russia, central Asia,
+south Asia, and the Middle East) on Arctic PM mass concen-
+tration (Fig. S1 in the Supplement). Section 2 describes the
+data sources and modeling framework utilized in this study,
+while the ﬁndings are discussed in Sect. 3, followed by con-
+clusions in Sect. 4.
+2
+Method and data
+2.1
+Modeling system
+2.1.1
+Meteorological model
+The WRF model (Skamarock et al., 2008) version 3.4 model
+was used for producing necessary meteorological inputs for
+the STEM model. The ice sheet coverage as well as initial
+and boundary conditions for the model were provided by
+the National Centers for Environmental Prediction (NCEP)
+Final Analysis (FNL, http://rda.ucar.edu/datasets/ds083.2/).
+The meteorological factors affecting chemical distribution
+and concentration were imported into the STEM model every
+6 h as described in Kulkarni et al. (2015) and Sobhani (2017).
+2.1.2
+Emissions
+The base emission setup used for this modeling study is
+similar to Kulkarni et al. (2015), except that anthropogenic
+emissions were updated to the Hemispheric Transport of
+Air Pollution phase 2 (HTAP v2.2) emissions inventory
+for the year 2008 (Janssens-Maenhout et al., 2015). The
+HTAP v2.2 emissions inventory contains comprehensive har-
+monized sector-speciﬁc 0.1◦× 0.1◦longitude–latitude emis-
+sion grid maps for SO2, NOx, non-methane volatile or-
+ganic compounds (NMVOCs), NH3, PM10, PM2.5, BC, and
+OC with monthly and yearly temporal resolution for the
+years 2008 and 2010 (Janssens-Maenhout et al., 2015; data
+available at http://edgar.jrc.ec.europa.eu/htap_v2/index.php?
+SECURE=123). For this study, we utilized the monthly vary-
+ing emissions available for 2008 from HTAP v2.2 emissions
+inventory. HTAP v2.2 emission is based on a collection of
+different regional gridded emissions inventories per sector
+and per region including that of the European Monitoring
+and Evaluation Programme (EMEP) and Netherlands Organ-
+isation for Applied Scientiﬁc Research (TNO) for Europe,
+the Environmental Protection Agency (EPA) for the US, the
+EPA and Environment Canada for Canada, and the Model
+Intercomparison Study for Asia (MICS-Asia III) for China,
+India, and other Asian countries (Janssens-Maenhout et al.,
+2015; Li et al., 2017; Lu et al., 2011). For the rest of the world
+(South America, Africa, Russia, and Oceania), the emission
+grid maps of the Emissions Database for Global Atmospheric
+Research (EDGARv4.3) bottom-up inventory was used in
+HTAP v2.2 (Janssens-Maenhout et al., 2015). The sectors in
+the HTAP v2.2 emissions dataset are based on IPCC 1996
+categories’ deﬁnitions. In this study, the energy (alternatively
+named “power”) sector is deﬁned as total emissions from sta-
+tionary and mobile energy activities for electricity genera-
+tion, which includes fuel combustion as well as fugitive fuel
+emissions. The industrial sector includes emissions from in-
+dustrial large-scale combustion emissions other than electric-
+ity productions (power sector) and emissions from industrial
+processes and solvent productions and applications. Emis-
+sions from the residential sector are from small-scale com-
+bustion including heating, cooling, illuminations, cooking,
+and other auxiliary engines (such as lifting systems) to equip
+residential buildings, commercial buildings, agricultural fa-
+cilities (including ﬁsheries), wastewater treatment, and solid
+waste disposal and incineration.
+Emissions from the residential sector have strong seasonal
+(monthly) variations, which is negatively correlated with the
+temperature in most of the regions due to the use of heat-
+ing systems (Janssens-Maenhout et al., 2015). In some devel-
+oped countries, the residential sector emissions have a posi-
+tive correlation with the temperature during the summer due
+to the increase in emissions from air conditioning devices
+(Janssens-Maenhout et al., 2015). Emissions from transport,
+industry, and energy sectors show modest seasonality in all
+regions (Janssens-Maenhout et al., 2015). There are high un-
+certainties in HTAP v2.2 PM2.5 and BC emissions emerging
+from different sources (especially transport and residential
+sectors). These uncertainties originate from the uncertainties
+in ofﬁcially announced annual inventories provided by coun-
+www.atmos-chem-phys.net/18/18123/2018/
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+
+=== PAGE 4 ===
+18126
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+Figure 1. Spatial distribution of anthropogenic BC emissions (a) and wildﬁre BC emissions (b) in Gg yr−1 grid−1. This ﬁgure is generated
+using NCAR Command Language (NCL) version 6.3.0, open-source software free to the public, by UCAR/NCAR/CISL/TDD, http://dx.doi.
+org/10.5065/D6WD3XH5 (last access: 13 November 2018).
+tries, uncertainties due to process representation (the qual-
+ity and representativeness of the controlled emission factors),
+and uncertainties due to aggregations (grid maps used for al-
+locating national totals for a source category will be different
+from the maps used at national levels). It is important to note
+that PM2.5, BC, and OC emissions from the residential and
+transport sectors are qualitatively classiﬁed as highly uncer-
+tain in HTAP v2.2.
+A new source category of emissions from open waste
+burning from Wiedinmyer et al. (2014) was also utilized
+in this study. For carbonaceous aerosols and PM emissions
+from the biomass burning sector, Fire Inventory from NCAR
+(FINN v1) emissions from Wiedinmyer et al. (2011) were
+used. FINN provide daily global emissions based on satel-
+lite (e.g., MODIS) observation for detecting active ﬁres as
+thermal anomalies and land cover change (Wiedinmyer et
+al., 2011). Dust emissions were estimated using the Uno et
+al. (2004) method for grids with snow cover < 1 %. Further
+details of the biomass burning and dust emissions are de-
+scribed in Kulkarni et al. (2015) and Sobhani (2017).
+Figure 1 shows the regional distribution of anthropogenic
+and wildﬁre BC emissions for the modeling domain. The ma-
+jor anthropogenic BC emission hotspots are over China and
+India along with signiﬁcant emissions from eastern contigu-
+ous United States (CONUS), Europe, and the northern Mid-
+dle East regions. The major hotspots of wildﬁre BC emis-
+sions are over southeast Asia, Siberia, and Europe. There
+are also wildﬁre emission sources from the southeastern and
+western CONUS (Fig. 1).
+Figure 2 shows the anthropogenic BC emissions from
+different economic sectors. The residential source sector is
+the primary source of BC emissions over Asia (including
+China, India, and southeastern Asia), with values ranging
+from ∼45 % to ∼95 % of total anthropogenic BC emissions.
+The transportation sector is the dominant emission sector
+over North America and central Asia, with values ranging
+from ∼35 % to ∼90 %. The industry sector contributes be-
+tween ∼35 % and ∼50 % of total BC emissions over central
+Asia and Siberia.
+2.1.3
+Chemical transport model
+The WRF-STEM modeling framework is similar to that
+used by Kulkarni et al. (2015) except for updated anthro-
+pogenic emissions (described above). The STEM model is
+a regional-scale chemical transport model (CTM) developed
+at the University of Iowa in the 1980s (Carmichael and Pe-
+ters, 1984, 1986) and has been continuously developed since
+then. The STEM model includes emission, transport (con-
+vective and diffusive), and deposition of particles and chem-
+icals based on an Eulerian approach. This model investigates
+the convective-diffusion equation below with an Eulerian ap-
+proach to calculate the concentration of chemical species i
+(ci).
+∂ci
+∂t + ∇(νci) = ∇K · ∇ci + Ri + Si + Gi
+In the above equation, ci is the gas-phase concentration of
+compound i, ∇is the wind velocity vector, K is the eddy
+diffusivity tensor, Ri is the total reactions of species i, Si de-
+notes the sources for species i, and Gi is the mass transfer
+between gas and liquids (Kulkarni, 2009). The dry deposi-
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+www.atmos-chem-phys.net/18/18123/2018/
+
+=== PAGE 5 ===
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+18127
+Figure 2. Spatial distribution of economic sectors (%) to total BC anthropogenic emissions on an annual basis. This ﬁgure is generated using
+NCAR Command Language (NCL) version 6.3.0, open-source software free to the public, by UCAR/NCAR/CISL/TDD, http://dx.doi.org/
+10.5065/D6WD3XH5 (last access: 13 November 2018).
+tion of particles was calculated based on the resistance in se-
+ries parameterization developed by Wesely and Hicks (2000)
+and the values vary with meteorological conditions and land
+cover (Adhikary et al., 2007; Kulkarni et al., 2015; Sobhani,
+2017; Uno et al., 2004). Wet deposition was modeled as a
+function of loss rate based on the meteorological ﬁelds (pre-
+cipitation rates) from the WRF model as described in Uno et
+al. (2003) and Adhikary et al. (2007). Aging has been con-
+sidered for both BC and OC particles using 7.1 × 10−6 s−1
+as the aging rate (Adhikary et al., 2007; Cooke and Wilson,
+1996). In this study, we used the STEM model for simulating
+BC, OC, sulfate (SO4), SO2, PM2.5, PM10, and other primary
+emitted PM2.5 and PM10.
+The modeling domain for both WRF and STEM mod-
+els covers most of the Northern Hemisphere including the
+signiﬁcant emission sources such as Asia, Russia, Europe,
+and North America. Also, the model extends over northern
+Africa, the Middle East, and south Asia to include the dust
+emissions from the arid regions and anthropogenic emis-
+sions from the population-dense regions. The model used
+a polar stereographic map projection with 60 km horizon-
+tal resolution (249 × 249 grid cells). Regional models such
+www.atmos-chem-phys.net/18/18123/2018/
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+
+=== PAGE 6 ===
+18128
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+as STEM require initial and boundary conditions from a
+larger-scale model to achieve reasonable predictions (Abdi-
+Oskouei et al., 2018; Tang et al., 2007). The STEM model
+used ﬁxed boundary conditions for these annual simulations.
+The boundary conditions varied spatially and vertically based
+on observations from previous aircraft ﬁeld experiments and
+discussed in detail in Tang et al. (2004). Further details de-
+scribing this modeling system can be found in Kulkarni et
+al. (2015) and D’Allura et al. (2011).
+2.1.4
+Sensitivity simulations
+For making effective emission mitigation policies, it is es-
+sential to assess the impacts of source sectors and source re-
+gions on the Arctic pollution. The base simulations and sen-
+sitivity analysis with perturbed emissions were performed to
+quantify the impacts of various emission sectors and regions
+on the concentrations of PM and its components in the Arc-
+tic. The sector contributions were calculated using a series of
+model runs by eliminating the emissions of a particular sec-
+tor each time. The base simulation included emissions from
+all sectors and used meteorology from the WRF model for
+the study period. The contributions of each sector to the PM
+concentrations were calculated as the difference between the
+base case and a simulation including all emissions but zero-
+ing out the speciﬁc sector. Additional simulations were per-
+formed to calculate the source contribution from speciﬁc re-
+gions to PM concentrations over the Arctic. Using a similar
+method, sensitivity simulations were also performed to esti-
+mate the contributions of economic sectors from each of the
+geographic source regions to the Arctic surface and column
+concentrations. These large emissions changes can lead to er-
+rors in secondary pollutants if the chemistry is non-linear. As
+BC, dust, and primary PM are primary species, the results
+are not sensitive to non-linear effects. Sulfate is a secondary
+pollutant but its chemistry (in the gas phase and in clouds) is
+treated as a linear process in this model experiment.
+2.2
+Observations
+The modeling system performance was evaluated by compar-
+ing simulated values with aircraft observations from the Na-
+tional Aeronautics and Space Administration (NASA) Arc-
+tic Research of the Composition of the Troposphere from
+Aircraft and Satellites (ARCTAS) ﬁeld campaign (Jacob et
+al., 2010). The ARCTAS ﬁeld campaign measurements in-
+cluded observations from DC-8, P-3, and B-2000 research
+aircraft and data analysis and forecasts by different global
+and regional modeling teams. The ARCTAS ﬁeld campaign
+took place as a part of the international POLARCAT frame-
+work (Polar Study using Aircraft, Remote Sensing, Surface
+Measurements and Models, of Climate, Chemistry, Aerosols,
+and Transport; see Law et al., 2014) during the 2007–2008
+international polar year, with the goal to better understand
+the factors causing changes in the Arctic atmospheric com-
+position and radiative forcing (Jacob et al., 2010; Law et
+al., 2014). The spring phase (ARCTAS-A), which happened
+during April 2008, was concurrent with an unusually higher
+number of Siberian ﬁres, which subsequently caused higher
+concentrations of carbonaceous aerosols (Fuelberg et al.,
+2010; Jacob et al., 2010; Kondo et al., 2011; Liu et al., 2015;
+Matsui et al., 2011; McNaughton et al., 2011; Spackman et
+al., 2010; Wang et al., 2011; Warneke et al., 2009). Figure S2
+in the Supplement shows the ﬂight pathways of all ARC-
+TAS ﬂights during spring (ARCTAS-A) and summer 2008
+(ARCTAS-B), respectively.
+The model performance was evaluated during different
+seasons by comparing simulated concentrations with the sur-
+face observations at two sites located in the Arctic: Bar-
+row Atmospheric Baseline Observatory (herein referred to as
+Barrow in this paper), Alaska (156.6◦W, 71.3◦N; 11 m a.s.l.)
+and Alert (Nunavut), Canada (62.3◦W 82.5◦N; 210 m a.s.l.),
+depicted in Fig. S2 in the Supplement. The Barrow site is
+located northeast of the Utqia˙gvik town (formerly Barrow)
+at the northern edge of Alaska. Observations at the Bar-
+row site are retrieved from National Oceanic and Atmo-
+spheric Administration (NOAA) Global Monitoring Division
+(GMD), where a particle soot absorption photometer (PSAP)
+is used for measuring the BC light absorbing coefﬁcient
+at three wavelengths (476, 530, and 660 nm) (Bodhaine,
+1989; Bond et al., 1999; Delene and Ogren, 2002; data are
+available at https://esrl.noaa.gov/gmd/aero/net/). The Alert
+station, located in the northernmost Qikiqtaaluk region of
+Canada, is mostly isolated from both local and continental
+source regions. The Alert observatory is the most northerly
+site of World Meteorological Organization (WMO) Global
+Atmosphere Watch (GAW) network. Alert BC concentra-
+tions are calculated using light absorption coefﬁcient data
+measured by Environment and Climate Change Canada us-
+ing a PSAP (Radiance Research, Inc.) at three wavelengths
+(476, 530, and 660 nm) (Sharma et al., 2004, 2013a, 2017;
+data are available at http://ebas.nilu.no, last access: 6 De-
+cember 2018). The light absorption coefﬁcients are con-
+verted to equivalent black carbon (EBC) using a mass ab-
+sorption cross-section (MAC). In this study, for calculating
+EBC concentration, a light absorption coefﬁcient at 530 nm
+was used with a MAC value of 9.5 m2 g−1 as recommended
+by McNaughton et al. (2011), Qi et al. (2017a), Sharma et
+al. (2013b), Stohl et al. (2013), and Wang et al. (2011).
+Sulfate measurements at Barrow and Alert are taken us-
+ing ion chromatographic analysis (Hirdman et al., 2010a;
+Quinn et al., 1998; Sirois and Barrie, 1999). A basic high-
+volatility sampler from Sierra Instruments is used for collect-
+ing aerosol samples at both of the monitoring sites. The mea-
+sured sulfate concentrations at both Alert and Barrow were
+corrected by subtracting the sea salt component using aerosol
+sodium (Na+) and chlorine (Cl−), which are mostly from
+marine sources (AMAP, 2015; Barrie and Hoff, 1985; Hird-
+man et al., 2010b; Quinn et al., 1998, 2000). Therefore, the
+reported non-sea salt (nss) sulfate can be directly compared
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+www.atmos-chem-phys.net/18/18123/2018/
+
+=== PAGE 7 ===
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+18129
+Figure 3. Comparison of BC, sulfate (SO4), and SO2 for NASA Arctic Research of the Composition of the Troposphere from Aircraft and
+Satellites (ARCTAS) spring and summer ﬂights. Each ﬂight category is shaded with a different color, and the spring and summer transition
+ﬂights are not shaded. Spring Alaska local ﬂights and spring Greenland ﬂights are shaded blue and red, respectively. Green, yellow, and purple
+shades denote the summer California ﬂights, summer Canada ﬂights, and summer Canada–Greenland ﬂights. In each box-and-whisker plot,
+the middle line denotes the median value, while the edges of the box represent 25th and 75th percentile values, respectively. The whiskers
+denote the maximum and minimum values.
+with the modeled values. It should also be noted that the sam-
+ple durations for Alert and Barrow sites varied 1–5 days for
+Barrow and 3–9 days for Alert (Hirdman et al., 2010a; Quinn
+et al., 1998; Sirois and Barrie, 1999). For further validating
+the model’s performance outside the Arctic Circle, BC sur-
+face concentration data were evaluated using annual average
+data from 168 Interagency Monitoring of Protected Visual
+Environments (IMPROVE) sites over North America and are
+described in Sect. 3.1.2.
+3
+Results and discussions
+3.1
+Model evaluation
+3.1.1
+Meteorological model evaluation
+Since meteorology drives the underlying transport patterns in
+air quality simulations, WRF model performance was evalu-
+ated using observations from the 2008 ARCTAS ﬁeld cam-
+paign. The spring and summer 2008 ARCTAS ﬂight tracks
+are illustrated in Fig. S2a and b in the Supplement, respec-
+tively. To evaluate performance of the model for different re-
+www.atmos-chem-phys.net/18/18123/2018/
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+
+=== PAGE 8 ===
+18130
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+Table 1. NASA ARCTAS ﬂight categories for spring and summer 2008. Dates are indicated in mm/dd/yyyy format.
+Flight season
+Flight categories
+Flight date
+Flight number
+Spring ﬂights
+Spring Alaska local ﬂights
+04/12/2008
+08
+04/16/2008
+09
+04/04/2008
+04
+04/05/2008
+05
+Spring Greenland ﬂights
+04/08/2008
+06
+04/09/2008
+07
+04/17/2008
+10
+Spring transit ﬂights
+04/01/2008
+03
+04/19/2008
+11
+Summer ﬂights
+Summer California ﬂights
+06/18/2008
+12
+06/20/2008
+13
+06/22/2008
+14
+06/24/2008
+15
+Summer Canada ﬂights
+06/29/2008
+17
+07/01/2008
+18
+07/04/2008
+19
+07/05/2008
+20
+07/08/2008
+21
+Summer Canada–Greenland ﬂights
+07/09/2008
+22
+07/10/2008
+23
+Summer transit ﬂights
+06/26/2008
+16
+07/13/2008
+24
+Table 2. Statistical summary of comparison of observed and modeled meteorological parameters for NASA ARCTAS spring and summer
+ﬂights. Obs and Mdl denote observation and model data. RMSE stands for root mean square error.
+Temperature (K)
+Pressure (hPa)
+Relative humidity (%)
+Wind speed (m s−1)
+Obs
+Mdl
+Obs
+Mdl
+Obs
+Mdl
+Obs
+Mdl
+Mean
+248.4
+263.1
+610.2
+594.6
+45.5
+45.5
+13.0
+13.5
+Standard error
+0.3
+0.3
+3.7
+3.4
+0.4
+0.4
+0.2
+0.1
+Median
+245.4
+265.7
+554.9
+569.0
+43.4
+43.4
+9.7
+11.5
+Mode
+225.0
+231.4
+1007.0
+329.3
+19.8
+19.8
+25.7
+25.7
+Standard deviation
+23.6
+23.1
+253.2
+232.8
+27.0
+27.0
+10.9
+9.1
+Range
+94.8
+93.6
+818.9
+817.2
+117.1
+117.1
+56.2
+43.4
+Minimum
+212.7
+212.2
+206.7
+187.1
+0.7
+0.7
+0.2
+0.1
+Maximum
+307.4
+305.8
+1025.6
+1004.2
+117.8
+117.8
+56.4
+43.5
+R2
+0.984
+0.757
+0.585
+0.405
+RMSE
+32.463
+314.263
+34.059
+12.553
+gions in the Arctic, the ﬂights were categorized into the fol-
+lowing seven categories based on the location and time of
+the ﬂights: (1) spring Alaska local ﬂights, (2) spring Green-
+land ﬂights, (3) spring transit ﬂights, (4) summer Califor-
+nia ﬂights, (5) summer Canada local ﬂights, (6) summer
+Canada–Greenland ﬂights, and (7) summer transit ﬂights. Ta-
+ble 1 shows the different ﬂight categories and the date of the
+ﬂights corresponding to each category. The model data were
+evaluated for each ﬂight and all ﬂight categories.
+Figure S3 in the Supplement uses box-and-whisker plots
+to compare the model with measured meteorological data for
+each of the ﬂights. Each ﬂight category is shaded with a dif-
+ferent color, and the spring and summer transition ﬂights are
+not shaded. The simulated meteorological variables were ex-
+tracted along the DC-8 ﬂight pathways and compared against
+observational data measured on the DC-8. For each of the
+ﬂights, simulation and measured data, combined at all alti-
+tudes, were summarized into one separate box-and-whisker
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+www.atmos-chem-phys.net/18/18123/2018/
+
+=== PAGE 9 ===
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+18131
+Figure 4. Comparison of model and observation BC and sulfate
+(SO4) for all ARCTAS ﬂights. In each box-and-whisker plot, the
+middle line denotes the median value, while the edges of the
+box represent 25th and 75th percentile values, respectively. The
+whiskers denote the maximum and minimum values.
+plot. Table 2 shows a statistical summary of comparisons
+between modeled and measured metrological parameters in
+Fig. S3 in the Supplement.
+These results and further analysis by altitude (Fig. S5
+in the Supplement) show that the modeled meteorology
+captured many of the observed features seen in tempera-
+ture, relative humidity (RH), and wind speed. Temperature
+shows a slight positive bias for summer ﬂights and a neg-
+ative bias at higher altitudes during spring. In addition, the
+model underpredicts RH during the spring and summer Cal-
+ifornia ﬂights, while it overpredicts it during the summer
+Canada–Greenland ﬂights. The RH underprediction happens
+at lower latitudes for spring ﬂights, and overprediction oc-
+curs at higher altitudes for summer ﬂights. The model also
+tends to slightly overpredict wind speed by ∼4 % at higher
+altitudes during spring ﬂights. The model underpredicted the
+wind speed for all summer California ﬂights. The model cap-
+tured the RH vertical distribution in the lower troposphere but
+displays a substantial negative bias at altitudes above ∼4 km.
+This indicates the difﬁculties in capturing the complex ice
+and cloud formation properties at high altitudes in the polar
+region during springtime.
+Table 2 shows the statistical summary of the major mete-
+orological variables for both ARCTAS observation data and
+model output. Based on this table and the box-and-whisker
+plot analysis (Figs. S3 and S5 in the Supplement), the model
+captures vertical proﬁles and magnitudes of meteorological
+observations from the ARCTAS ﬁeld campaign.
+3.1.2
+Concentration evaluation
+Concentration evaluation along ARCTAS DC-8 ﬂights
+The simulated air pollution concentrations were evaluated
+using NASA ARCTAS ﬂight data. Figure 3 shows box-and-
+whisker plots comparing concentrations of BC, sulfate, and
+SO2 for model and observations for each ARCTAS ﬂight.
+The ﬂight categories are shaded similar to Fig. S3 in the
+Supplement. The results show that, generally, simulated BC
+follows the same ﬂight-by-ﬂight variation as observed, with
+an overall high bias (Fig. 3). The vertical distributions of
+aerosols play a critical role in determining the impacts of
+aerosols on radiative forcing. Figure 4 compares the verti-
+cal BC and sulfate concentration proﬁles for all ﬂights. The
+vertical proﬁles for each ﬂight category are shown in Fig. S4
+in the Supplement. In the vertical proﬁle plots, both mod-
+eled and observed values are binned by ﬂight altitudes ev-
+ery 1 km. The model captured the vertical variability of BC
+and SO4 concentration well (Fig. 4). For BC, both observa-
+tions and model show the highest values near the surface.
+The simulated BC values are biased high above 5 km for all
+ﬂight categories (Fig. S4 in the Supplement). There is also a
+constant overprediction of sulfate above 5 km, which may be
+due in part to an underprediction of RH, resulting in under-
+estimation of wet removal and in-cloud scavenging at alti-
+tudes above 5 km. Pollutant transport across the Paciﬁc hap-
+pens in discrete plumes during springtime (Adhikary et al.,
+2010). CTMs tend to disperse these plumes in vertical layers
+of the atmosphere too much. This spreading typically results
+in decreases in modeled peak values (Adhikary et al., 2010;
+Kulkarni, 2009). The underestimation of BC at the surface
+may also be attributed to an underestimation of BC emis-
+sions especially at higher latitudes, e.g., gas ﬂaring (Huang
+et al., 2014, 2015; Stohl et al., 2013) and shipping emissions
+(Marelle et al., 2016). The overprediction of BC at higher
+altitudes might be due in part to underestimations of BC re-
+moval by frozen clouds and precipitation (Koch et al., 2009).
+Surface concentration evaluation at Barrow and Alert
+For evaluating the model performance in capturing the sea-
+sonality of BC concentration in the Arctic region, we com-
+pared the simulated BC surface concentrations with BC data
+available at the Barrow and Alert stations for the duration of
+the study. When using EBC values, it is imperative to keep
+in mind that the MAC values used for estimating EBC have
+a large range (from 5 to 20 m2 g−1) and EBC concentrations
+have at least a factor of 2 uncertainty (Bond and Bergstrom,
+2006; Liousse et al., 1996; Sharma et al., 2002, 2017; Wein-
+gartner et al., 2003). Traditionally, a MAC value of 10 m2 g−1
+was used for EBC calculations for aged BC particles, and
+Sharma et al. (2013) used MAC values of 19 m2 g−1 for both
+Barrow and Alert. However, recent studies suggest much
+lower values for MAC compared to the 9.5 m2 g−1 used for
+www.atmos-chem-phys.net/18/18123/2018/
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+
+=== PAGE 10 ===
+18132
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+Figure 5. Comparison of simulated BC with observations shown as
+box-and-whisker plots over the simulations period at the Alert (a)
+and Barrow (b) sites. In the box-and-whisker plots, the middle line
+denotes the median value, while the edges of the box represent 25th
+and 75th percentile values, respectively. The whiskers denote the
+maximum and minimum values.
+this study. Sharma et al. (2017) suggest MAC values of
+5 ± 2 m2 g−1 for summertime and Sinha et al. (2017) sug-
+gested MAC values as low as 8.5 m2 g−1 for the Barrow site.
+Using lower MAC values will result in higher observed EBC.
+Figure 5 shows the time series box-and-whisker plots of
+simulated BC vs. observed EBC concentration for the du-
+ration of the study at the surface for the Alert and Barrow
+sites. The model was able to accurately capture the season-
+ality of BC at both sites. Both model and observations show
+higher values of BC during winter and spring, indicating the
+Arctic haze. At the Alert site, the model especially captured
+the wintertime and springtime peak values; however, it over-
+predicted the summer BC concentration. Using lower MAC
+values as suggested by Sharma et al. (2017) for summertime
+results in 1.9 × higher observed EBC which will be closer to
+the simulated values.
+At the Barrow site, the model consistently overestimates
+the BC concentrations during the year. The overestimation of
+BC during summer can be due to the large contributions of
+biomass burning from Siberia in the simulations caused by
+overestimations of emissions and/or too little removal dur-
+ing transport. Furthermore, the Stohl (2006) and Stohl et
+al. (2013) studies discussed that the biomass burning contri-
+butions from remote locations were unintentionally removed
+in the Barrow measurements’ data processing. By removing
+the data cleaning for the Barrow site, the observations were
+increased by a factor of 2–3 during summer (Stohl et al.,
+2013).
+Figure 6 shows monthly box-and-whisker plots comparing
+simulated sulfate with observed values at Alert and Barrow.
+Both stations show strong seasonal variation, with the mini-
+Figure 6. Comparison of simulated sulfate (SO4), with observa-
+tions shown as box-and-whisker plots over 1 year (April 2008–
+March 2009) at the Alert (a) and Barrow (b) sites. In the box-and-
+whisker plots, the middle line denotes the median value, while the
+edges of the box represent 25th and 75th percentile values, respec-
+tively. The whiskers denote the maximum and minimum values.
+mum occurring during summer and early fall, similar to BC.
+As discussed above for BC, this is due to the northward re-
+treat of the Arctic front and efﬁcient wet scavenging during
+summer. The model accurately captured the seasonality of
+observed sulfate at both sites. The summertime minima of
+sulfate reﬂects the less effective transport and high scaveng-
+ing during summer. At Barrow, the model overpredicted the
+observed values throughout the year. However, during spring
+and winter, the simulated sulfate values are much closer to
+the observation. It should be noted that the observations from
+the Barrow site have large data gaps and missing data, possi-
+bly due to equipment malfunction. To avoid local contam-
+ination, the sector source controlled sampling method re-
+moves data suspected to be contaminated by the town of
+Utqia˙gvik (Bodhaine, 1989, 1995; Fisher et al., 2011; Hird-
+man et al., 2010a). The signiﬁcant data gaps might introduce
+biases in the monthly calculations. There were also no sulfate
+measurements for July, August, and December 2008. The
+model overpredicted sulfate at the Alert site, except for win-
+tertime. During winter, the model accurately predicted the
+range of simulated sulfate at the Alert site. The overpredic-
+tion during summer might be due to the less effective scav-
+enging processes and higher magnitude of transport in the
+model. The results are similar to the Hirdman et al. (2010b)
+study, which used nss sulfate monthly averages dung the
+years 2000–2006. Observations and model show that Barrow
+shows much higher concentrations of sulfate throughout the
+year when compared to the Alert site.
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+www.atmos-chem-phys.net/18/18123/2018/
+
+=== PAGE 11 ===
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+18133
+Figure 7. Annual average surface BC concentration over the US. The simulated BC concentration (solid contours) for April 2008 to
+March 2009 are compared to observations (circles) from the IMPROVE network. The circles indicate IMPROVE sites, with the color
+representing the BC concentration in µg m−3. This ﬁgure is generated using NCAR Command Language (NCL) version 6.3.0, open-source
+software free to the public, by UCAR/NCAR/CISL/TDD, http://dx.doi.org/10.5065/D6WD3XH5 (last access: 13 November 2018).
+BC concentration evaluation for IMPROVE sites
+The simulated air pollution concentrations were further eval-
+uated using data from 168 IMPROVE sites over the US
+for the period of April 2008 to July 2009 (data avail-
+able from http://views.cira.colostate.edu/fed/QueryWizard/
+Default.aspx, last access: 13 November 2018). Figure 7
+shows the annual mean surface BC concentration over the
+US compared with observations at IMPROVE network sites.
+Each site is represented as a circle in the map. The aver-
+age model BC over the US is 0.16 µg m−3, while average
+IMPROVE data are 0.19 µg m−3. Further statistical analyses
+show that the root mean square deviation (RMSD) between
+model and observations is 0.03 µg m−3 and the mean bias er-
+ror (MBE) is 32 %.
+3.2
+Spatial distribution of PM species
+BC and sulfate are major components of PM2.5, and can be
+transported over long distances and across the continents.
+Both BC and sulfate have several anthropogenic and nat-
+ural emission sources. Figure 8 shows the annual average
+concentrations of surface BC, sulfate, PM2.5, and PM ratio
+over the entire modeling domain. Figure 8a shows that the
+modeled BC surface concentration is in the range of ∼0.25
+to ∼3 µg m−3. The major BC hotspots are over southeast
+Asia, northern India, and China, with annual average con-
+centrations of ∼3 µg m−3. Furthermore, the seasonal and
+monthly results show that BC concentration peaks during
+wintertime since there are higher biomass and fossil fuel
+burning for heating during the winter season. The annual
+average surface concentration over the US is 0.16 µg m−3,
+with the maximum BC over the eastern US with the av-
+erage of 0.75 µg m−3. The annual average BC for the Arc-
+tic region (latitudes > 60◦N) is between ∼0.025 µg m−3 and
+0.075 µg m−3, with the minimum occurring over Greenland,
+Alaska, and northern Canada. The simulated annual BC av-
+erage for the Arctic area (latitudes > 60◦N) is on average
+∼0.065 µg m−3. This value is consistent with the average of
+0.06 µg m−3 over the Arctic from Sharma et al. (2013).
+Sulfate can be produced by sea spray or volcanos, but they
+are mostly from oxidation of SO2 emitted during combustion
+of sulfur-containing fossil fuels (Forster et al., 2007). Sul-
+fate scatters solar radiation and has a negative direct radiative
+forcing. Figure 8b shows that the major sulfate levels are in
+Asia and northern India, with less intense but signiﬁcant con-
+centrations over Europe and the eastern CONUS. The con-
+centration of sulfate particles over east Asia is approximately
+2 times higher than the sulfate concentration over the eastern
+CONUS and Europe. This is partly due to higher SO2 emis-
+sions in the Asian region and relatively faster SO2 oxidation
+rates (Chin et al., 2007).
+Figure 8c shows the distribution of surface PM2.5. Ma-
+jor PM2.5 hotspots are over the Persian Gulf, central Asia,
+northern India, and northern Africa, with annual average
+maxima as high as ∼80 µg m−3 around the Persian Gulf.
+The Arctic area (above 60◦N) shows values between 1 and
+5 µg m−3, with the maximum occurring over northern Eu-
+rope and northern Russia. Greenland, northern Canada, and
+Alaska show average PM2.5 concentrations of ∼2 µg m−3.
+www.atmos-chem-phys.net/18/18123/2018/
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+
+=== PAGE 12 ===
+18134
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+Figure 8. Spatial distributions of simulated BC (µg m−3), sulfate (SO4) (µg m−3), PM2.5 (µg m−3), and PM2.5 / PM10 ratio averaged over
+the simulation period. The annual averages are calculated by averaging model outputs from 1 April 2008 to 31 March 2009. This ﬁgure is
+generated using NCAR Command Language (NCL) version 6.3.0, open-source software free to the public, by UCAR/NCAR/CISL/TDD,
+http://dx.doi.org/10.5065/D6WD3XH5 (last access: 13 November 2018).
+Figure 8d shows the PM2.5 / PM10 ratio, which is an indi-
+cator of relative contributions from anthropogenic and nat-
+ural sources. The arid regions with high natural dust emis-
+sions such as northern Africa, the Persian Gulf, and central
+Asia show lower PM ratios, indicating the major contribu-
+tions of dust to PM over these regions. Over the oceans, the
+PM ratio is very low (0.1–0.2), which is caused by higher
+contributions of sea salt to PM10 and low PM2.5 concentra-
+tion (∼84 % contribution of coarse sea salt to PM10 over the
+Atlantic Ocean and ∼75 % over the Paciﬁc Ocean). Higher
+PM ratio values in eastern Asia and eastern CONUS indicate
+that the sources of PM in these regions are mostly anthro-
+pogenic.
+3.3
+Sources of Arctic PM
+3.3.1
+Source sectors contributing to PM surface
+concentration
+Due to the signiﬁcant contribution of BC to the warming
+seen over the Arctic and its ampliﬁcation mechanisms, it
+is important to understand the inﬂuence of speciﬁc source
+regions and source sectors on the Arctic BC concentration.
+Figure 9 shows the ﬁve major source sector contribution per-
+centages to BC surface concentrations. Transportation is the
+major sector contributor over North America, with contribu-
+tions ranging from ∼30 % to ∼55 %. The residential sector
+is the major contributor to BC over China and south Asia,
+with maximum residential contribution percentage as high
+as ∼70 %, which is generally consistent with the spatial pat-
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+www.atmos-chem-phys.net/18/18123/2018/
+
+=== PAGE 13 ===
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+18135
+Figure 9. Spatial distribution of source sector contributions (%) to annual BC surface concentration over the entire domain. This ﬁgure is
+generated using NCAR Command Language (NCL) version 6.3.0, open-source software free to the public, by UCAR/NCAR/CISL/TDD,
+http://dx.doi.org/10.5065/D6WD3XH5 (last access: 13 November 2018).
+tern of emissions (Fig. 2). However, the residential sector has
+a signiﬁcant (∼25 %) contribution over the western US, re-
+ﬂecting the outﬂow of Asian BC over the Paciﬁc Ocean and
+to the west coast. The residential, transportation, and indus-
+trial sectors are the major emission sources over Europe as
+shown in Fig. 2. Over the Arctic (60◦N and above), resi-
+dential and transportation sectors show maximum contribu-
+tions of ∼38 % and ∼30 %, respectively. The contribution
+from the biomass burning sector over the Siberian Arctic is
+substantial, with values as high as ∼40 %, which can be at-
+tributed to the large number of forest ﬁres particularly during
+springtime. Previously, Stohl et al. (2013) study suggested
+that emission from oil and natural gas ﬂaring in Russia is
+an important but overlooked source of Arctic BC, contribut-
+ing to 66 % of total anthropogenic emissions within the Arc-
+tic (latitudes > 66◦N). Similarly, Huang et al. (2015) esti-
+mated that gas ﬂaring emissions account for 36.2 % of total
+anthropogenic BC emissions from Russia. Using a similar
+emissions inventory, AMAP (2015), Eckhardt et al. (2015),
+Huang et al. (2014, 2015), Sand et al. (2015), Stohl et
+al. (2013), and Xu et al. (2017) concluded that ﬂaring is a
+signiﬁcant contributor to Arctic BC. However, a recent study
+(Winiger et al., 2017) using a Bayesian approach, FLEX-
+PART, and 2 years of continuous observations identiﬁed the
+errors in space allocation of the previous emissions inven-
+tories and suggested −84 % reduction of ﬂaring emissions,
+which translates to a factor of 6.25 overestimation of ﬂaring
+emissions. Winiger et al. (2017) study shows that contribu-
+tion of gas ﬂaring is relatively small (∼6 %) compared to
+residential (∼35 %) and transport (∼38 %) sectors, which is
+similar to our results showing residential and transportation
+are contributing ∼38 % and ∼30 % to the Arctic BC.
+Industrial and power emissions had the highest contribu-
+tions to the Arctic sulfate concentration, with annual contri-
+butions of ∼43 % and ∼41 %, respectively, while biomass
+burning, power, and industrial emissions have the highest
+contributions (∼30 %, ∼25 %, ∼20 %) to Arctic PM2.5
+(Figs. S6 and S7 in the Supplement, respectively). Figure S6
+www.atmos-chem-phys.net/18/18123/2018/
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+
+=== PAGE 14 ===
+18136
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+Figure 10. Time series concentration and contribution of different sectors to BC concentration (a), different sectors to PM2.5 concentration
+(b), and different PM2.5 species (c). OPM2.5 is the acronym for other PM2.5 and refers to other primary emitted non-carbonaceous particles
+with aerodynamic diameters less than 2.5 µm such as ﬂy ash, road dust, and cement which were simulated as a single mass component in the
+model.
+in the Supplement shows the large contributions of the power
+sector to Europe sulfate and high contributions industrial sec-
+tor over North America and Siberia. Based on Fig. S7 in
+the Supplement, the power sector is the major contributor to
+PM2.5 over Europe and eastern US, and industrial sector is
+the most signiﬁcant contributor to PM2.5 over Canada, west-
+ern US, Russia, and China. Biomass burning has signiﬁcant
+contributions to PM2.5 over southeastern Asia, western US,
+and Russia. The residential sector has high impact on eastern
+China and Indo-Gangetic Plain PM2.5 surface concentration
+based on Fig. S7 in the Supplement.
+The seasonality in sector contributions to the Arctic pol-
+lution is shown in Fig. 10. Figure 10a shows the time series
+contribution from ﬁve emission sectors to BC surface con-
+centration (calculated as the area average surface concen-
+tration for latitudes 60◦N and above) over the Arctic. The
+surface concentrations range from 0.05 to 0.2 µg m−3 over
+the Arctic, with the maximum values occurring during win-
+tertime, indicating the prevalence of Arctic haze. The con-
+tribution from the residential sector signiﬁcantly increases
+during wintertime, since burning of biofuels and coal is the
+main heating resource at higher latitudes. Furthermore, there
+is a high seasonal variability in the contribution of biomass
+burning, with maximum values occurring during the spring-
+time due to the widespread seasonal agricultural burning over
+Russia and the increased occurrence of Siberian forest ﬁres
+(AMAP, 2011b). During spring 2008, biomass burning was
+reported to be unusually high (AMAP, 2011b; Jacob et al.,
+2010; Liu et al., 2015; Matsui et al., 2011; Wang et al., 2011;
+Warneke et al., 2009). Furthermore, during the spring, the
+Arctic front is more southerly on the Eurasian side (Bond
+et al., 2013; Stohl, 2006). Hence, the BC emitted from agri-
+cultural burning and boreal forests from Europe and Russia
+transports easily, especially at lower altitudes. These results
+are similar to Qi et al. (2017b), Brock et al. (2011), Warneke
+et al. (2010), and Bond et al. (2013), which suggest that high-
+latitude agricultural and boreal forest ﬁre is one of the main
+contributors to BC over the Arctic during spring 2008.
+Figure S8 in the Supplement shows the seasonal variation
+of contributions of different economic sectors to Arctic BC
+column concentration (vertically integrated amount of BC).
+The contribution of biomass burning to column concentration
+is very signiﬁcant and much higher than the surface concen-
+tration in spring and especially during spring 2008. The heat
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+www.atmos-chem-phys.net/18/18123/2018/
+
+=== PAGE 15 ===
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+18137
+Figure 11. Spatial distribution of source region contributions (%) to annual BC surface concentration over the entire domain. This ﬁgure is
+generated using NCAR Command Language (NCL) version 6.3.0, open-source software free to the public, by UCAR/NCAR/CISL/TDD,
+http://dx.doi.org/10.5065/D6WD3XH5 .
+and convection caused by the ﬁres inject the biomass burning
+emissions much higher in the atmosphere; hence, the impact
+of biomass burning emission is accentuated in column con-
+centrations. The biomass burning contribution to Arctic col-
+umn BC in spring 2008 is almost double that of spring 2009,
+which shows the impacts of an unusually higher number of
+forest ﬁres in 2008.
+The middle panel of Fig. 10 shows the time series of con-
+tributions from the emission sectors to anthropogenic PM2.5
+and biomass burning over the Arctic. Biomass burning con-
+tributes to the PM2.5 seasonality, with maximum contribution
+in spring and summer. The power, industry, and transporta-
+tion sectors are the highest contributors during wintertime,
+reﬂecting the increased energy consumption for both domes-
+tic and industrial heating.
+Figure 10c shows the contribution of different PM2.5 com-
+ponents to the Arctic total PM2.5 concentration. BC com-
+prises an average of ∼5 % of PM2.5 over the Arctic. Fine dust
+(deﬁned as dust with an aerodynamic diameter of less than
+2.5 µm) is a major source of PM2.5 seasonal variation, with
+maximum contribution in spring (∼40 %). Sulfate shows the
+highest contribution over the winter months, with a peak of
+∼60 %. Sulfate maximum in winter is caused by the shift in
+the transport pathways of pollutants during wintertime over
+Europe. The high values of the Arctic sulfate during the cold
+months are partly due to the large European contribution,
+with higher use of fossil fuel and coal burning and SO2 emis-
+sions for industry, power, and residential purposes. The in-
+dustry and power sectors have the highest contributions to
+the Arctic sulfate concentration (∼43 % and ∼41 %) on an
+annual basis. The seasonality is described further in Sect. 3.4.
+3.3.2
+Geographical source contribution to PM
+concentration
+Contributions of BC emissions from different source regions
+(i.e., Europe, China, North America, the Middle East, south
+Asia, central Asia, and Siberia) were also analyzed through
+emission perturbation simulations.
+www.atmos-chem-phys.net/18/18123/2018/
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+
+=== PAGE 16 ===
+18138
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+Figure 12. Panels (a, b) show the seasonality of BC major geographical contributors to the Arctic (latitudes > 60◦N) surface (ﬁrst row)
+and column (second row) concentrations. The bar plots (c) indicate the seasonality and annual average of contributions of various economic
+sectors from Europe or China to the Arctic (latitudes > 60◦N) surface (third row) or column (bottom row) BC concentration. BBSI, BBEU,
+BBNA, and BBSA denote biomass burning from Russia, Europe, North America, and south Asia, respectively. EUR and CHI denote Europe
+and China. Industry, power, residential, and transportation sectors are represented with IND, POW, RES, and TRA acronyms. MAM denotes
+the average for the months of March, April, and May. JJA denotes the average for the months of June, July, and August. SON (bottom right
+panel) denotes average for the months of September, October, and November. DJF denotes the average for the months of December, January,
+and February (last access: 13 November 2018).
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+www.atmos-chem-phys.net/18/18123/2018/
+
+=== PAGE 17 ===
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+18139
+Figure 13. Summary of annual mean contributions to BC, sulfate (SO4), and PM2.5 by source sectors (a) and source regions (b) at Alert
+and Barrow, and over the Arctic regions. The bottom two rows of bar plots show the relative contributions of various economic sectors from
+either China (c) or Europe (d) to total Chinese or European contributions to Arctic BC, sulfate (SO4), and PM2.5 concentration. BB denotes
+biomass burning in this ﬁgure.
+Figure 11 shows the spatial plots of annual average contri-
+butions of different geographical regions to surface BC con-
+centration, with the largest contributions from Europe and
+China over the Arctic. China also contributes to ∼35 % of
+the BC in Canada, northwestern CONUS, and Alaskan re-
+gions, which indicates the signiﬁcance of the intercontinen-
+tal transport of BC. North American BC emissions have up
+to ∼20 % contribution to southern Europe surface BC con-
+centration.
+The source region contributions to surface and column
+BC concentration exhibit signiﬁcant seasonal variability. Fig-
+ure 12 shows the contributions of different emission regions
+to BC surface concentration and column amounts. Anthro-
+pogenic emissions from Europe and China have the high-
+est impact on the Arctic surface BC concentration, with an-
+nual averages of ∼46 % and ∼25 %. However, Europe only
+contributes to ∼25 % of the Arctic BC column and China
+contributes ∼36 % of column BC in the Arctic. During the
+winter and spring, air masses from colder and drier regions
+can follow surfaces of constant potential temperature and
+cross the Arctic front barrier but emissions from moister and
+warmer regions such as North America and China cannot
+www.atmos-chem-phys.net/18/18123/2018/
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+
+=== PAGE 18 ===
+18140
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+Figure 14. Cross-section at 65◦N for different seasons. Panels (a–d) show the BC concentrations (in µg m−3) at the 65◦N cross-section.
+Panels (e–p) show the contributions of China, Europe, and biomass burning (BB) to BC at 65◦N. JJA denotes the average for the months
+of June, July, and August. SON (p) denotes average for the months of September, October, and November. DJF denotes the average for the
+months of December, January, and February. This ﬁgure is generated using NCAR Command Language (NCL) version 6.3.0, open-source
+software free to the public, by UCAR/NCAR/CISL/TDD, http://dx.doi.org/10.5065/D6WD3XH5 (last access: 13 November 2018).
+easily cross the Arctic front. However, these particles orig-
+inating from warmer and moister lower-latitude regions can
+be lifted and transported to the Arctic in the middle and up-
+per troposphere along the isentropes (AMAP, 2011b; Barrie,
+1986; Law and Stohl, 2007; Stohl, 2006). Therefore, emis-
+sions from northern latitudes such as Europe and Russia have
+higher contributions to the surface concentration but emis-
+sions from lower latitudes have higher contributions to the
+column aerosol load in the Arctic. Anthropogenic emissions
+from North America (Canada and the United States) are also
+signiﬁcant contributors to the BC column concentration, with
+contributions of ∼10 %. However, anthropogenic emissions
+from North America contribute only ∼4 % of surface con-
+centration over the Arctic. North American emissions are
+mostly from lower latitudes with higher potential tempera-
+ture and higher humidity. The major transport pathway of
+North American emissions to the Arctic follows constant
+potential temperatures, which cause cloud formation and
+precipitation and hence higher wet scavenging of aerosols.
+Brock et al. (2011), McConnell (2007), Stohl (2006), Breider
+et al. (2014), and Liu et al. (2015) show similar low contribu-
+tions of North American anthropogenic emission to the Arc-
+tic surface concentration. Less than 5 % percent of emissions
+are transported from both south Asia and the Middle East to
+the Arctic. During the winter, anthropogenic emissions from
+Russia account for ∼12 % of BC surface concentration and
+less than 5 % of column BC concentration over the Arctic.
+This is due to the thermally stable condition and lower ver-
+tical mixing during the winter over Russia, which facilitates
+pollution transport to the Arctic. During the springtime, an-
+thropogenic emissions from Europe, China, and Russia ac-
+count for ∼35 %, ∼25 %, and < ∼10 % of BC surface con-
+centration. This ﬁnding is consistent with the study of Koch
+and Hansen (2005), which showed that emissions from Rus-
+sia, Europe, and south Asia have contributions of 20–30 %
+during springtime. It should be noted that emission pertur-
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+www.atmos-chem-phys.net/18/18123/2018/
+
+=== PAGE 19 ===
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+18141
+bation simulations were not performed on the BC coming
+from the boundaries, and the contributions of BC coming
+from outside of the modeling domain are not calculated since
+these emissions are not expected to have a signiﬁcant impact
+on the Arctic region. Previous studies have shown that the
+emissions from regions outside our modeling domain (i.e.,
+South America, Australia, central and southern Africa) have
+insigniﬁcant contributions to the Arctic BC burden (Reddy
+and Boucher, 2007; Wang et al., 2014; Zhang et al., 2015).
+For example, Reddy and Boucher (2007) show that emissions
+from Australia, South America, and Africa each contribute to
+∼1 % of the sum of both Arctic and Antarctic BC surface
+deposition. Similarly, the Wang et al. (2014) study shows
+the total contributions of emissions in the Southern Hemi-
+sphere to the Arctic BC column burden are < 1 %. Zhang et
+al. (2015) also indicates that contributions of emissions from
+Australia and South America contribute to 0 % and < 0.1 %
+of the sum of the Canada, former Soviet Union and Europe
+BC burden. Our modeling study shows that the sum of con-
+tributions from the Middle East, central Asia, and south Asia
+(both anthropogenic and biomass burning) to the Arctic is
+∼9 %. This is in agreement with AMAP 2015 multi-model
+study, which lumped the emissions from the Middle East,
+central Asia, Africa, and south Asia, and all emissions from
+the Southern Hemisphere into the rest of the world (ROW)
+emissions (Fig. 5-1 of AMAP, 2015) and showed that to-
+tal contributions from ROW (including the regions above)
+to BC burdens in the Arctic are between ∼7 % and ∼14 %
+(Fig. 11-1 of AMAP, 2015). Similarly, Ikeda et al. (2017)
+shows that anthropogenic emissions from regions other than
+the four primary source regions deﬁned in the study (Europe,
+east Asia, North America, and Russia) contribute to ∼3 % of
+surface BC concentration and ∼11 % of BC concentration
+below 5 km.
+The peak BC surface concentration occurs during the win-
+tertime; however, the contribution of biomass burning in
+Siberia signiﬁcantly increases during spring and summer pe-
+riods, when the biomass burning emissions are the highest.
+The contributions of Siberian biomass burning to the Arc-
+tic surface and column concentration almost doubled dur-
+ing spring 2008 compared to spring 2009. The spring 2008
+peak concentrations are explained in the model by Siberian
+biomass burning plumes transported to the Arctic with low
+wet scavenging by precipitation and dilution. During the win-
+ter, anthropogenic emissions account for ∼97 % of BC con-
+centration over the Arctic, while during the summer biomass
+burning contributes up to ∼50 % of Arctic BC concen-
+tration. During the summer, the contributions of European
+biomass burning increase. The simulation results also show
+that the biomass burning plumes from southeast Asia can
+reach the Arctic troposphere, accounting for up to ∼10 %
+of BC aerosol loading during April 2009.
+Figure 13 shows the percentage contributions of various
+sectors and regions to BC, sulfate, and PM2.5 at Alert, Bar-
+row, and the Arctic region average (i.e., 60◦N and above).
+This ﬁgure shows that the power and industry are the major
+sector contributors to sulfate at Alert and Barrow and over
+the Arctic region, while Europe, China, and Eurasia are the
+major regional contributors to the Arctic sulfate (SO4) at both
+the Barrow and Alert sites; the contributions of China to sur-
+face and column sulfate concentration are at maximum level
+during summer and fall. The sectoral contributions for sul-
+fate and PM2.5 for Barrow are similar to those for the Arc-
+tic mean. Therefore, Barrow is representative of the sectoral
+contributions to the Arctic mean sulfate and PM2.5. The ge-
+ographical contributions show more variability between sites
+and the Arctic mean. However, the geographical contribu-
+tions to the BC in Alert are a good representation of those of
+the Arctic average.
+For informing more efﬁcient policies, it is essential to
+study the impact of emissions from various economic sec-
+tors of speciﬁc source regions on the Arctic surface and col-
+umn concentrations. Since Europe and China had the high-
+est contributions to the Arctic BC concentrations, the im-
+pacts of each speciﬁc economic sector from China and Eu-
+rope on the Arctic PM concentrations were studied further.
+Figure 13 also shows the annual average concentrations of
+each economic sector from Europe and China to surface BC
+concentration. The residential sector from China contributes
+to ∼14 % of total BC surface concentration over the Arc-
+tic. The residential sector accounts for > ∼55 % of total Chi-
+nese contribution to the Arctic surface BC concentration. The
+emissions originating from the residential and transportation
+sectors in Europe account for ∼90 % (∼55 % from resi-
+dential and ∼35 % from transportation sectors) of total Eu-
+ropean contributions to the Arctic surface BC. Figure 12
+shows how the contributions of speciﬁc emission sectors for
+China and Europe vary by season. The emissions from the
+European residential sector contributes to ∼25 % of Arctic
+BC surface concentration on an annual basis. This impact
+is much higher during the winter and spring due to higher
+emissions for heating purposes. Figure 13c–d subplots show
+the contributions of different economic sectors from China
+and Europe to the impact of emissions from Europe or China
+to annual surface BC, sulfate, and PM2.5 concentrations for
+Alert, Barrow, and the Arctic average.
+Emissions from the Chinese industry sector and European
+power sector contribute ∼12 % and ∼18 % of the Arctic sur-
+face sulfate concentration. Emissions from the power sec-
+tor in China also contribute to ∼8 % of Arctic annual av-
+erage sulfate concatenation. It should be noted that > 50 %
+and ∼35 % of Chinese contribution to the Arctic sulfate
+originated from the industry and power sectors, respectively
+(Fig. 13). Overall, ∼80 % of European contribution to the
+Arctic sulfate is emitted from power and industry sectors
+(∼45 % and ∼35 %). Emissions originating from power, in-
+dustry, and residential sectors in Europe account for ∼12 %,
+∼8 %, and ∼8 % of total PM2.5 surface concentration over
+the Arctic, respectively. Further seasonal and spatial analyses
+(Figs. S10 and S11 in the Supplement) show that Chinese res-
+www.atmos-chem-phys.net/18/18123/2018/
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+
+=== PAGE 20 ===
+18142
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+idential emissions have higher impacts (up to ∼35 %) on the
+Paciﬁc Arctic (including Siberia, Alaska, the Canadian Sub-
+Arctic, and the Bering Sea) during the winter. Further details
+on the seasonality of contributions of various emission sec-
+tors from Europe or China to the BC surface concentrations
+over the entire domain are presented in Figs. S10 and S11 in
+the Supplement.
+3.4
+PM vertical proﬁles and associated seasonality
+To further understand the seasonal differences in the com-
+position of BC by altitude, the seasonally averaged altitude–
+latitude cross-sections are shown at 65◦N (entrance bound-
+ary for the Arctic) in Fig. 14. During the spring, the con-
+centration of BC is relatively high in Eurasia and Siberia.
+This is partly due to southerly extent of the polar dome dur-
+ing spring especially over Eurasia, which facilitates the trans-
+port of BC emission from lower latitudes to the Arctic. Dur-
+ing spring, there are extensive agricultural ﬁres and a high
+number of forest ﬁres in northern Siberia. In addition, spring
+2008 had exceptionally higher numbers (almost double) of
+Siberian boreal forest ﬁres compared to other years (Liu et
+al., 2015).
+During winter (Fig. 14d), we see higher concentrations of
+BC up to 5 km, indicating the higher low-level transport of
+BC from the source regions including North America, Eu-
+rope, and Siberia indicative of stable and low vertical mix-
+ing. During the cold months, Europe is the major contribu-
+tor to the BC concentration, at lower altitudes, as shown in
+Fig. 14l. This is due to thermally stable conditions over win-
+ter, which inhibit the upward transport and vertical mixing
+of emission plumes. However, China shows higher contribu-
+tion at the middle and upper troposphere, which indicates the
+transport pathways of Asian plumes to the Arctic (Fig. 14h).
+The contribution of biomass burning to BC concentration is
+high during summer over the Eurasian Arctic, Siberia, and
+North American Arctic. The contribution of biomass burning
+is especially high in spring over Siberia during spring 2008
+relative to the other years. Also, higher residential emissions
+of BC in Europe and Asia during the winter are another factor
+contributing to the higher BC concentration over the Arctic.
+Siberian forest ﬁres are the major cause of higher BC concen-
+tration in the Siberian Arctic during summer (Fig. 14n). The
+higher rate of wet scavenging during summer causes lower
+transport via low-level pathways. However, the convection
+caused by forest ﬁres can inject BC in the free troposphere,
+which reduces the wet and dry deposition for that plume.
+Figure S12 in the Supplement shows the dust concentration
+at the 65◦N cross-section. During spring, we have higher-
+altitude plumes of dust transport to the Arctic. Dust emission
+sources are usually from lower-latitude dry and semi-arid re-
+gions; hence, dust transport to the Arctic is usually higher
+in the troposphere. Summer also shows a similar pattern but
+with less intensity compared to the spring. Figure S12 (left
+column) in the Supplement shows the seasonal and annual
+sulfate cross-sections at 65◦N. For sulfate, the cross-sections
+have a similar pattern to BC. However, the concentration
+of sulfate is much less pronounced during spring compared
+to BC. During winter, high sulfate concentrations were ob-
+served under 4 km over Eurasia and to a lesser extent over
+Alaska.
+4
+Conclusions and future works
+In this study, we used a chemical transport model (STEM)
+to investigate long-range transport of PM to the Arctic and
+calculate the contributions of various anthropogenic and
+biomass burning emission sources to the Arctic surface and
+column PM concentrations. The focus of this study was to
+quantify and assess the impacts of different economic source
+sectors and source regions to the Arctic BC, sulfate (SO4),
+and PM2.5 concentrations using sensitivity simulations. The
+simulated BC and sulfate concentrations were evaluated with
+observations at two Arctic sites (Alert and Barrow). The sim-
+ulated concentrations were further validated along ARCTAS
+DC-8 ﬂights and IMPROVE surface sites over the US.
+This study found that residential and transportation sec-
+tor emissions were the major contributors to the Arctic BC
+loading on an annual basis, with contributions of ∼38 % and
+∼30 %, respectively, while power, industrial, and biomass
+burning emissions were the major contributors to the Arctic
+PM2.5 (contributions of ∼30 %, ∼25 %, and ∼20 %, respec-
+tively). The simulations showed a distinct seasonality in the
+contributions of economic sectors and source regions to BC
+and PM2.5 concentration over the Arctic. During the winter
+peak concentration period, the contributions from the resi-
+dential sector were highest due to high-energy consumption
+for heating purposes. Biomass burning also showed a dis-
+tinct cycle, with contributions to BC surface concentration
+as high as ∼50 % during summer and less than ∼3 % dur-
+ing winter. The contributions of anthropogenic sources to BC
+concentrations near the surface were dominant, varying from
+∼50 % in spring to ∼97 % in winter. However, the con-
+tributions of biomass burning from Siberia were signiﬁcant
+during spring 2008 (up to ∼40 %), and the contributions of
+biomass burning emissions from Europe became signiﬁcant
+over the summer, accounting for up to ∼20 % of Arctic BC
+column concentration. There is also a distinct interannual dif-
+ference in BC from biomass burning between spring 2008
+and spring 2009, which indicates the higher occurrence of
+ﬁre during spring 2008. Biomass burning plumes from south-
+east Asia can reach the Arctic troposphere, accounting for up
+to ∼10 % of BC column concentration during April 2009.
+Industrial and power emissions had the highest contribu-
+tions to the Arctic sulfate surface concentration, with annual
+contributions of ∼43 % and ∼41 %, respectively. The dom-
+inant source region for the Arctic sulfate surface concentra-
+tion is China, Europe, and Russia. Emissions from the power
+Atmos. Chem. Phys., 18, 18123–18148, 2018
+www.atmos-chem-phys.net/18/18123/2018/
+
+=== PAGE 21 ===
+N. Sobhani et al.: Source sector and region contributions to black carbon and PM2.5
+18143
+sector in Europe and industry sector in China contribute to
+∼18 % and ∼12 % of Arctic sulfate concentration.
+Fine dust was shown to be one of the most important
+drivers of Arctic PM2.5 seasonality, with maximum contri-
+butions in spring (∼40 %). Dust was the largest component
+of PM2.5 in the region in all seasons except for cold months,
+when sulfate was the largest contributor (∼60 %) to PM2.5.
+In this study, we found that the major source regions con-
+tributing to BC surface concentrations are Europe and China
+annually, with contributions of ∼46 % and ∼25 %, respec-
+tively. Among the various economic sectors from each of
+the geographic regions, the residential sector from Europe
+and China was the largest contributor to Arctic BC, with
+∼25 % and ∼14 %, respectively. In addition, the contribu-
+tion of each geographic source region varied signiﬁcantly by
+altitude. In the middle and upper troposphere, the contribu-
+tions of Chinese emissions were higher due to their dominant
+transport pathway to the Arctic though warm conveyer belts.
+Model results showed a distinctive temporal variability for
+regional contributions to the Arctic. In general, the anthro-
+pogenic emissions from Europe were the most signiﬁcant due
+to their large contributions over the winter (haze season).
+There are a number of factors (including high uncertainties
+in emissions inventories, transport pathways, and removal
+parameterizations) that can contribute to uncertainties asso-
+ciated with the contributions of individual source sector and
+source regions to the Arctic PM loading. Future Arctic warm-
+ing, sea ice decline, and industrial development facilitate in-
+ternational shipping and transport via the northern sea route,
+which consequently increase the Arctic pollutants’ burden
+(Law et al., 2017; Marelle et al., 2016). Additional obser-
+vations at Arctic locations along with higher resolution and
+more sophisticated modeling studies are necessary to reduce
+these uncertainties in the future. Improved estimates of lo-
+cal Arctic emissions are essential for developing successful
+pollution mitigation strategies.
+Data availability. WRF-STEM simulations are available upon re-
+quest. Observation data from Interagency Monitoring of Protected
+Visual Environments (IMPROVE) network are available at http:
+//views.cira.colostate.edu/fed/QueryWizard/Default.aspx (last ac-
+cess: 6 December 2018). Measurement data used in the other anal-
+ysis are available at http://ebas.nilu.no (last access: 6 December
+2018). WRF model source code is available at http://www2.mmm.
+ucar.edu/wrf/users/download/get_sources.html (last access: 6 De-
+cember 2018). STEM source code is also available upon request.
+Supplement. The supplement related to this article is available
+online at: https://doi.org/10.5194/acp-18-18123-2018-supplement.
+Author contributions. NS wrote the paper with contributions of all
+coauthors. NS, SK, and GC designed the study. SK and NS ran the
+WRF and STEM simulations. NS and SK analyzed the data with
+guidance from GC. All authors discussed the results and contributed
+to the ﬁnal paper.
+Competing interests. The authors declare that they have no conﬂict
+of interest.
+Special issue statement. This article is part of the special issue
+“Global and regional assessment of intercontinental transport of air
+pollution: results from HTAP, AQMEII and MICS”. It is not associ-
+ated with a conference.
+Acknowledgements. The University of Iowa group activities are
+funded by NASA awards (NNX08H56G and NNX12AB78G)
+and an EPA award (RD-83503701-0). The authors would like to
+acknowledge the ARCTAS science team. We would also like to
+thank the Global Monitoring Division (GMD) at NOAA Earth Sys-
+tem Research Laboratory (ESRL), and Environment and Climate
+Change Canada for maintaining and providing BC measurements.
+We would like to acknowledge the World Meteorological Organiza-
+tion (WMO) Global Atmosphere Watch (GAW) and the Norwegian
+Institute for Air Research (NILU) for hosting the measurement
+data (http://ebas.nilu.no). We also would like to thank the Emis-
+sions Database for Global Atmospheric Research (EDGAR) for
+developing HTAP emissions inventories. The authors would like to
+thank Christine Wiedinmyer for providing open burning emissions
+data. The authors would like to thank the Interagency Monitoring
+of Protected Visual Environments (IMPROVE) for providing
+observational data over the CONUS. IMPROVE is a collaborative
+association of state, tribal, and federal agencies, and international
+partners. The US Environmental Protection Agency is the primary
+funding source, with contracting and research support from the
+National Park Service. The Air Quality Group at the University
+of California, Davis, is the central analytical laboratory, with
+ion analysis provided by Research Triangle Institute, and carbon
+analysis provided by Desert Research Institute. The National
+Center for Atmospheric Research (NCAR) is sponsored by the
+National Science Foundation (NSF).
+Edited by: Kathy Law
+Reviewed by: two anonymous referees

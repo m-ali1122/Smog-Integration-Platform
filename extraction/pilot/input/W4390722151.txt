@@ -1,0 +1,1308 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 24, 235–258, 2024
+https://doi.org/10.5194/acp-24-235-2024
+© Author(s) 2024. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Assessing the assimilation of Himawari-8
+observations on aerosol forecasts and
+radiative effects during pollution transport
+from South Asia to the Tibetan Plateau
+Min Zhao1, Tie Dai2,3, Daisuke Goto4, Hao Wang5, and Guangyu Shi2
+1State Key Laboratory of Tibetan Plateau Earth System, Environment and Resources (TPESER),
+Institute of Tibetan Plateau Research, Chinese Academy of Sciences, Beijing, China
+2State Key Laboratory of Numerical Modeling for Atmospheric Sciences and Geophysical Fluid Dynamics,
+Institute of Atmospheric Physics, Chinese Academy of Sciences, Beijing, China
+3Collaborative Innovation Center on Forecast and Evaluation of Meteorological Disasters/
+Key Laboratory of Meteorological Disaster of Ministry of Education,
+Nanjing University of Information Science and Technology, Nanjing, China
+4National Institute for Environmental Studies, Tsukuba, Japan
+5International Center for Climate and Environment Science, Institute of Atmospheric Physics,
+Chinese Academy of Sciences, Beijing, China
+Correspondence: Tie Dai (daitie@mail.iap.ac.cn)
+Received: 11 July 2023 – Discussion started: 11 August 2023
+Revised: 9 November 2023 – Accepted: 22 November 2023 – Published: 10 January 2024
+Abstract. Emissions from South Asia (SA) represent a critical source of aerosols on the Tibetan Plateau (TP),
+and aerosols can signiﬁcantly reduce the surface solar energy. To enhance the precision of aerosol forecasting
+and its radiative effects in SA and the TP, we employed a four-dimensional local ensemble transform Kalman
+ﬁlter (4D-LETKF) aerosol data assimilation (DA) system. This system was utilized to assimilate Himawari-
+8 aerosol optical thickness (AOT) into the Weather Research and Forecasting model coupled with Chem-
+istry (WRF-Chem) to depict one SA air pollution outbreak event in spring 2018. Sensitivity tests for the as-
+similation system were conducted ﬁrst to tune temporal localization lengths. Comparisons with independent
+Moderate Resolution Imaging Spectroradiometer (MODIS) and AErosol RObotic NETwork (AERONET) ob-
+servations demonstrate that the AOT analysis and forecast ﬁelds have more reasonable diurnal variations by
+assimilating all the observations within a 12 h window, which are both better than assimilating the hourly ob-
+servations in the current assimilation time slot. Assimilation of the entire window of observations with aerosol
+radiative effect activation signiﬁcantly improves the prediction of downward solar radiation compared to the
+free-run experiment. The AOT assimilation with aerosol radiative effect activation led to a reduction in aerosol
+concentrations over SA, resulting in increased surface radiation, temperature, boundary layer height, and atmo-
+spheric instability. These changes facilitated air uplift, promoting aerosol transport from SA to the southeastern
+TP and leading to an increase in AOT in this region.
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+236
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+1
+Introduction
+Atmospheric aerosols substantially impact radiative balance
+by absorbing and scattering solar radiation. Furthermore,
+aerosols act as cloud condensation nuclei, modifying the
+properties of clouds and ultimately impacting the hydrolog-
+ical cycle (Ramanathan et al., 2001). Aerosols tend to con-
+centrate near their source regions, but they can also have a
+signiﬁcant impact on clean areas through long-range trans-
+port (Huang et al., 2007; Liu et al., 2008; Xia et al., 2008).
+This phenomenon has been observed in many regions world-
+wide, including the Tibetan Plateau (TP), which is the largest
+and highest plateau on Earth, covering an area of approxi-
+mately 2 400 000 km2 with an average elevation of more than
+4000 m a.s.l. (above sea level) (Li et al., 2020). The environ-
+ment in the TP is highly sensitive to climate change and
+human activities, and the rate of warming in the TP over
+the past 3 decades has been twice the rate of global warm-
+ing (Xu et al., 2009). Previous studies have demonstrated
+that aerosols (i.e., black carbon (BC) and dust) from South
+Asia (SA) can reach the TP, contributing to inﬂuencing ra-
+diative heat and further shrinking the local cryospheric sys-
+tem. Light-absorbing carbonaceous aerosol particles, such
+as BC or brown carbon (BrC), and mineral dust can both
+warm the atmosphere and reduce the surface albedo (Ming
+et al., 2013), resulting in accelerated glacier retreat (Jacob-
+son, 2001; Hansen and Nazarenko, 2004; Bond et al., 2013;
+Sarangi et al., 2020). The retreat of glaciers on the TP and
+the associated changes in surface heating may adversely af-
+fect the hydrological cycle and freshwater supply for most
+of Asia (Yao et al., 2012, 2015). The TP usually acts as a
+receptor of aerosols from the surrounding region, especially
+from heavily polluted SA (Lu et al., 2012; You et al., 2016).
+Although the high altitude of the Himalayas acts as a natural
+barrier to inhibit the transport of aerosols to the TP (Marinoni
+et al., 2010; Qiu, 2013; Xu et al., 2009, 2014), the Yarlung
+Tsangpo River valley causes a “leaking wall”, forming a pol-
+lution channel that affects the southeastern TP (Cao et al.,
+2010). Furthermore, solar energy is an important clean en-
+ergy source for local communities in the TP, given the chal-
+lenges associated with long-distance energy supply (Yang et
+al., 2010). In fact, aerosols are also considered essential for
+solar power generation (Trenberth et al., 2014; Stephens et
+al., 2012). However, the limited availability of aerosol mea-
+surements in the TP region, which is mostly limited to a few
+surface locations (Gui et al., 2010; J. Zhang et al., 2020),
+poses signiﬁcant challenges in accurately assessing model-
+ing techniques to simulate aerosol distribution and properties
+in this area. There is still a lack of research on AOT assim-
+ilation technology and application. When large amounts of
+aerosols are released into the atmosphere, they have signif-
+icant short-term effects on local meteorological conditions
+(Koren et al., 2004; Wilcox, 2012). Numerous studies have
+pointed to signiﬁcant impacts on the transport of aerosols
+to the TP associated with SA biomass burning (Yang et al.,
+2018; Li et al., 2020; Zhao et al., 2021). The optimization
+of the initial aerosol distribution in SA is crucial for accu-
+rate forecasting of aerosols in the TP. Geostationary satellites
+with intensive observations can be assimilated into numeri-
+cal models to provide a valuable opportunity to study and
+improve aerosol forecasts over SA and the TP.
+Aerosol data assimilation is an effective statistical ap-
+proach that combines model outputs with observations to re-
+duce uncertainties in initial ﬁelds. Numerous studies have
+improved aerosol simulation by various data assimilation
+methods (Collins et al., 2001; Yu et al., 2003; Park et al.,
+2011; Generoso et al., 2007). The assimilation of satellite
+aerosol retrievals is one of the most popular approaches used
+to improve aerosol simulations (Zhang et al., 2008, 2011;
+Liu et al., 2011; Dai et al., 2014; 2019). In previous studies,
+researchers have assimilated aerosol retrievals from polar-
+orbiting satellites, including aerosol optical thickness (AOT)
+retrieved by the POLDER (Polarization and Directionality of
+the Earth Reﬂectances; Generoso et al., 2007; Tsikerdekis
+et al., 2021), MODIS (Moderate Resolution Imaging Spec-
+troradiometer; Park et al., 2011; Yu et al., 2003; Liu et al.,
+2011; Benedetti et al., 2009; Yin et al., 2016), Fengyun-3A
+(Xia et al., 2019), and multiple satellite sensors (Cheng et al.,
+2019, 2021). Polar-orbiting satellites typically capture global
+images once per day, providing only a momentary glimpse
+of the spatial distribution of large-scale aerosols during the
+satellite’s overpass. Geostationary satellites, in contrast, of-
+fer a higher temporal resolution of 10 min or more, allowing
+for more effective monitoring, tracking, and validation of re-
+gional aerosol events. Geostationary-satellite-derived AOTs,
+obtained from satellites such as GOES-8 (Goddard Earth Ob-
+serving System-8; Wang et al., 2004), GOCI (Geostationary
+Ocean Color Imager; Lee et al., 2020), Fengyun-4A (Xia
+et al., 2020), and Himawari-8 (Yumimoto et al., 2016; Dai
+et al., 2019), have been assimilated using various methods.
+These studies have demonstrated that assimilating geosta-
+tionary AOTs has greatly improved dust forecasting and air
+quality predictions. Letu et al. (2022) have proposed an ad-
+vanced surface radiation remote sensing algorithm based on
+AOTs and a new ice cloud scattering model. Moreover, they
+conﬁrmed that not only the spatial and temporal resolutions
+but also the accuracy of products produced by geostationary
+satellites are signiﬁcantly better than the existing mainstream
+radiation products such as CERES (Clouds and the Earth’s
+Radiant Energy System) and ERA5, which has become a new
+benchmark for calculating surface radiation methods.
+Aerosol data assimilation plays a crucial role in improving
+aerosol ﬁelds and solar forecasting ﬁelds, particularly for sur-
+face shortwave radiation. Aerosols are second only to clouds
+in regional surface solar energy simulations. Without consid-
+ering the aerosol effect, the description of surface solar en-
+ergy and meteorological ﬁelds cannot be accurate. The online
+model coupled with an assimilation system and simultaneous
+consideration of the aerosol modiﬁcation of atmospheric ra-
+diative heating rate and surface radiation in the assimilation
+Atmos. Chem. Phys., 24, 235–258, 2024
+https://doi.org/10.5194/acp-24-235-2024
+
+=== PAGE 3 ===
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+237
+of aerosol is beneﬁcial to the simulation of aerosol radiation
+effects. Wang et al. (2004) demonstrated that aerosol assimi-
+lation contributed to reducing the uncertainty of solar down-
+ward radiative ﬂuxes in model simulations. They showed that
+the inclusion of aerosol–radiation interactions signiﬁcantly
+reduces the prediction error of radiation under clear-sky con-
+ditions. Yumimoto and Takemura (2011) applied a local en-
+semble transform Kalman ﬁlter (LETKF) to a global aerosol
+climate model and obtained the aerosol direct radiation effect
+under whole- and clear-sky conditions. An aerosol assimila-
+tion system based on GEOS-5 was developed to correct the
+initial conditions for subsequent 5 d forecasts and illustrated
+the impact of Saharan dust on the development of tropical cy-
+clones in the Atlantic (Reale et al., 2009, 2014). The success
+of the 5 d forecast is attributed to the longer lifetime of the
+dust, i.e., approximately 1 week. The forecast skill strongly
+depends on the aerosol species, which depends on the pe-
+riod and region. Chen et al. (2014) studied the feedback of
+the direct and semi-direct radiative effects of aerosols in a
+wildﬁre event using the Weather Research and Forecasting
+model coupled with Chemistry (WRF-Chem) model and the
+Gridpoint Statistical Interpolation aerosol assimilation sys-
+tem. Their ﬁndings show that the assimilation of aerosols
+improved the simulation of aerosol radiative effects, result-
+ing in more realistic outcomes. This assimilation system was
+also utilized to analyze the 2006 summer Saharan dust out-
+break event, and tests for the presence or absence of dust
+radiative effects illustrated that the height of the dust caused
+different thermodynamic changes (Chen et al., 2017). All the
+aforementioned studies, particularly those utilizing an online
+model with an assimilation system, have demonstrated that
+the aerosol radiative effects after assimilation not only im-
+pact solar downward radiative ﬂuxes but also have signiﬁcant
+effects on the dynamic thermal conditions of the atmosphere.
+Limited studies have been conducted to study the inﬂuence
+of aerosol radiation effects on the TP using data assimilation
+(Adhikary et al., 2008). This is attributed to some primary
+reasons: ﬁrst, the number of aerosol satellite observations in
+the TP region is too sparse due to the heavy cloud cover and
+high surface albedo in this region; second, the source areas
+are mainly considered in most studies on aerosol data as-
+similation; third, the simulation on the TP requires a high-
+resolution model because steep mountains cannot be ana-
+lyzed by usual models. Data assimilation techniques that as-
+similate aerosol information from satellite data can optimize
+aerosol ﬁeld model outputs and facilitate the enhancement
+of AOTs and mass concentration forecasts (Ma et al., 2019;
+Peng et al., 2017; Liu et al., 2011; Tang et al., 2011). This will
+provide an important basis for ﬁne-grained studies of the in-
+ﬂuence of source transport around the TP on the thermal and
+dynamical characteristics of this region.
+The scope of this paper is to ﬁrst evaluate the analysis AOT
+ﬁeld (Sect. 4.1) and the forecast AOT ﬁeld (Sect. 4.2) and
+then examine the impact of aerosol–radiation interactions on
+solar radiation at the surface (Sect. 4.3). Finally, in Sect. 4.4,
+we focus on the effects of assimilated aerosols on aerosol
+transport in the presence of aerosol radiation interactions and
+analyze the differences in climate ﬁelds before and after as-
+similation with the aerosol radiation effect activated. We use
+the four-dimensional LETKF (4D-LETKF) assimilation sys-
+tem based on the WRF v4.2 model, which is widely used
+for regional weather simulations, to study one air pollution
+process from SA to the TP in spring 2018. The assimilated
+observations are Himawari-8 AOT, and the main assimilated
+region is SA. This study presents evidence that data assim-
+ilation has signiﬁcant potential for modulating spring atmo-
+spheric circulation patterns of cross-TP aerosol transport. By
+studying aerosol assimilation with suitable assimilation pa-
+rameters, we explore the impact of the aerosol radiation ef-
+fect on aerosol transport from SA to the southeastern TP after
+assimilation.
+2
+Model and assimilation system
+2.1
+Forecast model
+WRF-Chem v4.2 (Skamarock et al., 2005; Grell et al., 2005)
+is a fully coupled meteorology–chemistry online model used
+for the simulation and prediction of weather and air quality,
+accounting for the aerosol effect on radiation. The chemi-
+cal and aerosol mechanism uses the Carbon Bond Mecha-
+nism Z gas-phase chemical mechanism (Zaveri and Peters,
+1999; Fast et al., 2006) coupled to the eight-bin Model for
+Simulating Aerosol Interactions and Chemistry (MOSAIC)
+aerosol module (Zaveri et al., 2008), including sulfate, or-
+ganic carbon, black carbon, nitrate, ammonium, sodium,
+chloride, and other inorganics in which dust is included.
+The physics mechanisms used in this study mainly include
+the Rapid Radiative Transfer Model for General Circula-
+tion Models (RRTMG) for both longwave and shortwave
+radiation schemes (Iacono et al., 2008), the Yonsei Univer-
+sity planetary boundary layer scheme (Hong et al., 2006),
+the Noah land surface scheme (Chen and Dudhia, 2001),
+the NSSL two-moment cloud microphysics (Mansell et al.,
+2010), the MM5 similarity surface layer scheme, and the
+Grell–Devenyi cumulus scheme (Grell and Devenyi, 2002).
+We apply the model to one domain (Fig. 1a), which covers
+the TP and most of SA at a 25 km × 25 km horizontal res-
+olution. We use 32 vertical model layers, deﬁned on sigma
+coordinates, from the surface to 100 hPa.
+For anthropogenic emissions, we use the MIX-Asia inven-
+tory for March 2010 due to the need to include emission
+sources from South Asia. The emission inventory contains
+anthropogenic emissions from power, industry, agriculture,
+residential, and transportation, and the chemical species in-
+clude 10 pollutants: BC, OC, ﬁne particulate matter (PM2.5),
+coarse particulate matter (PM10), NMVOCs (non-methane
+volatile organic compounds), SO2, NO2, NO, CO, and NH3
+(Li et al., 2017). The horizontal resolution of the original
+MIX-Asia anthropogenic emission source is 0.25◦× 0.25◦,
+https://doi.org/10.5194/acp-24-235-2024
+Atmos. Chem. Phys., 24, 235–258, 2024
+
+=== PAGE 4 ===
+238
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+Figure 1. (a) Simulation domain with topography (m) and locations of observation sites (black and red dots). (b) Comparison between
+the simulated and observed hourly AOTs at the Kyanjin_Gompa site. (c) Spatial distributions of simulated average AOT and wind ﬁelds at
+700 hPa (m s−1) over the TP and SA during four periods.
+and this emission source is interpolated to WRF-Chem grid
+points to satisfy the use in WRF-Chem. The assignment pro-
+portions of the emission sections, vertical proﬁles, and di-
+urnal variations are in reference to Dai et al. (2021). For
+biomass burning emissions, we use the Fire INventory from
+NCAR (FINN) in March 2018. The biogenic emissions are
+calculated online using the Model of Emissions of Gases and
+Aerosols from Nature (MEGAN) module (Guenther et al.,
+2006). The dust emissions are calculated online using the
+Goddard Chemistry Aerosol Radiation and Transport (GO-
+CART) dust emission scheme (Ginoux et al., 2001). The
+initial and boundary conditions are treated as follows. Me-
+teorological ﬁelds are generated from the National Centers
+for Environmental Prediction (NCEP) Final (FNL) analy-
+sis (http://rda.ucar.edu/datasets/ds083.2/, 23 August 2022).
+Chemical ﬁelds are obtained from the CAM-Chem results,
+and the chemistry is the MOZART-T1 (Model for Ozone and
+Related chemical Tracers, version T1) mechanism (Emmons
+et al., 2020).
+2.2
+Assimilation system
+Data assimilation is essentially for solving the minimum
+value of the cost function. The method used in this study
+is based on LETKF, which is an efﬁcient upgrade of the
+ensemble Kalman ﬁlter (EnKF) method. Hunt et al. (2007)
+described the implementation of this method in detail and
+noted out the advantages of its ease of use and computational
+speed. Here, we brieﬂy describe how the LETKF algorithm
+optimizes the state variables through the following ﬁve for-
+mulas:
+xa = xf + Xfwa,
+(1)
+wa = ˜P a
+YfT
+R−1 
+yo −yf
+,
+(2)
+˜P a =
+
+(k −1)I +
+
+YfT
+R−1Yf
+−1
+,
+(3)
+Xa = XfW a,
+(4)
+W a =
+h
+(k −1) ˜P ai1/2
+,
+(5)
+where the state vectors xf and xa represent the ensemble
+mean of the forecast (background) and analysis of aerosol
+Atmos. Chem. Phys., 24, 235–258, 2024
+https://doi.org/10.5194/acp-24-235-2024
+
+=== PAGE 5 ===
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+239
+mass mixing ratios in this study; Xf represents the ensem-
+ble perturbation of the background ﬁeld, also known as the
+ensemble perturbation matrix, calculated as x(i) −xf, i =
+1, 2, . . . , k, where i represents each ensemble and k repre-
+sents the total number of ensembles; wa represents the weight
+matrix, which is the Kalman gain, and speciﬁcally repre-
+sents the increment between the forecast and the analyzed
+ﬁelds; the vector yf represents the observations of the en-
+semble mean background ﬁeld simulation; yf is obtained
+by transforming the ensemble state variable xf and the ob-
+servation operator H through the formula yf(i) = H(Xf (i));
+and yo represents the observations used for assimilation.
+The matrix Yf represents the ensemble background observa-
+tion perturbation ﬁeld, calculated with the formula yf(i) −yf,
+i = 1, 2, . . . , k. The matrix R represents the observation er-
+ror covariance matrix, and I represents the unit matrix. The
+ensemble mean of the analysis ﬁeld is added to Xa to form
+the optimal initial ﬁeld for the ensemble forecast, and the
+initial ﬁeld for the next forecast can be obtained by optimiz-
+ing the forecast ﬁeld by assimilating the observations. Hunt
+et al. (2007) extended LETKF into 4D-LETKF, which can
+assimilate observations asynchronously within the assimila-
+tion window at each analysis moment and avoid switching
+between forecast and analysis variables within each hour. In
+this study, the assimilation window is set to 12 h. The system
+ﬁrst performs a 12 h ensemble forecast and outputs the sim-
+ulated background ﬁelds at each hour. According to different
+time localizations, the trajectory of the state variables within
+the assimilation window of N hour is a combination of the
+trajectories of the model background ﬁeld changes in each
+ensemble, which forms the background observation mean
+and perturbation covariance matrix within the assimilation
+window. Then, it is substituted into Eq. (2) to calculate the
+weight matrix wa.
+Due to the aerosol simulations being particularly sensitive
+to emissions, we perturb the aerosol emission to create the
+model ensemble simulations. The emissions to be perturbed
+mainly include BC, OC, PM2.5, and PM10, as well as the
+gaseous precursors, including SO2, NO, and NO2. In each
+member the emissions are perturbed with the perturbation
+coefﬁcients fi,j(xy), i = 1, 2, ..., k; j = BC, OC, . . ., NO2,
+following a lognormal distribution, where (xy) is the lati-
+tude and longitude of the emission source, and j represents
+each species. The mean values of the perturbation coefﬁ-
+cients fi,j(xy) are all 1, and their variances represent the
+uncertainties of different emission sources, where the uncer-
+tainties of BC, OC, PM2.5, and PM10 emissions are set to
+288 %, 322 %, 228 %, and 230 %, respectively. The uncer-
+tainties of the aerosol precursor SO2, NO, and NO2 emis-
+sions are set to 70 %, 112 %, and 112 %, respectively (Li et
+al., 2017).
+The 4D-LETKF allows ﬂexible assimilation of observa-
+tions to speciﬁc grid points by horizontal, vertical, and tem-
+poral observation localization (Miyoshi et al., 2007; Dai et
+al., 2019; Cheng et al., 2019). With respect to the horizontal
+and vertical localization, the observation localization grad-
+ually reduces the effectiveness of the observations as the
+distance from the analysis grid increases. A Gaussian func-
+tion exp(−r2/2σ 2) is used to calculate the horizontal and
+vertical localization factors, where σ represents the physi-
+cal length and r represents the physical distance between the
+center grid and the observation position. We cut the tail of
+the Gaussian function to simulate the ﬁfth-order piecewise
+rational function and do not assimilate observations beyond
+the distance r = 2 · √10/3 · σ (Miyoshi et al., 2007; Dai et
+al., 2019; Cheng et al., 2019). In this study, a length scale of
+25 km is selected as the best assimilation performance, con-
+sidering the model-level resolution setting and tuning based
+on the localization length σ. The impacts of the horizon-
+tal and vertical localization length scale on the assimilation
+system performance have been widely discussed in previous
+studies (Dai et al., 2019; Di Tomaso et al., 2017; Rubin et
+al., 2017; Schutgens et al., 2010; Yumimoto and Takemura,
+2011), whereas temporal localization is worthy of attention.
+The MOSAIC model within WRF-Chem simulates the mix-
+ing ratios of 64 aerosol species, and there are eight species
+and eight particle size segments. All aerosol mass mixing
+ratios optimized during the assimilation window are deter-
+mined from their relative fractions. The observation opera-
+tors are used to map the model state vector to the aerosol
+extinction coefﬁcient.
+Sensitivity tests on this 4D-LETKF assimilation system
+with varying parameters (speciﬁcally, the ensemble mem-
+bers 10, 20, and 40) were conducted in our previous stud-
+ies (Dai et al., 2021). Since the ﬁnding from the ensemble
+size has only little effect on the assimilation performance
+(Dai et al., 2021), the impact of the ensemble size on the
+data assimilation performance is not a focus of this study.
+We use 20 ensemble members and a constant multiplica-
+tive covariance inﬂation factor of 1.1 in all our following
+assimilation experiments. As shown in Table 1, ﬁve exper-
+iments are conducted in this study. Two free-run (FR) exper-
+iments are performed as a reference, and the difference be-
+tween the two experiments is whether the aerosol radiation
+effect is activated (FR_REON) or inactivated (FR_REOFF).
+In FR_REOFF, the aerosol mass is set to zero in the radi-
+ation code. Three data assimilation (DA) experiments are
+performed to study the improvement of the aerosol and ra-
+diation forecast ﬁelds by DA. The parameter time localiza-
+tion length can be used to determine the assimilated obser-
+vations in the time space. When the time localization length
+is set to 12 h, all observations in one assimilation window
+can be assimilated (DA_REON_12H), whereas when the
+time localization length is set to 1 h, only the current obser-
+vations can be assimilated (DA_REON_01H). One assim-
+ilation experiment with the aerosol radiation effect inacti-
+vated (DA_REOFF_12H) is performed to study the assim-
+ilation of the aerosol radiation effect as a reference. Notably,
+the meteorological initial conditions in all experiments come
+from the FNL analysis, and there is no regional meteorolog-
+https://doi.org/10.5194/acp-24-235-2024
+Atmos. Chem. Phys., 24, 235–258, 2024
+
+=== PAGE 6 ===
+240
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+ical nudging in all experiments. Two FR experiments started
+at 00:00 UTC on 5 March 2018 with a spin-up period of 5 d,
+and three DA experiments were performed for the period of
+10–24 March 2018, when one relatively severe pollution pro-
+cess occurred in SA.
+3
+Observation data
+3.1
+AHI
+The AHI (Advanced Himawari Imager), an outstanding high-
+performance imager that is carried on the Himawari-8 satel-
+lite, has 16 observation bands, including 3 visible chan-
+nels, 3 near-infrared channels, and 10 infrared channels. The
+multispectral visible and near-infrared channels are optically
+sensitive to aerosols and can be used for AOT retrieval with
+much higher quality than that with single-spectrum visible
+or near-infrared channels. A distinct advantage of the geo-
+stationary satellite Himawari-8 is its high temporal resolu-
+tion, which can provide full-disk images of aerosol optical
+properties, including AOT and Ångström exponent (AE), ev-
+ery 10 min at a cloud-free location (Yoshida et al., 2018;
+Fukuda et al., 2013; Higurashi and Nakajima, 1999, 2002).
+The Himawari-8 satellite aerosol optical properties product is
+freely available on the website of the Japan Aerospace Explo-
+ration Agency (JAXA) (http://www.eorc.jaxa.jp/ptree/index.
+html, 5 January 2024). We use the hourly AOT at 500 nm in
+the Himawari-8 satellite retrieval level 3 (L3) version 0.30
+aerosol optical properties product for data assimilation. The
+dataset has been rigorously cloud ﬁltered with a horizontal
+resolution of 0.05◦× 0.05◦and contains as much AOT in-
+version information as possible (Kikuchi et al., 2018). The
+original 500 nm Himawari-8 AOT is extrapolated to 550 nm
+AOT using AE and re-gridded to the model grid using the in-
+verse distance square weight interpolation method. We apply
+several quality-control methods to improve the observation
+reliability before using Himawari-8 AOT. The non-uniform
+grids are constructed identically to the WRF domain, and we
+perform hourly horizontal aggregation using available obser-
+vations. To avoid anomalies arising from grid features, the
+number of observations in each grid must be greater than 10.
+Each grid is tested for standard deviation, and the variation
+of AOT (i.e., standard deviation and mean) within the grid
+cell must be less than 0.5, similar to Zhang and Reid (2006).
+3.2
+MODIS
+The MODIS aboard the Terra and Aqua satellites is an impor-
+tant aerosol observational instrument (King et al., 1992; Sa-
+lomonson et al., 1989). The MODIS Aqua level 2 (L2) AOT
+version 6.1 retrievals from the Dark Target (DT) and Deep
+Blue (DB) merged products at 550 nm are used to validate the
+model simulations. The product has undergone quality con-
+trol and cloud processing (Martins et al., 2002). Because the
+L2 AOT products are orbital data, we utilize a tool dedicated
+to processing remote sensing and modal data, such as the
+Community Intercomparison Suite (CIS) (Watson-Parris et
+al., 2016), to process MODIS L2 AOT products with a tem-
+poral resolution of 10 min and a spatial resolution of 10 km
+into gridded data with a temporal resolution of 1 h and a spa-
+tial resolution of 25 km.
+3.3
+AERONET
+The AErosol RObotic NETwork (AERONET) is a ground-
+based aerosol remote sensing observation network covering
+the world. The level 2.0 AOT dataset of AERONET version 3
+is used in this study. The AERONET dataset provides AOT
+with a temporal resolution of 15 min on average, and we av-
+erage the instantaneous data to obtain hourly AOT data. The
+AOTs at 440 and 675 nm are logarithmically interpolated to
+obtain the AOT at 550 nm (Dai et al., 2014; Cheng et al.,
+2021). Five sites in Fig. 1a with at least 10 available hourly
+AOTs in March 2018 are used for the model validation. The
+model results are interpolated to the AERONET site using
+the bilinear interpolation method to match the observed in-
+formation in space and time in the evaluation process.
+3.4
+CERES
+The CERES synoptic 1◦(SYN1deg) Ed4.1 hourly data prod-
+uct is used to verify against the simulated downward short-
+wave radiation of WRF-Chem (Kato et al., 2013), which
+can provide high accuracy in radiation products. Based on
+a radiative transfer model of CERES, the CERES-SYN1deg
+product is obtained by using the more accurate aerosol and
+cloud dataset derived from the A-train satellite (MODIS,
+aboard Aqua and Terra). The data from CERES-SYN1deg
+used in this work are from 10–24 March 2018.
+4
+Results
+The AOT measurements at the Kyanjin_Gompa site and
+horizontal distributions of the simulated AOT during 10–
+24 March 2018 indicate that the air quality in the TP and SA
+is severely degraded by biomass burning and anthropogenic
+events (Fig. 1b and c). The spatial map of the average AOT
+over the domain reveals high aerosol loading over eastern
+SA during 10–15 March. The outbreak of the whole pollu-
+tion process occurred in the period of 15–17 March, during
+which the southeastern TP was obviously affected by pollu-
+tion from SA. The northward transport pathway extends from
+the SA region to the southeastern TP, and large amounts of
+pollutants are carried into the TP along this pathway. Com-
+pared to the AERONET observations at the Kyanjin_Gompa
+site, the model tends to underestimate the AOTs during 10–
+15 and 17–24 March, but it overestimates the AOTs during
+15–17 March. The differences between the model and ob-
+served AOTs can contribute to the uncertainties in emission
+Atmos. Chem. Phys., 24, 235–258, 2024
+https://doi.org/10.5194/acp-24-235-2024
+
+=== PAGE 7 ===
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+241
+Table 1. Experimental design for the sensitivity tests in this study.
+Sensitivity experiment
+Description
+FR_REON
+Free-run experiment without assimilation with aerosol radiation effect activated
+FR_REOFF
+Same as FR_REON but with aerosol radiation effect inactivated
+DA_REON_01H
+Assimilating Himawari-8 AOT and time localization set to 1 h with aerosol radiation effect activated
+DA_REON_12H
+Same as DA_REON_01H but with time localization set to 12 h
+DA_REOFF_12H
+Same as DA_REON_12H but with aerosol radiation effect inactivated
+inventories, aerosol processes in the model, the uncertain-
+ties in AERONET retrievals, and so on. Data assimilation
+is an effective tool for better simulation of aerosol ﬁelds.
+The results in ﬁve experiments are compared with the as-
+similated Himawari-8 AOTs as self-veriﬁcation and differ-
+ent observations (i.e., MODIS Aqua AOTs and AERONET
+AOTs) as independent veriﬁcation. The statistical criteria, in-
+cluding mean bias (BIAS), root-mean-square error (RMSE),
+and correlation coefﬁcient (CORR), are applied between the
+simulated results and observations.
+4.1
+AOT analyses veriﬁcation
+4.1.1
+Self-check
+The AOT analyses are veriﬁed with Himawari-8 data that are
+assimilated using a series of statistics. The beneﬁt of this sort
+of evaluation is to determine if the assimilation of Himawari-
+8 retrievals improved the aerosol simulations. Figure 2 shows
+the horizontal distributions of the BIASs and RMSEs be-
+tween the AOT simulations or analyses in different experi-
+ments and Himawari-8 retrievals. There are important geo-
+graphic differences regarding AOT simulation performance.
+The simulated AOTs in the FR_REON and FR_REOFF ex-
+periments are both overestimated in eastern SA but underes-
+timated in western SA, which maybe due to the overestima-
+tion of combustion sources, the underestimation of anthro-
+pogenic sources, and other unresolved aerosol sources (Li
+et al., 2017). Overall, the average AOTs are weakly lower
+than those of Himawari-8, with biases of −0.002 and −0.008
+in the FR_REON and FR_REOFF experiments, respectively.
+Figure 2 shows that many available Himawari-8 data can be
+used to assimilate over SA. However, there are few available
+satellite data over the TP, which is due to the inﬂuence of the
+high surface albedo on satellite retrievals (Ming et al., 2013).
+The assimilated experiments perform very well regard-
+ing the AOT analyzed ﬁelds, which are more consistent
+with the Himawari-8 retrievals. The AOT analyses in the
+DA_REON_01H experiment improved dramatically, with
+the BIAS and RMSE virtually disappearing, which illus-
+trates that the data assimilation system is capable of us-
+ing the AOT provided by the Himawari-8 measurement.
+Based on the BIASs and RMSEs, the AOT analyses in
+DA_REON_01H are superior to those in DA_REON_12H,
+because the DA_REON_01H experiment only assimilates
+the observations at the current moment. The negligible differ-
+ence in the AOT analyses between the DA_REON_12H and
+DA_REOFF_12H experiments is due to the system ﬁnding
+the best compromise when assimilating. Overall, the domain-
+averaged bias decreases after DA; however, the AOT analy-
+ses all show weak underestimation, especially over western
+SA. This may be because smaller underestimations are al-
+ways associated with smaller model error values, resulting in
+larger weights of simulated values and reduced sensitivity to
+assimilation effects.
+The scatter plots of the assimilated Himawari-8 AOTs ver-
+sus the simulated ones for all experiments are depicted in
+Fig. 3a–e, and Fig. 3f further shows the probability distribu-
+tion functions (PDFs) of AOT simulations minus Himawari-8
+observation deviations in two FR experiments and AOT anal-
+yses minus Himawari-8 observation deviations in three as-
+similation experiments. The average RMSE is reduced from
+approximately 0.3 in the two FR experiments to values of ap-
+proximately 0.15 in the assimilation experiments. The CORR
+is increased from approximately 0.35 in the FR experiments
+to above 0.75 in the three assimilation experiments. In partic-
+ular, the CORR value is 0.939 in the DA_REON_01H exper-
+iment. The AOT analyses in DA_REON_01H are most con-
+centrated in the scatter plots, with weak BIAS and RMSE
+values of −0.048 and 0.086, respectively. The distribution
+of the AOT deviations shows that the assimilation exper-
+iments are more squeezed with higher peaks than the FR
+experiments. Only 14.36 % (28.16 %) of the AOT devia-
+tions are within ±0.05 (±0.1) in the FR_REON experiment,
+whereas 51.26 % (77.90 %) are within ±0.05 (±0.1) in the
+DA_REON_01H experiment. The performances of the AOT
+analyses in the DA_REON_12H and DA_REOFF_12H ex-
+periments are inferior to that in DA_REON_01H, which
+proves that the whole window asynchronous assimilation has
+a certain impact on the analysis.
+4.1.2
+Independent veriﬁcation
+Several metrics in Fig. 4, including BIASs, RMSEs, and
+CORRs, are employed to determine the performance of the
+AOT simulations in two FR experiments and AOT analyses
+in three assimilation experiments compared to MODIS ob-
+servations. In general, the independent veriﬁcation illustrates
+that the assimilation system can adjust the analysis ﬁelds over
+the domain. Although the negative BIASs are increased in the
+https://doi.org/10.5194/acp-24-235-2024
+Atmos. Chem. Phys., 24, 235–258, 2024
+
+=== PAGE 8 ===
+242
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+Figure 2. Spatial distributions of the BIASs (the simulated AOTs minus the observed ones; left-column panels) and RMSEs (right-
+column panels) between the simulated or analysis ﬁeld and Himawari-8 AOTs during 10–24 March 2018 for the FR_REON, FR_REOFF,
+DA_REON_01H, DA_REON_12H, and DA_REOFF_12H experiments. The value in the top-right corner represents the average value of the
+data in the ﬁgure, and the same applies to the ﬁgure below.
+Atmos. Chem. Phys., 24, 235–258, 2024
+https://doi.org/10.5194/acp-24-235-2024
+
+=== PAGE 9 ===
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+243
+Figure 3. Scatter plot of the Himawari-8-observed AOTs and the simulated or analysis ﬁeld AOTs with (a) FR_REON, (b) FR_REOFF,
+(c) DA_REON_01H, (d) DA_REON_12H, and (e) DA_REOFF_12H. (f) Frequency distributions of deviations (the simulated AOTs minus
+the observed ones) from the Himawari-8 observations. The percent ages of deviations between ±0.05, ±0.10, < −0.5, and > 0.5 are also
+shown.
+three assimilation experiments from approximately −0.115
+to −0.145, the RMSEs are reduced from 0.266 to 0.247, and
+the CORRs are increased from approximately 0.36 to 0.52.
+The reason for this is that the assimilation of Himawari-
+8 measurements decreases the overestimation of AOT over
+eastern South Asia, which is attributed to the aggrava-
+tion of the original negative BIAS. Meanwhile, high val-
+ues with RMSEs greater than 0.5 in the FR experiments in
+the western regions of Myanmar are reduced in the assim-
+ilation experiments, especially in the DA_REON_12H and
+DA_REOFF_12H experiments. In contrast to self-checking,
+the AOT analyses in DA_REON_12H are closer to MODIS
+than those in DA_REON_01H. The AOT analyses are in-
+terpolated to MODIS, which is different in temporal and
+spatial distribution from Himawari-8. The AOT analyses in
+DA_REON_12H absorb the entire window of observations,
+and this asynchronous assimilation corrects the AOT analysis
+ﬁeld at all times in each window (Dai et al., 2019).
+AERONET is the most important data source for eval-
+uating AOTs given its high accuracy. The AOT analyses
+in all experiments are interpolated to the locations of four
+AERONET sites for veriﬁcation. The locations of the four
+AERONET sites are shown as black dots in Fig. 1a. The
+time trends of the AOT simulations in the FR experiments
+and analyses in the assimilation experiments are shown in
+Fig. 5, and the statistical parameters of the total sites are
+given in Table 2. The BIASs in the two FR experiments
+with a value of approximately −0.45 indicate that the model
+tends to underestimate AOTs at the four sites. Three assimi-
+lation experiments decrease the bias to approximately −0.33.
+From the statistical indicators, the AOT analyses in the
+DA_REON_12H and DA_REOFF_12H experiments are
+slightly superior to that in the DA_REON_01H. Meanwhile,
+AOT analyses in DA_REON_12H and DA_REOFF_12H ex-
+periments are more reasonable in reﬂecting the time trend of
+AOT than that in the DA_REON_01H experiment because
+the AOT analyses in the DA_REON_01H experiment signif-
+icantly change. The whole observations of AOTs in the as-
+similation windows are considered in the DA_REON_12H
+and DA_REOFF_12H experiments, which illustrate the time
+https://doi.org/10.5194/acp-24-235-2024
+Atmos. Chem. Phys., 24, 235–258, 2024
+
+=== PAGE 10 ===
+244
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+Figure 4. Spatial distributions of the BIASs (left-column panels), RMSEs (center-column panels), and CORRs (right-column pan-
+els) between the simulated or analysis ﬁeld and MODIS AOTs at 550 nm during 10–24 March 2018 for the FR_REON, FR_REOFF,
+DA_REON_01H, DA_REON_12H, and DA_REOFF_12H experiments.
+Atmos. Chem. Phys., 24, 235–258, 2024
+https://doi.org/10.5194/acp-24-235-2024
+
+=== PAGE 11 ===
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+245
+Figure 5. Hourly time series of the simulated AOTs for two FR experiments or analysis AOTs for three DA experiments and the observed
+AOTs from Himawari-8 and AERONET over four AERONET sites. The BIAS (B), RMSE (R), and CORR (C) between the simulated AOTs
+for the ﬁve experiments and the AERONET-observed AOTs are also shown.
+change of the AOT analyses that are more in line with the
+changing characteristics of the AERONET observations. In
+the Lumbini and Pokhara sites, the AOT analyses in the
+DA_REON_12H experiment effectively improved the under-
+estimated values in the FR_REON experiment from 10 to
+16 March 2018. At the Dibrugarh_Uni site near the south-
+eastern TP, the AOT simulation also captures the AOT ﬂuc-
+tuations well. Notably, there is no Himawari-8 observation
+assimilated at the Dibrugarh_Uni site during the period from
+10–14 March 2018. The large decrease in AOT analyses in
+the DA_REON_12H experiment is the result of the horizon-
+tal localization of assimilating observations around this site.
+In terms of aerosol radiation feedback, some differences oc-
+cur in the heavily polluted periods, for example, from 15 to
+17 March at the Dibrugarh_Uni site. In view of this phe-
+nomenon, a detailed analysis is carried out later.
+4.2
+AOT forecast veriﬁcation
+To further evaluate the Himawari-8 DA impact on AOT
+forecasting, we perform some independent validations
+with the MODIS and AERONET observations. Figure 6
+presents maps of BIASs, RMSEs, and CORRs between
+the AOTs simulated in various experiments and MODIS-
+observed AOTs over the whole domain. In general, the
+Table 2. Comparison with observations of the AERONET AOTs
+in four sites from the free-run experiments, the assimilation ex-
+periments, and the 12 h forecast over all analysis times from 10 to
+24 March 2014.
+Experiment
+BIAS
+RMSE
+CORR
+Free run
+FR_REON
+−0.443
+0.541
+0.351
+FR_REOFF
+−0.452
+0.550
+0.327
+Analysis
+DA_REON_01H
+−0.330
+0.447
+0.531
+DA_REON_12H
+−0.350
+0.449
+0.538
+DA_REOFF_12H
+−0.347
+0.443
+0.530
+Forecast
+DA_REON_01H
+−0.435
+0.534
+0.361
+DA_REON_12H
+−0.386
+0.479
+0.447
+DA_REOFF_12H
+−0.389
+0.477
+0.431
+AOT 12 h forecast ﬁelds in the DA_REON_12H and
+DA_REOFF_12H experiments are signiﬁcantly superior to
+that in the DA_REON_01H experiment. The AOT forecast
+ﬁelds in DA_REON_12H attenuate the overestimation of the
+AOT in the FR_REON experiment over eastern SA. Interest-
+ingly, the AOT forecast ﬁeld in DA_REON_01H is almost
+unchanged compared with that in the FR_REON experiment,
+which is mainly because the available observations for as-
+https://doi.org/10.5194/acp-24-235-2024
+Atmos. Chem. Phys., 24, 235–258, 2024
+
+=== PAGE 12 ===
+246
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+Figure 6. Same as Fig. 4 but for forecast ﬁled AOT for DA_REON_01H, DA_REON_12H, and DA_REOFF_12H experiments.
+similation are only present between 02:00 and 10:00 UTC,
+but every assimilation time starts at 00:00 and 12:00 UTC
+every day. The lack of data at 00:00 and 12:00 UTC led to
+little change in the initial ﬁeld in the DA_REON_01H exper-
+iment. However, AOT forecasts in DA_REON_12H reduce
+the high values of the RMSEs in the FR_REON experiment
+over the southern slope of the Himalayas and reduce the over-
+estimated values during the 23–25◦N latitude band. Specif-
+ically, the CORRs are increased in assimilation experiments
+from 0.369 (FR_REON) to 0.409 (DA_REON_12H) and
+Atmos. Chem. Phys., 24, 235–258, 2024
+https://doi.org/10.5194/acp-24-235-2024
+
+=== PAGE 13 ===
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+247
+from 0.358 (FR_REOFF) to 0.406 (DA_REOFF_12H). The
+relative differences in the CORRs in the DA_REON_12H
+and DA_REOFF_12H experiments are both less than 3 %,
+although the mean biases in the DA_REON_12H experiment
+tend to be slightly smaller than those in the DA_REOFF_12H
+experiment. This illustrates that aerosol radiation feedback
+plays a small role but still affects aerosol forecasts.
+Figure 7 shows the time series of AOT forecasts in various
+experiments and observed forecasts, and Table 2 also gives
+the statistical parameters of the total sites in the forecast re-
+sults. The AOT forecasts in three assimilation experiments
+are obtained by providing the initial ﬁeld every 12 h of assim-
+ilation tests. However, with assimilation, the AOT forecasts
+in the DA_REON_12H and DA_REOFF_12H experiments
+are near the AERONET observations at the four sites, and
+the underestimations are improved in total. The forecasts are
+also underestimated, with a value of approximately −0.38.
+This may be caused by the uncertainty in the emissions in-
+ventory. Most likely due to the 12 h forecast only, the fore-
+cast ﬁelds in the DA_REON_12H and DA_REOFF_12H
+experiments are very consistent with the analytical ﬁelds.
+The overall BIASs, RMSEs, and CORRs are −0.386, 0.479,
+and 0.447, respectively, in DA_REON_12H (Table 2). Com-
+pared to DA_REON_01H, the optimization of the initial ﬁeld
+in DA_REON_12H and DA_REOFF_12H reduces the RM-
+SEs and increases the CORRs at the four sites, indicating that
+assimilated observations over the whole window are beneﬁ-
+cial for improving the forecast ﬁeld.
+The AERONET-observed AOTs over the Lumbini and
+Pokhara sites reveal that the aerosol is transported to Nepal
+from 10–15 March. The simulated AOTs in the FR ex-
+periments are signiﬁcantly lower than the AERONET ob-
+servations during this period, whereas the magnitude and
+variation of the AOT forecasts in the DA_REON_12H and
+DA_REOFF_12H experiments are generally reproduced.
+However, the AOT forecasts in the two assimilation exper-
+iments do not adequately capture the observed AOT peaks
+from 14–16 March at the Lumbini site, likely due to less
+coverage of the Himawari-8 data. It is worth noting that the
+improvement in the AOT forecast at the Lumbini site from
+17–20 March is limited because the emission perturbation at
+the Lumbini site is weak.
+A summary of the statistics of the simulated, analy-
+sis, forecast, and AERONET-observed AOT comparisons is
+shown in Table 2. In general, the results show good assim-
+ilation efﬁciency to improve the capability of the model to
+simulate the AOT over SA. As we expected, the analysis re-
+sults in the assimilation experiments are more consistent with
+the ground-based values than the forecast results. The fore-
+cast results yield larger improvements when observations are
+assimilated over the whole window. Interestingly, the impact
+of aerosol radiation feedback is not signiﬁcant under normal
+conditions without pollution, whereas some effects occur at
+the peak of pollution, which is worth further discussion.
+4.3
+Comparisons of the downward solar radiation
+The atmosphere system responds to the aerosol radiation ef-
+fect in multiple ways. First and most importantly, the im-
+pact on the surface solar radiation is of interest. Regardless
+of the effect of clouds, Fig. 8 shows the spatial distribu-
+tions of the modeled downward solar radiation under clear
+sky (DSRc) in ﬁve experiments and the comparisons of those
+and CERES-observed distributions. The high values of the
+DSRc are mainly located on the TP, which is an attribute of
+the high atmospheric transparency. The low values are pri-
+marily in SA, which is associated with high aerosol load-
+ing. The DSRc distribution pattern is similar to that docu-
+mented by Zhang et al. (2015). Compared to CERES ob-
+servations, the underestimation occurs in eastern SA, and
+the overestimation occurs in western SA in FR_REON, with
+a total domain-mean bias of 10.69 W m−2, which is due
+to the uncertainty in the aerosols and other factors such
+as the complex terrain processing in the model. Obviously,
+the overestimation in the FR_REON experiment is much
+smaller than that in FR_REOFF, which illustrates that the
+lack of consideration of aerosol radiation feedback leads to
+the enhancement of the DSRc, with a domain-mean bias of
+31.8 W m−2 in FR_REOFF, in agreement with previous stud-
+ies (Christopher et al., 2003; Wang et al., 2004). Notably,
+the DSRc in the FR_REOFF experiment is similar to that
+in the DA_REOFF_12H experiment, which explains why no
+aerosol radiation feedback is adverse to the DSRc forecast-
+ing.
+The two assimilation experiments with the aerosol radia-
+tion effect activated signiﬁcantly improve the DSRc simula-
+tion compared with the FR_REON experiment, especially ef-
+fectively ameliorating the underestimation of the DSRc over
+eastern SA. The aerosol scatters the incident shortwave ﬂux
+from the top of the atmosphere; thus, a reasonable aerosol
+forecast ﬁeld is beneﬁcial to the simulation of the DSRc.
+Taking into account the offset of high and low estimations
+of the DSRc in FR_REON, DA_REON_12H shows the least
+deviation from CERES in the whole region with a value of
+13.34 W m−2. The overestimation of the instantaneous ﬂux
+in DA_REON_12H ranges from 0 up to 150 W m−2 depend-
+ing on the magnitude of the AOTs and solar zenith angle at
+the time of day. The difference between the simulations and
+CERES also potentially contributes to the fact that the model
+covers the whole shortwave spectrum, whereas the satellite
+covers a section of the solar spectrum. It should also be
+noted that signiﬁcant overestimation occurs at the latitude of
+30◦N in the western Himalayas in DA_REON_12H, which
+is partly due to the topography during the pattern interpola-
+tion process.
+https://doi.org/10.5194/acp-24-235-2024
+Atmos. Chem. Phys., 24, 235–258, 2024
+
+=== PAGE 14 ===
+248
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+Figure 7. Same as Fig. 5 but for forecast ﬁled AOT for DA_REON_01H, DA_REON_12H, and DA_REOFF_12H experiments.
+5
+Discussions
+5.1
+Aerosol transport from South Asia to the
+southeastern TP
+With the conﬁdence provided by the good quality of the
+DA forecasts by assimilating all observations within the
+12 h window, the analysis in this section is based on the
+hourly output from the ﬁrst 12 h of all forecasts from 10 to
+24 March. The forecast differences between FR and DA
+in the two cases where the aerosol radiative effect is acti-
+vated (REON) or inactivated (REOFF) allow us to have a
+better understanding of the aerosol radiative effect on the
+aerosol transport from SA to the southeastern TP. The south-
+eastern TP, indicated by the black rectangle in Fig. 9a and c,
+is highly susceptible to SA pollutants. Therefore, the time
+series of the AOT in the southern TP from the two cases
+are shown in Fig. 9b and d, and the differences between the
+DA and FR are also shown. Since the emission perturbations
+are invariant with the model grid and time, the AOTs in the
+DA and FR experiments show generally consistent tempo-
+ral patterns. We ﬁnd that the transport of AOTs produced
+in SA reached the AOT maximum in the southeastern TP
+on 16 March from all experiments. This is due to the sur-
+face ﬂows on the southeastern TP being mostly from the pol-
+luted air masses 2 d before over SA. Sensitivity tests illustrate
+that the increase in AOTs is greater from 15 to 17 March in
+the southeastern TP after assimilation with REON than that
+with REOFF. To emphasize the impact of aerosol changes at
+times of heavy pollution, the maps in Fig. 9a and c mainly fo-
+cus on the averaged relative change in AOTs ((DA-FR)/FR)
+from 15 to 17 March in REON and REOFF, respectively. We
+ﬁnd that the horizontal distributions of the relative change
+in AOTs with REON are more dispersed in the southeastern
+TP than in the REOFF experiments. To validate the impact
+of aerosols on meteorological ﬁelds during aerosol assimila-
+tion, meteorological ﬁelds were not nudged. This is because
+assimilated aerosols further inﬂuence radiation and meteoro-
+logical ﬁelds (Gao et al., 2022). As shown in Fig. 9c, in the
+absence of aerosol radiation effects, the impact of the assim-
+ilated SA aerosol ﬁeld on the TP is caused only by trans-
+port through the wind ﬁeld. In contrast, the average AOT dif-
+ferences between DA_REON_12H and FR_REON reach as
+high as 0.5 on 15–17 March, and the relative change is almost
+20 %.
+To investigate how the meteorological ﬁelds are affected
+by the aerosol radiation effect after assimilation, Fig. 10
+shows the averaged horizontal differences in the AOTs, all-
+sky downward shortwave radiation ﬂux (DSR) at the sur-
+face, planetary boundary layer height (PBLH), 2 m temper-
+ature (T2), and 2 m relative humidity (RH2) between the
+DA_REON_12H and FR_REON experiments. Signiﬁcant
+positive (negative) DSR anomalies occur over eastern SA
+(southern Himalayas) due to the decrease (increase) in DA
+AOTs in eastern SA (southern Himalayas), corresponding
+Atmos. Chem. Phys., 24, 235–258, 2024
+https://doi.org/10.5194/acp-24-235-2024
+
+=== PAGE 15 ===
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+249
+Figure 8. Spatial distributions of (left-column panels) the simulated averaged downward solar radiation under clear sky (DSRc, unit: W m−2)
+and the (right-column panels) BIAS between the forecasted and CERES-observed DSRc for the FR_REON, FR_REOFF, DA_REON_01H,
+DA_REON_12H, and DA_REOFF_12H experiments.
+https://doi.org/10.5194/acp-24-235-2024
+Atmos. Chem. Phys., 24, 235–258, 2024
+
+=== PAGE 16 ===
+250
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+Figure 9. Spatial distributions of the relative AOT change during 15–17 March 2018 for (a) REON and (c) REOFF. Hourly time series of
+the forecasted AOTs in FR and DA experiments, and their differences for (b) REON and (d) REOFF.
+to the signiﬁcant increase (decrease) in PBLHs in eastern
+SA (southern Himalayas). The decreases in aerosols warm
+the surface of eastern SA by approximately 0.6 ◦C. The
+RH2 decreases following the T2 increases. This suggests that
+within the boundary layer, the aerosols are mainly scattered
+aerosols, and the decrease in the aerosols leads to an in-
+crease in the temperature within the boundary layer, raising
+the PBLH.
+The physical blockage of the Himalayas causes aerosols
+to be difﬁcult to transport over the high wall to the TP,
+while pollutants are relatively easily transported to the south-
+eastern TP through the leaky wall of the Yarlung Tsangpo
+River Grand Canyon (M. Zhang et al., 2020; Zheng et al.,
+2017). Therefore, Fig. 11 focuses on the averaged differences
+in the water vapor mixing ratio (q), temperature (T ), and
+vertical velocity (w) in the vertical distribution from east-
+ern SA to the southeastern TP between the DA_REON_12H
+and FR_REON experiments. The latitudinal vertical cross
+section at 96◦E, indicated by the black line in Fig. 10d,
+is extracted from 22 to 32◦N. Remarkable dry and warm
+anomalies at the surface are present on eastern SA from
+22 to 26◦N. Meanwhile, a well-deﬁned thermal dipole, rep-
+resented by a warm anomaly below 850 hPa and a cool
+anomaly between 850 and 650 hPa, can be seen in corre-
+spondence to the anomalies of q. This is mainly due to
+a scattered aerosol decrease after DA occurs at approxi-
+mately 850 hPa, whereas absorbed aerosols decrease after
+DA between 850 and 650 hPa, indicating upward transport
+of ﬁre-emitted absorbing aerosols. Since the DA system with
+aerosol radiative effect, it appears that warm and dry air in-
+trudes on the surface in eastern SA. This intrusion plays a
+critical role in the increase in the vertical velocity from south
+to north at 95◦E. The above analysis can be used to explain
+the more pronounced DA aerosol transport from eastern SA
+to the southeastern TP in the case of aerosol radiative feed-
+back relative to the case of turning off the aerosol radiative
+effect.
+5.2
+Effects of the different types of aerosols
+The ﬁre emissions are considered in this study because
+March is the season of biomass burning in SA. The inclusion
+of ﬁre points signiﬁcantly leads to high-AOT simulations in
+eastern SA (Fig. 2). Data assimilation does lead to better sim-
+ulation and forecasting of aerosols. After DA, the aerosol
+scattering and absorption of solar radiation by anthropogenic
+emissions or biomass burning can affect the atmospheric
+temperature proﬁle. The feedback effects of aerosols in the
+online model are different for different types of aerosols. It
+is clear that the decrease in temperature within the bound-
+Atmos. Chem. Phys., 24, 235–258, 2024
+https://doi.org/10.5194/acp-24-235-2024
+
+=== PAGE 17 ===
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+251
+Figure 10. Spatial distributions of the difference of (a) AOT, (b) DSR (W m−2), (c) PBLH (m), (d) temperature at 2 m (◦C), and (e) RH at
+2 m (%) between DA_REON_12H and FR_REON. The black line in panel (d) represents the position of the vertical proﬁle in Fig. 11.
+ary layer due to the reduction in the AOTs in eastern SA af-
+ter assimilation is mainly because of the fact that the total
+aerosols are mainly scattering aerosols. The mass concentra-
+tions of organic carbon and sulfate aerosols in this process
+are roughly 3 times higher than those of black carbon, and
+there were no dust aerosols during this pollution process on
+15–17 March (not shown). It is worth considering that if the
+same transmission path is dominated by dust aerosols, the
+impact of aerosol radiative forcing may differ signiﬁcantly,
+and this topic deserves further discussion in future studies.
+5.3
+The inﬂuence of clouds
+Aerosols inﬂuence clouds in terms of both scattering and ab-
+sorption. Chen et al. (2014) found that a 0.2–0.4 increase
+in aerosol assimilation increased cloudiness in the bound-
+ary layer, suppressed mid-level water clouds and upper-level
+ice clouds, and ultimately led to a 2 % decrease in precip-
+itation. In this study, it is beyond the scope of this paper
+to consider cloud changes because there were no precipita-
+tion processes during this pollution. However, the inﬂuence
+of clouds is still very important. In Sect. 4.4, the assimilation
+experiment with aerosol radiative effect activation has signif-
+icantly better forecast ﬁelds for surface solar radiation under
+clear-sky conditions, but there is still a positive bias in terms
+of the deviation from CERES. This is most likely related to
+the amount of clouds simulated in the model, although it is
+under clear-sky conditions. The difference in the appearance
+time of clouds in the model and the observed clouds can lead
+to the difference in solar shortwave radiation under clear-sky
+conditions. For example, at the time of high solar radiation at
+noon, cloud-free conditions are simulated in the model, while
+cloudy conditions are observed. Thus, the surface solar radi-
+ation in the clear sky simulated by the model in the average
+condition signiﬁcantly increases.
+5.4
+The uncertainty of emissions
+The emission inventory serves as crucial input data for WRF-
+Chem. However, it is important to note that the anthro-
+pogenic emission inventory in MIX-Asia has not been up-
+dated since 2010. Anthropogenic aerosols, including BC,
+https://doi.org/10.5194/acp-24-235-2024
+Atmos. Chem. Phys., 24, 235–258, 2024
+
+=== PAGE 18 ===
+252
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+Figure 11. Vertical distributions of the difference of water vapor mixing ratio (g kg−1), temperature (◦C), and vertical velocity (Pa s−1)
+between DA_REON_12H and FR_REON.
+OC, and SO2 emissions, are primarily identiﬁed from the
+emission inventories. To compare differences between emis-
+sion inventories, we select Hemispheric Transport of Air Pol-
+lution version 3 (HTAPv3), which spans from 2000 to 2018
+(Crippa et al., 2023). A similar spatial emission distribution
+is visible when comparing MIX-Asia and HTAPv3 emis-
+sion inventories (Fig. S1 in the Supplement). Speciﬁcally,
+in March 2010, the SO2 emissions in northern India from
+HTAPv3 are stronger than those from MIX-Asia. Overall, the
+emissions differences of BC, OC, and SO2 from the HTAPv3
+inventory relative to the MIX-Asia inventory in the simulated
+domain are 28 %, 42 %, and 20 %. Adopting HTAPv3 emis-
+sions results in a greater simulation positive bias than MIX-
+Asia due to high SO2 emissions, particularly in eastern SA.
+Additionally, we analyze the differences in aerosol emis-
+sions between March 2010 and March 2018 in the HTAPv3
+inventory (Fig. S2). In comparison to 2010, there is less vari-
+ation in BC and OC in northern SA in March 2018. By
+contrast, there is a signiﬁcant increase in SO2 emissions in
+northeastern SA and a decrease in the western TP. Overall,
+Atmos. Chem. Phys., 24, 235–258, 2024
+https://doi.org/10.5194/acp-24-235-2024
+
+=== PAGE 19 ===
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+253
+emission inventory disparities outweigh those between dif-
+ferent years of the same inventory. We infer that if MIX-Asia
+is updated, its projected impact on improving the results of
+the two FR experiments is limited. Further research will be
+needed to reduce the uncertainty caused by the considerable
+differences between the emission inventories.
+6
+Conclusions
+SA is an important emission source of TP aerosols, espe-
+cially in spring. In this study, WRF-Chem coupled with an
+AOT DA system was used to investigate pollution transmis-
+sion from SA to the TP during the spring period of 2018 (10–
+24 March). By assimilating AOT retrievals from Himawari-
+8, AOTs in the SA region were substantially improved com-
+pared to those when AOTs were not assimilated. Sensitivity
+tests for the assimilation system were conducted ﬁrst to tune
+temporal localization lengths. The self-test comparison with
+the Himawari-8 AOT entering the system illustrated that the
+AOT analysis ﬁeld obtained by assimilating hourly observa-
+tions was closer to the Himawari-8 AOT, with a correlation
+coefﬁcient of 0.917 for the whole region throughout the pe-
+riod. Independent validation with MODIS and AERONET
+AOT data found that the AOT analysis and forecast ﬁelds
+obtained by assimilating all the observations within the 12 h
+window showed more reasonable distributions in space and
+time, which were preferable to those obtained by assimilat-
+ing hourly observations.
+Comparisons with CERES showed that the simulated
+shortwave downward radiation ﬂuxes in assimilated exper-
+iments with aerosol radiation active signiﬁcantly improved
+the negative biases of the unassimilated experiments in the
+eastern SA. This can be interpreted as a reduced AOT due
+to DA scattering less shortwave radiation, leading to reason-
+able changes in solar energy. On this basis, we analyzed the
+effect of the DA experiment with the aerosol radiation effect
+activated on aerosol transport. The DA experiment with the
+aerosol radiation effect activated had a wider and stronger
+impact on the southeastern TP than the DA experiment with
+the aerosol radiation effect inactivated during the period of
+15 to 17 March, when the pollution was most severe. We
+found that the radiative effect of the decreased AOT was to
+increase the downward solar radiation, PBLH, and surface
+temperature and suppress the RH. This led to an increase in
+the vertical velocity from eastern SA to the southeastern TP,
+which facilitated the transport of pollution from SA to the
+TP. It is worth noting that the timing of this contamination
+is dominated by scattered aerosols and that individual cases
+may not be typical enough. More studies are needed to better
+understand these complex interactions to further evaluate our
+hypothesis.
+Appendix A: Statistical criteria
+Three primary statistical metrics were employed to assess the
+simulation performance of observed data on model aerosol
+ﬁelds. These metrics include the bias (BIAS), root mean
+square error (RMSE), and correlation coefﬁcient (CORR).
+BIAS is deﬁned as the average difference between simulated
+results and observed values. RMSE quantiﬁes the standard
+deviation of the differences between simulated results and
+observed values. CORR measures the correlation between
+simulated results and observed values. The formulas for these
+three statistical metrics are as follows:
+BIAS = 1
+N
+N
+X
+i=0
+(Mi −Oi),
+(A1)
+RMSE =
+v
+u
+u
+t 1
+N
+N
+X
+i=0
+(Mi −Oi)2,
+(A2)
+CORR =
+NP
+i=1
+Oi −O
+Mi −M
+
+s
+NP
+i=1
+Oi −O
+2 NP
+i=1
+Mi −M
+2
+.
+(A3)
+Here, N represents the total number of data points, and Mi
+and Oi are the simulated and observed values, respectively.
+The symbols M and O represent the means of simulated and
+observed values, respectively.
+Data availability. The Himawari-8 data are from http://www.
+eorc.jaxa.jp/ptree/index.html (JAXA, 2024). The MODIS data are
+from https://modis-atmos.gsfc.nasa.gov/products/aerosol (NASA,
+2024a). The AERONET data are from https://aeronet.gsfc.nasa.gov
+(NASA, 2024b). The CERES data are from https://ceres.larc.nasa.
+gov/data/data-product-dois/ (NASA, 2024c).
+Supplement. The supplement related to this article is available
+online at: https://doi.org/10.5194/acp-24-235-2024-supplement.
+Author contributions. MZ and TD designed the study. MZ per-
+formed the assimilation experiments, analysis, and interpretation.
+TD developed the modeling tools used for the experiment results.
+MZ, TD, DG, HW, and GS wrote the paper with contributions from
+all authors.
+Competing interests. The contact author has declared that none
+of the authors has any competing interests.
+Disclaimer. Publisher’s note: Copernicus Publications remains
+neutral with regard to jurisdictional claims made in the text, pub-
+lished maps, institutional afﬁliations, or any other geographical rep-
+https://doi.org/10.5194/acp-24-235-2024
+Atmos. Chem. Phys., 24, 235–258, 2024
+
+=== PAGE 20 ===
+254
+M. Zhao et al.: Assessing the assimilation of Himawari-8 observations on aerosol forecasts
+resentation in this paper. While Copernicus Publications makes ev-
+ery effort to include appropriate place names, the ﬁnal responsibility
+lies with the authors.
+Special issue statement. This article is part of the special is-
+sue “In-depth study of the atmospheric chemistry over the Tibetan
+Plateau: measurement, processing, and the impacts on climate and
+air quality (ACP/AMT inter-journal SI)”. It is not associated with a
+conference.
+Acknowledgements. We are grateful to the two anonymous re-
+viewers for their valuable suggestions. We acknowledge all of the
+data providers and laboratories. We acknowledge JAXA for their
+contribution to the Himawari-8 AHI aerosol optical thickness data
+product. We also acknowledge the NASA support team for provid-
+ing MODIS, CERES, and AERONET data. The numerical calcu-
+lations in this paper were supported by the National Key Scientiﬁc
+and Technological Infrastructure project Earth System Science Nu-
+merical Simulator Facility (EarthLab).
+Financial support. This work was jointly supported by the Sec-
+ond Tibetan Plateau Scientiﬁc Expedition and Research Program
+(grant no. 2022QZKK0101); the National Natural Science Funds of
+China (grant nos. 91937302, 42175186, 41575100, and 41875133);
+the International Partnership Program of Chinese Academy of Sci-
+ences (grant no. 134111KYSB20200006); the Youth Innovation
+Promotion Association, CAS (grant no. 2020078); and the Special
+Research Assistantship program, CAS.
+Review statement. This paper was edited by Jayanarayanan Kut-
+tippurath and reviewed by two anonymous referees.

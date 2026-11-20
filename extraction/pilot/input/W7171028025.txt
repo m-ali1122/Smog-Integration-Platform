@@ -1,0 +1,954 @@
+=== PAGE 1 ===
+OPEN
+Scientific Reports |        (2026) 16:33938 
+1
+| https://doi.org/10.1038/s41598-026-63281-w
+Meteorological modulation of 
+ambient air quality in Delhi and 
+Lahore during the November 2024 
+haze event
+Sishir Dahal1 , Nabin Sharma2, Sagnik Dey3,4, Syed A. A. Bokhari5, Jacob Boomsma6 & 
+Heather A. Holmes7
+The Indo-Gangetic Plain in South Asia frequently experiences severe haze during the post-monsoon 
+season. The November 2024 haze event recorded the highest daily PM2.5 concentrations in Delhi 
+(696 µg/m³) and Lahore (621 µg/m³) over the past 5 years. These elevated PM2.5 concentrations 
+coincided with a prolonged period of regional-scale atmospheric stagnation and a shift in peak fire 
+activity from the afternoon to the evening. Here, we show that both cities had elevated pollutant 
+concentrations with correlations between PM2.5 and planetary boundary layer height, lower-
+tropospheric stability, atmospheric heat deficit, relative humidity, and fire radiative power, consistent 
+with accumulation of emissions from multiple sources, including regional biomass-burning emissions, 
+under stagnant atmospheric conditions. We also highlight that positive geopotential height anomalies 
+and the mechanism of anticyclonic stagnation and weak winds favored a high-pressure system, 
+suppressing turbulent ventilation and accumulating pollution in the lower troposphere. Furthermore, 
+air mass back trajectories overlapped the stubble-burning region ,and higher evening fire counts 
+observed by a geostationary satellite emphasize the likely role of increased evening fire activity 
+alongside other local and regional emissions in elevated air pollution concentrations. These results 
+demonstrate that local and synoptic meteorology strongly aggravates haze events, suggesting 
+emission control strategies should be guided by meteorological forecasts across regional airsheds.
+Keywords  Air pollution, Atmospheric stability, High-pressure systems, Haze event, WRF
+Weak northwesterly winds and shallow boundary layer in the post-monsoon season, particularly November, 
+favor extreme ambient air pollution events in northwestern India (NWI) and the Punjab province of Pakistan 
+(PoP), which are located near the Himalayan region with extreme topography1. Residential heating and cooking, 
+and waste burning, contribute most to particulate matter pollution in NWI during such extreme events2 
+and are significant sources of anthropogenic biomass burning prevalent year-round in India3. Also, a rise in 
+anthropogenic aerosols in the Indian sub-continent highlights that some rural areas of the Indo-Gangetic Plain 
+(IGP) are more polluted than the urban centers in southern India4,5. Moreover, rice stubble burning in NWI 
+(Haryana and Punjab states) and PoP intensifies air pollution in November, causing extreme events referred 
+to as ‘smog’ or ‘haze’6–8. The stubble burning problem stems from agricultural practices in the IGP region of 
+India and Pakistan, which is mostly dependent on the rice-wheat cropping cycle pattern, which allows farmers 
+a short time (only 10–20 days) to harvest, manage rice crop residue, and plant wheat9. Although a few cost-
+effective alternatives to stubble burning have been identified, farmers tend to burn their fields, as it is the easiest 
+practice9. Previous studies have highlighted that a delayed rice growing season results in a cascading effect on air 
+pollution1 leading to an increased trend in PM2.5 concentration during the post-monsoon season10. India and 
+Pakistan have promulgated federal and state-level policies to tackle ambient air pollution; however, these policies 
+are unable to mitigate the post-monsoon haze events.
+1Department of Civil and Environmental Engineering, University of Utah, Salt Lake City, UT 84112, USA. 2National 
+Aerosol Facility, Indian Institute of Technology Kanpur, Kanpur, Uttar Pradesh 208016, India. 3Centre for 
+Atmospheric Sciences, Indian Institute of Technology Delhi, New Delhi 110016, India. 4Department of Health, Policy, 
+and Management, Korea University, Seoul, South Korea. 5Pakistan Meteorological Department, Islamabad 44000, 
+Pakistan. 6Department of Atmospheric Sciences, University of Utah, Salt Lake City, UT 84112, USA. 7Department of 
+Chemical Engineering, University of Utah, Salt Lake City, UT 84112, USA. email: sishir.dahal@utah.edu
+www.nature.com/scientificreports
+
+=== PAGE 2 ===
+Scientific Reports |        (2026) 16:33938 
+2
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+Post-monsoon haze in NWI and PoP is a recurring phenomenon characterized by poor ambient air quality, 
+associated with substantial increases in ambient air pollutant concentrations, particularly particulate matter 
+and trace gases, reduced visibility, and significant socio-economic disturbances11–15. Haze events occur often 
+in the IGP, affecting major cities such as Lahore and Delhi. The national capital territory of Delhi extends 
+to about 1482 km2 with an elevation of 216 m ASL16 and an estimated population of around 26 million17 is 
+heavily developed, with power plants, small- to medium-sized industrial facilities, and factories, including metal 
+processing, paint and dye manufacturers, and chemical plants18. Geographically, Delhi is bordered by the Thar 
+Desert in Rajasthan to the west and the Deccan Plateau to the south, while the Himalayan mountainous range 
+lies to the north and northeast of the city; it has a semi-arid climate with hot summers, a moderate monsoon 
+season, and cold winters19. Lahore, the capital of Pakistan’s Punjab province, is a major urban center and a 
+significant trade hub with an estimated population of about 13 million20. This historic city, covering 1,772 
+km2, lies on the western bank of the River Ravi at an elevation of 217 m ASL21. Due to rapid urbanization and 
+industrialization in Lahore, anthropogenic air pollution emissions have increased significantly in recent years, 
+with brick kilns and vehicles as prominent sources22,23. Delhi and Lahore are home to numerous offices, schools, 
+colleges, and various residential areas, which heighten their vulnerability to vehicular emissions resulting from 
+heavy traffic. As described above, an elevated concentration of PM2.5 characterizes the post-monsoon season 
+(October-November) in this region due to field burning in NWI to facilitate a quick transition from rice to 
+wheat1,24,25. Moreover, regional source apportionment studies reveal that a substantial fraction of PM2.5 in Delhi 
+and the broader IGP originates in neighboring states and is associated with regional transport, underscoring the 
+importance of regional contributions26,27.
+The multiple impacts of haze on agriculture, public health, and overall environmental sustainability in these 
+cities are well-documented by previous studies28,29. Aslam et al.30 examined the relationship between air pollution, 
+asthma, and socioeconomic factors in Lahore and found that exposure to ambient air pollution is correlated well 
+with asthma-related outpatient department visits, with the elderly population being more vulnerable. Jabeen et 
+al.29 further explored the health effects of wintertime air pollution across various occupations, underscoring the 
+interaction of environmental and socioeconomic vulnerabilities prevalent in Lahore. A study from Delhi shows 
+a comparable robust correlation between PM10 and PM2.5 exposure and asthma hospital visits, indicating that 
+the elderly population suffers disproportionately31. Similarly, Fatima et al.32 found that babies and children, 
+compared to young adults, were more vulnerable to PM2.5 pollution during the 2017 November smog event.
+Meteorological parameters play a crucial role in haze formation. Stable atmospheric boundary layers, common 
+during winter months, trap pollutants near the ground, leading to increased concentrations33. Mohyuddin et al.22 
+conducted a detailed analysis of PM2.5 samples collected in Lahore during an intense haze, revealing significant 
+variability in PM2.5 concentrations and correlations with meteorological parameters. A study in Delhi supports 
+similar findings, indicating that urban factors significantly influence PM2.5 levels34. Also, Wei et al.10 highlighted 
+that meteorological variability is the primary driver of the increasing PM2.5 trend during the post-monsoon 
+season, as reduced burning intensity offsets the increasing PM2.5 concentration trend in Delhi due to the delayed 
+burning season. Pervaiz et al.35 investigated the roles of aerosols and meteorological conditions contributing to 
+the recurring haze episodes in Lahore and found that high relative humidity and low surface temperatures are 
+associated with haze formation. Similar investigations in Delhi emphasize that wind speed, temperature, and 
+relative humidity (RH) combined can significantly influence PM2.5 concentrations36. Kumari et al.37 observed 
+that decreased vertical kinetic energy and low wind speed favored atmospheric stagnation, and increased RH 
+favored the hygroscopic growth of particles during a haze event in Delhi. These studies emphasize the crucial 
+need to incorporate meteorological factors in any comprehensive haze mitigation strategy. Furthermore, 
+Gautam et al.38 linked haze intensification in northern India to changes in lower tropospheric stability and RH, 
+highlighting the interplay between meteorological and aerosol factors, which may also apply to Lahore. Heavy 
+aerosol loads during haze events may also reduce incoming solar energy, resulting in decreased boundary layer 
+heights with increased atmospheric stability, and further enhancing air pollution concentrations, a phenomenon 
+often referred to as the aerosol radiative feedback loop38–41.
+Although previous studies on the IGP region have extensively explored the emissions and meteorological 
+drivers of post-monsoon haze events, the November 2024 haze was more unique than previous events. The 
+fire counts and fire radiative power (FRP) from polar-orbiting satellites during November 2024 were lower 
+than the historical mean. However, the peak fire activity during the stubble-burning period, as observed by 
+a geostationary satellite, shifted from the afternoon (~ 1:30 PM) in 2020 to the evening (~ 5:00 PM) in 202442. 
+This anomaly in fire activity highlights that more emissions released in the evening may interact with a stable 
+atmosphere, increasing ambient air pollution concentrations. Although Biswal et al.43 examined the role of late-
+evening crop residue burning in Punjab and Haryana in driving high PM2.5 concentrations in Delhi, to the best 
+of our knowledge, the meteorological influence of this haze event in Delhi and Lahore has not been examined 
+before.
+Thus, this study aims to identify the roles of meteorological parameters on the haze event of November 
+2024, which caused poor surface air quality in Delhi and Lahore. We hypothesize that local and synoptic 
+meteorology influenced PM2.5 concentrations in the study region. Here, we first examine satellite and ground-
+based air pollution datasets to assess changes in air quality during the November 2024 haze event relative to 
+previous haze events and identify relationships among different air pollutants. To investigate the influence of 
+local meteorology on elevated surface PM2.5 concentrations, we analyze surface meteorological stations data, 
+radiosonde vertical soundings, and surface PM2.5 data. Furthermore, we use Weather Research and Forecasting 
+(WRF) model simulations and the European Centre for Medium-Range Weather Forecasts Reanalysis v5 
+(ERA5) datasets to explore the changes in the synoptic meteorology that favored haze formation. We conduct 
+a principal component analysis to identify the most significant local and synoptic meteorological parameters
+
+=== PAGE 3 ===
+Scientific Reports |        (2026) 16:33938 
+3
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+influencing haze intensification. We also examined geopotential height anomalies, vertical wind speed profiles, 
+and radiosonde soundings to better understand the atmospheric mechanism that favors haze.
+Results
+In November 2024, there was an intense air pollution episode in Delhi and Lahore with prominent hotspots of 
+Aerosol Optical Depth (AOD) and UV Aerosol Index captured by satellites (Fig. 1 (a, b)). The 24-hour PM2.5 
+Fig. 1.  Spatial variation of (a) MODIS MAIAC AOD and (b) Tropospheric Monitoring Instrument 
+(TROPOMI) UV Aerosol Index in South Asia (black box indicates the region of stubble burning and the 
+black arrows represent wind vectors at 850 hPa derived from ERA5 reanalysis), hourly and daily PM2.5 
+concentrations in (c) Lahore and (d) Delhi in 2024 (NEQS is the National Environmental Quality Standard of 
+35 µg/m3 for daily PM2.5 in Pakistan and NAAQS is the National Ambient Air Quality Standard of 60 µg/m3 
+for daily PM2.5 in India; the green shade represents the haze event investigated in this study), and (e) Spatial 
+variation of MODIS MAIAC AOD and CPCB sensor surface PM2.5 concentrations in Delhi during the haze 
+event (Blue and green triangles respectively represent the locations of radiosonde soundings and US Embassy 
+air quality monitoring stations). Note: CPCB station names are also indicated, and locations referenced in 
+Table S1. The maps were created in Python (v3.12.3) using Cartopy (v0.25.0) (https://cartopy.readthedocs.io/st
+able/), Geopandas (https://geopandas.org/en/v1.1.3/docs.html), and Matplotlib (v3.8.4) (https://matplotlib.org
+/3.8.4/) packages.
+
+=== PAGE 4 ===
+Scientific Reports |        (2026) 16:33938 
+4
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+concentrations at the United States (US) Embassy in both Delhi and Lahore exceeded their respective national 
+standards on each day of November (Fig. 1 (c, d)), with the highest 24-hr PM2.5 concentrations of 621 µg/m3 on 
+14 November and 663 µg/m3 on 18 November, respectively in Lahore and Delhi. Although this event occurred 
+during the November stubble-burning period in northwestern IGP, when MODIS-derived total fire counts were 
+higher than in May (Fig. S1), fire counts and fire radiative power were lower than the climatological average 
+over the past 21 years (Fig. S2). Figure 1 (e) indicates the spatial variation of Moderate Resolution Imaging 
+Spectrometer (MODIS) Multi-Angle Implementation of Atmospheric Correction (MAIAC) AOD over the Delhi 
+region, along with the surface PM2.5 concentration recorded by the air quality observatories maintained by the 
+Central Pollution Control Board (CPCB) of India (The names of CPCB stations are also indicated in Table S1). 
+Significant spatial aerosol gradients are evident, and we further investigate the spatiotemporal variation in air 
+pollution concentrations and the meteorological influences in Delhi and Lahore in the following sections.
+Spatiotemporal variation of particulate matter and trace gases
+The daily average PM2.5 concentrations in Delhi and Lahore for November 2024 were significantly higher than 
+the 5-year historical averages (2019–2023) (Fig.  2(a)). Both cities experienced continuous, severe pollution 
+throughout the month, with PM2.5 concentrations exceeding national standards on all 30 days. Delhi surpassed 
+the National Ambient Air Quality Standard (NAAQS) daily limit of 60  µg/m³, while Lahore exceeded the 
+National Environmental Quality Standard (NEQS) daily level of 35 µg/m³. Lahore recorded its highest PM2.5 
+concentration on 14 November 2024, while Delhi reached its peak on 18 November 2024, with levels of 663 µg/
+m³ that exceeded historical averages. This sustained pollution event is likely associated with emissions from 
+regional biomass combustion, traffic, and industries during unfavorable atmospheric conditions, which are 
+common during the post-monsoon seasons in the study region22,44. However, we explore contributors to haze 
+formation in the following sections.
+Figure 2(b, e) shows the spatial variation of MODIS MAIAC aerosol optical depth (AOD) anomaly over 
+Delhi and Lahore in November 2024. Elevated AOD values in November 2024 indicate high aerosol loading in 
+the atmospheric column, especially in the city’s northern, northwestern, eastern, and central regions, with AOD 
+values exceeding 1.0 and the anomaly exceeding 0.5. For Lahore, AOD anomalies exceeded 0.75 for most regions 
+and were larger than those observed in Delhi. This comparison highlights increased aerosol loads in November 
+2024, with a higher anomaly in Lahore than in Delhi, where AOD often exceeded 1.5, highlighting the severity 
+of the air pollution event.
+To better understand the intensity and spatial variability of this pollution event in Delhi, ground-level 
+concentrations of PM2.5 and PM10, and their ratios, were examined across 36 monitoring stations maintained 
+by the CPCB of India (Table S1). The investigation showed that 10 stations observed daily PM2.5 values 
+exceeding 600 µg/m³, significantly exceeding the 24-hour NAAQS threshold of 60 µg/m³. The peak 24-hour 
+PM2.5 concentration was recorded at Station S35 (696.5 µg/m³), along with elevated PM2.5 concentrations at 
+S18 (677.0 µg/m³), S25 (676.8 µg/m³), and S3 (676.2 µg/m³) (Figure S3, and stations shown in Fig. 1 (e)). The 
+peak hourly PM2.5 concentration of 998 µg/m³ was observed at Ananda Vihar station (S2). This extreme value 
+is the highest value recorded across the Delhi region since 2019. Kumari et al.37 reported a 1-hr peak of 912 µg/
+m³ at the R K Puram station (S29) during the 2017 haze event, while Rathore et al.8 measured 943 µg/m³ at an 
+upwind location in Sonipat utilizing the Compact and Useful PM2.5 Instrument with Gas Sensors (CUPI-G). The 
+increased concentration at Anand Vihar, along with elevated PM2.5 concentrations throughout Delhi, suggests 
+intensifying haze pollution in the city, with a broader geographical extent.
+In addition to PM2.5, PM10 concentrations were also notably elevated, ranging from 727.9 µg/m³ to 871.8 µg/
+m³ in Delhi. The concentrations in November 2024 and during the haze period were much higher than the 
+average values for November over the past 5 years (2019–2023) (Table S2). The PM2.5/PM10 ratios, which 
+ranged from 0.77 to 0.88, indicate a predominance of fine-mode particles, generally attributed to combustion 
+sources such as vehicle emissions, industrial processes, and stubble burning2,3,37. Satellite-derived AOD (Fig. 2b) 
+significantly supports these ground-level patterns, showing higher aerosol concentrations, particularly in the 
+northwestern and central areas of Delhi. Numerous stations recording peak PM2.5 concentrations were situated 
+within or near these high-AOD regions, illustrating the spatial correlation between surface particulate pollution 
+and increased columnar aerosol loading (i.e., AOD).
+To better understand the contributions of different emission sources to increased PM2.5 concentrations 
+during the pollution episode in Delhi in November 2024, we examined trace gas concentrations using ground-
+based observations and satellite retrievals. Satellite-derived TROPOMI outputs (Fig. 2c and d) indicate elevated 
+tropospheric columnar CO over central and southeastern Delhi, but lower NO2 concentrations than in previous 
+years. A similar positive TROPOMI CO anomaly was observed for Lahore; however, slight negative TROPOMI 
+NO2 anomalies were observed in western locations and slight positive anomalies in eastern locations (Fig. 2f and 
+g). The positive anomalies in both CO and NO2 in eastern Lahore may be due to increased contribution from 
+the transport sector, which accounts for about 83% of total emissions in Lahore45. Ground-based concentrations 
+of CO and NO2 show distinct features in November 2024 compared to the averaged value from 2019 to 2023 
+(Fig. S4). Station S12 recorded the highest CO concentrations (5.72 ± 1.11 mg/m³) between 8 and 18 November 
+2024, significantly exceeding the 5-year historical average of 4.82 ± 2.78 mg/m³ (Table S3). Station S9 observed 
+the peak NO2 concentration (94.51 ± 21.07 µg/m³) during the event, almost double the historical average of 
+49.86 ± 20.40  µg/m³ (Table S3). Station S8 recorded the highest SO2 concentration (62.40 ± 5.07  µg/m³), 
+exceeding its 2019 to 2023 average by nearly nine times (7.06 ± 4.84 µg/m³) (Table S4). Station S19 observed 
+an O3 peak of 152.86 ± 36.84 µg/m³, significantly exceeding the historical average of 62.20 ± 38.54 µg/m³ (Table 
+S4). While half of the total CPCB sensors (36) observed higher NO2 surface concentrations, two-thirds of CPCB 
+stations observed higher CO, SO2, and ozone concentrations in November 2024 than the average concentrations 
+for November from 2019 to 2023. The elevated gas-phase precursors indicate optimal conditions for secondary
+
+=== PAGE 5 ===
+Scientific Reports |        (2026) 16:33938 
+5
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+aerosol formation. NO2 oxidizes to produce nitric acid (HNO3), which reacts with ammonia (NH3) to generate 
+ammonium nitrate, a significant component of post-monsoon PM2.5
+46,47. Similarly, SO2 oxidizes to form sulfuric 
+acid (H2SO4), which aids in the production of ammonium sulfate48. Increased CO signifies active combustion 
+activity and acts as an indicator of VOC-rich emissions, which, under oxidizing circumstances, generate 
+secondary organic aerosols (SOAs)49. Increased ozone (O3) levels indicate increased photochemical activity, 
+Fig. 2.  (top) (a) Daily variation of PM2.5 in Delhi and Lahore during November 2024 and daily average values 
+for all days in November from 2019 to 2023 (the green shade indicates the haze event of 8–18 November 
+2024 considered in this study; the orange line represent the 24-hr NAAQS value of PM2.5 (i.e., 60 µg/m3) for 
+India; the red line represent the 24-hr NEQS value of PM2.5 (i.e., 35 µg/m3) for Pakistan); (middle) Anomaly 
+of pollutants in Delhi for November 2024; (bottom) Anomaly of pollutants in Lahore for November 2024. 
+Where (b, e) is the anomaly of MODIS MAIAC AOD and CPCB sensor surface PM2.5 concentrations; (c, f) 
+is the anomaly of TROPOMI CO column and CPCB sensor surface CO concentrations; (d, g) is the anomaly 
+of TROPOMI NO2 tropospheric column and CPCB sensor surface NO2 concentrations. Note: The maps 
+were created in Python (v3.12.3) using Geopandas (v1.1.3) (https://geopandas.org/en/v1.1.3/docs.html) and 
+Matplotlib (v3.8.4) (https://matplotlib.org/3.8.4/) packages.
+
+=== PAGE 6 ===
+Scientific Reports |        (2026) 16:33938 
+6
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+which can expedite these reactions50,51. Consequently, the increased trace gases may have contributed to the 
+accumulation of secondary PM2.5 during the November 2024 haze event.
+Dominant modes of local meteorology and trace gases for PM2.5 variability
+The correlation matrices of daily average PM2.5 concentrations observed at the US Embassy stations in Lahore 
+and the CPCB station (S29) in Delhi, with meteorological variables and satellite-derived fire radiative power 
+(FRP), demonstrate contrasting features (Fig. 3 (a, b)). The observed surface wind speeds were consistently low 
+(less than 1 m/s) throughout November 2024 in Delhi and Lahore, and most observations reported 0 m/s. So, 
+although it is expected that wind speed would be negatively correlated with PM2.5, wind speed values are not 
+included in the correlation analysis because anemometer observations are unreliable below 1 m/s.
+PM2.5 and relative humidity (RH) showed significant positive correlations (r = 0.46 and 0.77 for Delhi and 
+Lahore, respectively) in both cities. The correlation between daily PM2.5 and RH during the high pollution 
+episode is consistent with the observations of Gautam et al.38 in the Indo-Gangetic Plain (IGP) region of India. 
+Similarly, daily PM2.5 in Delhi had a greater positive correlation with MODIS-derived fire radiative power (FRP) 
+than the meteorological variables in the area where stubble burning occurs (represented by the black box in 
+Fig. 1 (a, b) and pink box in Fig. S1), highlighting the moderate contribution of stubble burning in Delhi, as 
+pointed out by several other studies1,52,53. However, daily PM2.5 in Lahore and the MODIS-derived FRP in the 
+stubble-burning area were not correlated, with a small Pearson correlation coefficient (r = 0.02), suggesting a 
+negligible contribution of stubble burning to ambient air quality in Lahore and likely greater contributions 
+from the transport sector as identified by the sectoral emission inventory for 2022-202345. Considering only 
+Fig. 3.  Correlation matrices for daily PM2.5, meteorological variables, and fire radiative power (FRP) from 
+satellite. Meteorological variables come from surface station observations (Temp, RH, and MSLP) and the 
+nearest radiosonde station (PBLH, LTS, and H). Note: PM2.5 data for Delhi are based on the CPCB station 
+(S29), which is the nearest to the radiosonde sounding location. Similarly, for Lahore, the nearest radiosonde 
+in Jammu was selected. All data are daily averages except the radiosonde data, which is only available at 12Z. 
+Correlation matrices show Pearson correlation coefficients. Statistical significance was assessed using a two-
+tailed test with thresholds of p < 0.05(*), p < 0.01(**), and p < 0.001(***).
+
+=== PAGE 7 ===
+Scientific Reports |        (2026) 16:33938 
+7
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+correlation analysis, this result contradicts previous findings that highlight the impact of stubble burning on 
+haze events in Lahore54,55. We carefully analyze the low correlation between PM2.5 and FRP based on HYSPLIT 
+trajectory analyses in the subsequent section.
+Mean sea level pressure (MSLP) had a weak but positive correlation with daily PM2.5 in Delhi (r = 0.15), 
+highlighting the role of high-pressure stagnation favoring pollution accumulation. However, MSLP showed a 
+negative correlation with PM2.5 in Lahore (r = -0.12). Furthermore, daily temperature and PM2.5 values exhibited 
+negative (r = -0.22) and positive (r = 0.26) correlations in Delhi and Lahore, respectively. The radiosonde-derived 
+planetary boundary layer height (PBLH) at 12Z (5:30 PM local time) had a significant negative correlation in 
+Delhi (r = -0.39) but a low correlation in Lahore (r = -0.12), highlighting the prominent role of PBLH in aerosol 
+buildup in Delhi and the surrounding region, which has also been observed in previous studies56,57. Similarly, 
+the lower tropospheric stability (LTS) had a significant positive correlation with PM2.5 in Delhi (r = 0.54) and 
+Lahore (r = 0.40), which suggests that LTS played an important role in the development of haze in both cities, 
+which has also been identified for the IGP region of India by Gautam et al.38. Furthermore, the measure of bulk 
+atmospheric stability (i.e., atmospheric heat deficit, H) in both cities had a positive correlation (r = 0.34 and 
+r = 0.25, respectively, for Delhi and Lahore) with daily PM2.5, suggesting that higher energy required to get rid of 
+stability corresponds to the higher PM2.5 concentrations.
+While we did not rely on daily wind speed data with a magnitude lower than 1 m/s throughout November, 
+we used ERA5-derived wind direction to understand the directional influence on PM2.5 based on the PM2.5-
+directional wind rose (Fig. 3 (c, d)). Figure 3 (c) reveals a distinct upwind air pollution influence on Delhi, as the 
+highest PM2.5 concentration existed when the wind originated from the northwest, which is consistent with the 
+transport of agricultural/stubble burning regions in Haryana and Punjab states. However, in Lahore, Fig. 3(d) 
+shows that wind from the northeast had the highest PM2.5 values, and wind from the east, southeast, and 
+south had higher PM2.5 than other wind directions. Elevated PM2.5 concentrations from south- and southeast-
+wind directions imply the role of stubble burning in the Punjab state of India. The peak PM2.5 associated 
+with northeasterly winds could be due to the combined influence of local and peri-urban emissions from the 
+transport sector, industrial regions, waste burning, and stubble burning in the Punjab province of Pakistan, 
+under stable meteorological conditions. For example, Fig. 1(a) shows high AOD northeast of Lahore, likely the 
+result of stagnant atmospheric conditions and blocking by the Western Himalaya, as discussed below. However, 
+the wind rose alone does not account for the transported smoke from the stubble-burning region. So, we analyze 
+HYSPLIT back trajectories to explain the transport patterns more in the following sections.
+To further understand the roles of local meteorology and secondary particulate formation in hourly PM2.5, 
+we analyzed data from 29 CPCB sensors that included both pollution and meteorology data (Fig. S5). A distinct 
+positive correlation between PM2.5 and CO was noted at several stations, particularly at S19 (r = 0.75), S1 
+(r = 0.65), and S5 (r = 0.60). The higher correlation coefficients for PM2.5 and CO indicate a shared emissions 
+source of stubble burning and consistent accumulation of pollutants during stagnant conditions58. These strong 
+correlations also indicate that CO is a reliable indicator of primary PM2.5 trends during severe air pollution 
+episodes. These matrices also indicate a significant correlation between PM2.5 and RH. Stations S31 (r = 0.65), 
+S18 (r = 0.64), S13 (r = 0.60), and S2 (r = 0.60) demonstrated notably strong positive correlations. The findings 
+indicate that humid and stable atmospheric conditions, common in the post-monsoon season, increase PM2.5 
+accumulation by either reducing vertical dispersion and boundary layer height or promoting secondary 
+aerosol generation via aqueous-phase interactions59. In contrast, stations such as S27 and S34 had diminished 
+relationships between PM2.5 and RH (r = 0.11), signifying geographical diversity in meteorological influences60. 
+Temperature typically exhibited a negative relationship with PM2.5 (r = -0.17 to r = -0.48) and PM10 (r = -0.11 to 
+r = -0.55), consistent with the observations of Tiwari et al.61, indicating that decreased temperature is associated 
+with higher concentrations of PM2.5 and PM10. This association is due to the colder temperatures during stable 
+atmosphere conditions that occur during stagnation events. The pollutant-meteorology correlation identified 
+during this severe event, especially the significant relationships between PM2.5, CO, and RH, highlights the 
+essential influence of both combustion sources and stagnant, humid atmospheric conditions on air quality.
+Although correlation analyses help understand the linear contribution of each meteorological variable to 
+PM2.5 concentration, these relationships are complicated by covariation among individual weather variables62. 
+Thus, Principal Component Analysis (PCA) was used to identify the dominant meteorological modes62,63, leading 
+to the haze event with elevated PM2.5 concentrations. Based on the 7 daily variables (Temp, RH, MSLP, PBLH, 
+LTS, H, and FRP) and their 14 lagged components (variables with postfixes ‘_lag1’ and ‘_lag2’, representing 1 day 
+and 2 day lags, respectively), 21 modes were considered where the first four principal components (PCs) explain 
+approximately 60% of the variance (Figure S6). Figure 4 shows the daily time series for the three dominant PCs 
+and PM2.5 concentrations. For Delhi, although PC1 and PC2 explained more of the variance (Fig. S6), PC3 had a 
+greater correlation (r = 0.49) with daily PM2.5 concentrations and had concurrent peaks. PC3 had loading factors 
+of -0.01, 0.26, 0.06, -0.28, 0.33, 0.15, and 0.32 for Temp, RH, MSLP, PBLH, LTS, H, and FRP, respectively. The 
+meteorological conditions associated with these loadings are representative of high-pressure subsidence leading 
+to stable atmospheric conditions. Similarly, for Lahore, although PC1 and PC2 explain more variance and have 
+greater correlations with daily PM2.5 (r = 0.58 and r = 0.49, respectively), they fail to capture the peak in daily 
+PM2.5 concentrations. The PC score for PC4 shows a somewhat concurrent peak with daily PM2.5 and has the 
+loading factors of -0.07, 0.13, 0.18, -0.13, 0.35, 0.08, and − 0.11, respectively, for Temp, RH, MSLP, PBLH, LTS, 
+H, and FRP, with signs consistent with that of the dominant PC (PC3) in Delhi, except for FRP. The lagged terms 
+for FRP (FRP_lag1 and FRP_lag2) have higher loading factors than those in Delhi, corroborating the finding 
+that PM2.5 in Delhi was immediately affected by stubble burning emissions (i.e., FRP). However, in Lahore, PM2.5 
+concentration was influenced by lagged terms, reflecting the transport of stubble burning emissions. While PCA 
+for Delhi and Lahore highlights that the stubble-burning loadings during the haze event were significant in the 
+presence of high relative humidity and increased atmospheric stability, it doesn’t mean that stubble burning is
+
+=== PAGE 8 ===
+Scientific Reports |        (2026) 16:33938 
+8
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+the sole contributor, as other sectoral emissions at daily resolution were not available and were not accounted 
+for in the analysis.
+To explore the dominant modes of local meteorology and trace gases at the hourly level, we conducted PCA 
+analysis for 29 CPCB stations, with 10 variables (NO, NO2, NOx, SO2, CO, Ozone, Temp, RH, solar radiation 
+(SR), barometric pressure (BP)) and their 30 lagged components (variables with postfixes ‘_lag1’, ‘_lag2’, and 
+‘_lag3’, representing 1 h, 2 h and 3 h lags, respectively). Figure S7 shows the time series of the dominant PC and 
+PM2.5, having the highest correlation coefficients. Station S1 exhibited the highest positive correlation between 
+the dominant PC (PC1) and hourly PM2.5 (r = 0.55), whereas stations S5 and S32 showed the largest coefficient of 
+negative correlation (r = -0.55). Most of these stations had positive loadings for NO, NOx, NO2, RH, and BP, and 
+Fig. 4.  Daily time series of dominant PCs and daily PM2.5 and loading factors of different variables for three 
+dominant PCs for Delhi and Lahore (Daily PM2.5 concentrations are based on US Embassy data for Lahore and 
+the CPCB station (S29) for Delhi).
+
+=== PAGE 9 ===
+Scientific Reports |        (2026) 16:33938 
+9
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+negative loadings for SR (Figure S7). For station S2, which exhibited the highest recorded hourly PM2.5 during 
+this haze event, the loadings for NO2, NOx, SO2, CO, Temp, RH, and SR were 0.14, 0.10, 0.20, 0.22, -0.22, 0.21, 
+and − 0.14, respectively. These loadings highlight that secondary aerosol formation from nitrate precursors may 
+have favored higher PM2.5 concentrations under humid atmospheric conditions at high surface pressure.
+To further explore the relationship between fire activity and PM2.5 concentrations in Delhi and Lahore during 
+November 2024, we performed 48-hr Hybrid Single-Particle Lagrangian Integrated Trajectory (HYSPLIT) back-
+trajectory analyses driven by Weather Research and Forecasting (WRF) model meteorological inputs at a 12 km 
+spatial resolution for trajectories reaching the receptor sites at 12 UTC (Figs. 5 and 6) and at each hour (Fig. 7 (a, 
+b)). These simulations revealed that both cities were influenced by air masses travelling over the stubble-burning 
+Fig. 5.  (a-k) HYSPLIT 48-hr back trajectories with WRF meteorological field for Delhi from 8 to 18 November 
+2024 (Gray dots represent fire locations observed by VIIRS. The blue dots in the back trajectories are spaced 
+at 6 h-interval. Lime green and cyan colors denote Punjab and Haryana states in India, and sandy brown color 
+represents Punjab province in Pakistan.) Note: The maps were created in Python (v3.12.3) using Cartopy 
+(v0.25.0) (https://cartopy.readthedocs.io/stable/) and Matplotlib (v3.8.4) (https://matplotlib.org/3.8.4/) 
+packages.
+
+=== PAGE 10 ===
+Scientific Reports |        (2026) 16:33938 
+10
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+region, particularly the Punjab and Haryana states in India and Punjab province in Pakistan. However, the 
+transport characteristics differed between the two receptor sites.
+For Delhi, most trajectories reaching the receptor location at 12 UTC during the haze episode exhibited 
+relatively long transport distances and larger spacing between successive trajectory endpoints spaced at 6 h (Fig. 5). 
+Also, trajectory height analysis (Table S5) reveals that the air masses reaching Delhi frequently originated from 
+elevated layers (> 500 m AGL) and exhibited longer transport distances, indicating stronger advection and more 
+efficient regional transport. Moreover, the overlap between the trajectories and dense Visible Infrared Imaging 
+Radiometer Suite (VIIRS) and GEO-KOMPSAT-2A Advanced Meteorological Imager (GK2-AMI) fire locations 
+Fig. 6.  (a-k) HYSPLIT 48-hr back trajectories with WRF meteorological field for Lahore from 8 to 18 
+November 2024 (Gray dots represent fire locations observed by VIIRS. The blue dots in the back trajectories 
+are spaced at a 6 h interval. Lime green and cyan colors denote Punjab and Haryana states in India, and sandy 
+brown color represents Punjab province in Pakistan.) Note: The maps were created in Python (v3.12.3) using 
+Cartopy (v0.25.0) (https://cartopy.readthedocs.io/stable/) and Matplotlib (v3.8.4) (https://matplotlib.org/3.8.4/) 
+packages.
+
+=== PAGE 11 ===
+Scientific Reports |        (2026) 16:33938 
+11
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+was particularly strong during 8–11 November and again near the peak pollution period (18 November). These 
+transport characteristics suggest that biomass-burning emissions were readily advected towards Delhi under 
+the northwesterly wind. Thus, the overlap of trajectories and the active fires over the paddy rice region supports 
+the strong positive loading of FRP revealed by the PCA analysis. In contrast, the trajectories arriving at the 
+receptor location in Lahore exhibited shorter transport distances, slower progression, and more recirculating 
+pathways (Table S5). The closer spacing between the trajectory endpoints indicated in Fig. 6 suggests weaker 
+advection and lower trajectory speed in Lahore than in Delhi. Similarly, a larger fraction of trajectory duration at 
+lower altitudes (< 500 m) suggests enhanced atmospheric stagnation and greater recirculation within the Punjab 
+basin. These conditions likely increased pollutant residence times and caused the delayed FRP-PM2.5 response 
+identified in the PCA.
+The representative trajectories (12 UTC) for 10–12 November and 15–16 November for Lahore and 12 and 17 
+November for Delhi did not intersect the region with the largest VIIRS fire cluster. Also, the PM2.5 concentrations 
+in Lahore during 17–18 November were relatively lower than the days with lower fire influence. In contrast, 
+Delhi had higher PM2.5 concentrations during these days, despite the trajectories not aligning perfectly with 
+the VIIRS fire hotspots. This could be because surface-level PM2.5 concentration depends on boundary layer 
+height, atmospheric mixing, transport speed, transport efficiency, and several other meteorological parameters. 
+Moreover, these days with lower fire influence and higher PM2.5 concentrations could also be attributed to local 
+emissions from transport and industrial sectors. Thus, trajectories passing over stubble burning fire hotspots 
+represent favorable conditions for smoke influence but do not directly determine the resulting PM2.5.
+Irrespective of whether the receptor sites were influenced on a particular day by the air masses passing through 
+the VIIRS fire hotspots, the HYSPLIT trajectory frequency plots (Fig.  7(a, b)) based on hourly trajectories 
+highlight the contribution of stubble burning in paddy fields during the haze event to adverse air quality in Delhi 
+and Lahore, as grid cells with fire points contribute more to air masses reaching the receptor sites. However, 
+Fig. 7.  HYSPLIT frequency plots of 48-hr back trajectories at hourly resolution for (a) Delhi and (b) Lahore 
+(The red dots represent VIIRS fire points within the rice paddy fields in Punjab and Haryana states in India 
+and Punjab province in Pakistan); Hourly fraction of unique fires detected by GK2-AMI in (c) Punjab and (d) 
+Haryana in India (The hourly fractions of unique fires with standard deviation is shown in Fig. S10). Note: The 
+maps were created in Python (v3.12.3) using Cartopy (v0.25.0) (https://cartopy.readthedocs.io/stable/) and 
+Matplotlib (v3.8.4) (https://matplotlib.org/3.8.4/) packages.
+
+=== PAGE 12 ===
+Scientific Reports |        (2026) 16:33938 
+12
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+quantitative analysis to distinguish the contribution of stubble burning and local emissions from transport and 
+industrial sectors was beyond the scope of this work. Although air mass frequency was higher in grid cells 
+near the receptor locations, both locations received high-frequency contributions from air masses passing over 
+stubble-burning areas. Delhi was impacted by air masses with 25% to 45% frequency over the stubble-burning 
+region in Haryana, and by air masses with 5% to 20% frequency over the stubble-burning region in Punjab, 
+India. Similarly, Lahore was impacted by air masses with 5% to 45% frequency over the stubble-burning region 
+in the Punjab province of Pakistan, and by air masses over the Punjab state of India, with a frequency ranging 
+from 5% to 10%.
+Compared with VIIRS, GK2-AMI identified additional fire hotspots along the trajectory pathways, 
+particularly during late afternoon and evening periods that are not fully captured by polar-orbiting satellite 
+overpasses (Figures S8 and S9). Furthermore, an increased fraction of hourly contributions to total fire counts 
+was observed at 4 PM and 5 PM local time in the Punjab and Haryana states (Fig. 7(c, d)). This change in 
+diurnal fire activity suggests that relying solely on VIIRS-based fire products may underestimate the temporal 
+evolution of stubble burning during the November haze events. Overall, PCA and trajectory analyses indicate 
+that the regional stubble burning likely contributed to haze formation in both Delhi and Lahore under stagnant 
+atmospheric conditions. However, the temporal response differed between the two cities due to different 
+transport pathways and timing. However, the relative contribution of transported biomass-burning emissions 
+and local anthropogenic sources could not be quantitatively separated due to a lack of chemically speciated 
+PM2.5 observations and hourly emissions derived from geostationary satellites.
+Role of synoptic meteorology and atmospheric stability in haze formation
+To explore the influence of synoptic meteorology on PM2.5 concentrations, we used the upper-level winds and 
+surface pressure based on WRF-derived wind speed at 850 hPa and mean sea level pressure (MSLP), respectively 
+(Fig. 8). While the upper-level winds are not necessarily the main driver of surface pollutant concentrations, 
+we analyze them here because surface wind speed observations are all below 1  m/s, indicating significant 
+uncertainties in both the observed and modeled surface wind speeds. On November 8, 2024, higher wind speeds 
+were observed in Delhi at 850 hPa (11.65 knots) than those in Lahore (5.09 knot). This led to a higher PM2.5 
+concentration in Lahore (516.8 µg/m3) compared to Delhi (180.8 µg/m3). On the contrary, on November 18, 
+2024, lower wind speeds were observed in Delhi (6.06 knots) than in Lahore (8.92 knots), leading to higher 
+PM2.5 concentrations in Delhi (663 µg/m3) than in Lahore (208.9 µg/m3). Similar influences of lower wind 
+speed aloft and elevated PM2.5 concentrations were also observed on November 12 and November 14. Also 
+on November 14, Lahore had an MSLP of 1014 hPa and was in a region with a high MSLP gradient caused by 
+terrain blocking from the Western Himalayan mountains. On November 18, when Delhi recorded the highest 
+daily PM2.5 concentration, the MSLP was 1016 hPa. While the terrain blocking pattern evident in the Lahore 
+region on November 14 had dissipated by November 18, as the 850 hPa winds shifted from southwesterly to 
+northwesterly, the IGP was still under the influence of a surface high-pressure system. These results demonstrate 
+that a high-pressure, low-wind-speed system influenced the high PM2.5 episode in November 2024. These high-
+pressure systems are also reported to have caused high PM2.5 episodes in November 2017 in the IGP37.
+The anticyclonic flow and terrain blocking are also visible in the 700 hPa geopotential height from ERA5 
+during the haze event (Fig. 9). This synoptic flow pattern is similar to that associated with fog formation and 
+poor atmospheric ventilation in the study region64. Before the November 2024 haze event, the center of this 
+high-pressure system was located just west of Pakistan, represented by a cutoff high. During the haze event, a 
+ridge developed along the southern flank of the Himalayas, and Lahore and Delhi were both located immediately 
+south of the barrier beneath closely spaced geopotential-height contours. Then it gradually shifted eastward, 
+with an increasing spatial gradient in the 700 hPa geopotential heights over the Indo-Gangetic Plain (IGP) (Fig. 
+S11). By November 14, the surface high-pressure over Lahore intensified and the subsidence inversion trapped 
+pollutants near the surface, resulting in a peak daily PM2.5 concentration of 621 µg/m3. The increased stability 
+associated with the inversion layer on November 14 was also detected with WRF simulations, as evidenced 
+by an increase in potential temperature with increasing height (Fig. S12). The ridge shifted further eastward, 
+and by November 18, it covered northwest India, including Delhi, and the IGP region. The strong inversion 
+layer that developed on November 17 (Fig. S12) and the weak northwesterly wind that transported smoke from 
+stubble-burning upwind in Haryana and Punjab elevated the daily PM2.5 concentration in Delhi to 663 µg/m3 
+on November 18.
+The synoptic flow was further investigated using geopotential height anomalies. The geopotential height 
+anomalies at multiple pressure levels (Fig. 10) indicate that Lahore and Delhi were under the influence of a 
+high-pressure system in November 2024. Anticyclonic features (high-pressure systems) are visible even at 
+lower altitudes (850 hPa) and become increasingly more prominent at higher elevations (700 hPa, 500 hPa, and 
+250 hPa).
+Additionally, as illustrated in Fig. 11, we examined the east-west vertical cross-section profile, which displays 
+the winds in the region near Delhi and Lahore. The purpose of this investigation was to determine how high-
+pressure systems affected local winds, which in turn influenced the dynamics and transport of air pollutants in 
+the lower troposphere. The vertical cross-section between Lahore and Delhi shows a clear pattern of low wind 
+speeds in the lower troposphere, most likely driven by a near-surface-based temperature inversion, an elevated 
+inversion (a capping inversion), and a shallow planetary boundary layer. Furthermore, the mountains in the 
+region play a critical role in the dynamics of pollutant dispersion65. The topographical features serve as efficient 
+barriers that affect how pollutants spread (e.g., the blocking pattern described above), reducing wind speed and 
+altering airflow patterns. Pollutants tend to build up in urban areas as air is unable to move up and over the 
+mountainous terrain, worsening the air quality.
+
+=== PAGE 13 ===
+Scientific Reports |        (2026) 16:33938 
+13
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+To determine the role of stable atmospheric boundary layers and temperature inversions in haze formation, 
+vertical temperature profiles from the Delhi radiosonde observations were also examined on November 12, 14, 
+17, and 18 (Fig. 12). On November 17 at 12 UTC, when the lowest PBLH (606 m) occurred, there were two 
+temperature inversions, one between 950 and 935 hPa and another between 752 and 724 hPa. Similarly, the 
+next day, on November 18, there was a strong temperature inversion between 797 hPa and 782 hPa, just above 
+the boundary layer, contributing to increased stability in the lower troposphere. This temperature inversion 
+just above the boundary layer may be attributed to being governed by synoptic-scale subsidence66 and could 
+be referred to as capping inversion, which is distinct from the predominantly surface-based boundary-layer 
+inversions frequently reported from the neighboring region of China67–71. Thus, acting as a “lid”, this inversion 
+effectively suppressed vertical turbulent mixing and decreased the PBLH, trapping pollutants in the lower 
+troposphere. To quantify the bulk atmospheric stability in Delhi, we used the Bulk Richardson (Ri_B) number 
+and the heat deficit (i.e., H) for the atmospheric column up to 5500 m AGL, based on radiosonde soundings 
+from November 2024 at 12 UTC (Table S6). The Ri_B value was greater than 0.25 for all days in November, 
+indicating increased atmospheric stability from the high-pressure stagnation, which trapped emissions from 
+local and regional sources in the lower troposphere. Furthermore, the highest H value was observed on 
+November 17 (7.04 × 107 J/m2), followed by November 18 (6.91 × 107 J/m2). This suggests that the strong, stable 
+Fig. 8.  Spatial variation of upper-level winds and surface pressure for 12 UTC (T) from WRF winds at 850 hPa 
+(wind barbs and blue color axis) and mean sea level pressure contours (red lines). Lahore (green star) and 
+Delhi (red star) are also indicated on the figures.
+
+=== PAGE 14 ===
+Scientific Reports |        (2026) 16:33938 
+14
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+Fig. 9.  Upper-level maps at 700 hPa from ERA5, black lines are isopleths of geopotential height (in meters), 
+and the red arrows are wind vectors (in m/s and arrow indicating wind speed). US Embassy stations in Lahore 
+(green star) and Delhi (blue star) are also indicated on the figures. Grey lines represent the coastlines.
+
+=== PAGE 15 ===
+Scientific Reports |        (2026) 16:33938 
+15
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+Fig. 10.  Geopotential height anomalies for November 2024 versus the climatological mean of November 
+1940–2023 for (a) 850 hPa, (b) 700 hPa, (c) 500 hPa, and (d) 250 hPa (the black arrows represent the anomaly 
+of wind speed vectors). Note: The maps were created in Python (v3.12.3) using Cartopy (v0.25.0) (https://carto
+py.readthedocs.io/stable/) and Matplotlib (v3.8.4) (https://matplotlib.org/3.8.4/) packages.
+
+=== PAGE 16 ===
+Scientific Reports |        (2026) 16:33938 
+16
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+atmospheric layers over these two consecutive days led to the buildup of pollution, resulting in the highest PM2.5 
+concentrations on November 18 in the Delhi region.
+Discussion
+This study aimed to identify the role of meteorology during the November 2024 haze event in Delhi and 
+Lahore, a unique case in which fire activity peaked around 4–5 PM local time, while polar-orbiting satellite 
+detections at 1:30 PM local time missed most of these evening fires. The study demonstrates that the haze 
+event was characterized by unusually persistent atmospheric stagnation combined with abundant emissions of 
+atmospheric pollutants, resulting in extremely elevated PM2.5 concentrations (hourly concentrations exceeding 
+900 µg/m3 and daily concentrations reaching 696 µg/m3).
+A consistent feature throughout the event was the co-occurrence of weak lower-tropospheric wind speed 
+and high mean sea level pressure. At the surface level, wind speeds in both Lahore and Delhi were less than 
+1 m/s, and at 850 hPa, wind speeds were lower on days with the highest PM2.5 concentrations than other days; 
+also, there was no precipitation, signifying the impact of atmospheric stagnation72,73. The significant positive 
+correlation between PM2.5 and relative humidity (RH) (r = 0.46 and 0.77, respectively for Delhi and Lahore) and 
+lower tropospheric stability (LTS) (r = 0.54 and 0.40, respectively for Delhi and Lahore), negative correlation 
+between PM2.5 and planetary boundary layer height (PBLH) (r= -0.39 and − 0.12, respectively for Delhi and 
+Lahore) in November 2024, and the low vertical velocity on days with the highest PM2.5 concentrations, further 
+Fig. 11.  ERA5-derived vertical cross-section profiles of wind vectors (derived from u and w components) 
+and horizontal wind speed (shown by shading) over the transect passing through Delhi and Lahore. The black 
+shading represents the terrain features. The left and right ends of the rectangular box represent Lahore and 
+Delhi, respectively. Note: The vertical velocity is scaled by 100 for the wind vector.
+
+=== PAGE 17 ===
+Scientific Reports |        (2026) 16:33938 
+17
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+highlight the role of weaker vertical mixing, which caused stronger stability and favored haze formation. 
+Moreover, a 700 hPa ridge below the Himalayan barrier moved eastward from Pakistan to northwest India 
+between 14 and 18 November eventually covering the Indo-Gangetic Plain (IGP). It caused subsidence and 
+resulted in elevated temperature inversions, and the highest 24-hour PM2.5 concentration shifted from Lahore 
+to Delhi. The positive geopotential height anomalies further emphasize the prominence of the high-pressure 
+system in the surrounding areas of Lahore and Delhi. Furthermore, radiosonde observations in Delhi captured 
+elevated inversions on November 14–20 in the lower troposphere (950 − 700 hPa), which suppressed turbulent 
+ventilation and favored pollution accumulation. The mechanism of anticyclonic stagnation and weak winds 
+amplifying particulate pollution is consistent with prior observations in the IGP37. The LTS stability mechanism 
+that caused the November 2024 haze event is comparable to a multidecadal study from India38. However, the 
+increased evening fires in November 2024 may have intensified atmospheric stability, leading to the highest 
+PM2.5 concentrations in Delhi and Lahore over the past 5 years.
+The satellite-derived CO showed a larger positive anomaly over Lahore than over Delhi. In comparison, the 
+NO2 tropospheric columns showed a larger negative anomaly in Delhi than in southwestern Lahore, and a slight 
+positive anomaly in southeastern and northern Lahore. This could mean a greater contribution of transport 
+sector emissions in Lahore compared to Delhi. While half of the total CPCB sensors (36) observed higher NO2 
+surface concentrations, two-thirds of CPCB stations observed higher CO, SO2, and ozone concentrations in 
+Fig. 12.  Delhi radiosonde skew-T log-P diagrams with temperature (red), dew point temperature (green), and 
+planetary boundary layer height (horizontal black line) at 12 UTC (T) for (a) 12 November, (b) 14 November, 
+(c) 17 November, and (d) 18 November.
+
+=== PAGE 18 ===
+Scientific Reports |        (2026) 16:33938 
+18
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+November 2024 than the average November concentrations from 2019 to 2023. The higher positive loadings of 
+NO, NO2, NOx, RH, and BP, as identified by principal component analysis of hourly datasets at most stations, 
+likely indicate the formation of secondary aerosols under stagnant, humid conditions. Thus, meteorology and 
+secondary particulate matter formation may have played critical roles in the development of the November 2024 
+haze.
+Although this haze occurred during the stubble-burning season (November in the post-monsoon season), 
+polar-orbiting satellite-derived fire counts and fire radiative power (FRP) were lower than the climatological 
+mean (2003–2023). Recent studies highlight that the observations from polar-orbiting satellites do not completely 
+account for the stubble-burning fire counts because of their limited temporal sampling43. The increased hourly 
+fire counts during the evening hours of November 2024, based on GEO-KOMSAT-2A Advanced Meteorological 
+Imager (GK2-AMI) observations, showed that a significant number of these fires in the Punjab and Haryana 
+states of India were missed by polar-orbiting satellite sensors such as MODIS and VIIRS at 1:30 PM local 
+overpass time. Also, the HYSPLIT back trajectories show that the air masses passed over the stubble-burning 
+region before reaching the Delhi and Lahore receptor sites, suggesting that both cities were impacted by the 
+increased fire activity in the evening hours.
+We qualitatively concluded that the increased fire activity in the evening hours, observed by GK2-AMI, 
+played a crucial role in the elevated air pollution concentrations during stagnant conditions, based on HYSLIT 
+back-trajectory plots, but we do not report the relative contribution of evening versus afternoon fires. Also, we 
+could not conduct source apportionment analysis to identify the relative contributions of different emission 
+sectors (i.e., traffic and industrial emissions versus biomass burning) to haze formation due to the lack of 
+publicly available chemically speciated PM2.5 concentration data. Furthermore, we did not conduct emission-
+tagged HYSPLIT or chemical transport model simulations using existing emission data, because the biomass 
+burning emissions estimates are based on polar-orbiting satellites and are likely to underestimate evening fire 
+activity. Thus, future work should aim to derive new fire emissions inventories at hourly temporal resolution 
+based on diurnal fire activity information observed by geostationary satellite sensors, such as the GK2-AMI, 
+the Advanced Himawari Imager onboard Himawari-8, the Advanced Geostationary Radiation Imager onboard 
+FengYun-4 A, and the multi-spectral imager onboard the Indian National Satellite- 3D second repeat (INSAT-
+3DS). With these hourly emissions, future research could help estimate the contribution of evening-time stubble 
+burning on haze formation. Also, source apportionment studies using chemical speciation data, combined with 
+positive matrix factorization and chemical mass balance models, can provide estimates of the contributions of 
+different emission sources during haze events.
+Recurrence of extreme haze events, such as the November 2024 event, challenges the implementation of the 
+National Clean Air Program of India, the National Clean Air Policy of Pakistan, and the Policy on Controlling 
+Smog of Punjab, Pakistan. Unless fully implemented, the current air quality policies and initiatives in South Asian 
+countries would be unable to control emissions associated with a future increase in Gross Domestic Product, 
+resulting in more emissions of fine particulate matter precursors74. South Asian governments can learn from air 
+quality policies in China, Europe, and the United States (US), which have delivered benefits to public health and 
+the economy through well-structured abatement strategies74. These strategies include establishing regulatory 
+frameworks that sets emission/ air quality targets across airsheds rather than administrative boundaries, creating 
+central institutions that ensures accountability, transparency, and technical support to local governmental 
+bodies, allowing local authorities to implement decentralized plans tailored to local conditions abiding by the 
+central rules, and initiating economic incentives such as taxes, subsidies, grants, and emission trading to help 
+curb air pollution. Similarly, reduced air pollution emissions have significantly reduced regional ambient air 
+pollution in other parts of the world75,76, and alternatives to crop-residue burning are known to be profitable 
+for farmers in India9. Also, the World Bank74 has promoted a three-phase roadmap for airshed-wide air quality 
+management for South Asia that includes better air quality monitoring and building institutions for analyzing 
+airsheds, additional and joint targets for abatement by installing cleaner cookstoves, reduction of emissions from 
+brick kilns, small industries, and agriculture waste burning, and mainstreaming air pollution in economy by 
+initiating taxes for air pollution, creating markets for emission trading, and mobilizing fundings.
+Thus, regional efforts to abate air pollution in Lahore, Delhi, and neighboring states within the same airshed 
+would be more effective and less expensive than local-level emissions-reduction strategies. However, eliminating 
+emissions during the haze seasons may be difficult, and even if these cities were to reduce emissions, meteorological 
+variability within the airshed can exacerbate the recurring haze events. Also, the recent initiatives to reduce air 
+pollution during haze events in Delhi, such as smog towers77 and cloud seeding78, have been found ineffective. As 
+we cannot control regional meteorological changes, we may require additional mitigation strategies, including 
+limiting anthropogenic and biomass-burning emissions before and during stable atmospheric conditions. Recent 
+policy initiatives in both Delhi and Lahore provide an important foundation for such an approach. In Delhi, 
+the Commission for Air Quality Management’s Graded Response Action Plan (GRAP) progressively activates 
+emergency control measures according to a 3-day forecast of the air quality index (AQI) using meteorological 
+predictions, to reduce emissions and limit exposure to harmful air79. In contrast, the Government of Punjab, 
+Pakistan rolled out the Roadmap for Smog Mitigation in Punjab in October 2024, which targets multiple sectors 
+including agriculture, transport, industry, brick kilns, municipal waste, fuel quality, enhanced monitoring, and 
+public awareness throughout the year80. Following these interventions, the Punjab Government Environmental 
+Protection Agency reported substantial improvement in air quality of Lahore in November 2025 compared to 
+November 2024, with a decline in daily peak PM2.5 by 56% and monthly average PM2.5 by 37%81. While these 
+improvements in air quality are encouraging, identifying the relative contributions of meteorological influences 
+and policy interventions needs further research. Furthermore,  meteorological forecast products can guide 
+emission control strategies by providing information on future haze-favoring meteorological conditions to 
+governmental bodies, which can issue advisories to reduce vehicle use, prohibit residential biomass burning, and
+
+=== PAGE 19 ===
+Scientific Reports |        (2026) 16:33938 
+19
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+advise farmers on when to limit stubble burning. Similar emissions control strategies based on meteorological 
+and air pollution forecast systems have been successfully implemented in multiple countries. In the US, several 
+states practice prescribed wildland fire burning to manage fuels and reduce the likelihood of severe wildfire 
+events82, but only under conducive meteorological conditions83. A recent executive order from the President of 
+the US promoted these initiatives on prescribed burning, and the Environmental Protection Agency included 
+this in the Clean Air Act State Implementation Plans84,85. Similarly, several states in the mountainous region of 
+the US have targeted programs to reduce emissions from residential wood combustion for heating (e.g., wood 
+fireplaces, wood stoves, pellet stoves, and coal-burning stoves) during winter inversions and stable atmospheric 
+conditions to prevent PM2.5 concentrations from exceeding unhealthy levels. These include the No Burn Days 
+program in Utah, Nevada’s Burn Code program, Colorado’s indoor burning restrictions, and California’s Rule 
+445 to curtail wood burning, enforced by the South Coast Air Quality Management86–89. These measures are 
+associated with a long-term decline in Organic Carbon-rich contributions to ambient PM2.5 during the winter 
+season, linked to local policies and initiatives to limit residential biomass burning90. Similarly, in Europe, 
+Stuttgart’s Feinstaubalarm (fine dust alert) was introduced between 2016 and 2020 and was activated when 
+the German Weather Service predicted diminishing air movement on two successive days, prohibiting the use 
+of fireplaces and limiting the use of cars91. After the city achieved statutory particulate matter thresholds, the 
+Feinstaubalaram was discontinued in April 2020. Moreover, Beijing’s Heavy Air Pollution Contingency Plan 
+in China uses a three-tier alert system (Yellow/Orange/Red) based on Air AQI forecast thresholds of 2, 3, and 
+4 consecutive days exceeding AQI of 200, which mandate stringent emissions-reduction strategies92. The first 
+red alerts of 2015 in Beijing reduced ambient PM2.5 concentrations by approximately 10–20%93, and several 
+initiatives in northern China, including Beijing, have prevented nearly 54,000 premature deaths between 2018 
+and 202293. Furthermore, China’s 2026 Ecological and Environmental Law relaxed the crop straw-burning ban 
+and has promoted burning in controlled zones, guided by local governments and carried out under favorable 
+meteorological conditions. We propose a similar framework for controlling biomass-burning emissions in 
+South Asia94. This work, with WRF-HYSPLIT simulations and satellite fire-counts analyses, suggests that the 
+timing of biomass-burning emissions relative to atmospheric stability can strongly favor haze formation in our 
+study domain. Hence, forecast-guided interventions on stubble burning and biomass-burning activities during 
+haze-favoring meteorological conditions- as demonstrated by tiered alert systems in China, weather-triggered 
+restrictions in Europe, and prescribed burning frameworks in the US- could form an effective and internationally 
+validated mitigation strategy for South Asia.
+Methods
+Ground and satellite-based data
+The PM2.5 datasets analyzed in this study are based on ground-based air quality observatories located at US 
+consulates in the urban centers of Delhi and Lahore. We screened the hourly data based on the quality control 
+column (QC Name) to remove the PM2.5 concentration data for ‘QC Name’ = ‘Suspect’ and ‘QC Name’ = 
+‘Missing’, and kept only those data for ‘QC Name’ = ‘Valid’. These monitoring sites are located within institutional 
+compounds, away from industrial hotspots, and can be considered representative of urban background 
+conditions. In addition to these datasets, we used PM2.5, temperature, relative humidity, wind speed, and wind 
+direction from 36 continuous ambient air quality monitors in Delhi. We obtained the hourly concentration data 
+from the Central Pollution Control Board (CPCB) database. The measurement errors in data obtained from the 
+CPCB monitoring stations were typically reported to be less than 5%95,96. For CO and ozone, we obtained daily 
+means by calculating the maximum of 8-hour moving averages for at least 6 hourly observations over the 24 h97. 
+For other parameters, we obtained daily means for days with at least 18 h of valid data.
+We used the quality-assured Level-3 (gridded) Moderate Resolution Imaging Spectroradiometer (MODIS) 
+Multi-Angle Implementation of Atmospheric Correction (MAIAC) aerosol optical depth (AOD), Tropospheric 
+Monitoring Instrument (TROPOMI) UV aerosol index (AI), tropospheric NO2 column, and CO column data at 
+the spatial resolution of 1 km from the Google Earth Engine (GEE) data portal. To obtain higher-quality AOD 
+data from GEE, we set QA to 0 for bits 8–11. GEE utilizes the ‘harpconvert’ tool to convert Level 2 data to Level 
+3, removing pixels with a QA value of less than 80% for UVAI, 75% for tropospheric NO2 column, and 50% for 
+CO column. We used MODIS and VIIRS fire counts and fire radiative power (FRP) to study the progression of 
+open fires in the study domain. To ensure the highest quality fire datasets are selected, we only selected those 
+MODIS fire points having a ‘confidence’ value greater than 30, and those VIIRS fire points having ‘nominal’ or 
+‘high’ confidence level98,99. Similarly, we used fire products for the Punjab and Haryana states of India based 
+on the Advanced Meteorological Imager (AMI) sensor onboard the GEO-KOMSAT-2 A geostationary satellite 
+(GK2-AMI)100.
+Radiosonde data utilized in this study were obtained from the University of Wyoming’s upper-air archive. We 
+used PBLH from 7 stations in India (Delhi, Srinagar, Kolkata, Guwahati, Ahmedabad, Nagpur, and Bhubaneswar) 
+for November 2024 to compare with PBLH calculated by WRF and ERA5. For Lahore, there were no radiosonde 
+data during the study period, so we selected the nearest radiosonde station in Jammu. These soundings were 
+conducted at standardized launch times (0000 UTC and 1200 UTC), offering comprehensive vertical profiles of 
+atmospheric pressure, temperature, humidity, potential temperature, and wind. Despite advancements in vertical 
+resolution at many global stations in recent years, radiosonde observations across much of Asia remain limited 
+in temporal resolution. Additionally, networks in South Asia remain sparse. Several approaches are commonly 
+employed to determine PBLH from radiosonde data, including the parcel method101, the gradient method102,103, 
+the temperature inversion layer height technique103, and the Richardson number method104,105. Seidel et al.106 
+provided a detailed review comparing these techniques, highlighting their respective strengths, limitations, and 
+methodological differences. Considerable uncertainties exist among these methods, and none offers a universally 
+accurate determination of PBLH across all conditions. Each method has inherent limitations and performs best
+
+=== PAGE 20 ===
+Scientific Reports |        (2026) 16:33938 
+20
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+under specific atmospheric conditions, making it crucial to select an approach tailored to the research focus. 
+Based on a long-term radiosonde data analysis, Seidel et al.106 concluded that the bulk Richardson number 
+method107 is the most appropriate for PBLH climatology studies. This method calculates a dimensionless ratio of 
+buoyancy-induced suppression to shear-induced turbulence generation, thereby integrating both dynamic and 
+thermodynamic influences. Its robustness across both convective and stable boundary layer regimes, as well as 
+its effectiveness even with radiosonde data of limited vertical resolution, provides a clear advantage over other 
+techniques108. The formula for this method is given as:
+	
+di spl a
+y
+-
+eq-
+E
+qu1
+
+(1)
+where g denotes gravitational acceleration, while θv refers to the virtual potential temperature. The horizontal 
+wind components, u and v, are expressed in meters per second. The variable z represents altitude above the 
+surface, with z and s corresponding to atmospheric properties at a given height and at the surface, respectively. 
+The friction velocity is denoted by u*, and the associated friction term bu*
+2 is considered negligible due to its 
+comparatively small magnitude relative to the primary term in the denominator107. As described by Stull109, 
+surface-layer turbulence is typically present when the bulk Richardson number (Ri) remains below the critical 
+threshold of 0.25. To estimate PBLH, Ri values are computed at each radiosonde level using Eq. (1), and the 
+profile is evaluated upward from the surface. When Ri first exceeds 0.25, the corresponding height is determined 
+by linear interpolation between that level and the one immediately below, identifying the altitude at Ri = 0.25 as 
+the boundary-layer height.
+To calculate the lower tropospheric stability (LTS), for 700 hPa relative to the surface, we used Eq. (2), 
+following a previous work in India38,41:
+	
+dis p lay- e q-Equ2
+
+(2)
+where θ700 is the potential temperature at 700 hPa, and θsurface is the potential temperature at the surface (first 
+level).
+Although Delhi and Lahore are not valleys, they are located in basins near the extreme topography of the 
+adjacent Himalayas, which contributes to the formation of stable atmospheric boundary layers. So, for calculating 
+the heat deficit, a measure of bulk atmospheric stability, we used the following formula110:
+	
+d i sp
+l
+a
+y
+- eq- Equ 3
+
+(3)
+where cp is the specific heat of air at constant pressure, ρ is the density of air, θh is the potential temperature at the 
+top of the inversion layer (we selected a constant h of 5500 m for the analysis), and θz is the potential temperature 
+at each observed height.
+ERA5 meteorological data
+The European Centre for Medium-Range Weather Forecasts (ECMWF) serves as a leading institution in global 
+weather prediction and atmospheric reanalysis. Its fifth-generation reanalysis product, ERA5, was developed to 
+replace the earlier ERA-Interim dataset111–113. ERA5 incorporates a wide range of observational inputs, from 
+surface measurements to upper-atmospheric data, and includes a back extension covering the years 1950 to 1979, 
+released in November 2020. This dataset offers global coverage at a horizontal resolution of 0.25° × 0.25° over 
+70 years. A notable advancement of ERA5 over its predecessor lies in the adoption of the Integrated Forecasting 
+System (IFS cycle 41r2), specifically adapted for reanalysis applications. This enhancement has led to significant 
+improvements in data fidelity and reliability114. We used the u- and v-components of wind, and geopotential 
+height at 850 hPa, 700 hPa, 500 hPa, and 250 hPa pressure levels. We also used u- and w- components of wind 
+at different pressure levels to extract vertical wind cross-sections. All ERA5 data were obtained from Climate 
+Data Store. The performance analysis of the meteorological data derived from ERA5 was conducted against the 
+ground-truth obtained from the CPCB database and radiosonde data (results provided in Table S7).
+WRF run set-up
+The Weather Research and Forecasting model (WRF version 4.5.2) was used to simulate the diurnal variations of 
+meteorological parameters. The center of the model domain was at 80.440°E, 29.014°N, and the parent domain 
+with 36 km resolution included 122 grid points in the east-west direction and 76 grid points in the north-
+south direction, using a Lambert conformal conic projection (Fig. 13). Similarly, the nested domain with 12 km 
+resolution included 20 and 14 grid points, respectively, in the east-west and north-south directions. Initial and 
+lateral boundary conditions for the meteorological fields were prepared using the NCEP FNL (Final) Operational 
+Global Analysis data. The data is available at a spatial resolution of 1°×1° and temporal resolution of 6 h at 27 
+vertical levels. The simulation period was from November 5 to November 18, 2024, with a time step of 90 s, and 
+model output was stored every hour. The first 3 days of model output were discarded to account for model spin-
+up. The combinations of the WRF physics scheme used for four different runs are tabulated in Table S8.
+The performance analysis of the meteorological data derived from the second WRF output (WRF2-MYJ) 
+was conducted using radiosonde PBLH data and meteorological data from the CBPC station (Fig. S13), and the 
+results were compared with ERA5 (Table S7). For relative humidity and temperature, ERA5 performed better, 
+whereas WRF2-MYJ performed better for wind speed, wind direction, and PBLH.
+
+=== PAGE 21 ===
+Scientific Reports |        (2026) 16:33938 
+21
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+HYSPLIT run setup
+We conducted back-trajectory simulations using the Hybrid Single-Particle Lagrangian Integrated Trajectory 
+(HYSPLIT) model, developed by the Air Resources Laboratory (ARL) of the National Oceanic and Atmospheric 
+Administration (NOAA)115, to ascertain the origin of air masses reaching the receptor sites. We converted the 
+WRF meteorological output to ARL format using the ‘arw2arl’ executable in HYSPLIT. We used bash scripting 
+on a Linux machine for pre-processing WRF meteorological data, running HYSPLIT simulations, and post-
+processing the HYSPLIT output. We conducted 48-hour back trajectories at the receptor locations in Delhi and 
+Lahore at an altitude of 500 m above ground level (AGL). This simulation height was selected based on a long-
+term study conducted by Ghosh et al.116 in multiple cities in India. This simulation height also ensures that the 
+trajectories do not exit the boundary layer, as the lowest PBLH during the study period was 606 m. The back 
+trajectory simulations were conducted for each hour from 8 to 18 November 2024.
+HYSPLIT computes the position of the trajectory from the average velocity as the initial position (P) and the 
+first-guess point (P′). The first-guess point is given by,
+	
+d isp l ay- e q-Eq u 4
+
+(4)
+where P(t) is the initial position, V(P, t) is the velocity of the air mass at the initial position, and Δt is the 
+integration time step. Thus, the final position is given by,
+	
+dis p lay - eq-E q u
+5
+
+(5)
+The integration time step can vary from 1 min to 1 h and can be computed as,
+	
+disp
+lay-eq-Equ6
+
+(6)
+For the horizontal direction, the integration of the position vector is done in grid units, and for the vertical 
+direction, normalized sigma coordinates are used. Sigma is defined as,
+	
+d i spla y -
+eq-E q u7 
+(7)
+where z is the height in mean sea level pressure to be converted to sigma, zgl is the height of the ground level, and 
+ztop is the scaling height of the model top (the default value is 25 km).
+We analyzed the back trajectories at 12 UTC for the receptor locations at Delhi and Lahore by overlaying 
+them with fire points from VIIRS and GK2-AMI. For the haze period (8–18 November 2024), we conducted 
+frequency analysis for hourly back-trajectory ‘tdump’ files. The trajectory frequency (Fi, j) was calculated as the 
+ratio of the total number of trajectories (Ti, j) advancing through each grid (i, j) to the total number of trajectories 
+(n) under consideration for the analysis, as below:
+	
+disp l ay-eq-Eq
+u8
+
+(8)
+Fig. 13.  Study domain for WRF simulation (parent domain, d01 has a resolution of 36 km, and the nested 
+domain, d02 has a resolution of 12 km; all spatial data visualization was conducted for d02). Note: The map 
+was created in Python (v3.12.3) using Cartopy (v0.25.0) (https://cartopy.readthedocs.io/stable/) and Matplotlib 
+(v3.8.4) (https://matplotlib.org/3.8.4/) packages.
+
+=== PAGE 22 ===
+Scientific Reports |        (2026) 16:33938 
+22
+| https://doi.org/10.1038/s41598-026-63281-w
+www.nature.com/scientificreports
+Statistical analysis for the identification of the dominant meteorological mode
+We employed Principal Component Analysis (PCA) to identify the dominant meteorological patterns linked 
+to elevated PM2.5 concentrations in Delhi and Lahore. We utilized surface meteorological measurements, 
+radiosonde soundings, and MODIS fire radiative power  (FRP) for daily PCA analysis. To include the days 
+preceding and following the November haze event, we selected the whole month to understand the key 
+contributors to the elevated air pollution episode. The hourly principal components (PCs) were derived as linear 
+combinations of meteorological variables and concentrations ofgaseous pollutant species. These components 
+represented specific meteorological modes, with their loadings indicating contributions of each variable to the 
+overall pattern observed during high-PM2.5 days. PC modes showing strong loads were interpreted as indicative 
+of the prevailing weather conditions associated with elevated particulate matter.
+PCA was conducted by aggregating individual principal components (U1, U2, U3, …, Un), each representing 
+a distinct linear combination of the underlying meteorological variables, Xk (as described in previous 
+studies62,63,117). The computation of each PC involved the temporal mean and standard deviation (σk) of the 
+corresponding variable Xk, along with the coefficients from the orthogonal transformation matrix (akj), as 
+expressed in the following formulation:
+	
+di spl a
+y
+-
+eq-
+Equ 9
+
+(9)
+Each principal component (PC) represents a distinct meteorological mode, characterized statistically through 
+the factor loadings of individual meteorological variables. In this study, the daily time series Uj(t), corresponding 
+to these modes, was analyzed to capture the typical atmospheric features associated with each component. 
+Prior research employing similar methodologies has identified specific PCs with strong correlations to PM2.5 
+concentrations, highlighting them as key meteorological drivers of particulate matter variability117,118.
+Data availability
+All data used in this study are publicly available. MODIS MAIAC AOD and TROPOMI aerosol index data can 
+be obtained from Google Earth Engine: https://earthengine.google.com/. The US Embassy’s air quality data was 
+obtained from AirNow: https://www.airnow.gov/international/us-embassies-and-consulates/. CPCB air quality 
+and surface meteorology data can be obtained from the CPCB data portal: https://cpcb.nic.in/. MODIS fire 
+data can be obtained from the NASA FIRMS: https://firms.modaps.eosdis.nasa.gov/active_fire/. The radiosonde 
+soundings are available at the University of Wyoming Atmospheric Science Radiosonde Archive: https://weath
+er.uwyo.edu/upperair/sounding.shtml. NCEP FNL (Final) Operational Global Analysis data used for the WRF 
+initial and boundary conditions are available at https://rda.ucar.edu/datasets/d083002/. The single and pressur
+e-level ERA5 reanalysis data are available at the Climate Data Store: https://cds.climate.copernicus.eu/.
+Code availability
+The source code for the WRF model used in this study is publicly available at https://github.com/wrf-model/W
+RF. We used Python for analysis and visualization, and the code can be made available upon reasonable request 
+to the corresponding author.
+Received: 30 March 2026; Accepted: 17 July 2026

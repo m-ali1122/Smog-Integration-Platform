@@ -1,0 +1,585 @@
+=== PAGE 1 ===
+Air Quality in the New Delhi Metropolis under
+COVID-19 Lockdown
+Dewansh Kalonia,b,∗, Yee Hui Leec, Soumyabrata Devb,d,∗∗
+aBirla Institute of Technology and Science, Pilani, India
+bADAPT SFI Research Centre, Dublin, Ireland
+cSchool of Electrical and Electronic Engineering, Nanyang Technological University,
+Singapore, Singapore
+dSchool of Computer Science, University College Dublin, Ireland
+Abstract
+Air pollution has been on continuous rise with increase in industrialization in
+metropolitan cities of the world. Several measures including strict climate laws
+and reduction in the number of vehicles were implemented by several nations.
+The COVID-19 pandemic provided a great opportunity to understand the daily
+human activities eﬀect on air pollution. Majority nations restricted industrial
+activities and vehicular traﬃc to a large extent as a measure to restrict COVID-
+19 spread. In this paper, we analyzed the impact of such COVID19-induced
+lockdown on the air quality of the city of New Delhi, India. We analyzed the
+average concentration of common gaseous pollutants viz. sulfur dioxide (SO2),
+ozone (O3), nitrogen dioxide (NO2), and carbon monoxide (CO). These concen-
+trations were obtained from the tropospheric column of Sentinel-5P (an earth
+observation satellite of European Space Agency) data. We observed that the city
+observed a signiﬁcant drop in the level of atmospheric pollutant’s concentration
+for all the major pollutants as a result of strict lockdown measure. Such ﬁndings
+are also validated with pollutant data obtained from ground based monitoring
+stations. We observed that near-surface pollutant concentration dropped signif-
+∗A part of this research was conducted while D. Kaloni was doing an internship at ADAPT
+SFI Research Centre, Dublin, Ireland.
+∗∗Corresponding author. Email: soumyabrata.dev@ucd.ie, Tel.: + 353 1896 1797.
+Email addresses: f20170688@pilani.bits-pilani.ac.in (Dewansh Kaloni),
+EYHLee@ntu.edu.sg (Yee Hui Lee), soumyabrata.dev@ucd.ie (Soumyabrata Dev)
+arXiv:2203.02258v1  [physics.ao-ph]  4 Mar 2022
+
+=== PAGE 2 ===
+icantly by 50% for PM2.5, 71.9% for NO2, and 88% for CO, after the lockdown
+period. Such studies would pave the path for implementing future air pollution
+control measures by environmentalists.
+Keywords:
+Sustainable Development Goals (SDG), Lockdown, Atmospheric
+pollutant analysis, Time series analysis, Air quality, TROPOMI
+1. Introduction
+Air pollution is one of the most important sustainability concerns faced by
+most of the developed nations of the world [1]. It is identiﬁed in the Sustainable
+Development Goals (SDG): Goal 3 (Good Health and Well-being) [2] and Goal
+11 (Sustainable Cities and Communities) [3]. Guégana et al. in [2] discusses
+SDG: Goal 3 (Good Health and Well-being) and the need for integrative thinking
+in public and animal health for developing countries. Furthermore, Vaidya and
+Chatterji in [3] discuss SDG 11 and the new urban agenda for addressing global
+sustainability at an urban scale. The occurrences of forest ﬁres that happen
+at sporadic intervals also lead to increased air pollution [4]. The recent onset
+of COVID-19 (C19) and its associated lockdown led to an increased awareness
+of this pressing issue.
+Jia et al.
+in
+[5] showed insigniﬁcant impact on air
+quality due to lockdown in Memphis, US using ground based monitoring data,
+in comparison to previous months. Similar observations were observed in the
+city of New York, US, where Zangari et al. observed that there was no signiﬁcant
+air quality changes in New York because of the COVID-19 pandemic [6]. On the
+other hand, a city like Delhi, India known for severe air pollution issues showed
+a large contrast for noticeable observations in our study both with satellite and
+ground based data.
+The lockdown induced by the COVID-19 pandemic observed a decrease in
+atmospheric pollutants around the globe. Owing to the complete halt of vehicu-
+lar traﬃc and reduction in industrial activities, we observed a positive impact on
+the amount of atmospheric pollutants and the overall air quality. The lockdown
+because of COVID-19 pandemic has provided the environmental researchers an
+1
+
+=== PAGE 3 ===
+opportunity to analyze the atmospheric pollutants in ﬁner scale. Bourdrel et
+al. in [7] attempted to provide a relationship between air quality and chronic
+diseases in the context of COVID-19. Similar work on the relationship between
+air pollution and COVID-19 infections and mortality was performed by Ali and
+Islam in [8]. Furthermore, Nigam et al. in [9] identiﬁed the positive eﬀects of
+COVID-19 in the industrial cities of Ankleshwar and Vapi in India. They noted
+a massive decrease in the concentration of NO2 in the atmosphere, owing to the
+halt in industrial activities. Karaer in [10] analyzed the 67 Florida Counties to
+present the strong correlation between the drop in NO2 concentrations (from
+Sentinel-5p) and Vehicle Mile Traveled (VMT) estimates from cell phone mo-
+bility records. Kaloni et al. performed a systematic analysis on the impact of
+COVID-19 on the air pollution of Dublin city [11]. Franch-Pardo et al. in [12]
+provided a systematic review of 221 scientiﬁc articles published in 2020 that
+used spatial and GIS technologies to understand the dynamics of COVID-19.
+Doolette et al. investigated the atmosphere from the context of nanoparticle
+fertilizer in precision agriculture [13]. Such recent works reveal that there is a
+promising opportunity for researchers to analyze the atmospheric pollutants, in
+the context of COVID-19 pandemic.
+In this paper, we focused our case study on the city of New Delhi in India.
+The primary reasons of choosing New Delhi was because this city has a his-
+torical problem of poor air quality, and therefore it provided us an opportune
+moment in performing such atmospheric analysis. The city of New Delhi has its
+long-lasting history with high pollution levels [14]. Traditionally, government
+introduced several measures including plying of odd and even numbered vehicles
+on alternative days, and introduction of CNG vehicles [15, 16]. However, there
+was an insigniﬁcant improvement in Air Quality Index (AQI) [17]. The AQI
+level stayed in severe and very poor category [18]. However, with the introduc-
+tion of lockdown owing to C19 pandemic, we observed a signiﬁcant improvement
+in AQI level, and reached the moderate category during the lockdown .
+2
+
+=== PAGE 4 ===
+In this paper,1 we discussed the impact of the lockdown induced by the C19
+pandemic on the atmospheric air quality. The novel contributions of this paper
+are as follows:
+• Systematic analysis of the impact of lockdown on air quality;
+• Subjective and objective validation of improved air quality from satellite
+and ground-based data; and
+• Release of open-source code and datasets for further benchmarking by the
+community.
+The rest of the paper is arranged as follows. Section 2 discusses the TROPOMI
+instrument of Sentinel-5P data that is used for our analysis and the data format
+of ﬁles obtained from the sources. Section 3 discusses with the methodology
+used to obtain large sized satellite data and resolving it to usable form. Sec-
+tion 4 brieﬂy explains the change in nitrogen dioxide over the Central India
+region, followed by discussion on concentration of harmful gases in the atmo-
+sphere of Delhi using satellite data. Section 5 correlate satellite data with the
+ground-based monitoring station data and thereby conﬁrming our ﬁndings with
+regard to harmful gases. Finally, Section 6 concludes the paper and discusses
+the future work.
+2. Air Quality Monitoring Datasets
+Copernicus, an European Union’s Earth Observation Programme consists
+of several satellites. The Sentinel-5P is one of the Earth Orbit Polar Satellite
+System collecting data on trace gases concentration, climate and air quality.
+2.1. TROPOMI
+TROPOMI stands for TROPOspheric Monitoring Instrument and is a satel-
+lite instrument attached to Sentinel-5P to examine the air quality with the best
+1In the spirit of reproducible research, code used to obtain plots and results is shared at
+https://github.com/dkaloni/LockdownAnalysis.
+3
+
+=== PAGE 5 ===
+accuracy to date [19]. TROPOMI consists of four detectors that can detect
+wavelength in the shortwave infrared, near-infrared, and UV–visible covering a
+large portion of spectrum range. TROPOMI provides the best resolution data to
+study concentration of gases like sulfur dioxide, nitrogen dioxide, formaldehyde,
+methane, ozone, carbon monoxide, and aerosols present in the atmosphere [20].
+Sentinel-5P’s TROPOMI is the primary source of data for this study. It
+consists of two-dimensional detector collecting data in strips of Earth. Satellite
+moves 7 km in the period of nearly 1s. Direction along the track of the satellite
+is 2600 km whereas along the track direction it is 7 km.
+2.2. Ground-Based Monitoring Station Data
+In addition to the satellite data [21, 22], ground-based observation data can
+perfectly complement the satellite data in monitoring the atmospheric events.
+These ground-based observation data include weather stations [23], rain gauges [24],
+pyranometers and ground-based sky imagers [25, 26]. These ground-based ob-
+servations provided us a fantastic alternative approach on the study of air qual-
+ity [27, 38]. Such observations provided us a near-accurate estimate of the level
+of atmospheric pollutants on the surface of the earth. Therefore, we obtained
+a complete analysis on the eﬀect of lockdown on the level of atmospheric pol-
+lutants — from both satellite and ground-based observation. In our study, the
+ground-based data was collected from ITO station of Central Pollution Control
+Board (CPCB).2
+India conﬁrmed its ﬁrst conﬁrmed case of COVID-19 on 30-Jan-2020, and
+thereby saw a slow growth in the number of cases during the month of February.
+Cases count increased sharply in the middle of the month of March, and conse-
+quently educational institutes were closed down to control the spread. Subse-
+quently, a strict lockdown to further curtail the spread was imposed throughout
+the nation.
+The lockdown was implemented in stages.
+The lockdown-I was
+done for a single day on 22-Mar-2020 (popularly known as the janta curfew).
+2The source of the ground-based dataset is https://app.cpcbccr.com/ccr/.
+4
+
+=== PAGE 6 ===
+(a) 19-Mar-2020
+(before lockdown-I)
+(b) 22-Mar-2020
+(on lockdown-I)
+(c) 23-Mar-2020
+(lockdown-I lifted)
+(d) 24-Mar-2020
+(e) 28-Mar-2020
+(during lockdown-II)
+(f) 29-Mar-2020
+(during lockdown-II)
+Figure 1: We observed that the concentration of NO2 dropped signiﬁcantly on 22-Mar-2020
+(day of the lockdown-I) for the northern region of India. We noticed a sharp increase again
+on 23-Mar-2020 as it was a normal day where lockdown was lifted. The second lockdown was
+again imposed from 25-Mar-2020 for a period of 21 days and we observed a clear reduction in
+NO2 concentration (cf. e, f submaps).
+Subsequently, the upcoming lockdown-II was imposed on 25-Mar-2020 and re-
+mained enforced till 14-Apr-2020, to curtain the spread and avoid community
+transmission as much as possible.
+This presented a surprisingly great reduction in pollution levels, with AQI
+shifted to the moderate category clearly directed the eﬀectiveness of lockdown
+with respect to drop in air pollution. Fig. 1 demonstrates that with complete
+closure of factories and vehicle movement near to zero, the environment saw a
+sudden drop of about 36.6% in the average nitrogen dioxide tropospheric column
+concentration in the atmosphere above Delhi on 22-Mar-2020. This trend in the
+reduction of the concentration of NO2 continued for the subsequent days as
+well [28]. There was a second lockdown on 25-Mar-2020, and we observed a
+low concentration of NO2 on 28-Mar-2020 and 29-Mar-2020, as illustrated in
+5
+
+=== PAGE 7 ===
+Fig. 1(e) and Fig. 1(f).
+3. Our Approach
+This study was mainly focused on Delhi and involved processing data specif-
+ically for the Delhi region.
+We systematically analyzed the data obtained
+from both satellite and ground-based observations.
+The data obtained from
+TROPOMI were stored in NetCDF format. The NetCDF stands for Network
+Common Data Form, and is the format of ﬁle used for multidimensional data to
+study atmospheric features. The Sentinel-5P data uses NetCDF ﬁles to share
+and store ﬁles in an array-like structure stacked together. It is generally used to
+share climate data and for related purposes. The NetCDF4 ﬁle contains both
+the data and the metadata for the product.
+To subset out New Delhi from the global TROPOMI dataset, we performed
+a sequence of methodological steps in order to subset out the data of New Delhi
+from the global dataset. The selection of New Delhi region was performed by
+providing the range of latitude and longitude of the region. We subset out the
+Delhi region by providing the latitude range from 28.40◦to 28.90◦and longitude
+range from 76.80◦to 77.35◦. The data points included in this region of interest
+were thereby used for the subsequent computation of pollutant concentration.
+The measurements were stored and archived in individual NetCDF ﬁles. Each
+NetCDF ﬁle indicated the concentration of a trace gas for the selected day of
+the study. We then combined all the obtained ﬁles into a single ﬁle by adding
+a new dimension of time to the dataset for comparative study.3 This combined
+ﬁle provided us with data points for the area spread across the time dimension.
+Our obtained combined NetCDF ﬁle provided us the estimate of the average
+daily concentration of the various atmospheric pollutants. We processed these
+ﬁles to obtain the pollutant concentrations of the diﬀerent pollutant gases. We
+replaced the NaN values of the data grid to 0, and thereby calculated the sum of
+3The NCO is a set of command line utilities used to operate NetCDF ﬁles eﬃciently,
+available at http://nco.sourceforge.net/.
+6
+
+=== PAGE 8 ===
+(a) Nitrogen Dioxide
+(b) Sulphur Dioxide
+(c) Carbon Monoxide
+(d) Ozone
+Figure 2: Distribution of various atmospheric pollutants obtained from TROPOMI satellite
+data across the lockdown period. We observed: (a) clear reduction in average concentration of
+NO2 for the period of 16-Mar-2020 till 31-Mar-2020 in comparison to previous 15 days. Such
+observation can also be observed with respect to the previous year of 2019, (b) SO2 concentra-
+tion saw a sharp drop in average concentration for the period of 16-Mar-2020 till 31-Mar-2020.
+In comparison to 2019, lockdown period caused a signiﬁcant drop in SO2 concentration, (c)
+the concentration of CO during the period of 1-Apr-2019 till 15-Apr-2019 with respect to
+the similar period of 1-Apr-2020 till 15-Apr-2020 recorded a signiﬁcant drop of 10%, (d) the
+concentration of O3 in Apr-2020 increased by 7% as compared to that of Apr-2019 [29].
+7
+
+=== PAGE 9 ===
+the all the measurement values in the particular grid. We divided the resultant
+sum by the number of non-zero values to have a daily average for the region.
+This enabled us to calculate the average concentration of a particular pollutant
+over the selected region of New Delhi across a 15-days period. These steps were
+subsequently repeated for the diﬀerent gases in the tropospheric column.
+4. Satellite-based Pollutants Analysis
+In this section, we delved further into the concentration of the individual
+pollutants obtained from the TROPOMI dataset. We compared the average
+concentration of such pollutant with that of the previous year data to quantify
+the improvement in the air quality.
+4.1. Nitrogen Dioxide
+The data used for this study is nitrogendioxide_tropospheric_column
+product of the ﬁle which gives the total atmospheric NO2 column between the
+surface and the top of the troposphere, which stands for tropospheric vertical
+column of nitrogen dioxide [30].
+We performed the primary analysis on the subset of central India. We gen-
+erate the spatial concentration maps of nitrogen dioxide (cf.
+Fig. 1) using
+panoply, a geo-referenced data viewer by NASA Goddard Institute of Space
+Studies. The nitrogen dioxide concentration was above average on 19-Mar-2020,
+which dropped signiﬁcantly on 22-Mar-2020 (day of janta curfew). It noticed
+a sharp increase again on 23-Mar-2020 as it was a normal day, and vehicles,
+factories operated in full strength increasing NO2 emission in the atmosphere.
+However, since lockdown was again imposed from 25-Mar-2020 for 21 days, the
+improvement can be clearly noticed on Fig. 1(e) and Fig. 1(f). We also noticed
+reduction in NO2 concentration in the troposphere during the initial days of
+lockdown-II.
+Fig. 2 shows that Delhi observed a similar trend and drop in concentration
+was clear. In Delhi, the calculated average concentration of nitrogen dioxide
+8
+
+=== PAGE 10 ===
+was 95.9 µmol/m2 for ﬁrst half of Mar-2020 and dropped to 55.2 µmol/m2 for
+the second half of Mar-2020. The condition further improved, and the average
+NO2 concentration dropped to 30.8 µmol/m2 for the ﬁrst fortnight of Apr-2020.
+The plots clearly show that concentration continued to drop after lockdown.
+However, with the ease of lockdown towards the end of Apr-2020, it again started
+increasing.
+4.2. Sulfur Dioxide
+The data used for this study is sulphurdioxide_total_vertical_column
+product of the NetCDF ﬁle which provided the total atmospheric column be-
+tween the surface and the top of the troposphere [31]. Fig. 2 shows that the
+average concentration for the ﬁrst fortnight of Mar-2020 was 45.6 µmol/m2
+which dropped to −47.4 µmol/m2. The negative vertical column values are an
+indication of sensor detecting low concentration of the pollutant.4 As per the
+product manual [32] these values should not be ﬁltered except for outliers, i.e.
+for vertical columns lower than 0.001 µmol/m2. This clearly indicates a drop
+in SO2 concentration to such a low level that region was under clear category.
+But, this increased to 119 µmol/m2 for the ﬁrst fortnight of Apr-2020 due to the
+other meteorological factors and again dropped to 10.8 µmol/m2 for the second
+fortnight of Apr-2020. These other meteorological factors include surface wind
+speed, surface pressure, relative humidity and 850-mb level temperature. These
+meteorological parameters impact the pollutant concentration and introduce
+variability in its concentration. In comparison to 2019 data for the same pe-
+riod, the concentration of SO2 was 182.2 µmol/m2 for 16–31, Mar-2019, 278.35
+µmol/m2 for 1–15, Apr-2019 and 103.98 µmol/m2 for 16–30, Apr-2019. The
+sulfur dioxide concentration for the month of Apr-2020 saw a drop of about
+66% in comparison to Apr-2019 average concentration.
+4Please refer to page 9, with the heading ‘Negative Vertical Column Density values’ from
+the product manual available here: https://sentinels.copernicus.eu/documents/247904/
+3541451/Sentinel-5P-Sulphur-Dioxide-Readme.pdf.
+9
+
+=== PAGE 11 ===
+4.3. Carbon Monoxide
+The data used for analyzing carbon monoxide concentration was carbonmonoxide_total_column
+product of the NetCDF ﬁle, which provided the total atmospheric column be-
+tween the surface and the top of the atmosphere [33]. Fig. 2 shows that the
+Delhi’s average concentration for Mar-2019 was 38.79 mmol/m2, whereas in
+Mar-2020, the recorded concentration was 39.36 mmol/m2. The ﬁrst fortnight
+of Apr-2019 recorded concentration of 41.92 mmol/m2, and the ﬁrst fortnight
+of Apr-2020 recorded 37.67 mmol/m2. This indicated a drop of 10% indicating
+that the lockdown showed signiﬁcant impact in the reduction of concentration
+of CO in the ﬁrst half of April.
+4.4. Ozone
+Another harmful gas is ozone which is not directly emitted but is a product
+of reactions between volatile organic compounds and oxides of nitrogen (NOx) in
+presence of sunlight. Previous several years of data showed that ozone concen-
+tration usually increases during spring and summer season in National Capital
+Region of India [34].
+The data used for analyzing Ozone concentration was
+ozone_total_vertical_column product of the NetCDF ﬁle which provided
+the total atmospheric column between the surface and the top of the atmo-
+sphere [35]. We observed from Fig. 2 that ozone concentration for Apr-2019
+was 124.59 mmol/m2 whereas that increased by 7% to 134.14 mmol/m2 for
+the month of Apr-2020. Similar increase in concentration was observed for the
+month of March. One of the stated reasons for increased levels of ozone concen-
+tration in the atmosphere of Delhi is that, ozone forms when NOx and volatile
+gases react under the inﬂuence of sunlight and temperature. But the cyclical
+chemistry of ozone suggests that ozone again reacts with the NOx present in
+the atmosphere and gets removed. Hence, even though ozone is formed in high
+NOx concentration areas with other gases providing suitable conditions, it does
+not stay. However, the ozone has a longer resident life and builds up in its con-
+centration, when it moves to less polluted areas (i.e. Delhi during lockdown).
+The NO2 concentration is considered a good representative of NOx.
+10
+
+=== PAGE 12 ===
+4.5. Impact of lockdown
+Finally, for comparative study for month of March and April between 2019
+and 2020 we obtained daily average concentration of Nitrogen Dioxide for Delhi
+from the complete dataset and plot each day average concentration as data
+points on a time-series plot. Fig. 3 shows the impact of the lockdown on the
+concentration of nitrogen dioxide in the atmosphere. The x-axis in Fig. 3 in-
+dicates the days starting from 1-Mar-2019 (top graph) and 1-Mar-2020 (below
+graph) respectively. The y-axis indicates the daily concentration of nitrogen
+dioxide in the atmosphere. We observed similar trend in NO2 concentration
+for the ﬁrst half of March 2020 as compared to previous year. This is then
+followed by a sharp drop after 25-Mar-2020. The NO2 concentration dropped
+signiﬁcantly after lockdown was imposed. We indicated the days in lockdown in
+green color in Fig. 3 for clarity. Post lockdown, the nitrogen dioxide maintained
+a signiﬁcant lower value as compared to that of the same period of 2019.
+5. Ground-based Pollutants Analysis
+The ground-based pollutant data was collected for ITO station of Central
+Pollution Control Board, Ministry of Environment, India. It is one of the largest
+atmosphere monitoring station in India.
+The data is freely accessible from
+https://app.cpcbccr.com/ccr. We collected and analyzed data for a period
+of two years for the years 2019 and 2020. We collected the Air Quality Index
+(AQI), Particulate Matter 10 (PM10), Particulate Matter 2.5 (PM2.5), and
+other pollutant gases present in the atmosphere. We speciﬁcally plotted the
+daily concentration data for the months of February, March and April across
+the years because the lockdown came into eﬀect during these months.
+The particulate matter data collected from these ground-based monitoring
+stations indicated an improvement in the PM concentration [18]. The PM2.5
+concentration in Delhi before the lockdown was in the range of 60 µg/m3 to
+125 µg/m3.
+However, after the lockdown period, the concentration clearly
+dropped by about 50% to the range of 25 µg/m3 to 60 µg/m3. A similar drop
+11
+
+=== PAGE 13 ===
+0
+2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+22
+24
+26
+28
+30
+32
+34
+36
+38
+40
+42
+44
+46
+48
+50
+52
+54
+56
+58
+0.00002
+0.00003
+0.00004
+0.00005
+0.00006
+0.00007
+0.00008
+0.00009
+0.00010
+0.00011
+0.00012
+0.00013
+0.00014
+0.00015
+0.00016
+Nitrogen Dioxide Concentration(mol/m2)
+Nitrogen Dioxide Sentinel-5P(Delhi)
+2019
+0
+2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+22
+24
+26
+28
+30
+32
+34
+36
+38
+40
+42
+44
+46
+48
+50
+52
+54
+56
+58
+Days
+0.00002
+0.00003
+0.00004
+0.00005
+0.00006
+0.00007
+0.00008
+0.00009
+0.00010
+0.00011
+0.00012
+0.00013
+0.00014
+0.00015
+0.00016
+0.00017
+0.00018
+Nitrogen Dioxide Concentration(mol/m2)
+2020
+LOCKDOWN
+Figure 3: Plot of average daily concentration of nitrogen dioxide obtained from Sentinel-5P for
+the years of 2019 and 2020. The x-axis indicates the days starting from 1-Mar-2019 (top graph)
+and 1-Mar-2020 (below graph). The y-axis indicates the nitrogen dioxide concentration. This
+time series clearly shows that the lockdown signiﬁcantly reduced the concentration of nitrogen
+dioxide for the similar period of the year.
+was visible in the concentration of PM10, which was recorded to be 175 µg/m3
+on 20-Mar-2020. This reduced to 100 µg/m3 on 22-Mar-2020 and 60 µg/m3
+on 26-Mar-2020, following the similar decreasing trend for the period of lock-
+down [36].
+In addition to this particulate matter concentration, we observed similar
+trend in the concentration of harmful gases in the atmosphere, which is in line
+with our analysis on Sentinel-5P satellite data. In Fig. 4, we observed that the
+concentration of NO2 signiﬁcantly changed throughout the month of Mar-2020.
+The NO2 concentration in the air had a peak of 61.47 µg/m3 on 20-Mar-2020
+(just two days before janta curfew), which dropped to 40.43 µg/m3 on 22-Mar-
+2020 (date of janta curfew) and continued to drop to about 17.25 µg/m3 on
+31-Mar-2020. Consequently, the average concentration of NO2 saw a signiﬁcant
+12
+
+=== PAGE 14 ===
+(a) Nitrogen Dioxide
+(b) Sulphur Dioxide
+(c) Carbon Monoxide
+(d) Ozone
+Figure 4: Trend of various atmospheric pollutants obtained from ground-based observations
+across the lockdown period. We observed that (a) concentration of NO2 had a peak of 61.47
+µg/m3 on 20-Mar-2020, and then continued to drop, (b) concentration of SO2 showed a drop
+during initial days of lockdown, (c) concentration of CO showed a drop from 2.94 mg/m3
+on 20-Mar-2020 to 0.33 mg/m3 on 22-Mar-2020 (day of janta curfew) recording a drop of
+approximately 88%, and (d) the concentration of O3 was at its minimum concentration of
+15.41 µg/m3 on 14-Mar-2020 and peaked to 45.06 µg/m3 on 29-Mar-2020. The concentration
+kept increasing subsequently.
+13
+
+=== PAGE 15 ===
+drop from 61.47 µg/m3 to 17.25 µg/m3 during the month of Mar-2020.
+We
+observed similar trend in the reduction of NO2 concentration when compared
+between the same days of 2019 and 2020.
+Similarly, Sulfur Dioxide (SO2) concentration in the air had a peak of 24.16 µg/m3
+on 20-Mar-2020 (just two days before janta curfew), which dropped to 17.48 µg/m3
+on 22-Mar-2020 (day of janta curfew) and continued to drop to 7.67 µg/m3 on
+28-Mar-2020. The ground based data showed an abnormal increase in Sulfur
+Dioxide concentration for the ﬁrst half of April which subsequently dropped
+noticeably in later April. Carbon Monoxide (CO) is generally produced from
+incomplete combustion of fuels containing carbon. Ground based collected data
+showed that the concentration of CO dropped to 2.94 mg/m3 on 20-Mar-2020,
+and further dropped to 0.33 mg/m3 on 22-Mar-2020 (day of janta curfew) in-
+dicating a drop of approximately 88%. This decrease continued till the end of
+Mar-2020 and ﬁrst week of Apr-2020.
+We also obtained the daily average ozone concentration in the atmosphere
+from the ground-based pollutant data.
+We observed from the ground-based
+data that O3 concentration kept on rising post lockdown. The minimum con-
+centration for month of Mar-2020 was 15.41 µg/m3 on 14-Mar-2020 and had a
+peak of 45.06 µg/m3 on 29-Mar-2020 which was one of the initial day of lock-
+down. These values kept on increasing and reached maximum value of 106.23
+µg/m3(for April) on 30-Apr-2020. This trend is in agreement with the satellite-
+based O3 concentration analysis.
+Our study indicated that the restrictions put in place because of COVID-19
+had a clear positive impact on the pollutant concentration in the atmosphere.
+Owing to these restrictions, there was a reduced human movement, reduced
+vehicular emissions, and less industrial activities. Such studies can pave the
+path for the government (both at national and state level) to enact laws in
+dramatically reducing emission of toxic air pollutants, and provide healthcare
+protections to the citizens. These steps can include reducing toxic air pollu-
+tion from the industrial sources, enacting stringent standards for vehicles and
+engines, and educating the general public via community-driven voluntary pro-
+14
+
+=== PAGE 16 ===
+grammes. Such laws were enacted by the Government of India via the Motor
+Vehicles Act, 1988, that required petrol driven vehicles to require PUC (Pol-
+lution Under Control) certiﬁcate for low emission of carbon monoxide in the
+atmosphere. Therefore, our study will greatly assist the environmentalists in
+better understanding the atmosphere.
+6. Conclusion & Future Works
+Delhi being one of the most polluted cities observed a drastic and notice-
+able drop in harmful gases like Nitrogen Dioxide, Carbon Monoxide, and Sulfur
+Dioxide. An interesting phenomena noticed in the atmosphere of Delhi was the
+increase in ozone concentration as the lockdown was imposed which was also
+linked to the improvement in the atmospheric conditions comparatively. Ob-
+taining satellite data from Sentinel-5P depicted the scenario from a diﬀerent
+perspective, where ground based station data veriﬁed the obtained results ex-
+actly. Remote location with lack of ground based monitoring stations will beneﬁt
+from such remote sensing techniques for atmospheric monitoring without any
+additional setup cost. The COVID-19 lockdown brought a rare opportunity for
+researchers to understand the environment much better and thereby attempt to
+inﬂuence the policy makers to implement stricter environment laws.
+Our future work include the short-term forecasting of pollutant data from
+historical data. We intend to use the popular LSTM-based models [37, 39] to
+learn the underlying pattern of such time-series pollutant data. Furthermore,
+we also plan to mine COVID-19 related texts in diﬀerent languages [40], and
+provide an universal knowledge bank. We also intend to understand the impact
+of other real-life aﬀecting factors, including population size, urban/rural divide,
+level of industrialization, income, and pulmonary diseases, on the air quality of
+a megacity. Such studies will enable us in proposing relevant recommendations
+to city planners and environmental agencies.
+15
+
+=== PAGE 17 ===
+Acknowledgments
+This research was conducted with the ﬁnancial support of Science Founda-
+tion Ireland under Grant Agreement No. 13/RC/2106_P2 at the ADAPT SFI
+Research Centre at University College Dublin. ADAPT, the SFI Research Cen-
+tre for AI-Driven Digital Content Technology, is funded by Science Foundation
+Ireland through the SFI Research Centres Programme.

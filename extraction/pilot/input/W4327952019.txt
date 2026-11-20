@@ -1,0 +1,1592 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+https://doi.org/10.5194/acp-23-3471-2023
+© Author(s) 2023. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Assessing the climate and air quality effects of future
+aerosol mitigation in India using a global climate model
+combined with statistical downscaling
+Tuuli Miinalainen1,2, Harri Kokkola3, Antti Lipponen3, Antti-Pekka Hyvärinen4, Vijay Kumar Soni5,
+Kari E. J. Lehtinen1,3, and Thomas Kühn1,3,6
+1Department of Technical Physics, University of Eastern Finland (UEF), Kuopio, Finland
+2Earth Observation Research, Finnish Meteorological Institute (FMI), Helsinki, Finland
+3Atmospheric Research Centre of Eastern Finland, Finnish Meteorological Institute (FMI), Kuopio, Finland
+4Atmospheric Composition Research, Finnish Meteorological Institute (FMI), Helsinki, Finland
+5India Meteorological Department (IMD), Ministry of Earth Sciences, New Delhi, India
+6Weather and Climate Change Research, Finnish Meteorological Institute (FMI), Helsinki, Finland
+Correspondence: Tuuli Miinalainen (tuuli.miinalainen@fmi.ﬁ)
+Received: 19 July 2022 – Discussion started: 1 August 2022
+Revised: 8 February 2023 – Accepted: 21 February 2023 – Published: 20 March 2023
+Abstract. We studied the potential of using machine learning to downscale global-scale climate model output
+towards ground station data. The aim was to simultaneously analyze both city-level air quality and regional- and
+global-scale radiative forcing values for anthropogenic aerosols. As the city-level air pollution values are typi-
+cally underestimated in global-scale models, we used a machine learning approach to downscale ﬁne particulate
+(PM2.5) concentrations towards measured values. We ﬁrst simulated the global climate with the aerosol–climate
+model ECHAM-HAMMOZ and corrected the PM2.5 values for the Indian megacity New Delhi.
+The downscaling procedure clearly improved the seasonal variation in the model data. The seasonal trends
+were much better captured in the corrected PM2.5 than in original ECHAM-HAMMOZ PM2.5 when compared
+to the reference PM2.5 from the ground stations. However, short-term variations showed less extreme values
+with the downscaling approach. We applied the downscaling model also to simulations where the aerosol emis-
+sions were following two different future scenarios: one following the current legislation and one assuming
+currently maximum feasible emission reductions. The corrected PM2.5 concentrations for the year 2030 showed
+that mitigating anthropogenic aerosols improves local air quality in New Delhi, with organic carbon reductions
+contributing most to these improvements.
+In addition, aerosol emission mitigation also resulted in negative radiative forcing values over most of India.
+This was mainly due to reductions in absorbing black carbon emissions. For the two future emission scenarios
+modeled, the radiative forcing due to aerosol–radiation interactions over India was −0.09 ± 0.26 and −0.53 ±
+0.31 W m−2, respectively, while the effective radiative forcing values were −2.1 ± 4.6 and 0.06 ± 3.39 W m−2,
+respectively. Although accompanied by relatively large uncertainties, the obtained results indicate that aerosol
+mitigation could bring a double beneﬁt in India: better air quality and decreased warming of the local climate.
+Our results demonstrate that downscaling and bias correction allow more versatile utilization of global-scale
+climate models. With the help of downscaling, global climate models can be used in applications where one aims
+to analyze both global and regional effects of policies related to mitigating anthropogenic emissions.
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+3472
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+1
+Introduction
+The climate crisis and air quality issues are strongly inter-
+linked. Air pollutants have diverse characteristics, and hence
+each pollutant has a different impact on air quality and on
+atmospheric processes. Furthermore, many pollutants are in-
+terlinked, and decreasing emissions of one pollutant might
+also reduce the emissions of co-emitted pollutants, which af-
+fects the net impact of the total emission reduction. There-
+fore, improving air quality can bring either co-beneﬁts or
+trade-offs when aiming to slow down global warming. Anal-
+ysis of the effects of emission mitigation on air quality and
+on global climate is usually done using separate tools from
+different model families (Trail et al., 2013; Stohl et al., 2015;
+Gao et al., 2018): air quality models usually operate on small
+domains and in the lower part of the atmosphere but have rel-
+atively high horizontal and vertical resolution, while climate
+models operate on large to global scales but use much coarser
+horizontal and vertical resolutions.
+Fine particulate matter (PM2.5) air pollution is associated
+with millions of premature deaths globally each year (Bur-
+nett et al., 2018; Vohra et al., 2021) and is one of the most
+signiﬁcant causes of global disease burden (GBD 2015 Risk
+Factors Collaborators, 2016). During the past decades, the
+global trends for PM2.5 have been slightly increasing (Ham-
+mer et al., 2020). Half of the global population is exposed
+to increasing levels of air pollution (Shaddick et al., 2020),
+despite the decreasing trends in Europe and North Amer-
+ica (Hammer et al., 2020). PM2.5 refers to particulate matter
+(PM) which is composed of either solid or liquid atmospheric
+particles with diameters of less than 2.5 µm. Particulate mat-
+ter is a mixture of various chemical species such as sulfate,
+organic carbon (OC) and black carbon (BC) and is formed
+due to both human activities and natural processes. For in-
+stance, residential biomass burning, road transport, agricul-
+tural activities and industrial operations are common sources
+of atmospheric PM2.5.
+Besides health effects, PM aerosols affect atmospheric
+processes and Earth’s energy balance via various mecha-
+nisms. Some of the substances contained in aerosol particles,
+for instance OC and sulfate, generate a negative radiative
+forcing relative to pre-industrial times due to scattering of
+shortwave (SW) radiation. On the other hand, BC-containing
+aerosol particles can absorb SW radiation, resulting in a posi-
+tive radiative forcing. These are termed aerosol–radiation in-
+teractions (ARI). Furthermore, aerosol particles can act as
+seeds for cloud droplets, and, hence, changes in aerosol com-
+position and concentration can alter cloud properties, affect-
+ing Earth’s radiative balance indirectly (aerosol–cloud inter-
+actions, ACI). Aerosols can also affect local meteorological
+dynamics. For instance, absorbing aerosol particles can alter
+atmospheric stability in the troposphere due to local heat-
+ing (Johnson et al., 2019). The combined radiative effect of
+aerosols is still highly uncertain but is estimated to lead to a
+net cooling effect (Bellouin et al., 2020). Mitigation of short-
+lived climate forcer (SLCF) emissions, especially BC, has
+been considered to be one potential pathway to slow down
+global warming, as the lifetime of these pollutants is short
+compared to the main greenhouse gas (GHG) carbon dioxide
+(CO2). However, some studies also found that, due to ACI
+and reductions in associated co-emitted, climate-cooling pol-
+lutants, mitigation of BC emissions may end up warming the
+climate, or at least the overall effect includes signiﬁcant un-
+certainty (Cherian et al., 2017; Kühn et al., 2020; Harmsen
+et al., 2020).
+Atmospheric general circulation models (GCMs) and
+Earth system models (ESMs) are designed to study large-
+scale or global climate effects and hence operate on relatively
+coarse horizontal (0.5–2.0◦) and vertical resolutions. They
+are therefore not optimal tools to accurately model surface
+PM2.5 concentrations that correspond to exact point measure-
+ments (e.g., in cities). Hence, the regional characteristics af-
+fecting local air pollution levels are many times not captured
+(Li et al., 2016; Cooney, 2012; Turnock et al., 2020). More-
+over, the input data describing both anthropogenic and nat-
+ural aerosol emissions might lack information of some local
+sources (Kukkonen et al., 2018) or overestimate emissions
+compared to real-life conditions (Wang et al., 2021), which
+directly affects the model estimates for PM2.5. Turnock et al.
+(2020) concluded that the Coupled Intercomparison Model
+Project 6 (CMIP6) models underestimated the surface PM2.5
+by up to 10 µg m−3 and that models tend to produce different
+regional patterns due to differences in chemistry and aerosol
+processes. Air quality models, on the other hand, are not
+well suited to assess climate impacts of emission changes.
+Furthermore, when modeling future emission scenarios, air
+quality models require input from global climate models to
+set boundary and initial conditions.
+The advantage of using a GCM or ESM is that air quality
+and climate impacts can be studied at the same time. Further-
+more, air quality effects can be analyzed on the entire model
+domain, which may help lower the computational cost of the
+assessment, especially when assessing the effects of future
+emission changes. In order to remedy the resolution-related
+bias problems described above, statistical downscaling can
+be a viable alternative to higher-resolution physical model-
+ing in these scenarios.
+There exist many statistical downscaling methods for cor-
+recting GCM-derived data (Ivatt and Evans, 2020; Geng
+et al., 2020; Nolte et al., 2018; Lu and Wang, 2005; Lip-
+ponen et al., 2013). In contrast to dynamical downscaling
+(Nolte et al., 2018), a beneﬁt of statistical downscaling is that
+data from a coarse-resolution model can be corrected after a
+simulation (ofﬂine) using measured data or high-resolution
+model data. The advantage of such an approach is that the
+bias can be corrected without having to, for example, derive,
+new parameterizations or implement new in-model methods
+for grid reﬁnement. In addition, statistical downscaling is
+computationally inexpensive and often faster than dynami-
+cal downscaling methods (Tran Anh and Taniguchi, 2018).
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+https://doi.org/10.5194/acp-23-3471-2023
+
+=== PAGE 3 ===
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+3473
+Various machine learning approaches have been suggested
+for downscaling or predicting air pollution levels (Ivatt and
+Evans, 2020; Geng et al., 2020; Zamani Joharestani et al.,
+2019; Silibello et al., 2015; Watson et al., 2019; Yang et al.,
+2020).
+In this study, we investigated the potential of using ma-
+chine learning to improve PM2.5 concentrations derived with
+a GCM. We simulated the PM2.5 ﬁelds with the aerosol–
+climate model ECHAM-HAMMOZ and corrected the data
+afterwards with a downscaling approach, limiting the correc-
+tion to PM2.5 concentrations modeled for the Indian megacity
+of New Delhi. The aim of this work is to explore more ver-
+satile methods to utilize global model data. The combination
+of ECHAM-HAMMOZ and statistical downscaling could be
+used as a relatively light-weight tool for applications where
+one aims to assess the effects of aerosol mitigation simulta-
+neously on larger-scale climate and on local air quality.
+Here our focus is on India and speciﬁcally the New Delhi
+region. India, overall, is one of the countries with the highest
+BC emissions globally (Xu et al., 2021), and emissions orig-
+inating from the Indian subcontinent contribute signiﬁcantly
+to the Asian tropopause aerosol layer (ATAL) (Fairlie et al.,
+2020; Lau et al., 2018), which has been suggested to affect
+the regional surface temperatures and radiative forcing over
+Asia during the past decade (Vernier et al., 2015). Despite
+the various programs tackling air pollution and, partly, due
+to the polycentric nature of environmental regulation in In-
+dia (Honkonen, 2020), many Indian cities still struggle with
+high PM2.5 concentrations at alarming levels. The premature
+mortality due to PM in India is estimated to be over a million
+cases annually (Vohra et al., 2021; Guo et al., 2018; Sahu
+et al., 2020). The aerosol emissions from South Asia also
+affect Arctic black carbon concentrations, which is directly
+linked to Arctic warming (Backman et al., 2021; Zhao et al.,
+2021). Thus New Delhi and its surroundings are a very inter-
+esting region to test if there are co-beneﬁts or trade-offs with
+regard to climate and air quality when reducing BC emis-
+sions along with the co-emitted pollutants. In addition, New
+Delhi PM2.5 shows strong seasonal variation and high de-
+pendence on anthropogenic emissions (Bawase et al., 2021).
+This makes New Delhi an ideal target region to study how
+well downscaling can capture short- and long-term trends in
+PM2.5.
+In this article, we employ random forest regression for
+downscaling global model-derived surface PM2.5 concentra-
+tions such that the regression algorithm corrected the bi-
+ases between measured and modeled PM2.5 values at individ-
+ual stations. In addition, we apply the trained random forest
+function to three separate climate model simulations, which
+were conducted with present-day and future aerosol emis-
+sion projections for the years 2015 and 2030, respectively.
+We use the ECLIPSE V6b emission scenarios, which project
+global emission changes for the current legislation (CLE)
+(Stohl et al., 2015) and for maximum feasible global miti-
+gation of SLCFs (Im et al., 2021). Our aim was to simultane-
+ously study the effects of global SLCF mitigation on Earth’s
+energy balance and on air quality. The air quality assessment
+was limited to the city of New Delhi but could easily be ex-
+tended using additional observational data.
+2
+Methods
+2.1
+Aerosol–climate model ECHAM-HAMMOZ
+We performed all the global model simulations with
+the aerosol–climate model ECHAM6.3-HAM2.3 (ECHAM-
+HAMMOZ) (Schultz et al., 2018). ECHAM-HAMMOZ con-
+sist of the general circulation model ECHAM (Stevens et al.,
+2013), the aerosol module HAM (Kokkola et al., 2018;
+Tegen et al., 2019; Neubauer et al., 2019), and in our
+setup the aerosol microphysics module SALSA2.0 (Kokkola
+et al., 2018). HAM treats the chemical compounds black
+carbon (BC), organic aerosol (OA), sulfate (SU), mineral
+dust (DU) and sea salt (SS). SALSA discretizes the aerosol
+size distribution into 10 size classes and separately treats
+a soluble and an insoluble sub-population. A detailed de-
+scription of SALSA is presented in Kokkola et al. (2018).
+SALSA has been further developed to include an improved
+wet-scavenging scheme, where ﬁxed scavenging coefﬁcients
+were replaced by an algorithm that takes into account the
+fraction of activated particles (Holopainen et al., 2020). In
+this study, we used T63L47 grid resolution, which corre-
+sponds to an approximately 1.9◦× 1.9◦horizontal resolution
+and has 47 vertical hybrid layers up to 0.01 hPa (approxi-
+mately ∼80 km) altitude. In addition, we used an additional
+setup where the emitted BC was assumed to get directly in-
+ternally mixed with sulfate (Holopainen et al., 2020). There-
+fore, BC-containing particles were modeled to be more solu-
+ble already at the time of their emission.
+2.2
+Anthropogenic aerosol emissions
+For the anthropogenic aerosol emissions in ECHAM-
+HAMMOZ, we used the ECLIPSE V6b emission inventory
+(Stohl et al., 2015; Klimont et al., 2017; IIASA, 2023; Im
+et al., 2021; AMAP, 2015), which was compiled with the
+integrated assessment model GAINS (Amann et al., 2011;
+Klimont et al., 2017). For this study, we used only the emis-
+sions of BC, OC and sulfur dioxide (SO2) and re-gridded the
+emission ﬁelds to correspond to the spatial grid resolution
+T63 used in ECHAM-HAMMOZ (∼2◦× 2◦). The global
+emissions and the regional emissions near New Delhi from
+the ECLIPSE V6b inventory are presented in Table 1.
+The current legislation (CLE) scenario (Belis et al., 2022)
+projects a 15 % decrease in global BC emissions between
+2015 and 2030 and a 35 % decrease in SO2 emissions.
+The change in net global OC emissions is almost negligible
+(∼−0.07 %) due to increasing emissions in the waste and
+agricultural waste burning sectors, which compensate emis-
+sion reductions projected in the domestic and trafﬁc sectors.
+https://doi.org/10.5194/acp-23-3471-2023
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+
+=== PAGE 4 ===
+3474
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+Table 1. ECLIPSE V6b emissions and global yearly sums for current legislation (CLE) scenario emissions for the years 2015, 2020 and 2030
+and for the maximum feasible reduction (MFR) scenario for the year 2030. The second column shows the global summed emitted mass, and
+the third column represents the summed emitted mass for New Delhi surroundings (24–34◦N, 72–82◦W).
+Global sum
+New Delhi surroundings
+Emission scenario
+BC (kt yr−1)
+OC (kt yr−1)
+SO2 (kt yr−1)
+BC (kt yr−1)
+OC (kt yr−1)
+SO2 (kt yr−1)
+CLE, year 2015
+6351.5
+13 763.2
+73 335.1
+295.2
+665.3
+1995.0
+CLE, year 2020
+5909.1
+13 595.4
+55 059.6
+254.9
+671.6
+2012.7
+CLE, year 2030
+5378.9
+13 752.9
+47 503.9
+231.3
+711.4
+1413.8
+MFR, year 2030
+1985.2
+3492.2
+21 673.9
+78.4
+133.8
+548.4
+In the area surrounding New Delhi, the decrease in BC and
+SO2 is approximately at the same level as for the global sum:
+BC emissions decrease by 22 % between 2015 and 2030 for
+the CLE scenario, and SO2 emissions are 29 % smaller for
+2030. The OC emissions are projected to increase for New
+Delhi’s surroundings by 7 % in the year 2030 compared to
+the year 2015. This is due to increasing emissions from the
+waste and industry sectors, despite emission cuts projected
+for the domestic and trafﬁc sectors.
+The maximum feasible reduction (MFR) scenario is built
+on assumptions where the most advanced SLCF emission re-
+duction technologies that are included in the GAINS model
+are implemented fully globally (Belis et al., 2022; Im et al.,
+2021). In MFR 2030 the global BC, OC and SO2 emissions
+decrease by 69 %, 75 % and 70 %, respectively, compared to
+CLE 2015. The corresponding decreases for the New Delhi
+surroundings are 73 %, 80 % and by 73 %, respectively.
+Both globally and in the New Delhi surroundings, the sec-
+tors contributing most to reductions in BC emissions were
+the domestic and trafﬁc sectors, while for OC, the domes-
+tic and waste sectors had the most signiﬁcant reductions. For
+SO2, the largest reductions were projected in the MFR sce-
+nario for the energy and industry sectors.
+2.3
+Model simulation setup
+We conducted altogether four simulations with ECHAM-
+HAMMOZ: for teaching the random forest algorithm and
+further applying the correction to simulations with present-
+day and future aerosol emission scenarios. The simulations
+are listed in Table 2.
+The ﬁrst simulation (RF_TRAIN) was used for training and
+validating the random forest regression model in present-
+day conditions. For the RF_TRAIN, we used the Newto-
+nian relaxation scheme (nudging) for large-scale meteoro-
+logical ﬁelds. Following the recommendation by Zhang et al.
+(2014), we nudged the wind patterns and surface pressure to-
+wards ERA5 reanalysis data (Hersbach et al., 2020; Coperni-
+cus Climate Change Service, 2017) and allowed temperature
+and free static energy to evolve freely. For the anthropogenic
+aerosol emissions, we used the ECLIPSE V6b current leg-
+islation (CLE) scenario and calculated the yearly emissions
+by linearly interpolating the values for each grid box and
+emission species from the year 2015 to the year 2020. The
+monthly values were then computed based on the yearly val-
+ues and the monthly pattern from the ECLIPSE inventory.
+RF_TRAIN was integrated between the years 2016 and 2019
+with an output time resolution of 3 h.
+The rest of the simulations (i.e., PRES, CLE_2030 and
+MITIG_2030) were used to simultaneously analyze radiative
+forcings and local air quality in New Delhi under two dif-
+ferent future emission scenarios, CLE and MFR, with freely
+evolving wind and pressure ﬁelds; i.e., no nudging was ap-
+plied. For each of these simulations, the PM2.5 values were
+bias-corrected using the random forest (RF) model, which
+was trained with RF_TRAIN. In addition to the PM2.5 ﬁelds,
+we computed the corresponding global radiative forcing val-
+ues to see how the changes in air pollutants affect the net
+radiation at the top of the atmosphere. The additional PRES
+simulation, which was used as a reference simulation to de-
+scribe the present-day air pollution conditions, was neces-
+sary because the radiation ﬁelds from the nudged RF_TRAIN
+simulation would not be compatible with the radiation ﬁelds
+from CLE_2030 and MITIG_2030.
+In the PRES simulation, for anthropogenic aerosol emis-
+sions we used the ECLIPSE V6b CLE emissions for the
+year 2015, repeating the monthly emissions for 10 simu-
+lation years. Similarly, the simulation CLE_2030 used the
+ECLIPSE V6b CLE scenario and had 10 simulation years,
+but the anthropogenic aerosol emissions were for the year
+2030. Simulation MITIG_2030 was identical to CLE 2030,
+but instead of the CLE scenario, we used the global MFR
+scenario with emissions for the year 2030.
+Sea surface temperature (SST) and sea ice cover (SIC)
+were ﬁxed to prescribed ﬁelds from data from the Atmo-
+spheric Model Intercomparison Project (AMIP) of the Pro-
+gram for Climate Model Diagnosis and Intercomparison
+(PCDMI) (Taylor et al., 2012). For the RF_TRAIN simula-
+tion, we used the monthly mean values for each year, except
+for the year 2019, where we used 2018 values since the data
+were not available by the time the simulations were done.
+For the rest of the simulations, we used the mean climato-
+logical values for each month, calculated from the monthly
+mean data between the years 2000 and 2015.
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+https://doi.org/10.5194/acp-23-3471-2023
+
+=== PAGE 5 ===
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+3475
+Table 2. Experiment design.
+Simulation
+Meteorology
+Aerosol emissions
+Time
+RF_TRAIN
+nudged, ERA5
+ECLIPSE V6b CLE yearly interpolated emissions
+2016–2019
+PRES
+freely evolving
+ECLIPSE V6b CLE 2015 repeated
+10 simulation years
+CLE_2030
+freely evolving
+ECLIPSE V6b CLE 2030 repeated
+10 simulation years
+MITIG_2030
+freely evolving
+ECLIPSE V6b MITIG 2030 repeated
+10 simulation years
+In all of the simulations, sea salt and dust emissions were
+calculated online and were dependent on the 10 m wind
+speed (Tegen et al., 2019). The calculation routine for dust
+emissions used the parameterization of Tegen et al. (2002)
+that has been further improved by Cheng et al. (2008) and
+Heinold et al. (2016). The aerosol emissions for aviation
+were kept ﬁxed for all of the simulations, repeating the
+monthly mean emissions for the year 2015 with the Repre-
+sentative Concentration Pathway (RCP) scenario 4.5 (Thom-
+son et al., 2011; van Vuuren et al., 2011) from the Emissions
+for Atmospheric Chemistry and Climate Model Intercompar-
+ison Project (ACCMIP) database (Lamarque et al., 2010). In
+addition, the hydroxyl radical (OH) mixing ratios were taken
+from reanalysis data as described in Inness et al. (2013). For
+ozone mixing ratios, we used Chemistry–Climate Model Ini-
+tiative (CCMI) data that were prepared for the CMIP6 sim-
+ulations (Hegglin et al., 2016). In the simulations PRES,
+CLE_2030 and MITIG_2030, we used historical monthly
+varying climatologies that were calculated based on monthly
+mean values between the years 2000 and 2014. With the
+RF_TRAIN simulation, we used monthly mean values for
+each simulation year, following the Shared Socioeconomic
+Pathway (SSP) scenario 2 (Fricko et al., 2017). Forest ﬁre
+emissions were taken from the CAMS Global Fire Assimila-
+tion System (GFAS) emission inventory (Kaiser et al., 2012).
+For the RF_TRAIN simulation, we used the daily mean emis-
+sions for each simulation year. For the rest of the simulations,
+we computed the monthly varying climatological values that
+were calculated based on the GFAS data between the years
+2000 and 2016.
+2.4
+Random forest regression
+Random forest (RF) regression (Ho, 1995; Breiman, 2001)
+is a supervised ensemble learning method which aggregates
+multiple decision trees (Blockeel and De Raedt, 1998). The
+output of the algorithm is the mean value of the predic-
+tions of all the trees. This helps to avoid overﬁtting, which
+is a typical problem for predictions with a single regression
+tree (Bramer, 2013). Therefore, RF regression is suitable for
+modeling complex and non-linear relationships (Auret and
+Aldrich, 2012). Decision trees are used in statistical mod-
+eling for both classiﬁcation and regression. A decision tree
+uses the classiﬁcation and regression trees (CART) algorithm
+(Breiman et al., 1984), where the input data space is parti-
+tioned down into subspaces. In the case of regression, the
+mean square error in the data is typically used as a measure of
+homogeneity of each subspace (Breiman, 2001). RF regres-
+sion was shown to be highly effective in a variety of appli-
+cations (Fawagreh et al., 2014) and has also been widely uti-
+lized in the ﬁeld of climate modeling (Crawford et al., 2019;
+Lipponen et al., 2013; Pang et al., 2017).
+In this study, we used the RF regression method from the
+scikit-learn Python module (Pedregosa et al., 2011). Based
+on testing different combinations, our RF model setup was
+not very sensitive to the choice of hyperparameters. Further-
+more, we aimed to have the same hyperparameters in all
+of the individual RF models (see Sect. 2.6). Therefore, we
+used the recommended default values for the hyperparam-
+eters. There was no maximum depth for each tree set, and
+the depth of each tree was determined automatically based
+on the splitting criterion. The number of trees was the de-
+fault value, 100. The splitting criterion was also set accord-
+ing to the default settings, i.e., the mean square error. The
+maximum number of input features to be used in one deci-
+sion tree node (max_features) was set to seven, which corre-
+sponds to the recommended one-third of the total number of
+input features (Trevor et al., 2009). We evaluated the impor-
+tance of each input feature by using a built-in function from
+the scikit-learn random forest regressor module (Pedregosa
+et al., 2011). The importance for each input feature is calcu-
+lated as the total decline in the splitting criterion due to that
+speciﬁc input feature. The ﬁnal feature importance values are
+then normalized to an interval between 0 and 1.
+2.5
+Measurement station data
+RF regression was applied to correct the modeled ECHAM-
+HAMMOZ PM2.5 data to correspond to those measured at
+31 ground stations located in the New Delhi capital region.
+The ground measurement station network in New Delhi is
+extensive, and there was a good amount of measurement data
+available, which made New Delhi an ideal location for this
+kind of study.
+We used data from each station to train and validate RF
+models, which were then applied to three climate model sim-
+ulations. A list of the stations and their spatial coordinates is
+presented in Table S1 and in a map in Fig. S1 in the Supple-
+ment. The stations are administrated by three different opera-
+tors. The operator for each station is also marked in Table S1.
+https://doi.org/10.5194/acp-23-3471-2023
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+
+=== PAGE 6 ===
+3476
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+The Delhi Pollution Control Committee (DPCC) (Delhi
+Pollution Control Committee, 2022) operates 18 out of the
+31 stations from which data were retrieved for this study. We
+also harnessed PM2.5 data from seven System of Air Qual-
+ity Forecasting And Research (SAFAR) stations that are ad-
+ministered by the India Meteorological Department (IMD)
+(System of Air Quality and Weather Forecasting And Re-
+search, 2022). In addition, we used measurement data from
+six stations operated by the Central Pollution Control Board
+(CPCB). PM2.5 mass concentration is measured at all the sta-
+tions using beta attenuation monitors (BAMs) employing the
+β-ray attenuation technique. It is a United States Environ-
+mental Protection Agency (US EPA)-recommended method
+and is adopted at all the continuous ambient air quality mon-
+itoring stations in Delhi (CPCB, 2020; Saraswati et al., 2019;
+Hama et al., 2020; Sharma et al., 2022). The lower detection
+limit of monitors is 0.1 µg m−3. Operating bodies frequently
+standardize the monitors as per the CPCB guidelines for ver-
+ifying the quality of the data.
+The stations are spread to a square area of approximately
+30 km × 30 km, and data were provided for a time period of
+1 January 2016–31 December 2019. There are some differ-
+ences in temporal data coverage between the stations. The
+data coverage percentage for each year and station is re-
+ported in Table S1. For the year 2016, there are only ﬁve
+stations that have over 50 % time coverage. The same applies
+for the year 2017. However, there is over 80 % coverage for
+the years 2018 and 2019 for almost all of the stations. These
+differences in temporal coverage affect the RF downscaling
+results: the ﬁnal RF bias correction leans more on the year
+2018 data since there is a higher number of measurement
+points for that year.
+The original data for the stations had a time resolution of
+30 min. We calculated the daily average PM2.5 concentra-
+tion values for all of the stations and used those in the RF
+model training. Initially there were data available for almost
+40 ground measurement stations. However, some of the sta-
+tion data series did not include a sufﬁcient amount of data
+for the random forest training phase. Therefore, the stations
+from the original set that had less than 180 d of PM2.5 con-
+centration data for the training phase were excluded from our
+analysis, which left us with the 31 stations discussed above.
+All in all, we had good temporal coverage for the measure-
+ment station data for both training and testing phases.
+2.6
+Developing the RF model for bias correction
+Instead of implementing the RF model to predict the PM2.5
+concentrations directly, we used the model data to compute
+the bias ϵ between the measured and modeled PM2.5 val-
+ues and thereby predict the bias between modeled and actual
+PM2.5 concentrations. This approach has the advantage of
+better incorporating the modeled physical information into
+the training and prediction phases, leading to overall more
+accurate results (Lipponen et al., 2013). Predicting the bias
+instead of the absolute value also helps minimize problems
+with predictions outside of the training data.
+We divided the RF_TRAIN and ground measurement sta-
+tion data into training-phase data (train) and testing-phase
+data (test). We used the ﬁrst two-thirds of the RF_TRAIN
+simulation data for training the RF model, which corresponds
+to the time interval between 1 January 2016 and 21 Au-
+gust 2018. The rest of the data (corresponding to 22 Au-
+gust 2018–31 December 2019) were used for testing the RF
+model. We intentionally used separate time spans for the
+training and testing in order to obtain more realistic esti-
+mates for the accuracy or our method. If we would have ran-
+domly divided all the data into training and testing sets, the
+likelihood of having very similar samples in both data sets
+would have been much larger than in our approach, leading
+to overoptimistic results.
+We conducted the random forest correction in the fol-
+lowing way: at ﬁrst, we calculated the absolute bias
+ϵtrain between each measurement station and ECHAM-
+HAMMOZ-derived PM2.5 without the mineral dust compo-
+nent (PM25_no_DU). The mineral dust component was ex-
+cluded due to the temporal differences in dust episodes: the
+PM2.5 concentration peaks in ECHAM-HAMMOZ did not
+appear exactly for the same dates as in the measurements,
+and this could induce artiﬁcially large bias values when train-
+ing the RF. Furthermore, due to dust episodes, the maximum
+PM2.5 for ECHAM-HAMMOZ was during June and July,
+whereas measurement stations showed maxima mostly for
+the months of December and January. However, mineral dust
+was included in the input training set (see Table 3), and this
+way dust can affect the RF bias correction. PM2.5 values from
+ECHAM-HAMMOZ which exclude the mineral dust com-
+ponent are hereafter referred to as non-dust PM2.5. Then, we
+trained a RF model with the input feature data set xtrain (see
+Table 3) and set the bias ϵtrain as a target for training.
+f = RANDOM_FOREST(xtrain,ϵtrain)
+(1)
+For easier statistical analysis, this was done separately for
+each station. Note that many stations did not provide com-
+plete data for the whole training-phase period. In the case
+of missing data, we removed those samples from the input
+feature data xtrain that were not present in the measurement
+station data.
+After that, we calculated a RF prediction for the bias us-
+ing the test-phase input feature data (xtest) using the RF
+model trained for one individual station. Then we computed
+the corresponding PM2.5 value by correcting the ECHAM-
+HAMMOZ PM2.5 with
+PM2.5RF prediction = PM2.5ECHAM-HAMMOZ,no dust,test + f (xtest).
+(2)
+The ﬁnal prediction for RF-corrected New Delhi PM2.5
+concentration was then formed as the average of the indi-
+vidual RF predictions that were computed for each station-
+speciﬁc RF model. The error statistics were calculated be-
+tween the daily average prediction and the daily average of
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+https://doi.org/10.5194/acp-23-3471-2023
+
+=== PAGE 7 ===
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+3477
+Table 3. Input features used in the random forest ﬁtting. The corresponding abbreviations used in Figs. 1 and 2 are written in brackets.
+Feature data are retrieved only for one grid box (point) or over a larger area (24–34◦N, 72–82◦W). For the larger area, we calculated either
+the area-weighted mean value (ﬂdmean) or the sum over the whole area (ﬂdsum). The burden indicates vertically integrated concentration
+values.
+Variable
+Point, ﬂdmean
+Variable
+Point, ﬂdmean
+or ﬂdsum
+or ﬂdsum
+PM2.5 (PM25)
+point
+10 m wind speed (ws10)
+ﬂdmean
+PM2.5 without mineral dust (PM25_no_DU)
+point
+sin(10 m wind direction) (wd10_sin)
+ﬂdmean
+PM2.5 due to BC (PM25_BC)
+point
+cos(10 m wind direction) (wd10_cos)
+ﬂdmean
+PM2.5 due to sulfate (PM25_SO4)
+point
+mineral dust burden (burden_DU)
+ﬂdmean
+PM2.5 due to sea salt (PM25_SS)
+point
+BC burden (burden_BC)
+ﬂdmean
+PM2.5 due to mineral dust (PM25_DU)
+point
+sulfate burden (burden_SO4)
+ﬂdmean
+planetary boundary layer pressure (pbl_p)
+point
+mineral dust total emission (emi_DU)
+ﬂdsum
+temperature at 2 m (temp2)
+point
+BC total emission (emi_BC)
+ﬂdsum
+large-scale precipitation (aprl)
+ﬂdmean
+OC total emission (emi_OC)
+ﬂdsum
+convective precipitation (aprc)
+ﬂdmean
+SO2 total emission (emi_SO2)
+ﬂdsum
+all measurement stations. The input features used in the ran-
+dom forest ﬁtting are purely ECHAM-HAMMOZ data, and
+we did not use any external data as input predictors. The in-
+put features are presented in Table 3.
+All of the variables presented in Table 3 are post-processed
+output from ECHAM-HAMMOZ simulations. We selected
+the input features mainly based on the average feature impor-
+tance values. At ﬁrst, we formed a larger set of input features
+and ran the RF modeling with this larger set of input features.
+After that, we pruned out those variables that had an aver-
+age feature importance value close to zero; i.e., they were
+assumed to have a very minor inﬂuence on the RF correc-
+tion. Finally, we identiﬁed pairs of strongly correlated input
+features (with correlation coefﬁcients larger than 0.9) and re-
+moved the one of the two features that had a smaller average
+feature importance value.
+For some input features, we used values representing
+one grid box surrounding the New Delhi region (point).
+These were retrieved from ECHAM-HAMMOZ data by us-
+ing nearest-neighbor interpolation. For the rest of the fea-
+tures, we ﬁrst deﬁned a square of 5 × 5 grid boxes surround-
+ing New Delhi (24–34◦N, 72–82◦W). For the variables de-
+scribing emissions, we computed the daily total emitted mass
+(“ﬂdsum” in Table 3) over the whole square. For all other
+non-point variables, we calculated an area-weighted mean
+value (“ﬂdmean” in Table 3) for each time step and feature.
+In the end, we calculated the daily average values for all input
+features.
+2.7
+Employing the RF model to free-running simulations
+We implemented the RF model further to the PRES,
+CLE_2030 and MITIG_2030 simulations. This was done in
+order to simultaneously estimate local PM2.5 concentrations
+in New Delhi and regional and global radiative effects of
+two different future aerosol emission scenarios. The PRES
+and RF_TRAIN simulations were also used to evaluate how
+much nudging affects the RF correction results. One should
+keep in mind that in this bias correction approach, the mod-
+els are assumed to be city-speciﬁc. In other words, RF mod-
+els trained with New Delhi data are not meant for correcting
+biases in ECHAM-HAMMOZ PM2.5 for other cities.
+Again, we constructed an individual RF model for each
+measurement station and then calculated the ﬁnal prediction
+as an average of multiple models. For training each model,
+this time we employed the whole RF_TRAIN input data set,
+i.e., all data from the period of 1 January 2016–31 Decem-
+ber 2019, and chose only the time steps that were available
+for each of the measurement stations. Then we applied the
+trained RF model to the PRES, CLE_2030 and MITIG_2030
+simulations to get the bias prediction for PM2.5 and com-
+puted the corrected PM2.5 concentrations. Finally, we calcu-
+lated the multi-year average daily values.
+2.8
+Calculating radiative forcings
+For analyzing the impacts of aerosol emission mitigation on
+global warming, we computed the global radiative forcing
+values for CLE_2030 and MITIG_2030 simulations. The ra-
+diative effect due to aerosol–radiation interactions (REARI) is
+computed in ECHAM-HAMMOZ according to Collins et al.
+(2006). The REARI is the difference in radiative ﬂux with and
+without aerosol and is calculated with a double call to the ra-
+diation routine (Collins et al., 2006). The radiative forcing
+due to aerosol–radiation interactions (RFARI) is then calcu-
+lated as the difference in REARI between a perturbed simu-
+lation (here CLE_2030 or MITIG_2030) and the reference
+simulation (PRES) (Ghan, 2013; Neubauer et al., 2019). It
+should be noted that the cloud properties between the per-
+turbed and reference simulations are not identical, and there-
+fore, the RFARI calculated here does not fully correspond to
+the RFARI deﬁned in Myhre et al. (2013). However, these
+https://doi.org/10.5194/acp-23-3471-2023
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+
+=== PAGE 8 ===
+3478
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+changes in cloud conditions are estimated to have a relatively
+small effect on RFARI (Neubauer et al., 2019).
+We furthermore calculated the total effective radiative
+forcing (ERFARI+ACI), which includes RFARI as well as ra-
+diative forcings due to aerosol–cloud interactions (RFACI)
+and rapid adjustments (Boucher et al., 2013; Forster et al.,
+2021). Here we computed the ERFARI+ACI as the difference
+in the net radiative ﬂux at the top of the atmosphere (TOA)
+between a perturbed scenario and the reference simulation
+(Forster et al., 2021) using simulations with ﬁxed SST and
+SIC. For simplicity, we denote the ERFARI+ACI here as ERF.
+In order to compute RFARI and ERF, we ﬁrst computed 2D
+yearly mean ﬁelds of REARI and the net TOA radiative ﬂux,
+respectively, which were calculated as yearly mean values for
+each separate grid box. In addition, we also computed area-
+weighted average values over India and over the entire globe.
+After that, we calculated the 10-year average for each simu-
+lation and similarly the standard deviation of the yearly mean
+values. Finally, the RFARI and ERF values were computed as
+the difference between CLE_2030 and PRES and similarly
+between MITIG_2030 and PRES, as described above. The
+combined standard deviation was estimated as
+σ =
+q
+σ 2
+pert + σ 2
+reference.
+3
+Results
+3.1
+Downscaling PM2.5 concentrations with random
+forest regression
+We ﬁrst trained the RF model using RF_TRAIN and mea-
+surement station data for 1 January 2016–21 August 2018 as
+discussed in Sect. 2.6. Then, we tested the model by apply-
+ing the trained RF model to the latter part of the RF_TRAIN
+data, 22 August 2018–31 December 2019. The results of the
+RF correction to the testing phase and the data used in the
+training phase are presented in Fig. 1.
+As Fig. 1a shows, the random forest prediction captures
+long-term trends in the average measured PM2.5 concentra-
+tions very well. The yearly cycle and seasonal variation are
+clearly improved when compared to the original ECHAM-
+HAMMOZ surface PM2.5 concentration. The PM2.5 pre-
+dicted by ECHAM-HAMMOZ was 50.5 ± 41.6 µg m−3 for
+the testing period, where 50.5 indicates the mean and 41.6
+the standard deviation. This was signiﬁcantly lower than
+what was measured at the stations (118.1 ± 88.3 µg m−3)
+for the same period. After the RF correction, the result
+118.8 ± 52.0 µg m−3 matched very well statistically with the
+measurements.
+The biggest enhancement for the RF-corrected PM2.5 con-
+centrations is for the late autumn (i.e., October and Novem-
+ber) and winter (December and January) months, which are
+distinctly higher than the summer (June and July) values.
+These elevated wintertime PM2.5 values were much less pro-
+nounced in the uncorrected ECHAM-HAMMOZ PM2.5 con-
+centrations.
+However, day-to-day variations do not correlate well with
+observations, and extreme values in the RF-corrected data
+are much smaller in magnitude compared to measured ex-
+tremes. This can also be seen by comparing the histograms
+presented in Fig. 1b. While the distribution for the aver-
+age measured concentrations is relatively wide, the distribu-
+tion for average RF-corrected model values is more narrow
+and centered around 100 µg m−3. This indicates that the RF-
+corrected PM2.5 is not ideal when the aim is to analyze very
+short-term air pollution episodes but that the RF correction is
+more feasible for studying air pollution trends during longer
+time frames. Including more information about local condi-
+tions, like local orography, and information of emission with
+higher spatial and temporal resolution might help to rem-
+edy these problems. Furthermore, Fig. 1a shows that there
+is a fairly large variation between individual RF corrections,
+which are conducted separately for each station. There are
+large differences in measured PM2.5 concentrations between
+individual ground stations due to, for example, differences in
+local emission sources and microclimate. This heterogene-
+ity in measured PM2.5 values translates directly into the RF
+corrections.
+We computed the feature importance values separately
+for each RF model used for individual ground measure-
+ment stations and then computed the average value and stan-
+dard deviation of the individual importance values. The av-
+erage feature importance values for the RF models used
+in Fig. 1 are presented in Fig. 1c. The ﬁgure shows that
+the station-averaged feature importance values are relatively
+close to each other. The highest value is for PM2.5 due to BC
+(0.105 ± 0.051), but when the standard deviation is consid-
+ered, the difference to some other features (e.g., 2 m temper-
+ature or sulfate burden) is not distinct.
+Some of the input feature variables are correlated with
+each other. Even though we removed input features that were
+correlated most strongly with other included input features
+(see Sect. 2.6), the remaining correlated input features might
+affect the calculated values, especially considering the ran-
+dom component of RF regression. We decided to use all the
+input variables despite the correlation since this combination
+of input variables provided the best outcome of the RF ﬁt.
+Furthermore, which input variables are more important for
+RF predictors might also depend on the station. PM2.5 due
+to BC, for instance, results in the highest or second-highest
+feature importance value for many of the stations, while for
+some stations the value is less than 0.05. This may also sug-
+gest that there may be differences in local meteorology and
+local emission sources between individual stations. Hence,
+forming a unique RF model for each station helps to main-
+tain these local characteristics when conducting the down-
+scaling procedure. Altogether, the importance values should
+be considered more to be indicative variables.
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+https://doi.org/10.5194/acp-23-3471-2023
+
+=== PAGE 9 ===
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+3479
+Figure 1. The results for random forest regression ﬁtting for the RF_TRAIN simulation. (a) The solid green line represents ECHAM-
+HAMMOZ-derived PM2.5 which includes mineral dust. The thinner gray lines represent individual measurement station data, which were
+used for training. The pink line represents the daily average of all the stations. The thin dark-blue lines show the individual RF-corrected
+PM2.5 values for each station, and the thicker turquoise line is the average of all the RF-corrected PM2.5. (b) The distribution of daily
+PM2.5 values for the testing phase (22 August 2018–31 December 2019). The green bars ﬁlled with white circles show the distribution of
+ECHAM-HAMMOZ daily PM2.5 concentrations. The pink bars with slashes indicate the daily average PM2.5 values for the average of the
+measurement stations. The turquoise bars show the daily average RF-corrected PM2.5 values. (c) The average normalized feature importance
+values for the input features are represented with yellow bars. The black whiskers show the standard deviation of individual RF model
+importance values.
+Table 4. The error statistics for the original ECHAM-HAMMOZ
+PM2.5 and the RF-corrected PM2.5. Root mean square error
+(RMSE), mean relative error (MRE), mean absolute error (MAE),
+R squared (R2) and Pearson correlation.
+Error measure
+ECHAM-HAMMOZ
+RF-corrected
+PM2.5
+PM2.5
+RMSE (µg m−3)
+112.75
+56.48
+MRE (%)
+−36.43
+31.42
+MAE (µg m−3)
+78.22
+38.37
+R2
+−0.63
+0.59
+Pearson correlation
+0.19
+0.80
+The error statistics for comparing the original ECHAM-
+HAMMOZ PM2.5 concentration to the average measured
+PM2.5 values and for comparing the RF-corrected PM2.5 to
+average station PM2.5 values are presented in Table 4. The
+error measures presented in Table 4 clearly show that the RF
+correction improves the PM2.5 representation for New Delhi.
+The Pearson correlation is almost 0.8 between RF-corrected
+PM2.5 concentrations and the average station PM2.5, whereas
+the same correlation for uncorrected ECHAM-HAMMOZ
+PM2.5 was 0.19. The root mean square error (RMSE) for
+RF correction is almost half of the error for ECHAM-
+HAMMOZ, indicating that the occurrence of really high bias
+is smaller in the RF-corrected version. On the other hand,
+the mean relative error (MRE) for RF-corrected PM2.5 val-
+https://doi.org/10.5194/acp-23-3471-2023
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+
+=== PAGE 10 ===
+3480
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+ues is about the same magnitude as for original ECHAM-
+HAMMOZ PM2.5. This is mostly due to overestimation
+of the low summertime concentrations. As the yearly vari-
+ation in PM2.5 concentrations in New Delhi is weak in
+ECHAM-HAMMOZ, the RF-corrected PM2.5 values also
+have a slightly dampened yearly cycle.
+3.2
+Applying RF regression to free-running simulations
+The original PM2.5 values for the PRES, CLE_2030 and
+MITIG_2030 simulations are presented in Fig. S2. The
+multi-year daily average values for the non-dust, uncorrected
+PM2.5 concentrations in ECHAM-HAMMOZ are shown in
+Fig. 2a. The results for RF-corrected PM2.5 values (i.e.,
+data resulting from applying the RF bias correction to the
+ECHAM-HAMMOZ data) are presented in Fig. 2b. The cor-
+responding feature importance values for the RF models ap-
+plied are presented in Fig. 2c.
+The ECHAM-HAMMOZ non-dust PM2.5 for CLE_2030
+is slightly smaller than the PRES non-dust PM2.5. This is
+most likely due to reductions in sulfur emissions in the New
+Delhi surroundings (see Table 1), although they are partly
+compensated by a small increase in the anthropogenic OC
+emissions. In the MITIG_2030 simulation, the OC emissions
+are much smaller than in the PRES simulation, which trans-
+lates into a smaller local PM2.5 concentration. This shows
+that the OC particle mass contributes substantially to the to-
+tal PM2.5 in ECHAM-HAMMOZ for the New Delhi region,
+and the large changes in OC inﬂuence the New Delhi PM2.5.
+Table 1 shows that the total OC emission mass is more than
+double the mass of emitted BC, on both a global and re-
+gional scale. Furthermore, the contribution of sulfate to the
+long-term PM2.5 in New Delhi is known to be lower than the
+contribution of OC (Lalchandani et al., 2022), though sulfate
+might have a more signiﬁcant role during winter haze peri-
+ods.
+As described in Sect. 2.2, the largest reductions for anthro-
+pogenic aerosol emissions under the future mitigation sce-
+nario MITIG_2030 were assumed to come from the domestic
+(BC and OC), waste (OC), trafﬁc (BC), industry (SO2) and
+energy (SO2) sectors. The emissions from different sectors
+contribute differently to the atmospheric aerosol concentra-
+tions because the assumed size distributions, mixing states
+and injection height at emission time are different. Each
+sector therefore also contributes differently to the modeled
+PM2.5 values.
+Figure 2b presents the multi-year daily mean values of the
+RF-corrected PM2.5 concentrations for all of the simulations.
+For simulation CLE_2030 the values are slightly smaller than
+for PRES (112±73 µg m−3 vs. 135±73 µg m−3). Moreover,
+the relative difference between the average RF-corrected
+concentrations for CLE_2030 and PRES is of about the same
+magnitude as for the original ECHAM-HAMMOZ concen-
+trations in Fig. 2a. The average PM2.5 of the RF-corrected
+CLE_2030 is 17 % smaller than the average PM2.5 of the RF-
+corrected PRES. For the uncorrected ECHAM-HAMMOZ
+concentrations, CLE_2030 PM2.5 was ∼8 % smaller than
+the average value of the PRES PM2.5.
+Figure 2b shows that stringent aerosol mitigation affects
+particularly wintertime (i.e., December and January) surface
+PM2.5 concentrations, which is why the RF-corrected PM2.5
+values for the MITIG_2030 simulation are much lower than
+for PRES or CLE_2030. The overall average PM2.5 concen-
+tration for RF-corrected MITIG_2030 is 60±19 µg m−3, and
+the wintertime PM2.5 concentrations for MITIG_2030 are
+less than half of the corresponding values for CLE_2030 and
+PRES.
+As seen in Fig. 1, with the given training data, the RF cor-
+rection is not optimal for predicting day-to-day variations,
+resulting in smaller short-term variability than what the mea-
+surements show. This most likely also translates into the RF
+correction of the free-running simulations discussed in this
+section. The RF-corrected MITIG_2030 multi-year average
+especially has little short-term variation throughout the year.
+This may be partly explained by the lower temporal resolu-
+tion of the wildﬁre emissions in the free-running simulations,
+which were monthly average climatological values.
+The RF-corrected MITIG_2030 PM2.5 for June and July
+partly exceeds the CLE_2030 PM2.5 values, while the RF-
+corrected values obtained for the winter months (Decem-
+ber and January) in CLE_2030 and PRES clearly ex-
+ceed MITIG_2030. The elevated summertime MITIG_2030
+PM2.5 is partly due to the additive bias correction approach,
+where the RF model adds a negative or positive bias term to
+the non-dust PM2.5 concentration. We can see from Fig. 2a
+that there is a small increase in the uncorrected non-dust
+MITIG_2030 PM2.5 for July. This was related to a mi-
+nor increase in the summertime sea salt concentrations in
+MITIG_2030, which was a result of increased wind speeds
+southwest of New Delhi (see Sect. 3.3). We assume that the
+RF model slightly magniﬁes this increase.
+Moreover, we compared the average regional convec-
+tive precipitation values for the New Delhi surroundings
+(see Sect. 2.6). The average convective precipitation for
+June and July was 4.4 ± 4.1 × 10−5 mm s−1 and 4.2 ± 4.1 ×
+10−5 mm s−1 for PRES and CLE_2030, respectively. For
+MITIG_2030, the average summertime convective precipi-
+tation was 3.1 ± 3.8 × 10−5 mm s−1. Based on the Mann–
+Whitney U test, there was a statistically signiﬁcant difference
+between MITIG_2030 and PRES summertime precipitation
+in the New Delhi surroundings. Decreased summertime con-
+vective precipitation indicates less washout, allowing for
+higher surface PM2.5 concentrations at the MITIG_2030 sim-
+ulation.
+Furthermore, the RF-corrected CLE_2030 summertime
+PM2.5 is distinctly lower than the corresponding PRES
+PM2.5. To investigate this difference, we further tested the
+effects of input variables on the RF correction by excluding
+individual input features from the training phase (not shown).
+The results showed that when the BC emissions were ex-
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+https://doi.org/10.5194/acp-23-3471-2023
+
+=== PAGE 11 ===
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+3481
+Figure 2. (a) The uncorrected ECHAM-HAMMOZ PM2.5 concentrations (excluding dust) for PRES, CLE_2030 and MITIG_2030 simula-
+tions as multi-year daily average values for each scenario. Individual years are marked with dashed curves, and the multi-year daily average
+values are shown with solid, colored lines. (b) The RF-corrected concentrations for PRES, CLE_2030 and MITIG_2030 simulations as
+multi-year daily average PM2.5 values for each scenario. The dashed lines represent the prediction for each individual year, and the thick
+solid lines are the multi-year daily averages. (c) The average normalized feature importance values for the input features are represented with
+pink bars. The black whiskers show the standard deviation of individual RF model importance values.
+cluded from the RF model, the RF-corrected PM2.5 summer-
+time values were at the same level for CLE_2030 and PRES,
+and the MITIG_2030 concentration was larger than with the
+default correction. This indicates that the BC emissions may
+have an effect on the RF model, although the BC emissions’
+feature importance values presented in Figs. 1c and 2c are
+not the largest values. The feature importance values indi-
+cate the contribution of a feature to the total reduction in the
+error criterion. However, importance values do not reveal the
+sensitivity of the RF model to speciﬁc input features as the
+reduction in error does not indicate directly how much a fea-
+ture affects the RF model output trends and magnitude. All in
+all, the RF model prediction is not a strong function of any of
+the individual features but a complex and a non-linear output
+of multiple regression trees. That is why the trends in the RF-
+corrected PM2.5 values partially differ from the uncorrected
+non-dust PM2.5 values.
+In order to analyze how the seasonal trends are captured in
+the RF-corrected PM2.5 values, we calculated ratios between
+winter (December and January) and summer (June and July)
+averages. For the RF-corrected PRES concentrations, the ra-
+tio was 3.2, which is very close to the ratio for measurement
+https://doi.org/10.5194/acp-23-3471-2023
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+
+=== PAGE 12 ===
+3482
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+stations (∼3.2). The same ratio for the uncorrected PRES
+PM2.5 concentrations was only 1.7, which indicates that the
+RF correction clearly improved the difference between the
+seasonal values. The ratio for RF-corrected CLE_2030 was
+4.3, due to the lower summertime concentrations compared
+to PRES. For RF-corrected MITIG_2030, the ratio was 1.5,
+which is less than half of the ratio of the measurements.
+The feature importance values presented in Fig. 2c show
+that local temperature and the BC component of PM2.5 are
+important factors for the applied RF model. In contrast to the
+normalized importance values presented in Sect. 3.1, the sul-
+fate burden is not as strong a predictor feature for this training
+set combination. This indicates that the choice of time period
+for input data can affect the RF correction to some extent.
+Moreover, none of the input features had an average impor-
+tance value over 0.13, which suggests that the algorithm is
+able to utilize information from most of the variables. Addi-
+tionally, as mentioned in Sect. 3.1, the correlation between
+individual input features might have an effect on importance
+value calculations.
+3.3
+Radiative effects
+We calculated the 2D RFARI and ERF values in order to visu-
+alize how changes in anthropogenic aerosol emissions affect
+the regional radiative balance at the top of the atmosphere.
+The radiative forcing values are only due to changes in an-
+thropogenic aerosol emissions, as all other anthropogenic
+climate forcers (e.g., emissions, GHG concentrations) were
+kept constant. The RFARI and ERF for CLE_2030 and
+MITIG_2030 simulations were calculated as presented in
+Sect. 2.8 using the uncorrected ECHAM-HAMMOZ outputs
+for radiative ﬂuxes. Both regional 2D values and the area-
+weighted mean values for India and for the whole globe are
+presented in Fig. 3.
+The Indian RFARI values for CLE_2030 in Fig. 3a are
+fairly small but show a clear regional distribution with mostly
+negative values in the northern part of India and mostly pos-
+itive values in the central and southern parts of India. The
+RFARI values over the ocean regions surrounding India are
+close to zero or slightly positive. In MITIG_2030, on the
+other hand, the RFARI values over India are mostly nega-
+tive, with values close to the Himalaya exceeding −2 W m−2.
+This is in sharp contrast to the ocean regions surrounding
+India, where the RFARI values are positive, with extremes
+exceeding +2 W m−2. Altogether, the area-weighted aver-
+age RFARI values in Fig. 3e show that the RFARI for India
+is negative for both CLE_2030 (−0.09 ± 0.26 W m−2) and
+MITIG_2030 (−0.53 ± 0.31 W m−2). This result is some-
+what surprising as both of the scenarios, CLE_2030 and
+MITIG_2030, included reductions in both absorbing and
+scattering aerosols. The net negative RFARI for India results
+from the complex interplay of the differing optical proper-
+ties of the different aerosol compounds as well as the sur-
+face below. On the one hand, anthropogenic BC emissions
+Figure 3. The spatial RFARI and ERF for the CLE_2030 (a, c) and
+MITIG_2030 (b, d) simulations. The Indian (e) and global averages
+(f) for RFARI and ERF are shown with green, blue, dark-gray and
+pink markers, respectively. The whiskers represent the combined
+standard deviation.
+in MITIG_2030 are much lower than in CLE_2030, mak-
+ing a cooling contribution to RFARI (less absorption of SW
+radiation). On the other hand sulfur and OC emissions are
+reduced as well, which makes a warming contribution to
+RFARI (less scattering of SW radiation). In addition, at the
+top of the atmosphere (TOA), the cooling effect of BC re-
+duction is enhanced over brighter backgrounds (e.g., clouds
+and snow), while the warming effect of OC and sulfur reduc-
+tions is enhanced over darker backgrounds (e.g., ocean and
+forests). This explains the sharp contrast in Fig. 3b; over the
+dark ocean, the warming contribution of OC and sulfate re-
+ductions dominates, leading to positive RFARI values. This
+effect may be enhanced due to sulfur reductions in the ship-
+ping sector.
+Over the Indian land areas, surface albedos are on average
+much brighter, which makes the cooling effect of BC reduc-
+tions dominate. Over northern India, at the foot of the Hi-
+malayas, RFARI in MITIG_2030 is especially negative. This
+might be explained by the overall very high aerosol con-
+centrations in this region (Murari et al., 2015; Jethva et al.,
+2019; Bera et al., 2021), which frequently leads to thick-
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+https://doi.org/10.5194/acp-23-3471-2023
+
+=== PAGE 13 ===
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+3483
+haze episodes (Saikawa et al., 2019). Strong haze acts like a
+bright background (e.g., a low cloud), thereby enhancing the
+cooling effect of BC emission reductions. While OC makes
+the strongest contribution to the surface PM2.5 loadings (see
+Sect. 3.2), BC makes the strongest contribution per unit mass
+to the radiative forcing and hence can outweigh the cool-
+ing effects of OC and sulfate, especially over bright back-
+grounds. The RFARI is more negative for the MITIG_2030
+simulation, even though the haze layer due to anthropogenic
+aerosols is stronger in CLE_2030. This is because BC is re-
+duced more heavily in MITIG_2030, which leads to stronger
+contributions to RFARI than the changes in the background
+aerosol layer.
+Furthermore, due to interaction with radiation, anthro-
+pogenic aerosols can modify regional weather patterns. As
+Wei et al. (2022) pointed out, the decreasing BC-containing
+aerosols from northern India result in easterly wind anoma-
+lies, which further diminish dust transportation from Thar
+desert, for instance. In our ECHAM-HAMMOZ simulations,
+we found an opposite effect when comparing MITIG_2030
+and PRES (not shown), which can be due to simultaneous
+reduction in both scattering and absorbing aerosol. The 10 m
+wind speeds were on average slightly stronger southwest of
+New Delhi for the MITIG_2030 simulation, and the direc-
+tion was shifted more towards the east. Since the surface
+wind speeds are the main inputs for the online dust model
+in ECHAM-HAMMOZ, the dust emissions were elevated
+for MITIG_2030 compared to PRES. This causes the dust
+burden over northwestern India to be moderately larger in
+MITIG_2030 than in PRES. The dust aerosol in ECHAM-
+HAMMOZ is mostly scattering SW radiation, and the ab-
+sorption effect due to mineral dust has a minor role. There-
+fore, the increased DU burden in MITIG_2030 could poten-
+tially explain a small part of the negative RFARI. However,
+this result is highly uncertain due to model internal variability
+in dust emissions and wind patterns, and analyzing this phe-
+nomenon further would require a much longer climate model
+simulation. Das et al. (2020) reported an increase in dust bur-
+den over central India due to decreases in summertime pre-
+cipitation. Our results also showed a decrease in convective
+precipitation when comparing MITIG_2030 values to PRES
+(see Sect. 3.2), which may have contributed to the increased
+dust loadings in MITIG_2030. However, the modeled natural
+variation in precipitation patterns is large, and therefore there
+is signiﬁcant uncertainty related to this mechanism.
+The ERF values over India in Fig. 3c and d are mainly
+negative, contrary to what is typically expected as a net ef-
+fect for aerosol reductions. The strong negative RFARI for
+the MITIG_2030 simulation can also be seen in the ERF val-
+ues, emphasizing how mitigating BC-rich sources is an efﬁ-
+cient way to reduce TOA radiative forcing over India. How-
+ever, the ERF signal is not spatially homogeneous over India,
+but there are differences between, for example, northeast and
+northwest. Furthermore, as ERF also includes, in addition to
+RFARI, aerosol–cloud interactions and rapid adjustments, the
+year-to-year variation is considerable, and hence the area-
+weighted ERF values from Fig. 3e have large uncertainty
+ranges. The average ERF for India is −2.1 ± 4.6 W m−2 for
+CLE_2030 and 0.06 ± 3.39 W m−2 for MITIG_2030 and is
+more negative for CLE_2030 than for MITIG_2030. This
+difference is a sum of complex mechanisms: on the one hand,
+compared to PRES, the OC and SO2 emissions are distinctly
+lower in MITIG_2030, whereas in CLE_2030 the OC emis-
+sions remain almost the same, and the SO2 emissions are
+reduced by only about 25 %. This means that, compared to
+CLE_2030, there is less scattering aerosol in MITIG_2030
+to reﬂect SW radiation back to space. On the other hand,
+there is also less absorbing BC in MITIG_2030 compared to
+CLE_2030. There is also variability in dust emissions, which
+affects the ERF values. In addition, the changing aerosol con-
+centrations also affect RFACI and rapid adjustments.
+We analyzed the changes in SW absorption between differ-
+ent simulations, and the results are presented in Fig. S3. Fig-
+ure S3a shows that there is a small decrease in atmospheric
+absorption of SW radiation when comparing CLE_2030 and
+PRES. For MITIG_2030, there is a clear signal of decrease
+in absorption, as Fig. S3b shows. The areas for which we
+observed the largest changes in atmospheric SW absorption
+are almost the same regions as obtained by Prakash et al.
+(2020), even though their analysis handled only the BC emis-
+sions due to road transport. The aerosol emission reductions
+lead to larger surface forcing values, shown in Fig. S3c and
+d, as more SW radiation reaches the surface. The net TOA
+SW forcing in Fig. S3e and f describes the total amount of
+SW radiation that is absorbed by either the atmosphere or
+the surface layer. Over India, most of the SW portion of
+ERF is negative, which indicates that the net absorbed ra-
+diation is less in the CLE_2030 and MITIG_2030 simula-
+tions compared to the reference simulation PRES. Permadi
+et al. (2018) conducted a similar study for BC emission re-
+ductions in Indonesia and Thailand. Their outcome was that
+along with improved air quality, emission reductions led to a
+decrease in absorption of SW radiation by BC, and therefore
+the resulting radiative forcing was negative.
+The changes in aerosol emissions affect local cloud cover,
+which in turn has an impact on the radiative balance. One
+result of aerosol mitigation is a reduced Twomey effect
+(Twomey, 1977); i.e., when there are less aerosol particles
+to act as cloud condensation nuclei, at a theoretically con-
+stant liquid water path, clouds have fewer cloud droplets and
+therefore scatter less of the incoming SW radiation. When
+comparing CLE_2030 and PRES, the changes in aerosol con-
+centrations translate surprisingly into a very small increase
+in the cloud droplet number concentration (CDNC) burden
+over most of India (not shown); i.e., the mean CDNC burden
+values are higher in CLE_2030 than in PRES for large ar-
+eas over India. This would indicate that there are more cloud
+droplets to scatter SW radiation. This can potentially explain
+a small part of the negative ERF for CLE_2030. For the
+MITIG_2030 simulation, the CDNC burden over India de-
+https://doi.org/10.5194/acp-23-3471-2023
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+
+=== PAGE 14 ===
+3484
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+creases when compared to the PRES simulation, which could
+partly explain why in some areas in India the ERF values are
+positive. A more detailed analysis of the contribution of ACI
+to the ERF is out of the scope of this article.
+O’Connor et al. (2021) simulated the present-day aerosol
+forcing compared to pre-industrial times with the UKESM
+climate model. They determined that the aerosol ERF was
+positive over India, dominated by the strong positive forcing
+caused by present-day BC absorption. Similarly, Ramachan-
+dran et al. (2022) determined from a subset of CMIP6 model
+simulations that multi-model ERFATM (ERF within the at-
+mosphere, i.e., the part of ERF that excludes surface absorp-
+tion) is positive over India for the year 2014 compared to
+pre-industrial times. Our results underline these ﬁndings, as
+we determined that future reductions in the BC emissions
+would lead to a negative radiative forcing for most of India
+when compared to present-day emissions. However, as Ra-
+machandran et al. (2022) concluded, there is a discrepancy
+between climate models and measurements when it comes
+to magnitudes and trends in aerosol optical depth (AOD)
+and single-scattering albedo over Asia. Wang et al. (2021)
+also suggest that the representation of Asian aerosol trends
+in CMIP6 models is incorrect between 2006 and 2014. This
+indicates that CMIP6 climate models overestimate the Asian
+aerosol concentrations for the present-day conditions. How-
+ever, as mentioned in Whaley et al. (2022), the recent de-
+cline in emissions from Asia is taken into account in the
+ECLIPSE V6b emissions, which suggests that the overesti-
+mation of present-day aerosol concentrations should not be a
+major concern in our simulations.
+On a global scale, Fig. 3f shows that the global RFARI
+for both CLE_2030 and MITIG_2030 is positive. How-
+ever, the standard deviation for CLE_2030 RFARI is larger
+than the actual signal. The global average RFARI is larger
+for MITIG_2030 (0.09 ± 0.04 W m−2) than for CLE_2030
+(0.02±0.03 W m−2). The slightly positive global RFARI val-
+ues are most likely due to the strong reductions in sul-
+fur emissions (see Table 1). However, the simultaneous
+changes in BC emissions counterbalance some of the sul-
+fate and OC reductions, which is why the RFARI values are
+smaller than they would be if only sulfur were reduced.
+The same applies to the global ERF values. The overall
+global ERF for CLE_2030 is 0.21 ± 0.44 W m−2, whereas
+for the MITIG_2030 simulation, the global ERF is 0.87 ±
+0.41 W m−2.
+Even though our future aerosol emission scenarios in-
+cluded simultaneous mitigation of BC, OC and SO2, the
+GHG concentrations were assumed to remain at present-
+day levels. Therefore, the ERF and RFARI values calculated
+for CLE_2030 and MITIG_2030 do not consider expected
+changes in GHGs, which would have potentially shifted the
+radiative forcing values towards less positive values. For in-
+stance, Smith and Mizrahi (2013) estimated that the max-
+imum methane reductions would lead to a global radiative
+forcing of approximately −0.08 W m−2 by 2030. Similarly,
+Smith et al. (2020) concluded that maximum feasible re-
+ductions in methane emissions could bring a −0.23 W m−2
+global radiative forcing in 2040 compared to a reference sce-
+nario without additional climate policies.
+Furthermore, our climate modeling cases had only 10
+years of simulated data, which is a relatively short period
+for computing the ERF values for simulations with freely
+evolving wind ﬁelds. Hence, the modeled climate variability
+between distinct simulation years translates into wide uncer-
+tainty ranges for both global and regional ERF. All in all, the
+RFARI and ERF values in Fig. 3 highlight that reducing an-
+thropogenic aerosol emissions can lead to spatially heteroge-
+neous forcing signals, depending on the region and the local
+conditions. The global ERF for MITIG_2030 was positive,
+whereas for the Indian territory the ERF and RFARI values
+were mostly negative or close to zero.
+4
+Summary and conclusions
+In this study, we used a machine learning method to down-
+scale ﬁne-particle (PM2.5) concentrations from the global-
+scale aerosol–climate model ECHAM-HAMMOZ for sur-
+face PM2.5 values in the Indian megacity New Delhi. We
+applied random forest (RF) regression for downscaling and
+used measured PM2.5 values from various ground stations
+located in New Delhi for training the RF model.
+Like many other global-scale climate models, ECHAM-
+HAMMOZ underestimates surface PM2.5 concentrations for
+several urban regions. There are various factors in global-
+scale modeling that lead to this, coarse horizontal and vertical
+resolution being one of the dominant reasons. Global climate
+models are by design intended to represent average concen-
+trations over larger areas than what urban cities typically oc-
+cupy. This is why their output values often deviate from mea-
+sured point concentrations from urban measurement stations.
+However, global climate models are good at modeling long-
+term climate effects of air pollutants, which are important
+to consider when evaluating the changes in pollutant levels
+and improvements in air quality. With the help of statistical
+downscaling, we were able to employ ECHAM-HAMMOZ
+for analyzing the effects of aerosol emission mitigation on
+local air quality and also estimate the corresponding regional
+and global radiative forcing values that affect future global
+warming progression.
+The RF downscaling clearly improved the comparison be-
+tween measured and modeled surface PM2.5. The yearly
+cycle and seasonal differences are especially much better
+captured in the RF-corrected PM2.5 concentrations when
+comparing to the uncorrected ECHAM-HAMMOZ PM2.5
+values. In addition, the overall correlation between RF-
+corrected and measured PM2.5 concentrations was consid-
+erably higher than between the uncorrected PM2.5 from
+ECHAM-HAMMOZ and measured values. However, the
+RF-corrected concentration values contained less extreme
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+https://doi.org/10.5194/acp-23-3471-2023
+
+=== PAGE 15 ===
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+3485
+short-term variation (e.g., daily low and high values) com-
+pared to the ground station data. The very high values (i.e.,
+pollution episodes) are important when analyzing the health
+effects due to air pollution since in addition to long-term
+exposure, high-concentration short-term exposure is also
+known to bring negative health effects (Wei et al., 2019). This
+indicates that, with the training data used here, our RF down-
+scaling correction is very well suited for applications which
+aim to analyze long-term trends in air pollution.
+We further applied the RF model to free-running climate
+model simulations that had different scenarios for anthro-
+pogenic aerosol emissions, namely black carbon (BC), or-
+ganic carbon (OC) and sulfur dioxide (SO2). The aim was
+to simultaneously analyze both local air quality in New
+Delhi and regional radiative forcing under two future pro-
+jections, business-as-usual in 2030 (CLE_2030) and strin-
+gent mitigation in 2030 (MITIG_2030), and compare those
+to the present-day simulation (PRES). The PM2.5 concen-
+trations for New Delhi were of the same order of magni-
+tude for CLE_2030 and PRES, both before and after the
+RF correction. Although the sulfur and BC emissions were
+smaller in CLE_2030, the OC emissions remained almost
+constant between CLE_2030 and PRES. A large part of
+PM2.5 mass is due to OC, which is why the difference be-
+tween CLE_2030 and PRES was small. The PM2.5 concen-
+trations for MITIG_2030 were remarkably lower than for
+PRES, which was to be expected, as all the anthropogenic
+aerosol emissions were mitigated strongly. The results in-
+dicated that the RF downscaling is a solid method for ﬁx-
+ing resolution biases in local surface concentrations from
+global-scale modeling data. However, the downscaled results
+showed reduced short-term variation, which causes a slight
+overestimation for some of the summertime concentrations
+and underestimation of some of the highest wintertime val-
+ues for the New Delhi region.
+In addition, we computed the corresponding regional and
+global radiative forcing values for the two future aerosol
+emission simulations. Over India, the forcing due to aerosol–
+radiation interactions (RFARI) was negative over northern In-
+dia for both CLE_2030 and MITIG_2030. This was due to
+the dominating cooling contribution of the large reductions
+in BC emissions, even though the scattering aerosol com-
+pounds, OC and sulfate, were decreased as well. In addition,
+the effective radiative forcing (ERF) values were mostly neg-
+ative over India for both CLE_2030 and MITIG_2030.
+Globally, the average radiative forcing values were posi-
+tive for both the CLE_2030 and MITIG_2030 simulations.
+However, the net radiative forcing values were spatially het-
+erogeneous due to differences in emission levels and local
+environmental conditions, as the obtained results for India
+show. Our results emphasize that, opposite to the effects of
+reducing well-mixed GHGs, the impacts of aerosol mitiga-
+tion can differ substantially between regions. For most of In-
+dia, reducing aerosol emissions resulted in negative forcing
+values, which suggests a net cooling effect due to aerosol
+mitigation. This suggests that, along with air quality im-
+provements, aerosol mitigation could potentially bring co-
+beneﬁts by slowing down regional climate warming over
+large areas in India.
+The downscaling method applied in this study employed
+only one type of machine learning algorithm. Further work
+with the downscaling model could combine multiple ma-
+chine learning and regression algorithms as an ensemble
+model (Di et al., 2019). Likewise, our RF model could be
+developed towards a cascade-based RF (Yang et al., 2020),
+which might reveal some higher-order correlations from the
+input training data. Furthermore, the method we proposed
+could be further advanced by including very detailed infor-
+mation about local infrastructure and trafﬁc statistics, for
+instance. This could potentially improve the correction of
+short-term trends in New Delhi PM2.5. As a continuation
+to this study, one could apply the downscaling method de-
+scribed here during the ECHAM-HAMMOZ simulation (in-
+stead of after, as was done here) and for larger areas. With
+some extensions which address additional aspects like, for
+example, information about aerosol size, this may allow the
+bias correction to also affect the computation of other aerosol
+impacts, like radiative ﬂuxes. However, such a dynamical ap-
+proach for larger areas would also require a much larger spa-
+tial coverage of observational data, which would make the
+model more computationally demanding. Furthermore, with-
+out proper evaluation, such a model extension might intro-
+duce further uncertainties to the radiative forcing estimation.
+Correcting local air pollution levels from a global-scale
+model has two main advantages. First of all, one can conduct
+simulations with global coverage and for long time periods,
+which may lower the total computational costs compared to
+modeling with high-resolution regional-scale models. With
+the help of downscaling, the global model data can then
+be rectiﬁed with the help of local ground station data. Sec-
+ondly, this type of approach enables analysis of the effects
+of aerosol emission mitigation on both local air quality and
+Earth’s energy budget simultaneously. Ideally, this improves
+the applicability of global climate models for research ques-
+tions concerned with multiple effects of local aerosol emis-
+sion reductions. As there is an increasing number of countries
+that have included BC in the Paris Agreement’s nationally
+determined contributions, the relevance of addressing both
+local and global effects of country-level mitigation of BC
+and co-emitted aerosol species is even greater. Furthermore,
+downscaling global model products instead of using ﬁner-
+resolution models might require less computational capacity
+and thereby decrease the energy consumption of modeling.
+This in turn could help to reduce the carbon footprint of cli-
+mate modeling, which is a critical aspect in the era of decar-
+bonizing anthropogenic activities (Lannelongue et al., 2021;
+Stevens et al., 2020).
+To summarize, we obtained greatly improved seasonal
+trends for surface PM2.5 when applying machine learning
+downscaling to ECHAM-HAMMOZ data for New Delhi.
+https://doi.org/10.5194/acp-23-3471-2023
+Atmos. Chem. Phys., 23, 3471–3491, 2023
+
+=== PAGE 16 ===
+3486
+T. Miinalainen et al.: Assessing the climate and air quality effects of future aerosol mitigation in India
+Stringent, global aerosol mitigation resulted in improved air
+quality in New Delhi and negative radiative forcing for most
+of India. Organic carbon emissions had a stronger inﬂuence
+on local air quality, whereas black carbon emissions con-
+tributed more to the radiative effects.
+Code and data availability. The ECHAM6-HAMMOZ model
+is made available to the scientiﬁc community under the HAM-
+MOZ Software License Agreement, which deﬁnes the conditions
+under which the model can be used. The license can be re-
+trieved
+from
+https://redmine.hammoz.ethz.ch/attachments/
+291/License_ECHAM-HAMMOZ_June2012.pdf
+(last
+ac-
+cess: 14 March 2023). The model data can be reproduced
+using
+ECHAM-HAMMOZ
+model
+revision
+6588
+from
+the
+repository
+https://redmine.hammoz.ethz.ch/projects/hammoz/
+(HAMMOZ consortium, 2023). The settings for the simu-
+lations and the Python scripts for data analysis are given
+in
+the
+Fairdata
+Etsin
+service
+(https://doi.org/10.23729/
+9724a768-9e3f-4116-8b1d-a4010817eead,
+Miinalainen,
+2023).
+All emission input ﬁles, except ECLIPSE V6b, are ECHAM-
+HAMMOZ standard and are available from the HAMMOZ reposi-
+tory (see https://redmine.hammoz.ethz.ch/projects/hammoz; HAM-
+MOZ consortium, 2023). ECLIPSE V6b data ﬁles are available at
+https://previous.iiasa.ac.at/web/home/research/researchPrograms/
+air/ECLIPSEv6b.html
+(IIASA,
+2023).
+The
+ground
+measure-
+ment station data for New Delhi can be downloaded from
+https://app.cpcbccr.com/ccr/#/caaqm-dashboard/caaqm-landing
+(CPBC, 2023).
+Supplement. The supplement related to this article is available
+online at: https://doi.org/10.5194/acp-23-3471-2023-supplement.
+Author contributions. TM performed all the simulations. TM,
+AL, HK, KEJL and TK designed and planned the study. TM, AL,
+TK and HK conducted the data analysis and formulated the RF
+modeling setup. APH and VKS provided ground measurement data
+for the New Delhi region. All authors contributed to the writing pro-
+cess.
+Competing interests. The contact author has declared that none
+of the authors has any competing interests.
+Disclaimer. Publisher’s note: Copernicus Publications remains
+neutral with regard to jurisdictional claims in published maps and
+institutional afﬁliations.
+Acknowledgements. For computational resources, we acknowl-
+edge CSC – IT Center for Science, Finland. The ECHAM-
+HAMMOZ model is developed by a consortium composed of the
+ETH Zürich, Max Planck Institut für Meteorologie, Forschungszen-
+trum Jülich, University of Oxford, Finnish Meteorological Institute
+and Leibniz Institute for Tropospheric Research and is managed by
+the Center for Climate Systems Modeling (C2SM) at ETH Zürich.
+Financial support. This research has been supported by the
+Academy of Finland (grant nos. 307331, 337552, 335562, 308292
+and 283031) and the Horizon 2020 European Research Council
+(grant no. 678889). In addition, this research has been supported by
+the Vilho, Yrjö and Kalle Väisälä Fund and the University of East-
+ern Finland Doctoral School Program in Environmental Physics,
+Health and Biology.
+Review statement. This paper was edited by Rebecca Garland
+and reviewed by three anonymous referees.

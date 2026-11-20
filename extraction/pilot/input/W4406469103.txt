@@ -1,0 +1,702 @@
+=== PAGE 1 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E261
+Article
+Development of an Integrated Modeling  
+Framework for Visibility and Air Quality  
+Forecasting in Delhi
+A. Jayakumar ,a T. J. Anurose,a Shweta Bhati,a Margaret A. Hendry,b Garry Hayman,c 
+Hamish Gordon,d Paul Field,b Saji Mohandas,a Heather Rumbold,b Prafull Yadav,e 
+Narendra Gokul Dhangar,e Avinash Parde,e Sandeep Wagh,e Sachin Ghude,e  
+Andrew N. Ross,f Daniel Smith,g Stephen Dorling,g John P. George,a V. S. Prasad,a  
+and M. Ravichandranh
+ABSTRACT: Rapid urbanization has subjected the megacities of developing countries to various envi-
+ronmental stresses. Delhi, a major Indian megacity, faces increasing urban stress leading to reduction 
+in air quality and visibility. These challenges necessitate an integrated modeling framework to mitigate 
+adverse environmental impacts on public health. Therefore, we have developed an advanced version 
+of the high-resolution Delhi Model with Chemistry and aerosol framework (DM-Chem) at the National 
+Centre for Medium Range Weather Forecasting (NCMRWF) under the Weather and Climate Science 
+for Service Partnership India (WCSSP India) project. This collaborative initiative between India and 
+the United Kingdom aims to provide real-time forecasts of visibility and fine particulate matter (PM2.5) 
+for Delhi and neighboring regions during the winter season. The DM-Chem framework is unique due 
+to its detailed urban canopy scheme and realistic aerosol representation, making it well suited for 
+city-scale forecasts. It is designed to predict extreme fog and pollution events in the winter season. 
+Here, we discuss the major physical parameterization improvements for the model, along with its skill 
+and deficiencies in predicting extreme events. Notably, irrigation effects on surrounding agricultural 
+areas have significantly improved fog and visibility forecasts, but have degraded the wind forecasts. 
+We demonstrate the applicability of this modeling framework to study aerosol–radiation interaction 
+during fog holes and discuss its potential to be applied or adapted to other megacities worldwide.
+SIGNIFICANCE STATEMENT: The capital city Delhi and, in general, many metropolitan cities of India 
+often report high levels of particulate matter pollution especially during wintertime, often accompanied 
+by episodes of dense fog. Air quality and visibility forecasting for an urban region is dependent upon 
+many key model inputs other than emissions and meteorology. Realistic representation of the (i) city’s 
+local urban morphology, (ii) surface aerosols, and (iii) soil conditions impacted by irrigation activities 
+has been found to significantly influence air quality and visibility prediction in Delhi and surrounding 
+areas. This work aimed at providing a reliable air quality and visibility forecast for Delhi, which is crucial 
+to minimize both health and economic losses.
+DOI: 10.1175/BAMS-D-24-0194.1
+Corresponding author: A. Jayakumar, jayakumar.a@nic.in, jkumar@ncmrwf.gov.in
+Supplemental information related to this paper is available at the Journals Online website:  
+https://doi.org/10.1175/BAMS-D-24-0194.s1.
+Manuscript received 26 July 2024, in final form 19 December 2024, accepted 2 January 2025
+© 2025 American Meteorological Society. This published article is licensed under the terms of the default AMS reuse license. For information regarding reuse 
+of this content and general copyright information, consult the AMS Copyright Policy (www.ametsoc.org/PUBSReuseLicenses).
+KEYWORDS: 
+Fog; 
+Visibility; 
+Forecast 
+verification/skill; 
+Air quality; 
+Aerosol-cloud 
+interaction
+
+=== PAGE 2 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E262
+1. Introduction
+Urban areas are increasingly experiencing environmental stress, particularly with the rapid 
+urbanization observed in developing countries. The occurrence of extreme weather events, 
+such as poor air quality, heatwaves, and intense precipitation, emphasizes the need for 
+precise modeling of urban processes and their feedback mechanisms across various scales. 
+Urban environments cause different challenges, mainly in terms of urban land–atmospheric 
+interaction, arising from the complex building structures and their material properties, and 
+the atmospheric composition, that is the high density of emissions and strong concentration 
+gradients across the urban area (Harrison 2018). Unlike the broader regional and global atmo-
+spheric systems, local meteorology plays a more substantial role in determining atmospheric 
+concentrations and influencing chemical transformations in urban areas. Air pollution and 
+humid environments cause visibility degradation and fog formation during winter months, 
+posing another major environmental challenge in some cities. According to the World Health 
+Organization, exposure to ambient (outdoor) air pollution results in 4.2 million deaths an-
+nually. Airborne pollutants can act as nuclei for water droplets, aggravating fog formation. 
+These unique characteristics underscore the necessity for specialized attention to urban 
+atmospheric chemistry at city-scale resolutions.
+India’s capital region Delhi has grown in urban area by around 28% in the last two 
+decades (Salem et al. 2021), with a corresponding increase in population. During winter, 
+Delhi and the surrounding regions frequently encounter widespread fog events and air pol-
+lution episodes. The extensive irrigated area surrounding Delhi acts as a significant local 
+moisture source, while aerosol transport, stubble mass burning, and other contributing 
+factors lead to elevated aerosol mass levels in the region during winter. The interplay of 
+increasing urbanization, cold winter weather with moist background, and a large number 
+of aerosols pose challenges in predicting fog and air pollution events over Delhi. Hence, 
+an integrated approach that considers all these factors is necessary to address this issue 
+and minimize exposure to adverse environmental conditions in order to safeguard public 
+health (Ghude et al. 2016).
+Separate model frameworks are frequently used to provide short-term solutions for urban 
+challenges like worsening air quality, diminished visibility, or extreme cold waves. However, 
+these approaches increase computational demands, resulting in higher costs and greater 
+manpower requirements. The current article highlights the application of the Delhi Model 
+with Chemistry and aerosol framework (DM-Chem) as an integrated approach to handle ur-
+ban aerosol chemistry to provide real-time forecast of both visibility and PM2.5 for Delhi and 
+the neighboring regions during the winter period. DM-Chem includes a prognostic aerosol 
+chemistry scheme representing a reduced number of chemical species. This configuration 
+AFFILIATIONS: a National Centre for Medium Range Weather Forecasting, Ministry of Earth Sciences, 
+Noida, India; b Met Office, Exeter, United Kingdom; c U.K. Centre for Ecology and Hydrology, Wallingford, 
+United Kingdom; d Department of Chemical Engineering and Center for Atmospheric Particle Studies, 
+Carnegie Mellon University, Pittsburgh, Pennsylvania; e Indian Institute of Tropical Meteorology, 
+Pune, India; f School of Earth and Environment, University of Leeds, Leeds, United Kingdom; g School 
+of Environmental Sciences, University of East Anglia, Norwich, United Kingdom; h Ministry of Earth 
+Sciences, New Delhi, India
+
+=== PAGE 3 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E263
+is much less computationally expensive compared to full chemistry models, as discussed 
+in Gordon et al. (2023). Together with this, a detailed urban scheme with the provision of 
+local urban morphology, an advanced double-moment cloud microphysics scheme with 
+aerosol–cloud coupling, a representation of the effects of irrigation, and a visibility scheme 
+with prognostic aerosol (Fig. 1) make this system unique among other modeling approaches 
+(Ghude et al. 2020; Parde et al. 2022; Tiwari et al. 2022). As an integrated system, DM-Chem 
+addresses the complex interactions and feedback between urban environments, aerosols, 
+vegetation, and cloud/fog microphysics, leading to more accurate forecasts of air quality 
+and visibility. Given the prevalence of air pollution, urban flooding, and smog events in 
+many cities (Wang et al. 2023), this kind of modeling system could prove beneficial for 
+urban areas worldwide.
+2. The evolution of the DM-Chem model
+DM-Chem is a regional nested configuration of the Met Office Unified Model. It consists of 
+an outer model domain with a 1.5-km grid spacing (extending from 73.61° to 80.6°E in the 
+zonal direction and from 25.16° to 32.15°N in the meridional direction) and an inner nested 
+model domain with a 330-m grid spacing (spanning from 76.65° to 77.55°E in the zonal 
+direction and from 28.2° to 29.1°N in the meridional direction). DM-Chem has 80 vertical 
+levels, with the first level positioned at 5 m above the ground and the top of the atmosphere 
+set at 38.5 km. The initial version of DM-Chem, known as DM-Chem_baseline herein, was 
+introduced by Jayakumar et al. (2021). The Joint U.K. Land Environment Simulator (JULES) 
+is used as the land surface model in DM-Chem_baseline. To more accurately represent the 
+urban stresses in a city like Delhi, DM-Chem_baseline has been developed into DM-Chem1.0. 
+The primary differences between these versions include the incorporation of an enhanced 
+urban canopy model, irrigation, and advanced cloud microphysics with aerosol interactions. 
+Further details on the differences and similarities between the two versions are provided in 
+Table A1 in appendix A. Details of the key components of DM-Chem1.0 are provided below.
+a. Urban parameterization scheme. The urban canopy influences microscale meteorology 
+and consequently pollutant dispersal. In DM-Chem1.0, a detailed two-tile urban scheme 
+called the Met Office Reading Urban Surface Exchange Scheme (MORUSES) is used within 
+the JULES land surface model. One type of tile represents rooftops, and the other street 
+represents canyons (Best et  al. 2011). This scheme replaces the one-tile urban scheme 
+Fig. 1.  Major modules in the DM-Chem1.0 (inward arrows) and the delivery products (outward arrows) 
+from the model are schematically illustrated here.
+
+=== PAGE 4 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E264
+(a simple bulk representation for an urban area) used in DM-Chem_baseline (Theethai-Jacob 
+et al. 2023, references within). MORUSES includes additional urban morphology parameters 
+such as mean building height (H), canyon aspect ratio (H/W), and canyon width ratio (W/R), 
+where W is the street canyon width and R is the combined length of canyon and roof. These 
+are determined from Delhi specific empirical relationships derived from local urban mor-
+phology data of planar area index (the ratio of the land surface area occupied by buildings to 
+the total urban area), frontal area index (the ratio of the surface area exposed to mean wind 
+to the total urban area), and building height (further details are provided in appendix B). 
+Incorporating MORUSES with appropriate local urban morphology improved the urban pa-
+rameterization of DM-Chem (Theethai-Jacob et al. 2023).
+b. Aerosol chemistry scheme and emission datasets.  The aerosol and chemistry model 
+of DM-Chem1.0, U.K. Chemistry and Aerosol (UKCA), represents the aerosol processes 
+such as new particle formation, condensation and coagulation, and deposition using the 
+Global Model of Aerosol Processes (GLOMAP)-mode aerosol scheme (Mann et  al. 2010). 
+The GLOMAP-mode aerosol scheme we use here simulates sulfate, black carbon, organic 
+carbon, and sea spray aerosols distributed across five lognormal modes depending on their 
+hygroscopicity and size. Dust is simulated by a separate sectional parameterization (Woodward 
+2001). The integration of UKCA with GLOMAP into high-resolution regional forecasting 
+models is described by Gordon et al. (2023). DM-Chem_baseline includes a reduced chemistry 
+mechanism within the UKCA chemistry scheme that matches the HadGEM3-GC3.1 climate 
+model (Mulcahy et al. 2020). This reduced version uses prescribed monthly climatologies of 
+the oxidants including ozone (O3), hydroxyl radical (OH), nitrate radical (NO3), hydroperoxyl 
+radical (HO2), and hydrogen peroxide (H2O2) to avoid the computational expense associated 
+with full chemistry (Archibald et al. 2020). Further details of the chemistry scheme are pro-
+vided in the supplemental material. The aerosols interact radiatively with the Suite of Com-
+munity Radiative Transfer Codes based on Edwards and Slingo radiation scheme (Edwards 
+and Slingo 1996) through the direct scattering and absorption process, those details are as 
+outlined in Bellouin et al. (2013). Along with a high-resolution (300 m) inventory for anthro-
+pogenic emissions in the inner domain (Sahu et al. 2011), near-real-time fire emissions are 
+also included. Fires are an important source of PM2.5 during the October and November stub-
+ble burning season. The Global Fire Assimilation System emissions data are incorporated 
+into DM-Chem1.0 once they become available (1-day delay mode), making the approxima-
+tion that the emissions for the previous day will still be realistic 1 day later in the forecast. 
+Dry deposition is the sink process for several trace gases and aerosols near the surface and 
+depends on meteorological conditions, particle properties, and surface roughness. In the 
+default dry deposition scheme of DM-Chem_baseline, all land surface types are classified as 
+forest. It is improved in DM-Chem1.0 which identifies the dominant surface type, including 
+the urban category, within each grid box (Zhang et al. 2001).
+c. Coupling of the cloud microphysics with aerosol. DM-Chem1.0 includes Cloud Aerosol 
+Interaction Microphysics (CASIM), a two-moment cloud microphysics scheme (Field et al. 
+2023) which considers the mass and number concentration of hydrometeors: rain, ice, 
+snow, cloud droplet, and graupel. The aerosol chemistry model UKCA provides the aero-
+sol number concentrations and sizes so that CASIM can calculate the number activated to 
+cloud droplets (Gordon et al. 2020). The activation scheme in CASIM makes use of vertical 
+velocity (wact), humidity, and aerosol properties to compute the number concentration of 
+droplets (Abdul-Razzak and Ghan 2000). During the dense fog events, cloud droplet num-
+ber concentrations simulated by CASIM were lower than the observed cloud droplet number 
+concentrations. This bias is improved by increasing wact in the modified activation scheme of
+
+=== PAGE 5 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E265
+DM-Chem1.0 (further details are discussed in appendix C). A new bimodal diagnostic cloud 
+fraction parameterization is also a part of DM-Chem1.0 (van Weverberg et al. 2021). This 
+parameterization identifies entrainment zones linked with strong temperature inversions. 
+The bimodal skewed cloud diagnostic scheme is found to perform better than the unimodal, 
+nonskewed scheme in DM-Chem_baseline.
+d.  Irrigation representation.  DM-Chem_baseline exhibits a consistent dry humidity bias 
+during the winter season over Delhi and the surrounding areas of the National Capital 
+Region (NCR) of the country even after soil moisture is initialized through data assimilation 
+(Theethai-Jacob et  al. 2023). Studies indicate that an increase in irrigation impacts the 
+weather (Thiery et al. 2020) and results in higher humidity levels during winter in this re-
+gion (Choudhury and Bhattacharya 2021). Additionally, recent research suggests that addi-
+tional soil moisture from irrigation affects the simulation of dense fog events over northern 
+India (Smith et al. 2024). The JULES land surface model includes an irrigation parameter-
+ization that moistens soil moisture in the top two layers up to the critical soil moisture level 
+(the point before which transpiration is impacted by water stress) (Best et  al. 2011). In 
+DM-Chem1.0, the irrigation scheme has been modified such that irrigated surface tiles are 
+further moistened to saturation point. The saturation point is chosen to be consistent with 
+the flood irrigation practice in the region. Irrigation is applied to tiles containing grass types 
+at every model time step, as depicted in Fig. 1 in the online supplemental material.
+e. Visibility parameterization. The DM-Chem_baseline visibility diagnostic is based on the 
+extinction coefficient that is dependent on relative humidity and a prognostic aerosol content 
+(Clark et al. 2008; Jayakumar et al. 2021). This approach accounts for the aerosol mass and 
+aerosol number from GLOMAP mode in UKCA. Specifically, the aerosol mass and number is 
+computed from the Aitken, accumulation, coarse soluble, and Aitken insoluble modes.
+3. Potential of DM-Chem1.0 to predict urban stresses
+In the winter months, Delhi and its surrounding regions experience weather extremes, 
+primarily because of fog and air quality. We explored the potential of DM-Chem1.0 for 
+simulating these events, focusing on January 2023, as historical data show that this month 
+typically experiences the highest frequency of dense fog events in the Delhi area (Kulkarni 
+et al. 2019). Additionally, severe air pollution episodes were also observed during this period 
+in 2023.
+a. Near-surface weather. Accurate simulation of minimum temperature is vital for fog fore-
+casting, particularly for radiation fog cases, the most prevalent dense fog type over Delhi 
+(Smith et  al. 2023). DM-Chem1.0 accurately captures the diurnal evolution and mini-
+mum values of air temperature throughout the month (Figs. 2a,d). Incorporation of the 
+urban scheme, MORUSES (Theethai-Jacob et al. 2023), in DM-Chem1.0 leads to improve 
+near-surface air temperatures during the night and early morning hours. Furthermore, the 
+increased soil moisture from irrigation in DM-Chem1.0 enhances the soil’s heat capacity, 
+latent heat fluxes, and reduces sensible heat fluxes leading to lower near-surface tempera-
+tures (Chen and Jeong 2018). Consequently, near-surface air temperatures tend to be cooler 
+during the day in DM-Chem1.0.
+Near-surface humidity serves as another important parameter to initiate fog formation. 
+While there is some overestimation of daily averaged relative humidity (RH) on certain 
+dates (15–20 January) (Fig. 2b), DM-Chem1.0 generally outperforms DM-Chem_baseline. 
+It is noteworthy that DM-Chem1.0 accurately simulates the diurnal evolution of RH, which 
+could be attributed to representing irrigation (Fig. 2e). The wind speed in DM-Chem1.0 is
+
+=== PAGE 6 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E266
+predominantly overestimated. Nevertheless, the diurnal evolution of wind speed illustrates 
+a better pattern in DM-Chem1.0 (Figs. 2c,f) compared to DM-Chem_baseline. The changes in 
+wind speed in DM-Chem1.0 primarily arise from including the urban scheme, MORUSES and 
+irrigation (supplemental Fig. 3). The overestimation of wind speed needs further investiga-
+tion and improvement.
+b.  Fog and air quality.  Given that fog and air quality are the primary weather concerns, 
+visibility and particulate matter (specifically PM2.5) are the key factors to consider. The 
+DM-Chem_baseline model tends to underestimate visibility, often falsely predicting dense 
+fog conditions (visibility < 0.2 km) for most days of the month (Fig. 3a). However, with the re-
+vised visibility parameterizations in DM-Chem1.0, significant improvement is evident in the 
+visibility forecast across various fog conditions: dense (<0.2 km) on 11 out of 12 days, moder-
+ate (<0.5 km) on 3 out of 5 days, and shallow fog (<1.0 km) on 8 out of 12 days. The diurnal 
+evolution of visibility from DM-Chem1.0 shows significant improvement during the night and 
+early morning hours (Fig. 3c). It is important to note that runway visual range observations 
+at Indira Gandhi International (IGI) Airport (location is depicted in Fig. 4) are restricted to 
+2.5 km, which limits the evaluation of visibility simulations during daytime on clear days.
+It can be seen in Fig. 3b that DM-Chem1.0 performs well for daily average PM2.5 concentra-
+tions. In particular, the model captures the concentration peak during the dense fog event 
+of 8–9 January 2023, though there is an underestimation in general. The daily average 
+PM2.5 concentrations estimated by DM-Chem1.0 are higher compared to those estimated by 
+DM-Chem_baseline and demonstrate closer agreement with the observed concentrations. 
+The diurnal variation of observed PM2.5 concentrations (Fig. 3d) shows a bimodal distribution 
+with two peaks observed in the morning and evening hours. Although the diurnal evolution 
+of PM2.5 from DM-Chem1.0 is relatively better during evening and nighttime hours, both 
+simulations exhibit overestimation in the early morning hours and marked underestimation 
+during daytime. Identifying the exact reasons for these discrepancies is challenging due to the 
+Fig. 2.  Time series of observed and simulated (a) daily minimum air temperature (1.5 m), (b) daily average RH (1.5 m), and (c) daily 
+average wind speed (10 m) and the mean diurnal variation of (d) temperature (1.5 m), (e) RH (1.5 m), and (f) wind speed (10 m) 
+with standard deviation (shading) at IGI Airport (28.57°N, 77.12°E, as indicated in Fig. 4) across January 2023.
+
+=== PAGE 7 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E267
+nonlinear relationship between pollutant concentration and controlling factors arising from 
+the complex chemistry, local emission, and atmospheric dynamics. The amplified particle 
+growth caused by the higher humidity levels lead to the improvement of PM2.5 in the evening 
+and nighttime hours as observed in earlier studies (e.g., Gunthe et al. 2021).
+c. Air quality index. An air quality index (AQI) serves as an indicator developed by govern-
+ment agencies to inform the public about the current level of air pollution. AQI comprises 
+six categories: good, satisfactory, moderate, poor, very poor, and severe. The AQI in India is 
+based on eight pollutants: PM10, PM2.5, nitrogen dioxide (NO2), sulfur dioxide (SO2), carbon 
+monoxide (CO), O3, ammonia (NH3), and lead (Pb). The concentration values of PM2.5 associ-
+ated with each AQI category are stipulated by the Central Pollution Control Board of India 
+(Table S2). Figure 4 shows the average AQI computed from observations and simulations 
+utilizing PM2.5 data at various monitoring stations in Delhi during January 2023. Among the 
+39 stations, 37 register very poor and severe AQI levels according to observed data, whereas 
+DM-Chem1.0 predicts very poor and severe AQI for 31 stations.
+d.  Statistical evaluation of DM-Chem1.0.  The performance of the model for simulated 
+near-surface variables is assessed statistically using root-mean-square error (RMSE) and the 
+Fig. 3.  Time series of (a) daily minimum visibility (1.5 m) over IGI and (b) daily average PM2.5 across all major stations in Delhi 
+and the mean diurnal variation of (c) visibility (1.5 m) over IGI (d) PM2.5 across all major stations in Delhi with standard deviation 
+(shading) for the winter month of January 2023.
+
+=== PAGE 8 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E268
+index of agreement (IoA) (Willmott 1981). The index of agreement is a standardized metric 
+for quantifying the degree of prediction error and is the ratio of the mean-square error and 
+the potential error. Potential error is defined as the sum of the squared absolute differences 
+between the predicted values and the mean of the observed values, as well as between the 
+observed values and their mean. IoA ranges from 0 to 1, where higher values indicate that 
+the modeled values better agree with the observations.
+A decrease in RMSE and an increase in IoA are observed for both temperature and RH from 
+DM-Chem_baseline to DM-Chem1.0, as shown in Table 1. Statistical evaluation of RMSE and 
+IoA for hourly visibility during nighttime (1930–0630 LT), as estimated by both simulations, 
+also demonstrates improvement with DM-Chem1.0. However, the wind statistics worsen in 
+DM-Chem1.0. As shown in supplemental Fig. 3, wind speed over IGI increased after irrigation. 
+Although this location is not an irrigated area, studies (Lunel et al. 2024; Smith et al. 2024) 
+report that irrigation-induced breezes can occur from irrigated to semiarid areas.
+Additionally, Table 2 presents various metrics for comparing the performance of 
+the two model configurations for categorical forecast evaluation in terms of accuracy 
+(A), false alarm rate (FAR), and critical success index (CSI) or threat score for visibility 
+(Jolliffe and Stephenson 2003). Higher values of A and CSI, along with lower values of FAR, 
+indicate improved model performance. DM-Chem1.0 has better accuracy and lower FAR, 
+especially for the prediction of moderate and dense fog events. The CSI is also improved 
+in DM-Chem1.0 for moderate and dense fog cases, where visibility is less than 500 m, 
+compared to the baseline configuration. Visibility in DM-Chem1.0 is controlled by both 
+RH and aerosols. Hence, improvement in both RH and aerosol prediction would likely 
+Table 1.  Discrete statistics for model performance for hourly values of temperature, RH, visibility, and 
+wind speed at IGI Airport and PM2.5 averaged for all monitoring stations over Delhi for the period of 
+1–31 Jan 2023. (V0: DM-Chem_baseline; V1: DM-Chem1.0).
+Statistics →
+Parameter ↓
+RMSE
+IoA
+V0
+V1
+V0
+V1
+Temp (1.5 m)
+2.97°C
+1.81°C
+0.89
+0.94
+RH
+22.93%
+14.11%
+0.76
+0.82
+Visibility (night)
+0.86 km
+0.60 km
+0.59
+0.68
+Wind speed (10 m)
+1.13 m s−1
+1.96 m s−1
+0.61
+0.53
+PM2.5
+178 μgm−3
+120 μgm−3
+0.41
+0.60
+PM2.5 (daily average)
+68 μgm−3
+62 μgm−3
+0.58
+0.71
+Fig. 4.  AQI for the month of January 2023 for various stations in Delhi (boundary shown).
+
+=== PAGE 9 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E269
+improve the visibility estimations as well. The model’s accuracy and FAR in predicting AQI 
+show improvement compared to the baseline for all categories, except for the severe AQI 
+category. CSI for all AQI categories demonstrates improvement in DM-Chem1.0 compared 
+to DM-Chem_baseline.
+e. Application of DM-Chem1.0 for aerosol–radiation interaction: A fog hole event. The 
+effect of aerosol urban feedback is studied using DM-Chem1.0 to understand the mecha-
+nism behind fog holes over Indo-Gangetic Plain (IGP) of India. Detailed explanations and 
+technical results of this study are available in Anurose et al. (2024). Fog holes, isolated 
+patches within widespread fog, are frequently observed over cities like Delhi, India. The 
+reason behind this occurrence was mainly attributed to the urban heat island effect (Gautam 
+and Singh 2018). It is observed that these holes can vary in size and are neither embedded 
+in the same region nor always coincide with the urban areas. Compared to the well-defined 
+fog hole over the urban area, the rural fog hole identified is a wider region in which the fog 
+dissipates earlier. It appears like an open patch in an extensive fog cover which is sometimes 
+not even surrounded by fog.
+Using DM-Chem1.0, two widespread dense fog hole events are studied: one on 22 January 
+2016, over an urban area (not shown here but in Anurose et al. 2024), and another on 23 De-
+cember 2019, over a rural area in the IGP region. These cases were chosen based on fog hole 
+formation and satellite coverage, with details reported in earlier literature (Theethai-Jacob 
+et al. 2023; Jayakumar et al. 2021). Figure 5 shows the spatial distribution of vertically inte-
+grated cloud liquid water and visibility at 2 m (t + 29-h forecast) for the control (CTRL) and 
+aerosol absorption of radiation off (ABSOFF) experiments for 23 December 2019, rural fog hole 
+case, from DM-Chem1.0. The CTRL and ABSOFF experiments differ only in terms of aerosol 
+absorption, which is turned off in the latter. Results are compared with the Indian National 
+Satellite System three-dimensional image fog product [not shown here but in Anurose et al. 
+(2024), available at half-hourly intervals] and liquid water path from MODIS satellite obser-
+vations (around 0500 UTC over the domain). The liquid water path is calculated from cloud 
+physical parameters such as cloud effective radius and optical depth from MODIS (Jayakumar 
+et al. 2021).
+Numerical simulations using DM-Chem1.0 demonstrate that aerosol–radiation interaction 
+leads to fog holes over both urban and rural regions. In urban fog holes, anthropogenic aero-
+sols and associated aerosol–radiation interaction predominantly dominate the urban heat 
+island effect, while in rural fog holes, aerosol absorption due to aerosol–radiation interaction 
+is the main controlling factor. The differences in the characteristics of these fog holes, includ-
+ing their onset, duration, and dissipation, are addressed in Anurose et al. (2024).
+Table 2.  Categorical statistics for (i) visibility (IGI Airport, 1930–0630 h local time) and (ii) PM2.5 (daily 
+average from all stations over Delhi) based on AQI category for the period of 1–31 Jan 2023. (V0: 
+DM-Chem_baseline; V1: DM-Chem1.0).
+(i) Visibility↓ Skill→
+A (%) 
+(ideal: 100%)
+FAR 
+(ideal: 0)
+CSI 
+(ideal: 1)
+V0
+V1
+V0
+V1
+V0
+V1
+Visibility ≤ 1000 m
+74.49
+74.49
+0.24
+0.19
+0.73
+0.71
+Visibility ≤ 500 m
+59.18
+77.55
+0.53
+0.32
+0.47
+0.54
+Visibility ≤ 200 m
+56.12
+80.61
+0.68
+0.31
+0.27
+0.37
+(ii) AQI↓ Skill→
+A (%)
+FAR
+CSI
+Poor
+70.86
+76.53
+0.90
+0.81
+0.05
+0.10
+Very poor
+49.19
+50.09
+0.43
+0.42
+0.29
+0.31
+Severe
+77.25
+72.12
+0.75
+0.76
+0.14
+0.17
+
+=== PAGE 10 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E270
+4. Discussion and conclusions
+Most developing countries face common challenges in mitigating urban air pollution, flood-
+ing, and visibility issues while advancing sustainable development. Additionally, each city 
+faces unique issues, such as unorganized development, heavy aerosol loading, moist environ-
+ments, and local emissions. This research highlights the various challenges in the integrated 
+modeling system for a megacity in India and emphasizes the need to incorporate city-specific 
+complexities for accurate simulation of urban stresses. The high-resolution modeling system, 
+DM-Chem1.0, with advanced cloud microphysics, a detailed urban scheme including local 
+urban morphology, a prognostic reduced chemistry aerosol scheme, and an irrigation repre-
+sentation, addresses these complexities to some extent, enabling more accurate predictions 
+of urban stresses such as air quality and fog. The model performance for PM2.5 and visibility 
+is substantially improved in DM-Chem1.0 compared to DM-Chem_baseline. The real-time 
+product of DM-Chem1.0 for the winter season is available on the Indian Institute of Tropical 
+Meteorology (IITM) web server (https://ews.tropmet.res.in/analysis.php). There is considerable 
+potential to apply this integrated modeling framework, incorporating additional city-specific 
+complexities if any, to various megacities in developing countries experiencing similar urban 
+stress issues.
+One of the issues identified in the current study is the overestimation of simulated surface 
+winds compared to the observed calm wind conditions that generally prevailed during this 
+period (supplemental Fig. 2). This is likely due to irrigation-induced breezes from the irrigated 
+area to the semiarid area due to strong surface heterogeneities, as reported in earlier studies 
+(Lunel et al. 2024; Smith et al. 2024). There is scope to refine the current irrigation representation 
+in the model by incorporating the type of irrigation, water control, and moistening based on 
+irrigation maps. Additionally, a detailed study of irrigation-induced breezes gives a wide scope 
+to hopefully understand the city scale flow and to improve the near-surface wind simulations.
+Another challenge is in the prediction of diurnal evolution of PM2.5. The simulated PM2.5 
+pattern closely follows meteorology and the boundary layer evolution, showing a decrease 
+Fig. 5.  Spatial distribution of (a) vertically integrated cloud liquid water and (d) 2-m visibility for CTRL experiments and (b),(e) for 
+ABSOFF experiments, respectively, at 0500 UTC on 23 Dec 2019 (t + 29-h forecast) from DM-Chem1.0, along with (c) liquid water 
+path from MODIS. Rural fog hole is indicated by black oval. Visibility values greater than 1000 m are masked.
+
+=== PAGE 11 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E271
+during the daytime when boundary layer peaks and an increase at night when shallow bound-
+ary layer persist (supplemental Fig. 3), whereas observations show a bimodal peak which is 
+more linked to morning rush hours and nighttime local emissions (Chen et al. 2020). Although 
+monthly mean local emission climatologies were provided in the model, the need for diurnal 
+factors is evident. Introducing assimilation of local aerosols could also improve this aspect, 
+and further research is required.
+The interaction between aerosols and fog/clouds has become a highly active area of 
+research.
+DM-Chem1.0 demonstrates its potential in studying aerosol–radiation–fog/cloud inter-
+actions. The role of aerosol absorption in fog hole areas underscores the need for more ob-
+servational evidence of absorbing aerosols, which is currently lacking over the IGP region.
+Acknowledgments. The work is supported by the research grant of NCMRWF, Ministry of Earth Sci-
+ences (MoES), and conducted through WCSSP India, a collaborative initiative between MoES and 
+the Met Office, U.K. We thank MODIS teams for the level 1b and level 2 data products and the Indian 
+Meteorological Department (IMD) for providing the SYNOP data. GH acknowledges the support of the 
+NERC National Capability Awards: UKESM NE/V01319X/1 and TerraFIRMA NE/W004895/1.
+Data availability statement. Due to intellectual property right restrictions, the Met Office Unified 
+Model is available for use under license for NCMRWF, being a core partner. For further information on 
+how to apply for a license, see http://www.metoffice.gov.uk/research/modelling-systems/unified-model. The 
+data used to initialize the DM-Chem1.0 are from METUM data which is cited in Jayakumar et al. (2021). 
+The MODIS liquid water path datasets were acquired from the Level 1 and Atmosphere Archive and 
+Distribution System (LAADS) Distributed Active Archive Center (DAAC), located in the Goddard Space 
+Flight Center in Greenbelt, Maryland (https://ladsweb.nascom.nasa.gov/). The SYNOP data are available 
+from the Indian Meteorological Department (http://aws.imd.gov.in/) on request.
+APPENDIX A
+DM-Chem_baseline and DM-Chem1.0
+The differences and similarities between DM-Chem_baseline and DM-Chem1.0 are summa-
+rized in Table A1.
+Table A1.  Major physics details for the two versions of the DM-Chem used in the present study.
+Details
+DM-Chem_baseline
+DM-Chem1.0
+Cloud microphysics
+Single-moment scheme (Wilson and Ballard 1999)
+Double-moment CASIM microphysics scheme (Field et al. 2023)
+Cloud fraction scheme
+Diagnostic scheme (Smith 1990)
+Bimodal cloud scheme (van Weverberg et al. 2021)
+Urban parameterization
+Simple one-tile scheme
+Detailed urban scheme, MORUSES with local morphology  
+(Theethai-Jacob et al. 2023)
+Irrigation representation
+Not included
+Irrigation is based on the irrigation scheme from the JULES land 
+surface model. Soil moisture is saturated over irrigated grasslands
+Aerosol scheme
+GLOMAP mode (Mann et al. 2010)
+Same as in the DM-Chem_baseline
+Dry deposition treatment
+Noninteractive and only one surface type is used
+Meteorological dependent Wesely-type scheme (Wesely 1989), 
+considered for all the land surface categories.
+Initialization and boundary 
+condition
+Meteorological and chemistry/aerosol initial and  
+boundary condition using NCMRWF operational  
+setup outlined in Jayakumar et al. (2021)
+Same as in the DM-Chem_baseline
+Emission
+EDGAR and SAFAR inventory for 1.5-km and  
+330-m domain, respectively
+Same as in the DM-Chem_baseline
+Visibility parameterization
+Visibility diagnostic approach based on Jayakumar 
+et al. (2021). Aerosol number concentration is  
+derived from the accumulation modes
+Similar to the DM-Chem_baseline, except that the aerosol number 
+concentration is derived from the Aitken, accumulation, and 
+coarse modes
+
+=== PAGE 12 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E272
+APPENDIX B
+Urban Parameterization: New Empirical Relationship
+A new empirical relationship is established for the urban parameterization scheme, MORUSES 
+scheme between urban fraction (fu) and the input parameters frontal area index lf, planar area 
+index lp, and building height H from the local urban morphology of Delhi (Theethai-Jacob 
+et al. 2023). The urban data from the European Space Agency Climate Change Initiative Land 
+Cover are converted into a fractional map within the JULES model using a cross-walking table.
+	
+.
+.
+.
+,
+l = 0 6121
++0 2179
++0 004…
+2
+f
+f
+p
+u
+u
+
+(B1)
+	
+.
+.
+.
+.
+.
+.
+.
+,
+l =−4 7883
++14 447
+−16 833
++9 5361
+−2 7637
++0 4124
++0 0014
+6
+5
+4
+3
+2
+f
+f
+f
+f
+f
+f
+f
+u
+u
+u
+u
+u
+u
+ (B2)
+	
+.
+.
+.
+.
+.
+.
+.
+….
+=−58 974
++305 3
+−449 15
++252 251
+−42 235
++0 2127
++1 5192
+6
+5
+4
+3
+2
+H
+f
+f
+f
+f
+f
+f
+u
+u
+u
+u
+u
+u
+ (B3)
+APPENDIX C
+Improvement to Activation Scheme in CASIM
+Activation scheme in Cloud Aerosol Interaction Microphysics (CASIM) makes use of verti-
+cal velocity (wact) for the computation of the number concentration of droplets activated 
+(Abdul-Razzak and Ghan 2000). The wact is obtained by adding the resolved vertical veloc-
+ity (w) to a scaled subgrid turbulent kinetic energy (TKE) (Field et al. 2023) according to 
+tke
+act =
++
+w
+w
+c
+. The value of c is 1 in the baseline version of CASIM. However, during dense 
+fog events, cloud droplet number concentrations (CDNCs) simulated by CASIM were lower 
+than the observed CDNC. The value of TKE is critical and increases during the optically thick 
+phase of the fog (Dhangar et al. 2021). Therefore, to include the impact of unresolved vertical 
+velocity in the simulation of droplet concentrations during dense fog, the activation velocity 
+is increased by keeping c = 2 after iterations based on the observed CDNC.
+
+=== PAGE 13 ===
+AMERICAN METEOROLOGICAL SOCIETY
+FEBRUARY 2025
+E273

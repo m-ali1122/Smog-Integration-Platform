@@ -1,0 +1,2279 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+https://doi.org/10.5194/acp-19-7719-2019
+© Author(s) 2019. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Impacts of household sources on air pollution at village and
+regional scales in India
+Brigitte Rooney1, Ran Zhao2,a, Yuan Wang1,3, Kelvin H. Bates2,b, Ajay Pillarisetti4, Sumit Sharma5, Seema Kundu5,
+Tami C. Bond6, Nicholas L. Lam6,c, Bora Ozaltun6, Li Xu6, Varun Goel7, Lauren T. Fleming8, Robert Weltman8,
+Simone Meinardi8, Donald R. Blake8, Sergey A. Nizkorodov8, Rufus D. Edwards9, Ankit Yadav10,
+Narendra K. Arora10, Kirk R. Smith4, and John H. Seinfeld2
+1Division of Geological and Planetary Sciences, California Institute of Technology, Pasadena, CA 91125, USA
+2Division of Chemistry and Chemical Engineering, California Institute of Technology, Pasadena, CA 91125, USA
+3Jet Propulsion Laboratory, California Institute of Technology, Pasadena, CA 91125, USA
+4School of Public Health, University of California, Berkeley, CA 94720, USA
+5The Energy and Resources Institute (TERI), New Delhi 110003, India
+6Department of Civil and Environmental Engineering, University of Illinois, Urbana-Champaign, IL 61801, USA
+7Department of Geography, University of North Carolina, Chapel Hill, NC 27516, USA
+8Department of Chemistry, University of California, Irvine, CA 92697, USA
+9Department of Epidemiology, University of California, Irvine, CA 92697, USA
+10The INCLEN Trust, Okhla Industrial Area, Phase-I, New Delhi 110020, India
+acurrent address: Department of Chemistry, University of Alberta, Edmonton, Alberta, T6G 2R3, Canada
+bcurrent address: Center for the Environment, Harvard University, Cambridge, MA 02138, USA
+ccurrent address: Schatz Energy Research Center, Humboldt State University, Arcata, CA 95521, USA
+Correspondence: John H. Seinfeld (seinfeld@caltech.edu) and Kirk R. Smith (krksmith@berkeley.edu)
+Received: 14 November 2018 – Discussion started: 6 December 2018
+Revised: 25 April 2019 – Accepted: 14 May 2019 – Published: 11 June 2019
+Abstract. Approximately 3 billion people worldwide cook
+with solid fuels, such as wood, charcoal, and agricultural
+residues. These fuels, also used for residential heating, are
+often combusted in inefﬁcient devices, producing carbona-
+ceous emissions. Between 2.6 and 3.8 million premature
+deaths occur as a result of exposure to ﬁne particulate mat-
+ter from the resulting household air pollution (Health Effects
+Institute, 2018a; World Health Organization, 2018). House-
+hold air pollution also contributes to ambient air pollution;
+the magnitude of this contribution is uncertain. Here, we
+simulate the distribution of the two major health-damaging
+outdoor air pollutants (PM2.5 and O3) using state-of-the-
+science emissions databases and atmospheric chemical trans-
+port models to estimate the impact of household combustion
+on ambient air quality in India. The present study focuses
+on New Delhi and the SOMAARTH Demographic, Devel-
+opment, and Environmental Surveillance Site (DDESS) in
+the Palwal District of Haryana, located about 80 km south
+of New Delhi. The DDESS covers an approximate popu-
+lation of 200 000 within 52 villages. The emissions inven-
+tory used in the present study was prepared based on a na-
+tional inventory in India (Sharma et al., 2015, 2016), an up-
+dated residential sector inventory prepared at the Univer-
+sity of Illinois, updated cookstove emissions factors from
+Fleming et al. (2018b), and PM2.5 speciation from cooking
+ﬁres from Jayarathne et al. (2018). Simulation of regional
+air quality was carried out using the US Environmental Pro-
+tection Agency Community Multiscale Air Quality model-
+ing system (CMAQ) in conjunction with the Weather Re-
+search and Forecasting modeling system (WRF) to simu-
+late the meteorological inputs for CMAQ, and the global
+chemical transport model GEOS-Chem to generate concen-
+trations on the boundary of the computational domain. Com-
+parisons between observed and simulated O3 and PM2.5 lev-
+els are carried out to assess overall airborne levels and to
+estimate the contribution of household cooking emissions.
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+7720
+B. Rooney et al.: Household sources of air pollution in India
+Observed and predicted ozone levels over New Delhi dur-
+ing September 2015, December 2015, and September 2016
+routinely exceeded the 8 h Indian standard of 100 µg m−3,
+and, on occasion, exceeded 180 µg m−3. PM2.5 levels are pre-
+dicted over the SOMAARTH headquarters (September 2015
+and September 2016), Bajada Pahari (a village in the surveil-
+lance site; September 2015, December 2015, and Septem-
+ber 2016), and New Delhi (September 2015, December 2015,
+and September 2016). The predicted fractional impact of res-
+idential emissions on anthropogenic PM2.5 levels varies from
+about 0.27 in SOMAARTH HQ and Bajada Pahari to about
+0.10 in New Delhi. The predicted secondary organic portion
+of PM2.5 produced by household emissions ranges from 16 %
+to 80 %. Predicted levels of secondary organic PM2.5 dur-
+ing the periods studied at the four locations averaged about
+30 µg m−3, representing approximately 30 % and 20 % of to-
+tal PM2.5 levels in the rural and urban stations, respectively.
+1
+Introduction
+Although outdoor air pollution is widely recognized as a
+health risk, quantitative understanding remains uncertain on
+the degree to which household combustion contributes to
+unhealthy air. Recent studies in China, for example, show
+that 50 %–70 % of black carbon (BC) emissions and 60 %–
+90 % of organic carbon (OC) emissions can be attributed
+to residential coal and biomass burning (Cao et al., 2006;
+Klimont et al., 2009; Lai et al., 2011). Moreover, existing
+global emissions inventories show a signiﬁcant contribution
+of household sources to primary PM2.5 (particulate matter of
+diameter less than or equal to 2.5 µm) emissions. The Indo-
+Gangetic Plain of northern India (23–31◦N, 68–90◦E) has
+among the world’s highest values of PM2.5. In this region, the
+major sources of emissions of primary PM2.5 and of precur-
+sors to secondary PM2.5 are coal-ﬁred power plants, indus-
+tries, agricultural biomass burning, transportation, and com-
+bustion of biomass fuels for heating and cooking (Reddy and
+Venkataraman, 2002; Rehman et al., 2011). The southwest
+monsoon in summer months in India leads to lower pollution
+levels than in winter months, which are characterized by low
+wind speeds, shallow boundary layer depths, and high rela-
+tive humidity (Sen et al., 2017). With the difﬁculty in deter-
+mining representative emissions estimates (Jena et al., 2015;
+Zhong et al., 2016), simulating the extremely high PM2.5 ob-
+servations in the Indo-Gangetic Plain has remained a chal-
+lenge (Schnell et al., 2018).
+Approximately 3 billion people worldwide cook with solid
+fuels, such as wood, charcoal, and agricultural residues (Bon-
+jour et al., 2013; Chafe et al., 2014; Smith et al., 2014; Ed-
+wards et al., 2017). Used also for residential heating, such
+solid fuels are often combusted in inefﬁcient devices, pro-
+ducing BC and OC emissions. Between 2.6 and 3.8 million
+premature deaths occur as a result of exposure to ﬁne par-
+ticulate matter from household air pollution (Health Effects
+Institute, 2018a; World Health Organization, 2018). In In-
+dia, more than 50 % of households report the use of wood or
+crop residues, and 8 % report the use of dung as cooking fuel
+(Klimont et al., 2009; Census of India, 2011; Pant and Harri-
+son, 2012). Residential biomass burning is one of the largest
+individual contributors to the burden of disease in India, es-
+timated to be responsible for 780 000 premature deaths in
+2016 (Indian Council of Medical Research et al., 2017). The
+recent GBD MAPS Working Group (Health Effects Institute,
+2018b) estimated that household emissions in India produce
+about 24 % of ambient air pollution exposure. Coal combus-
+tion, roughly evenly divided between industrial sources and
+thermal power plants, was estimated by this study to be re-
+sponsible for 15.3 % of exposure in 2015. Open burning of
+agricultural crop stubble was estimated annually to be re-
+sponsible for 6.1 % nationally, although it was higher in some
+areas.
+Traditional biomass cookstoves, with characteristic low
+combustion
+efﬁciencies,
+produce
+signiﬁcant
+gas-
+and
+particle-phase emissions. An early study of household air
+pollution in India found outdoor total suspended particu-
+late matter (TSP) levels in four Gujarati villages well over
+2 mg m−3 during cooking periods (Smith et al., 1983). Sec-
+ondary organic aerosol (SOA), produced by gas-phase con-
+version of volatile organic compounds to the particulate
+phase, is also important in ambient PM levels, yet there is a
+dearth of model predictions to which data can be compared.
+Overall, household cooking in India has been estimated by
+various groups to produce 22 %–50 % of ambient PM2.5 ex-
+posure (Butt et al., 2016; Chafe et al., 2014; Conibear et al.,
+2018; Health Effects Institute, 2018b; Lelieveld et al., 2015;
+Silva et al., 2016), and Fleming et al. (2018a, b) report char-
+acterization of a wide range of particle-phase compounds
+emitted by cookstoves. In a multi-model evaluation, Pan et
+al. (2015) concluded that an underestimation of biomass
+combustion emissions, especially in winter, was the dom-
+inant source of model underestimation. Here, we address
+both primary and secondary organic particulate matter from
+household burning of biomass for cooking.
+Air quality in urban areas in India is determined largely,
+but not entirely, by anthropogenic fuel combustion. In rural
+areas, residential combustion of biomass for household uses,
+such as cooking, also contributes to nonmethane volatile or-
+ganic carbon (NMVOC) and particulate emissions (Sharma
+et al., 2015, 2018). Average daily PM2.5 levels frequently
+exceed the 24 h Indian standard of 60 µg m−3 and can ex-
+ceed 150 µg m−3, even in rural areas. The local region on
+which the present study focuses is the SOMAARTH De-
+mographic, Development, and Environmental Surveillance
+Site (DDESS) run by the International Clinical Epidemiolog-
+ical Network (INCLEN) in the Palwal District of Haryana
+(Fig. 1). Located about 80 km south of New Delhi, SO-
+MAARTH covers an approximate population of 200 000 in
+52 villages. Particular focus in the present study is given
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+www.atmos-chem-phys.net/19/7719/2019/
+
+=== PAGE 3 ===
+B. Rooney et al.: Household sources of air pollution in India
+7721
+to the SOMAARTH Headquarters (HQ) and the village of
+Bajada Pahari within DDESS, coinciding with the work of
+Fleming et al. (2018b), who studied cookstove nonmethane
+hydrocarbon (NMHC) emissions and ambient air quality.
+Demographically, with a coverage of almost 308 km2, the
+DDESS has a mix of populations from different religions and
+socioeconomic and development statuses.
+The climate of the region of interest in the present study
+is primarily inﬂuenced by monsoons, with a dry winter and
+very wet summer. The rainy season, July through Septem-
+ber, is characterized by average temperatures around 30 ◦C
+and primarily easterly and southeasterly winds. In a study
+related to the present one, Schnell et al. (2018) used emis-
+sion datasets developed for the Coupled Model Intercompar-
+ison Project Phases 5 (CMIP5) and 6 (CMIP6) to evaluate
+the impact on predicted PM2.5 over northern India, October–
+March 2015–2016, with special attention paid to the effect
+of meteorology of the region, including relative humidity,
+boundary layer depth, strength of the temperature inversion,
+and low-level wind speed. In that work, nitrate and organic
+matter (OM) were predicted to be the dominant components
+of total PM2.5 over most of northern India.
+The goal of the present work is to simulate the distribution
+of primary and secondary PM2.5 and O3 using recently up-
+dated emissions databases and atmospheric chemical trans-
+port models to obtain estimates of the total impact on am-
+bient air quality attributable to household combustion. With
+respect to ozone, the present work follows that of Sharma
+et al. (2016), who simulated regional and urban ozone con-
+centrations in India using a chemical transport model and in-
+cluded a sensitivity analysis to highlight the effect of chang-
+ing precursor species on O3 levels. The present work is based
+on simulating the levels of both O3 and PM2.5 at the regional
+level based on recent emissions inventories using state-of-
+the-science atmospheric chemical transport models.
+2
+Emissions inventory
+2.1
+Nonresidential sectors emissions
+The present study uses an emissions inventory conglomer-
+ated from two primary sources: (1) an India-scale inventory
+for all nonresidential sectors prepared by TERI (Sharma et
+al., 2015, 2016) and (2) a high-resolution residential sector
+inventory detailed here. Emissions data from each source
+were distributed to a 4 km grid for the present study. The
+TERI national inventory was prepared at a resolution of
+36 km × 36 km using the Greenhouse Gas and Air Pollu-
+tion Interactions and Synergies (GAINS ASIA) emission
+model (Amann et al., 2011). GAINS ASIA estimated emis-
+sions based on energy and nonenergy sources using an emis-
+sion factor approach after taking into account various fuel-
+sector combinations. Following the approach of Kilmont et
+al. (2002), the emissions were estimated using the basic
+equation:
+Ek =
+X
+l
+X
+m
+X
+n
+Ak,l,mefk,l,m
+1 −ηl,m,n
+
+· Xk,l,m,n,
+(1)
+where E denotes the pollutant emissions (in kt); k, l, m,
+and n are region, sector, fuel or activity type, and control
+technology, respectively; A is the activity rate; ef is the un-
+abated emission factor (kt per unit of activity); η is the re-
+moval efﬁciency (%/100); and X is the application rate of
+control technology n (%/100) where PX = 1. The energy
+sources considered include coal, natural gas, petroleum prod-
+ucts, biomass fuels, and others and are categorized into ﬁve
+sectors – transport, industries, residential, power, and oth-
+ers. The model uses the state-wise energy data and gener-
+ates emissions of species such as PM, NOx, SO2, NMVOCs,
+NH3, and CO.
+For activity data of source sectors, TERI employed pub-
+lished statistics (mainly population, vehicle registration, en-
+ergy use, and industrial production) where possible. Energy-
+use data for industry and power sectors were compiled based
+on a bottom-up approach, collected from the Ministry of
+Petroleum and Natural Gas (MoPNG, 2010), the Central
+Statistics Ofﬁce (CSO, 2011), and the Central Electricity Au-
+thority (CEA, 2011). Transportation activity data were com-
+piled from information on vehicle registrations (Ministry of
+Road Transport and Highways, 2011), emission standards
+(MoPNG, 2001), travel demand (CPCB, 2000), and mileage
+(TERI, 2002). Emission factors for energy-based sources
+from the GAINS ASIA database were used. Speciation fac-
+tors are adopted from sector-speciﬁc proﬁles from Wei et
+al. (2014), primarily developed for China as there is a lack
+of information for India. In the transportation sector, the Chi-
+nese species proﬁles are dependent on fuel type but not tech-
+nology.
+The TERI inventory was compiled on a yearly basis, with
+monthly variations for brick kilns and agricultural burning, at
+a native resolution of 36 km × 36 km then equally distributed
+to grid resolution of 4 km × 4 km for this study. Emissions
+for nonresidential sectors have no speciﬁed diurnal or daily
+variations; thus, the inventory for nonresidential sectors is the
+same for each simulated day. Transportation sector emissions
+were estimated using population and vehicle ﬂeet data at the
+district level and distributed to the grid using the adminis-
+trative boundaries. Industry, power, and oil and gas sector
+emissions were assigned to the grid by their respective lo-
+cations. Emissions from agriculture were allocated by crop-
+types produced by state in India. The inventory was vertically
+distributed to three layers with the lowest layer extending to
+30–43 m, the middle layer to 75–100 m, and the top layer
+to 170–225 m. Volatile organic compound (VOC) emissions
+were assumed to occur only in the bottom layer. Industry and
+power emissions were distributed based on stack heights and
+allocated to the second and third layers.
+We incorporated biogenic emissions by using daily-
+averaged emission rates of isoprene (0.8121 moles s−1) and
+www.atmos-chem-phys.net/19/7719/2019/
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+
+=== PAGE 4 ===
+7722
+B. Rooney et al.: Household sources of air pollution in India
+Figure 1. Geographic area of simulation. Panel (a) shows the entirety of India, and (b) shows a close-up of the model domain. The domain
+spans a 600 km by 600 km area with a grid resolution of 4 km (150 cells along each axis) and includes both New Delhi and SOMAARTH
+DDESS.
+terpenes (0.8067 moles s−1) per 4 km grid cell, predicted by
+GEOS-Chem for the region of study. The TERI inventory
+additionally includes isoprene emissions from the residential
+sector, so isoprene from natural sources was calculated as the
+difference of the total rate predicted by GEOS-Chem and the
+rate of emissions solely from the residential sector. Terpene
+emissions are assumed to occur only in nonresidential source
+sectors. Isoprene and terpene emission rates were applied to
+all computational cells as an hourly average (with no diurnal
+proﬁle) in the nonresidential inventory.
+2.2
+Residential sector emissions
+To examine local and regional impacts of residential sec-
+tor emissions in greater detail, an update to the TERI in-
+ventory was performed using various sources to consider
+more granular input data speciﬁc to the residential sector
+(Table 1). Bottom-up estimates of delivered energy for cook-
+ing, space heating, water heating, and lighting were informed
+by those used in Pandey et al. (2014) and converted to fuel
+consumption at the village level using population size and
+percentage of reported primary cooking and lighting fuels
+from the 2011 Census of India (2011). Urban areas of the
+domain were assumed to have the average cooking and light-
+ing fuel use proﬁles of the average urban areas of their dis-
+trict. Fuel consumption was converted to emission rates using
+fuel-speciﬁc emission factors informed by a review of ﬁeld
+and laboratory studies, which was used to update the Speci-
+ated Pollutant Emissions Wizard (SPEW) inventory (Bond et
+al., 2004) and to generate summary estimates by fuel type.
+Hourly emissions were generated using source-speciﬁc diur-
+nal emissions proﬁles (Fig. 2). The same diurnal emissions
+proﬁle is applied to all species from a source category and
+was informed by real-time emissions measurements taken in
+homes during cooking reported by Fleming et al. (2018a, b).
+Proﬁles for fuel-based lighting were informed by real-time
+measurements of kerosene lamp usage data reported in Lam
+et al. (2018). The residential sector inventory represents sur-
+face emissions with a native spatial resolution of 30 arcsec
+(∼1 km).
+In deriving summary estimates of emission factors, prior-
+ity was given to emission factor measurements from ﬁeld-
+based studies. Several studies have shown that laboratory-
+based measurements of stove and lighting emissions tend to
+be lower than those of devices measured in actual homes
+(Roden et al., 2009), perhaps due to higher variation in fuel
+quality and operator behavior. Field-based emission factors
+utilized in this study include those for nonmethane hydro-
+carbons, measured from fuels and stoves within the study
+domain (Fleming et al., 2018a, b). PM2.5 speciation from
+cooking ﬁres was informed by Jayarathne et al. (2018) (Ta-
+bles 2 and 3). Residential emission rates for PM2.5, BC, OC,
+CO, NOx, CH4, CO2, and NMHCs were generated from
+SPEW, which estimates emissions from combustion by fuel
+type. As such, solvent emissions are not included for lack
+of speciﬁc input data. Additionally, while SPEW incorpo-
+rates temperature-dependent heating combustion activity, the
+inventory assumes temperatures too high for this activity to
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+www.atmos-chem-phys.net/19/7719/2019/
+
+=== PAGE 5 ===
+B. Rooney et al.: Household sources of air pollution in India
+7723
+Table 1. Residential emissions inventory sources by species.
+CMAQ required
+species1
+Source
+Solely emitted by
+residential sector
+NO
+Tami C. Bond (University of Illinois) NOx using Sharma et al. (2015),
+NO : NO2 = 10 : 1
+No
+NO2
+No
+Gas
+SO2
+Sharma et al. (2015)
+No
+NH3
+Sharma et al. (2015), assumed to be negligible
+CO
+Tami C. Bond (University of Illinois)
+No
+ALD2
+No
+ALDX
+Yes
+ETH
+No
+ETHA
+No
+NMHC
+ETOH
+Speciation from Tami C. Bond (University of Illinois) NMHC
+No
+FORM
+using Fleming et al. (2018a, b) emission factors
+No
+MEOH
+No
+OLE
+No
+PAR3
+calculated
+No
+TOL
+No
+XYL3
+No
+ISOP2
+All-sector total ISOP emission from GEOS-Chem daily average and subtracted
+nonresidential ISOP emission from Sharma et al. (2015)
+No
+CMAQ
+TERP2
+Assumed to be negligible
+AERO6
+XYLMN
+XYLMN = 0.998 × XYL
+No
+species
+NAPH
+NAPH = 0.002 × XYL
+Pye and Pouliot (2012)
+No
+PARCMAQ
+PARCMAQ =
+No
+PARcalculated −0.00001 × NAPH
+SOAALK
+SOAALK = 0.108 × PARCMAQ
+No
+PEC
+Tami C. Bond (University of Illinois)
+No
+POC
+No
+PNA
+Yes
+PCL
+Yes
+PK
+Speciation of PM2.5 from Tami C. Bond (University of Illinois) using
+Yes
+PNH4
+Jayarathne et al. (2018) mass percentage
+Yes
+PNO3
+No
+PSO4
+No
+PM
+PMOTHR
+PMOTHR = PM2.5 −(PEC + POC + PNA + PNH4 + PK + PCL + PNO3 + PSO4)
+No
+PMC
+Sharma et al. (2015)
+No
+PNCOM
+Unknown, assumed to be 0
+PH2O
+PAL
+PCA
+PFE
+Assumed to be negligible
+PMG
+PMN
+PSI
+PTI
+1 Bolded species contribute to SOA production via the AERO6 module. 2 Total isoprene and terpene emissions from all sectors are taken from GEOS-Chem and were included
+only in the O3 simulations. 3 PARcalculated and XYL are excluded from CMAQ and replaced with PARCMAQ, XYLMN, NAPH, and SOAALK.
+www.atmos-chem-phys.net/19/7719/2019/
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+
+=== PAGE 6 ===
+7724
+B. Rooney et al.: Household sources of air pollution in India
+Figure 2. Fraction of daily household emissions by quantiﬁable
+fuel-use activity. Red, green, blue, and purple indicate cooking,
+space heating, water heating, and lighting, respectively. This rep-
+resents the fraction of activity-speciﬁc daily emissions at each hour.
+Each species obeys the same proﬁle. While proﬁles for heating are
+shown, the inventory assumes temperatures too high for this activity
+to take effect.
+take effect. Thus, our inventory has no emissions from heat-
+ing.
+We employed various methods to account for pollutant
+species not explicitly reported by SPEW (Tables 1 and 2).
+Gas-phase SO2 and NH3 emissions were informed by exist-
+ing residential emissions in the TERI inventory (Sharma et
+al., 2015); NO and NO2 were estimated from NOx emissions,
+assuming a NO : NO2 emission ratio of 10 : 1. Total NMHC
+and PM2.5 emission factors from SPEW are distributed by
+fuel type (wood, dung, agriculture residue, or LPG) (Table 2).
+Given the low PM2.5 emission rate of LPG (Shen et al.,
+2018), emissions from LPG are assumed to be negligible. To
+further speciate NMHCs, we employed HC species-speciﬁc
+emission factors (Fleming et al., 2018b), differentiated by
+fuel and stove type (i.e., traditional stove, or chulha, with
+wood or dung, and simmering stove, or angithi, with dung).
+We assume that all NMHC emissions in each computational
+grid cell are produced by either wood or dung, whichever
+contributes the greater fraction of total PM2.5 emissions in
+that cell (Fig. 3). The NMHC emission proﬁle of dung was
+assumed to be the average of measurements from chulha and
+angithi stoves. The emission proﬁle for agricultural residue
+is similar to that of wood; therefore, wood speciation proﬁles
+are applied in cells where agricultural residue dominates.
+Particle-phase speciation of total PM2.5 was based on PM
+mass emissions from wood- and wood–dung-fueled cook-
+ing ﬁres as reported by Jayarathne et al. (2018), and pri-
+mary cooking fuel type distribution data from the 2011 cen-
+sus (Tables 2 and 3). A single PM2.5 speciation proﬁle, de-
+ﬁned as the average of that of wood and that of the wood–
+dung mixture, was applied in all cells for lack of information
+on pure dung emissions (Table 3). Noncarbon organic par-
+ticulate matter (PNCOM) and particulate water (PH2O) were
+Figure 3. Fuel type assumed for speciation of household NMHC
+emissions. Study domain: 600 km by 600 km at 4 km resolution.
+Red indicates cells where dung use dominated emissions and thus
+was assumed to be the sole fuel type used. Orange indicates cells
+where wood and agricultural residue use dominated emissions and
+was thus assumed to be the sole fuel type used.
+assumed to be negligible owing to a lack of information on
+these species. Emissions of remaining particle-phase species
+(i.e., Al, Ca, Fe, Mg, Mn, Si, and Ti) were also assumed to
+be negligible for lack of information. Unspeciated ﬁne par-
+ticulate matter (PMothr) is deﬁned in CMAQ as the portion of
+total PM2.5 unassigned to any other species:
+PMothr = PM2.5 −
+PEC + POC + PNa + PNH4 + PK
+(2)
++PCl + PNO3 + PSO4
+
+Tables 4 and 5 summarize emission rates for the study do-
+main.
+3
+Atmospheric modeling
+To study the impact of household emissions on ambient
+air pollution, we simulated two emission scenarios each for
+three time periods which coincide with available INCLEN
+observation data (Tables 6 and 7). A “total” emission sce-
+nario represents the overall atmospheric environment by in-
+cluding emissions from all source sectors in the inventory.
+A “nonresidential” emission scenario represents zeroing-out
+or “turning-off” of all household emissions. By considering
+these scenarios independently, we can isolate the effect of
+the residential sector on the ambient atmosphere. Each sce-
+nario was simulated over a region in northern India (Fig. 1)
+for those periods when measurements were carried out in
+the region of interest. Figure 1 shows the 600 km by 600 km
+domain with 4 km grid resolution. The domain is centered
+over the Palwal District and the SOMAARTH DDESS and
+includes New Delhi and portions of surrounding states.
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+www.atmos-chem-phys.net/19/7719/2019/
+
+=== PAGE 7 ===
+B. Rooney et al.: Household sources of air pollution in India
+7725
+Table 2. Residential PM2.5 and NMHC emissions speciation.
+Emitted species
+Fuel-speciﬁc
+data
+Use
+PM2.5
+(Bond et al., 2004)
+Wood, dung,
+agricultural
+residue, LPG
+Total PM2.5 emission rate distributed by wood, dung, and agri-
+cultural residue.
+LPG emissions assumed to be negligible.
+Speciated PM2.5
+(Jayarathne et al., 2018)
+Wood,
+wood–
+dung mix
+Average proﬁle of wood and wood–
+dung mix applied to all fuel type emissions.
+NMHC
+(Bond et al., 2004)
+Wood, dung,
+agricultural
+residue, LPG
+Total PM2.5 emission rate distributed by wood, dung, and agri-
+cultural residue.
+LPG emissions assumed negligible.
+Speciated HCs
+(Fleming et al., 2018a, b)
+Wood, dung
+One proﬁle applied to each cell according to which fuel type
+dominates emissions in that cell.
+Where agricultural residue dominates, wood proﬁle is assumed.
+Table 3. PM2.5 speciation by fuel type.
+Emitted species1
+% mass of total emitted PM2.5
+Wood2
+Wood–dung2
+Average
+employed3
+PEC
+14
+5.10
+9.55
+POC
+52
+61
+56.50
+PNA
+0.05
+0.39
+0.22
+PCL
+3.20
+8.58
+5.89
+PK
+1.78
+0.52
+1.15
+PNH4
+1.12
+4.46
+2.79
+PNO3
+0.42
+0.21
+0.32
+PSO4
+0.33
+0.46
+0.40
+PMOTHR
+27.10
+19.29
+23.19
+1 Total PM2.5 mass emission rates from residential combustion were estimated
+and distributed by fuel type (wood, dung, or agricultural residue) by University
+of Illinois. 2 Emitted PM2.5 weight percent reported by Jayarathne et
+al. (2018). 3 An average proﬁle applied to all cells, indiscriminate of fuel type.
+Simulation of regional air quality was carried out using
+the US Environmental Protection Agency Community Mul-
+tiscale Air Quality modeling system (CMAQ), version 5.2
+(Appel et al., 2017; US EPA, 2017). CMAQ is a three-
+dimensional chemical transport model (CTM) that predicts
+the dynamic concentrations of airborne species. CMAQ in-
+cludes modules of radiative processes, aerosol microphysics,
+cloud processes, wet and dry deposition, and atmospheric
+transport. Required input to the model includes emissions in-
+ventories, initial and boundary conditions, and meteorologi-
+cal ﬁelds. The domain-speciﬁc, gridded emissions inventory
+provides hourly-resolved total emission rates for each species
+(not differentiated by source) by cell, time step, and vertical
+layer. Initial conditions (ICs) and boundary conditions (BCs)
+are necessary to deﬁne the atmospheric chemical concentra-
+tions in the domain at the ﬁrst time step and at the domain
+edges, respectively. The present study uses the global chemi-
+Table 4. Particulate matter surface emissions over study domain.
+% emitted by
+residential
+Species
+Emission rate
+sector
+POC
+1.48 ×106
+30.78
+PEC
+7.18 ×105
+15.89
+PCL
+1.69 ×103
+100
+Particulate
+PK
+4.61 ×103
+100
+matter
+PNA
+2.46 ×104
+10.07
+(kg d−1)
+PNH4
+2.11 ×105
+1.47
+PNO3
+6.51 ×105
+27.90
+PSO4
+1.18 ×106
+61.45
+PMC
+9.00 ×103
+100
+PMOTHR
+2.18 ×104
+100
+SOA
+NAPH
+6.82 ×103
+2.72
+precursor
+SOAALK
+3.75 ×106
+34.54
+VOCs
+TOL
+1.54 ×106
+27.21
+(mol d−1)
+XYLMN
+3.40 ×106
+2.72
+cal transport model GEOS-Chem v11-02c (http://acmg.seas.
+harvard.edu/geos/index.html, last access: 28 May 2019) to
+generate concentrations on the boundary of the computa-
+tional domain. Meteorological conditions (including temper-
+ature, relative humidity, wind speed and direction and land
+use and terrain data) drive the atmospheric processes rep-
+resented in CMAQ. The Weather Research and Forecasting
+modeling system (WRF) Advanced Research WRF (WRF-
+ARW, version 3.6.1) was used to simulate the meteorological
+input for CMAQ (Skamarock et al., 2008).
+3.1
+GEOS-Chem
+We used GEOS-Chem v11-02c, a global chemical trans-
+port model driven by assimilated meteorological observa-
+www.atmos-chem-phys.net/19/7719/2019/
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+
+=== PAGE 8 ===
+7726
+B. Rooney et al.: Household sources of air pollution in India
+Table 5. Mealtime∗particulate matter surface emissions over a corresponding 16 km2 grid cell.
+Bajada Pahari
+SOMAARTH HQ
+New Delhi
+Species
+Total
+% Residential
+Total
+% Residential
+Total
+% Residential
+POC
+35.17
+67.13
+36.04
+100
+609.73
+5.70
+PEC
+10.22
+33.23
+6.02
+100
+346.84
+2.21
+PCL
+2.19
+100
+3.40
+100
+3.40
+100
+Particulate
+PK
+0.43
+100
+0.66
+100
+0.66
+100
+matter
+PNA
+0.08
+100
+0.12
+100
+0.12
+100
+(kg d−1)
+PNH4
+1.037
+100
+1.61
+100
+1.61
+100
+PNO3
+0.37
+32.01
+0.18
+100
+12.59
+1.45
+PSO4
+2.49
+5.90
+0.23
+100
+116.80
+0.20
+PMC
+63.99
+91.94
+72.56
+100
+275.99
+7.12
+PMOTHR
+13.92
+61.94
+13.37
+100
+276.91
+4.83
+SOA
+NAPH
+0.11
+6.50
+0.03
+59.56
+3.78
+0.65
+precursor
+SOAALK
+112.31
+50.62
+113.20
+77.95
+1696.26
+11.14
+VOCs
+TOL
+43.88
+42.28
+39.38
+71.05
+750.00
+1.04
+(mol d−1)
+XYLMN
+56.47
+6.50
+13.03
+59.56
+1886.15
+0.65
+∗Mealtimes are assumed to be 04:00–10:00 and 16:00–20:00 (local time).
+Table 6. Ambient observation data availability.
+Location (grid cell)
+PM2.5
+O3
+Bajada Pahari1
+(74,74)
+20–31 December 2015
+19–30 September 16
+Not available
+SOMAARTH HQ1
+(75, 74)
+22–27 September 2015
+23–30 September 2016
+Not available
+West New Delhi2
+(71, 91)
+7–30 September 2015
+7–31 December 2015
+7–30 September 2016
+7–30 September 2015
+7–31 December 2015
+South New Delhi2
+(71, 89)
+7–30 September 2015
+7–31 December 2015
+7–30 September 2016
+7–30 September 2015
+7–31 December 2015
+7–30 September 2016
+1 Data from the International Epidemiological Clinical Network. Observations at Bajada Pahari are the
+average of two monitoring locations that coincide within the same grid cell. 2 Data from the Central Pollution
+Control Board of India at New Delhi Punjabi Bagh monitoring station.
+tions from the NASA Goddard Earth Observing System Fast
+Processing (GEOS-FP) of the Global Modeling and Assim-
+ilation Ofﬁce (GMAO), to simulate the boundary condi-
+tions for the CMAQ modeling. Simulations are performed
+at 2◦× 2.5◦horizontal resolution with 72 vertical layers, in-
+cluding both the full tropospheric chemistry with complex
+SOA formation (Marais et al., 2016) and UCX stratospheric
+chemistry (Eastham et al., 2014). Emissions used the stan-
+dard HEMCO conﬁguration (Keller et al., 2014), including
+EDGAR v4.2 anthropogenic emissions (http://edgar.jrc.ec.
+europa.eu/overview.php?v=42, last access: 28 May 2019),
+biogenic emissions from the MEGAN v2.1 inventory (Guen-
+ther et al., 2012), and GFED biomass burning emissions
+(http://www.globalﬁredata.org, last access: 28 May 2019).
+Simulations were run for 1 year, after which hourly time
+series diagnostics were compiled for the CMAQ modeling
+period. Using the PseudoNetCDF processor, we remapped a
+subset of the 616 GEOS-Chem-produced species to CMAQ
+species (https://github.com/barronh/pseudonetcdf, last ac-
+cess: 28 May 2019). The resulting ICs and BCs include
+119 gas- and particle-phase species, 80 adapted from GEOS-
+Chem and the remaining 39 (including OH, HO2, ROOH,
+oligomerized secondary aerosols, coarse aerosol, and aerosol
+number concentration distributions) from the CMAQ default
+initial and boundary conditions data (which were developed
+to represent typical clean-air pollutant concentrations in the
+United States).
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+www.atmos-chem-phys.net/19/7719/2019/
+
+=== PAGE 9 ===
+B. Rooney et al.: Household sources of air pollution in India
+7727
+Table 7. Simulation durations.
+CMAQ1
+7–30 September 2015
+7–31 December 2015
+7–30 September 2016
+WRF2
+(Meteorology)
+2–30 September 2015
+2–31 December 2015
+2–30 September 2016
+GEOS-Chem3
+(boundary conditions)
+7–30 September 2015
+7–31 December 2015
+7–30 September 2016
+1 Five days prior to date shown were run and omitted from analysis as spinup. 2 One day prior to date shown was run and omitted
+from analysis as spinup. 3 GEOS-Chem was run for 1 year before extracting atmospheric diagnostics.
+3.2
+Weather Research and Forecasting (WRF) model
+Three monthly WRF version 3.6.1 simulations were con-
+ducted in the absence of nudging or data assimilation. The
+large-scale forcing to generate initial and boundary me-
+teorological ﬁelds is adopted from the latest version of
+the European Centre for Medium-Range Weather Forecasts
+(ECMWF) ERA5 released in January 2019 (Copernicus Cli-
+mate Change Services, 2017). These reanalysis data are on a
+31 km grid and resolve the atmosphere using 137 levels from
+the surface to a height of 80 km. WRF simulations were per-
+formed with 4 km horizontal resolution and 24 vertical lay-
+ers (the lowest layer of about 50 m depth), consistent with
+the setup of the CMAQ model. No cumulus parameterization
+was used in the simulations. Meteorological outputs from
+WRF were prepared as inputs to CMAQ by the Meteorology-
+Chemistry Interface Processor (MCIP) version 4.4 (Otte et
+al., 2010).
+3.3
+Community Multiscale Air Quality (CMAQ)
+modeling system
+Within the chemical transport portion of CMAQ, there are
+two primary components: a gas-phase chemistry module and
+an aerosol chemistry, gas-to-particle conversion module. The
+present study employs a CMAQ-adapted gas-phase chem-
+ical mechanism, CB6R3 (derived from the Carbon Bond
+Mechanism 06) (Yarwood et al., 2010), and the aerosol-
+phase mechanism, AERO6, which deﬁne the gas-phase and
+aerosol-phase chemical resolution. The present study con-
+siders 70 NMHC compounds lumped into 12 groups of
+VOCs. The emissions inventory provides emission rates for
+28 chemical species, including 18 gas-phase species and 10
+particle-phase species. The CB6R3 adaptation describes at-
+mospheric oxidant chemistry with 127 gas-phase species and
+220 gas-phase reactions, including chlorine and heteroge-
+nous reactions. The CMAQ aerosol module (AERO6) de-
+scribes aerosol chemistry and gas-to-particle conversion with
+12 traditional SOA precursor classes, and 10 semivolatile pri-
+mary organic aerosol (POA) precursor reactions. The ma-
+jority of the gas-phase organic species are apportioned to
+lumped groups by their carbon bond characteristics, such as
+single bonds, double bonds, ring structure, and number of
+carbons. Some organic compounds are apportioned based on
+reactivity, and others, like isoprene, ethene, and formalde-
+hyde, are treated explicitly.
+The secondary organic aerosol module, AERO6, devel-
+oped speciﬁcally for CMAQ, interfaces with the gas-phase
+mechanism, predicts microphysical processes of emission,
+condensation, evaporation, coagulation, new particle forma-
+tion, and chemistry, and produces a particle size distribu-
+tion comprising the sum of the Aitken, Accumulation, and
+Coarse log-normal modes (Fig. 4). AERO6 predicts the for-
+mation of SOA from anthropogenic and biogenic VOC pre-
+cursors (properties of which are shown in Table 8), as well
+as semivolatile POA and cloud processes. CB6R3 accounts
+for the oxidation of the ﬁrst-generation products of the an-
+thropogenic lumped VOCs: high-yield aromatics, low-yield
+aromatics, benzene, PAHs, and long-chain alkanes (Pye and
+Pouliot, 2012).
+In addition to SOA formation from traditional precursors,
+CMAQv5.2 accounts for the semivolatile partitioning and
+gas-phase aging of POA using the volatility basis set (VBS)
+framework independently from the rest of AERO6 (Mur-
+phy et al., 2017). The module distributes directly emitted
+POA (as the sum of primary organic carbon, POC, and non-
+carbon organic matter, NCOM) from the emissions inven-
+tory input into ﬁve new emitted species grouped by volatil-
+ity: LVPO1, SVPO1, SVPO2, SVPO3, and IVPO1 (where
+LV is low volatility, SV is semivolatile, IV is intermediate
+volatility, and PO is primary organic). POA is apportioned to
+these lumped vapor species using an emission fraction and
+is oxidized in CB6R3 by OH to LVOO1, LVOO2, SVOO1,
+SVOO2, and SVOO3 (where OO denotes oxidized organ-
+ics) with stoichiometric coefﬁcients derived from the 2D-
+VBS model. AERO6 then partitions the semivolatile primary
+organics and their oxidation products to the aerosol phase
+(Fig. 4). Thus, the treatment of POA as semivolatile prod-
+ucts leads to an additional twenty species, a particle- and
+vapor-phase component for each primary organic and oxi-
+dation product (Murphy et al., 2017).
+Emissions inventory modiﬁcations were required to match
+the most recent aerosol module, AERO6, in the CMAQ
+model. Initially, the lumped emissions of PAR (a lumped
+VOC group characterized by alkanes) and XYL (a lumped
+VOC group characterized by xylene) derived from grouping
+www.atmos-chem-phys.net/19/7719/2019/
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+
+=== PAGE 10 ===
+7728
+B. Rooney et al.: Household sources of air pollution in India
+Figure 4. Treatment of anthropogenic SOA in CMAQv5.2. Predicted aerosol species are included in the black box. Species in white boxes are
+semivolatile and species in gray boxes are nonvolatile. Blue indicates species and processes predicted by CB6R3. All other coloring indicates
+the AERO6 mechanism where green arrows are two-product volatility distribution, orange arrows are particle- and vapor-phase partitioning,
+and purple arrows are oligomerization. In AERO6, anthropogenic and biogenic VOC emissions (lumped by category) are oxidized by OH,
+NO, and HO2 and OH, O3, NO, and NO3 respectively, to semivolatile products that undergo partitioning to the particle phase (Pye et al.,
+2015). Semivolatile primary organic pathways in CMAQv5.2 are described by Murphy et al. (2017).
+Table 8. Properties of anthropogenic traditional semivolatile SOA precursors in CMAQv5.2. NA denotes not applicable.
+α
+Molecular
+SOA
+Semi-
+(mass-
+C∗
+1Hvap
+No.
+weight
+species
+Precursor
+Oxidants
+volatile
+based)
+(µg m−3)
+(kJ mol−1)
+of C
+(g mol−1)
+OM / OC
+AALK1
+long-chain alkanes
+OH
+SV_ALK1
+0.0334
+0.15
+53.0
+12
+168
+1.17
+AALK2
+long-chain alkanes
+OH
+SV_ALK2
+0.2164
+51.9
+53.0
+12
+168
+1.17
+AXYL1
+XYLMN
+OH, NO
+SV_XYL1
+0.0310
+1.3
+32.0
+8
+192
+2.0
+AXYL2
+XYLMN
+OH, NO
+SV_XYL2
+0.0900
+34.5
+32.0
+8
+192
+2.0
+AXYL3
+XYLMN
+OH, HO2
+nonvolatile
+0.36
+NA
+NA
+NA
+192
+2.0
+ATOL1
+TOL
+OH, NO
+SV_TOL1
+0.0310
+2.3
+18.0
+7
+168
+2.0
+ATOL2
+TOL
+OH, NO
+SV_TOL2
+0.0900
+21.3
+18.0
+7
+168
+2.0
+ATOL3
+TOL
+OH, HO2
+nonvolatile
+0.30
+NA
+NA
+NA
+168
+2.0
+ABNZ1
+benzene
+OH, NO
+SV_BNZ1
+0.0720
+0.30
+18
+6
+144
+2.0
+ABNZ2
+benzene
+OH, NO
+SV_BNZ2
+0.8880
+111
+18
+6
+144
+2.0
+ABNZ3
+benzene
+OH, HO2
+nonvolatile
+0.37
+NA
+NA
+NA
+144
+2.0
+APAH1
+naphthalene
+OH, NO
+SV_PAH1
+0.2100
+1.66
+18
+10
+243
+2.03
+APAH2
+naphthalene
+OH, NO
+SV_PAH2
+1.0700
+265
+18
+10
+243
+2.03
+APAH3
+naphthalene
+OH, HO2
+nonvolatile
+0.73
+NA
+NA
+NA
+243
+2.03
+The semivolatile reaction products of “long alkanes” (SV_ALK1 and SV_ALK2) are parameterized by Presto et al. (2010). Values for “low-yield aromatics” products
+(SV_XYL1 and SV_XYL2) are based on xylene, with the enthalpy of vaporization (1Hvap) from studies of m-xylene and 1,3,5-trimethylbenzene. 1Hvap for products of
+“high-yield aromatics” (SV_TOL1 and SV_TOL2) are based on the higher end of the range for toluene. The products of benzene (SV_BNZ1 and SV_BNZ2) assume the
+same value for 1Hvap. All semivolatile aromatic products are assigned stoichiometric yield (α) and effective saturation concentration (C∗) values from laboratory
+measurements by Ng et al. (2007). Remaining parameters for PAH reaction products (SV_PAH1 and SV_PAH2) are taken from Chan et al. (2009). Properties of
+semivolatile primary organic aerosol precursors are given in Murphy et al. (2017).
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+www.atmos-chem-phys.net/19/7719/2019/
+
+=== PAGE 11 ===
+B. Rooney et al.: Household sources of air pollution in India
+7729
+Figure 5. Evaluation of WRF-simulated meteorological ﬁelds versus ground observations.
+Table 9. Quantiﬁcation of WRF model biases in meteorological ﬁelds.
+Bajada Pahari
+SOMAARTH HQ
+West New Delhi
+South New Delhi
+Sep 15
+Dec 15
+Sep 16
+Sep 15
+Dec 15
+Sep 16
+Sep 15
+Dec 15
+Sep 16
+Sep 15
+Dec 15
+Sep 16
+PRE
+–
+15.28
+30.10
+29.27
+–
+30.22
+30.45
+16.59
+30.07
+30.32
+17.59
+29.96
+(4.59)
+(3.19)
+(3.48)
+(3.06)
+(3.79)
+(4.91)
+(3.05)
+(3.74)
+(4.82)
+(30.3)
+Temperature
+OBS
+–
+15.62
+30.86
+32.15
+–
+33.26
+32.80
+19.04
+31.46
+28.48
+12.58
+29.22
+(◦C)
+(4.91)
+(5.67)
+(4.12)
+(5.31)
+(3.60)
+(3.66)
+(2.33)
+(4.30)
+(5.52)
+(4.22)
+MB
+–
+−0.34
+−0.76
+−2.89
+–
+−3.04
+−2.35
+−2.45
+−1.38
+1.84
+5.02
+0.74
+ME
+–
+1.60
+3.08
+2.92
+–
+3.07
+3.03
+2.58
+1.54
+2.11
+5.02
+2.37
+RMSE
+–
+2.20
+3.71
+3.39
+–
+3.99
+3.58
+2.99
+1.88
+2.50
+5.33
+2.75
+PRE
+–
+2.91
+2.31
+–
+–
+2.01
+–
+–
+2.57
+2.80
+2.72
+2.74
+(1.17)
+(1.07)
+(0.66)
+(1.28)
+(1.27)
+(1.08)
+(1.39)
+Wind
+OBS
+–
+1.18
+0.73
+–
+–
+0.55
+–
+–
+1.03
+1.26
+0.94
+1.18
+speed
+(0.75)
+(0.40)
+(0.30)
+(0.51)
+(0.83)
+(0.71)
+(0.79)
+(m s−1)
+MB
+–
+1.72
+1.58
+–
+–
+1.46
+–
+–
+1.54
+1.54
+1.77
+1.56
+ME
+–
+1.75
+1.62
+–
+–
+1.50
+–
+–
+1.58
+1.61
+1.82
+1.62
+RMSE
+–
+1.96
+1.85
+–
+–
+1.66
+–
+–
+1.88
+1.85
+2.01
+1.84
+PRE
+–
+247
+116
+272
+–
+111
+–
+–
+179
+206
+254
+191
+(111)
+(45)
+(70)
+(51)
+(98)
+(118)
+(97)
+(96)
+Wind
+OBS
+–
+259
+102
+255
+–
+110
+–
+–
+181
+198
+224
+228
+direction
+(57)
+(41)
+(58)
+(48)
+(97)
+(45)
+(44)
+(50)
+(◦)
+MB
+–
+0.14
+14
+16
+–
+−0.14
+–
+–
+-6
+9
+35
+−34
+ME
+–
+51
+38
+44
+–
+32.71
+–
+–
+49
+94
+74
+75
+RMSE
+–
+66
+51
+64
+–
+47.50
+–
+–
+64
+106
+87
+90
+PRE is mean predictions. OBS is mean observations. MB is mean bias. ME is mean error. and RMSE is root mean square error. Standard deviation of predictions and observations are noted in
+parentheses.
+speciﬁc NMHCs, calculated using the University of Illinois
+estimation and the Fleming et al. (2018a) emission factors,
+accounted for characteristics of naphthalene (NAPH) and
+SOA-producing alkanes (SOAALK), which are not individu-
+ally described by any of the sources used to construct the in-
+ventory. Moreover, only a subset of VOCs in the plume could
+be measured. However, CMAQv5.2 simulations incorporate
+a surrogate species, potential secondary organic aerosol from
+combustion emissions (pcSOA), to address sources of miss-
+ing SOA, including unspeciated emissions of semivolatile
+and intermediate volatility organic compounds. AERO6 pre-
+dicts the formation of SOA from NAPH and SOAALK in-
+dependently as well as from XYL and PAR; these secondary
+aerosol precursor emission rates are calculated with the fol-
+lowing:
+XYLMN = 0.998 × XYL,
+(3)
+NAPH = 0.002 × XYL,
+(4)
+PARCMAQ = PARcalculated −0.00001 × NAPH,
+(5)
+SOAALK = 0.108 × PARCMAQ,
+(6)
+www.atmos-chem-phys.net/19/7719/2019/
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+
+=== PAGE 12 ===
+7730
+B. Rooney et al.: Household sources of air pollution in India
+Figure 6. Measured and predicted PM2.5 (a, c) and average diurnal cycle (b, d) in Bajada Pahari for 20–31 December 2015 (a, b) and
+20–30 September 2016 (c, d). Here the yellow lines correspond to CMAQ predictions of the “total” (solid) and “nonresidential” (dotted)
+simulations. The solid black line represents ambient observations. Standard deviations of the diurnal proﬁles for observations and predictions
+are indicated, respectively, by colored shading. Diurnal proﬁles were averaged over simulation durations (Table 7). Computations were
+carried out at 4 km resolution.
+where XYLMN, NAPH, PARCMAQ, and SOAALK are
+the new inventory species (Pye and Pouliot, 2012). SOA-
+producing alkanes are treated separately in AERO6.
+4
+Surface observational data
+Gas-phase air quality data analyzed in the present study come
+from the Central Pollution Control Board (CPCB) of the
+Ministry of Environment, Forest & Climate Change of the
+Government of India at two sites in New Delhi (one in the
+west, and one in the south) (CPCB, 2019). The particle-
+phase data analyzed come from the SOMAARTH Demo-
+graphic, Development, and Environmental Surveillance Site
+(Mukhopadhyay et al., 2012; Pillarisetti et al., 2014; Balakr-
+ishnan et al., 2015) managed by INCLEN. Palwal District has
+a population of ∼1 million over an area of 1400 km2. In this
+district, ∼39 % of households utilize wood burning as their
+primary cooking fuel, with dung (∼25 %) and crop residues
+(∼7 %) (Census of India, 2011). The speciﬁc sites studied
+are the SOMAARTH HQ in Aurangabad (15 km south of
+Palwal) and the village of Bajada Pahari (8 km northwest of
+SOMAARTH HQ). Ambient measurement sites are shown
+in Fig. 1, and Table 6 details available data for each location.
+We used meteorological data (hourly surface temperature and
+near-surface wind speed and direction) from INCLEN and
+CPCB at the two rural and two urban sites, respectively, to
+evaluate the WRF simulations performance.
+5
+Simulation results
+5.1
+WRF evaluation
+We evaluated WRF-simulated meteorology against the avail-
+able surface observations at different sites during the same
+periods. Figure 5 shows that there is generally good agree-
+ment in surface temperature between WRF and observations
+for all three months. The surface wind direction is found to
+be consistent between model and observations for each site
+and each month (Table 9). The simulated near-surface wind
+speeds are overestimated in WRF, with an averaged mean
+bias (MB) of about +1.5 m s−1. Such a bias is partly a result
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+www.atmos-chem-phys.net/19/7719/2019/
+
+=== PAGE 13 ===
+B. Rooney et al.: Household sources of air pollution in India
+7731
+Figure 7. Measured and predicted PM2.5 (a, c) and average diurnal cycle (b, d) at SOMAARTH HQ for 20–31 December 2015 (a, b) and
+20–30 September 2016 (c, d). Here the green lines correspond to CMAQ predictions of the “total” (solid) and “nonresidential” (dotted) sim-
+ulations. The solid black line represents ambient observations. Standard deviations of the diurnal proﬁles for observations and predictions are
+indicated by gray and green colored shading, respectively. Diurnal proﬁles were averaged over simulation durations (Table 7). Computations
+were carried out at 4 km resolution.
+of the difference in the deﬁnition of “near-surface” between
+the model and observations.
+5.2
+Particulate matter
+Figures 6–9 show measured and predicted total PM2.5 and
+the average diurnal proﬁle at each site for the periods with
+available measurements. The diurnal proﬁle in these ﬁg-
+ures includes that of both emission scenarios: the total sce-
+nario with all emissions and the nonresidential scenario with
+zeroed-out residential sector. The simulations capture the
+general trend well and produce signiﬁcant diurnal proﬁles
+(Table 10). Rural sites show typical PM2.5 levels are pre-
+dicted between 50 and 125 µg m−3 in December and 25 and
+75 µg m−3 in September months (Figs. 6 and 7). On the
+other hand, typical values at urban sites range from 100 to
+300 µg m−3 in December and 50 to 125 µg m−3 in Septem-
+ber months (Figs. 8 and 9). Observations and predictions
+show higher PM2.5 levels in December than September, ow-
+ing to frequent temperature inversions in winter and shal-
+lower planetary boundary layers. Two daily peaks and lows
+of PM2.5 compare with ambient observations at Bajada Pa-
+hari in December 2015 and September 2016, SOMAARTH
+HQ in September 2015 and 2016, West New Delhi in Decem-
+ber 2015, and South New Delhi in December and Septem-
+ber 2015. Average daily PM2.5 levels regularly exceed the
+24 h Indian standard of 60 µg m−3 in each month in both rural
+and urban locations, surpassing even double the standard in
+the village of Bajada Pahari during mealtimes in December.
+Afternoon minima tend to be underestimated in September
+and December 2015. Diurnal trends of PM2.5 were weaker
+in September 2016 than the other months, with lower pre-
+dictions but overestimated minima. Urban sites show greater
+overestimation than rural sites. This is likely due in part to the
+granularity of the primary emissions inventory datasets. The
+nonresidential sector was prepared from data with a native
+resolution of 36 km, while the residential sector used data
+with ∼1 km resolution. Underpredictions of peak PM2.5 con-
+centrations in September could also result because the emis-
+sion inventory does not account for day-to-day variations, es-
+pecially in the agricultural burning sector in which emissions
+can change signiﬁcantly on a daily basis. Observed and pre-
+dicted PM2.5 levels in New Delhi can exceed 300 µg m−3,
+www.atmos-chem-phys.net/19/7719/2019/
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+
+=== PAGE 14 ===
+7732
+B. Rooney et al.: Household sources of air pollution in India
+Figure 8. Measured and predicted PM2.5 (a, c) and average diurnal cycle (b, d) in West New Delhi for 20–31 December 2015 (a, b) and
+20–30 September 2016 (c, d). Here the pink lines correspond to CMAQ predictions of the “total” (solid) and “nonresidential” (dotted) simu-
+lations. The solid black line represents ambient observations. Standard deviations of the diurnal proﬁles for observations and predictions are
+indicated by gray and pink colored shading, respectively. Diurnal proﬁles were averaged over simulation durations (Table 7). Computations
+were carried out at 4 km resolution.
+especially in winter. In this highly populated urban environ-
+ment, particulate matter levels are more than double those re-
+ported in the nearby rural areas. The employed emissions in-
+ventory speciﬁes particulate matter surface emissions, which
+surpass those of Bajada Pahari and SOMAARTH HQ more
+than 30-fold (Table 5). Biogenic emissions are predicted to
+be of little importance, accounting for less than 10 % on av-
+erage of total PM2.5 concentrations for most stations and
+months (Table 10).
+Figure 10 shows CMAQ predictions of secondary organic
+PM2.5 (SOA). Like PM2.5, SOA is typically predicted to be
+higher in New Delhi than in the rural sites, due to higher
+PM2.5 and precursor VOC emissions and ambient concentra-
+tions in urban environments (Tables 5 and 6). Higher lev-
+els are similarly attained in December than in September
+due to longer residence times and more aging during win-
+ter. SOA has high day-to-day variability. Values range from
+below 20 µg m−3 to over 200 µg m−3 in December, with av-
+erage peaks up to 55 µg m−3 at the rural sites. September
+months predict lower SOA, ranging from 10 to 130 µg m−3.
+Diurnal average SOA maximum in December for the rural
+stations is nearly double that of September 2016, which can
+be attributed to temperature inversions and a shallower plan-
+etary boundary layer in winter.
+The signiﬁcance of household emissions on outdoor PM2.5
+concentrations is demonstrated by the diurnal proﬁles in
+Fig. 11. Figure 11a, b, and c the predicted contribution of
+the residential sector to anthropogenic PM2.5, while Fig. 11
+d, e, and f describe the predicted contribution of the residen-
+tial sector to secondary organic PM2.5, as in Eqs. (7) and (8)
+respectively:
+Residential anthropogenic PM2.5
+Total anthropogenic PM2.5
+,
+(7)
+Residential SOA
+Total SOA
+.
+(8)
+Figure 11g, h, and i show the predicted SOA portion of resi-
+dential PM2.5, as
+Residential SOA
+Residential PM2.5
+,
+(9)
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+www.atmos-chem-phys.net/19/7719/2019/
+
+=== PAGE 15 ===
+B. Rooney et al.: Household sources of air pollution in India
+7733
+Figure 9. Measured and predicted PM2.5 (a, c, e) and average diurnal cycle (b, d, f) in South New Delhi for 20–31 December 2015 (a, b) and
+20–30 September 2016 (c–f). Here the blue lines correspond to CMAQ predictions of the “total” (solid) and “nonresidential” (dotted) simu-
+lations. The solid black line represents ambient observations. Standard deviations of the diurnal proﬁles for observations and predictions are
+indicated by gray and blue colored shading, respectively. Diurnal proﬁles were averaged over simulation durations (Table 7). Computations
+were carried out at 4 km resolution.
+where residential PM is calculated as the difference in pre-
+dictions from the nonresidential and total emission scenario
+and averaged over simulation durations (Table 7). The im-
+portance of household emissions to ambient PM is strongly
+correlated with mealtimes. Predicted maximum contributions
+to anthropogenic PM2.5 in Bajada Pahari and SOMAARTH
+HQ are about double that of South and West New Delhi for
+each month. Household energy use is estimated to account
+for up to 27 % of anthropogenic PM2.5 (at SOMAARTH
+HQ during September 2016), remaining consistently above
+10 % for each rural site during all months. Similar behav-
+ior is predicted for SOA (Fig. 11b, e, and h). An estimated
+15 % to 34 % of secondary organic matter is attributable to
+residential emissions in September and 2016. Again, the im-
+pact is smaller in West and South New Delhi (up to 19 %
+and 21 %, respectively in September 2016), where there are
+greater emissions of SOA precursors from other sectors. The
+diurnal proﬁle of the contribution to SOA is subdued for all
+sites in December, suggesting that SOA generation is less ef-
+ﬁcient in winter when radiation and temperatures are lower.
+The aging of VOCs is captured by the phase shift of the im-
+pact on SOA daily trend, where peaks consistently occur an
+www.atmos-chem-phys.net/19/7719/2019/
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+
+=== PAGE 16 ===
+7734
+B. Rooney et al.: Household sources of air pollution in India
+Table 10. CMAQ model performance and summary statistics.
+Bajada Pahari
+SOMAARTH HQ
+West New Delhi
+South New Delhi
+Dec 15
+Sep 15
+Sep 16
+Dec 15
+Sep 15
+Sep 16
+Dec 15
+Sep 15
+Sep 16
+Dec 15
+Sep 15
+Sep 16
+PRE
+133.49
+54.83
+59.22
+131.80
+32.16
+63.66
+212.29
+101.71
+106.44
+191.35
+92.68
+92.85
+(40.66)
+(21.24)
+(9.89)
+(42.81)
+(15.99)
+(11.24)
+(75.55)
+(41.49)
+(28.58)
+(61.03)
+(39.46)
+(24.37)
+OBS
+136.01
+–
+35.55
+–
+75.83
+58.03
+120.49
+81.53
+–
+254.15
+70.24
+70.97
+PM2.5
+(28.35)
+–
+(13.76)
+–
+(37.16)
+(35.19)
+(29.92)
+(12.72)
+–
+(70.89)
+(13.04)
+(18.72)
+MB
+−2.52
+–
+23.67
+–
+−43.67
+5.64
+91.80
+20.19
+–
+−62.81
+22.44
+21.88
+ME
+35.20
+–
+24.66
+–
+43.67
+25.04
+91.93
+41.02
+–
+67.67
+26.42
+25.71
+RMSE
+40.23
+–
+26.35
+–
+56.23
+27.71
+115.76
+48.60
+–
+81.02
+37.50
+35.37
+PRE
+72.76
+80.72
+47.24
+71.83
+80.75
+47.22
+32.59
+57.14
+31.66
+40.90
+62.76
+36.29
+(39.47)
+(3.87)
+(17.56)
+(39.99)
+(34.06)
+(17.60)
+(41.34)
+(53.36)
+(30.16)
+(44.87)
+(53.52)
+(29.89)
+OBS
+–
+–
+–
+–
+–
+–
+21.74
+71.09
+–
+43.57
+59.47
+29.28
+O3
+(8.05)
+(42.41)
+(37.07)
+(36.30)
+(20.27)
+MB
+–
+–
+–
+–
+–
+–
+10.93
+−13.95
+–
+−2.67
+3.29
+7.01
+ME
+–
+–
+–
+–
+–
+–
+16.83
+18.74
+–
+12.62
+24.72
+19.29
+RMSE
+–
+–
+–
+–
+–
+–
+22.96
+22.10
+–
+14.08
+27.64
+23.31
+SOA
+PRE
+44.60
+17.89
+23.30
+44.81
+18.06
+22.95
+44.22
+23.76
+33.28
+43.95
+22.44
+31.78
+(7.76)
+(2.40)
+(3.96)
+(7.59)
+(2.34)
+(3.77)
+(3.76)
+(4.74)
+(8.80)
+(3.82)
+(4.11)
+(7.84)
+Fbio
+PRE
+0.09
+0.18
+0.08
+0.09
+0.18
+0.08
+0.04
+0.06
+0.04
+0.04
+0.03
+0.05
+(0.03)
+(0.10)
+(0.02)
+(0.03)
+(0.11)
+(0.02)
+(0.01)
+(0.01)
+(0.01)
+(0.01)
+(0.01)
+(0.01)
+FSOA,res
+PRE
+0.15
+0.24
+0.26
+0.15
+0.24
+0.26
+0.13
+0.15
+0.16
+0.13
+0.16
+0.16
+(0.02)
+(0.05)
+(0.04)
+(0.02)
+(0.05)
+(0.04)
+(0.03)
+(0.02)
+(0.03)
+(0.03)
+(0.02)
+(0.03)
+Fan,res
+PRE
+0.12
+0.16
+0.20
+0.12
+0.17
+0.20
+0.07
+0.08
+0.09
+0.07
+0.08
+0.10
+(0.03)
+(0.04)
+(0.03)
+(0.03)
+(0.04)
+(0.04)
+(0.02)
+(0.03)
+(0.02)
+(0.02)
+(0.03)
+(0.02)
+Fres,SOA
+PRE
+0.48
+0.51
+0.52
+0.47
+0.50
+0.52
+0.43
+0.51
+0.55
+0.45
+0.53
+0.54
+(0.16)
+(0.20)
+(0.18)
+(0.16)
+(0.21)
+(0.18)
+(0.18)
+(0.21)
+(0.17)
+(0.18)
+(0.22)
+(0.17)
+Statistics are calculated for average diurnal proﬁles of predicted parameters. PM2.5, O3, and SOA are the mass concentrations in micrograms per cubic meter (µg m−3) of total ﬁne particulate
+matter, ozone, and secondary organic matter, respectively. Fbio is the fraction of total PM2.5 that is produced by biogenic emissions, FSOA,res is the fraction of total secondary organic matter
+attributable to the residential sector, Fan,res is the fraction of total anthropogenic PM2.5 attributable to the residential sector, and Fres,SOA is the fraction of residential PM2.5 attributable to SOA.
+PRE is mean predictions, OBS is mean observations, MB is mean bias, ME is mean error, and RMSE is root mean square error. Standard deviation of predictions and observations are noted in
+parentheses.
+hour after the residential sector shows the greatest impor-
+tance to anthropogenic PM2.5.
+At each measurement site during all months, SOA is pre-
+dicted to make up more than 40 % of PM2.5 produced by
+the residential sector on average (Fig. 11g–i). SOA is least
+signiﬁcant to residential PM2.5 in the ﬁrst half of mealtimes
+(∼20 % during breakfast and ∼40 % during dinner) at rural
+sites, when primary particulate matter is largest. The aging of
+precursor VOCs from cooking emissions, paired with maxi-
+mum incoming radiation, leads to maximum
+Residential SOA
+Residential PM2.5
+values in early afternoon, when SOA accounts for more than
+75 % of residential PM2.5 at both rural and urban sites during
+each simulated month.
+The fractional contribution of total SOA to total PM2.5 is
+shown in Fig. 12. While concentrations of SOA depend sig-
+niﬁcantly on the site and time period, their contribution to
+total PM2.5 shows little variation. At all stations, SOA is pre-
+dicted to make up to 55 % of PM2.5 in September months and
+to be most signiﬁcant around midday. However, diurnal vari-
+ation of the signiﬁcance of SOA is greater in New Delhi than
+in Bajada Pahari or SOMAARTH HQ, owing to greater di-
+versity of energy-use activities and emissions characteristics
+in the urban environment.
+5.3
+Ozone
+The 8 h India Central Pollution Control Board (CPCB) stan-
+dard for ozone is 100 µ m−3 for an 8 h average. In the alter-
+native unit of ozone mixing ratio, a mass concentration of
+ozone of 100 µg m−3 at a temperature of 298 K at the Earth’s
+surface equates to a mixing ratio of 51 parts per billion (ppb).
+A number of atmospheric modeling studies of ozone over In-
+dia exist (Kumar et al., 2010; Chatani et al., 2014; Sharma et
+al., 2016).
+Sharma et al. (2016) carried out baseline CMAQ simula-
+tions for 2010 and compared ozone predictions with mea-
+surements at six monitoring locations in India (Thumba,
+G¯adanki, Pune, Anantpur, Mt. Abu, and Nainital). Also car-
+ried out were sensitivity simulations in which each emis-
+sions sector (transport, domestic, industrial, power, etc.) was
+systematically set to zero. The domestic sector was pre-
+dicted to contribute ∼60 % of the nonmethane volatile or-
+ganic carbon emissions, followed by 12 % from transporta-
+tion and 20 % from solvent use and the oil and gas sector. The
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+www.atmos-chem-phys.net/19/7719/2019/
+
+=== PAGE 17 ===
+B. Rooney et al.: Household sources of air pollution in India
+7735
+Figure 10. Predicted secondary organic PM2.5 (a, c, e) and average diurnal cycle (b, d, f) for 20–31 December 2015 (a, b), 7–30 Septem-
+ber 2015 (c, d), and 20–30 September 2016 (e, f). Bajada Pahari is shown in yellow, SOMAARTH HQ in green, West New Delhi in pink,
+and South New Delhi in blue. Diurnal proﬁles were averaged over simulation durations (Table 7). Computations were carried out at 4 km
+resolution. Statistics are shown in Table 10.
+overall NOx-to-VOC mass ratio in the region simulated by
+Sharma et al. (2016) was 0.55. This exceptionally low NOx-
+to-VOC ratio was attributed, in part, to the widespread use of
+biomass fuel for cooking (leading to high VOC emissions),
+coupled with relatively low NOx emissions. (Although vehi-
+cle emissions are high in urban areas, overall vehicle owner-
+ship is relatively low at the national level. In addition, Euro-
+equivalent norms have led to a reduction in NOx emissions.)
+Predicted O3 levels at the six observation sites tended to
+exceed measured values, with the ratio of predicted to ob-
+served annual average O3 being in the range of 1.04–1.37 at
+the six locations. Moreover, the overall low NOx-to-VOC ra-
+tios in India lead to NOx-sensitive O3 formation conditions.
+Based on emissions inventories, the overall anthropogenic
+NMVOC / NOx mass emissions ratio in India in 2010 as
+computed by Sharma et al. (2016) was 1.82. Considering
+only ground-level sources, the ratio increases to 3.68.
+Ozone surface measurements and predicted mass concen-
+trations based on the CMAQ 4 km resolution simulations
+at two sites in New Delhi over the periods 7–29 Septem-
+ber 2015, 7–30 December 2015, and 7–29 September 2016 in
+the present study are shown in Fig. 13a–c. The predicted O3
+concentrations are reproduced well at the West New Delhi
+and South New Delhi stations, especially in September (Ta-
+ble 10). However, when NO concentrations are higher due
+to meteorological inversion conditions, ozone concentrations
+are underestimated, as local NO+O3 titration reactions near
+the monitoring site are not resolved. The performance of the
+model improves with regard to its prediction of higher values
+of ozone (as in the case of September), which are of greater
+importance for assessing exposures. High ozone concentra-
+tions in September are quite well reproduced by the model.
+This shows that, on the larger scale, the model captures pho-
+tochemistry quite well; however, micro-scale titration is not
+www.atmos-chem-phys.net/19/7719/2019/
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+
+=== PAGE 18 ===
+7736
+B. Rooney et al.: Household sources of air pollution in India
+Figure 11. Average diurnal Residential anthropogenic PM2.5
+Total anthropogenic PM2.5
+(a–c), Residential SOA
+Total SOA
+(d–f), and Residential SOA
+Residential PM2.5 (g–i). Bajada Pahari is shown in
+yellow, SOMAARTH HQ in green, West New Delhi in pink, and South New Delhi in blue. Shading indicates mealtimes. Residential PM
+is calculated as the difference in predictions from the nonresidential and total emission scenario and averaged over simulation durations
+(Table 7). Computations were carried out at 4 km resolution. Statistics are shown in Table 10.
+well represented due to the limitations of inventory resolu-
+tion. This would require further enhancement of emission
+inventories at even higher resolution. The results of ozone
+simulations in the present study are generally consistent with
+those of previous simulations over India. For example, also
+using WRF-CMAQ, Kota et al. (2018) showed that the rela-
+tive bias in ozone simulation ranges from −30 % to +50 %
+in the major cities of India. In South New Delhi, the bias in
+O3 predictions in the present study lies between −2.67 and
++7.01 µg m−3, as compared to the observations of 29.28 to
+62.76 µg m−3.
+6
+Conclusions
+Air quality in India is determined by a mixture of indus-
+trial and motor vehicle emissions, and anthropogenic fuel
+combustion, that includes residential burning of biomass for
+household uses, such as cooking. Average daily PM2.5 levels
+frequently exceed the 24 h standard of 60 µg m−3 and can ex-
+ceed 200 µg m−3, even in rural areas. PM2.5 is a mixture of
+directly emitted particulate matter and that formed by the at-
+mospheric conversion of volatile organic compounds to sec-
+ondary organic aerosol. Here, we assess the extent to which
+observed O3 and PM2.5 levels in India can be predicted using
+state-of-the-science emissions inventories and atmospheric
+chemical transport models. We have focused on the 308 km2
+of the SOMAARTH Demographic, Development, and Envi-
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+www.atmos-chem-phys.net/19/7719/2019/
+
+=== PAGE 19 ===
+B. Rooney et al.: Household sources of air pollution in India
+7737
+Figure 12. Predicted Total SOA
+Total PM2.5 (a, c, e) and average diurnal cycle (b, d, f) for 20–31 December 2015 (a, b), 7–30 September 2015 (c, d),
+and 20–30 September 2016 (e, f). Bajada Pahari is shown in yellow, SOMAARTH HQ in green, West New Delhi in pink, and South New
+Delhi in blue. Diurnal proﬁles were averaged over simulation durations (Table 7). Computations were carried out at 4 km resolution.
+ronmental Surveillance Site (DDESS) in the Palwal District
+of Haryana, India.
+Atmospheric simulation of particulate matter levels over
+a complex region like India tends to be demanding, ow-
+ing to the combination of a wide range of primary particu-
+late emissions and the presence of secondary organic mat-
+ter from atmospheric gas-phase reactions generating low-
+volatility gas-phase products that condense into the partic-
+ulate phase, forming secondary organic aerosol (SOA). Con-
+sequently, the main focus of the present work has been the
+evaluation of the extent to which ambient particulate matter
+levels over the current region of India can be predicted. Sim-
+ulations capture the general trend of observed daily peaks
+and lows of particulate matter, with PM2.5 reaching values
+as high as 250 µg m−3. Secondary organic matter accounts
+for 10 % to 55 % of total PM2.5 mass on average. In India,
+over 50 % of households report use of wood, crop residues, or
+dung as cooking fuel; such fuels produce signiﬁcant gas- and
+particle-phase emissions. We evaluated the fractional impact
+of the residential sector emissions on the formation of sec-
+ondary organic aerosol, as a function of time of day, for New
+Delhi, SOMAARTH HQ, and Bajada Pahari. The predicted
+fractional contribution of residential sector emissions to sec-
+ondary organic PM2.5 in Bajada Pahari and SOMAARTH
+HQ reaches values as high as 34 % and, moreover, displays
+a distinct diurnal proﬁle, with maxima corresponding to the
+morning and evening mealtimes. In both rural and urban ar-
+eas, SOA is predicted to account for more than 40 % of res-
+idential PM2.5, reaching up to 80 % in early afternoon in
+September months.
+www.atmos-chem-phys.net/19/7719/2019/
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+
+=== PAGE 20 ===
+7738
+B. Rooney et al.: Household sources of air pollution in India
+Figure 13. Predicted O3 (left) and average diurnal cycle (right) for 20–31 December 2015 (a), 7–30 September 2015 (b), and 20–30 Septem-
+ber 2016 (c) in West New Delhi (pink), and South New Delhi (blue). Standard deviations of the diurnal proﬁles for observations and
+predictions are indicated, respectively, by colored shading. Diurnal proﬁles were averaged over simulation durations (Table 7). Computations
+were carried out at 4 km resolution.
+Atmos. Chem. Phys., 19, 7719–7742, 2019
+www.atmos-chem-phys.net/19/7719/2019/
+
+=== PAGE 21 ===
+B. Rooney et al.: Household sources of air pollution in India
+7739
+Simulations of ozone levels in New Delhi reported here are
+largely in agreement with ambient monitoring data, although
+the simulations fail to capture several 1- to 2-day ozone
+episodes that exceed predictions by a factor of 2 or more. The
+overall agreement between observed and predicted O3 levels,
+also demonstrated in the study of Sharma et al. (2016), sug-
+gests that gas-phase atmospheric chemistry over India is rea-
+sonably well understood. While ozone and particulate mat-
+ter were simulated for September and December months, we
+employed a single emissions inventory, regardless of season.
+Thus, the inventory does not capture December-speciﬁc char-
+acteristics, including heating combustion. Furthermore, in-
+formation regarding household solvent use, emissions pro-
+ﬁles by fuel type, and speciation of certain emissions (such
+as semivolatile organic compounds and intermediate volatil-
+ity organic compounds) is lacking. Variation in the resolution
+of speciﬁc input data additionally contributes to uncertainty.
+Air quality studies such as the present one provide a quan-
+tiﬁcation of the elements of atmospheric composition in In-
+dia, especially that owing to household sources. The impor-
+tance of replacing traditional household combustion devices
+with modern technology is evident in studies such as the
+present one.
+Data availability. The gridded data ﬁles of PM2.5 used in this study
+are available from the authors upon request by email. Surface mea-
+surements of various atmospheric chemicals and meteorology are
+available from the Central Pollution Control Board (CPCB) of the
+Ministry of Environment and Forests of the Government of In-
+dia at http://www.cpcb.gov.in/CAAQM/frmUserAvgReportCriteria.
+aspxTS1 (CPCB, 2019; last access: 28 May 2019). Initial and
+boundary condition data for WRF meteorological simulations are
+from the European Centre for Medium-Range Weather Forecasts
+(ECMWF) ERA5, generated using Copernicus Climate Change
+Service Information and available at https://cds.climate.copernicus.
+eu/cdsapp\T1\textbackslash#!/home (Copernicus Climate Change
+Services, 2017; last access: 28 May 2019). Neither the European
+Commission nor ECMWF is responsible for any use that may be
+made of the Copernicus information or data it contains.
+Author contributions. BR carried out the simulations and wrote the
+paper. RZ, YW and KB assisted with the simulations. AP carried
+out ﬁeld measurements. SS, SK, TB, NL, BO, LX, and VG helped
+formulate the emissions inventory. LF, RW, SM, and DB designed
+and carried out measurements. SN, RE, AY, and NA performed data
+analysis. KS designed the research. JS designed the research and
+wrote the paper.
+Competing interests. The authors declare that they have no conﬂict
+of interest.
+Acknowledgements. This work was supported by EPA STAR grant
+R835425 Impacts of Household Sources on Outdoor Pollution at
+Village and Regional Scales in India. The contents are solely the
+responsibility of the authors and do not necessarily represent the
+ofﬁcial views of the US EPA. Yuan Wang appreciates the support
+from the Jet Propulsion Laboratory, California Institute of Technol-
+ogy, under a contract with the National Aeronautics and Space Ad-
+ministration, and support from the US National Science Foundation
+(award no. 1700727).
+Financial support. This research has been supported by EPA STAR
+(grant no. R835425).
+Review statement. This paper was edited by Qiang Zhang and re-
+viewed by three anonymous referees.

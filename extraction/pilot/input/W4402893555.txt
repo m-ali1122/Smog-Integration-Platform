@@ -1,0 +1,1192 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+https://doi.org/10.5194/acp-24-10849-2024
+© Author(s) 2024. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Research article
+Impact of meteorology and aerosol sources on PM2.5 and
+oxidative potential variability and levels in China
+Jiemei Liu1,2, Jesper H. Christensen2, Zhuyun Ye2, Shikui Dong1, Camilla Geels2, Jørgen Brandt2,
+Athanasios Nenes3,4, Yuan Yuan1, and Ulas Im2
+1Key Laboratory of Aerospace Thermophysics, Ministry of Industry and Information Technology,
+Harbin Institute of Technology, 92 West Dazhi Street, Harbin 150001, China
+2Department of Environmental Science/Interdisciplinary Centre for Climate Change, Aarhus University,
+Frederiksborgvej 399, Roskilde, Denmark
+3Laboratory of Atmospheric Processes and Their Impacts, École Polytechnique Fédérale de Lausanne (EPFL),
+Lausanne, Switzerland
+4Center for the Study of Air Quality and Climate Change, Foundation for Research and Technology Hellas
+(FORTH), Thessaloniki, Greece
+Correspondence: Yuan Yuan (yuanyuan83@hit.edu.cn) and Ulas Im (ulas@envs.au.dk)
+Received: 5 November 2023 – Discussion started: 7 December 2023
+Revised: 21 May 2024 – Accepted: 21 June 2024 – Published: 26 September 2024
+Abstract. China has long-term high PM2.5 levels, and its oxidative potential (OP) is worth studying as it may
+unravel the impacts of aerosol pollution on public health better than PM2.5 alone. OP refers to the ability of
+PM2.5 to induce oxidative stress (OS). OP and PM2.5 are inﬂuenced by meteorological factors, anthropogenic
+emission sources, and atmospheric aging. Although their impact on PM2.5 has been studied, OP measurements
+only recently became available and on a limited scale, as they require considerable technical expertise and re-
+sources. For this, the joint relationship between PM2.5 and OP for a wide range of meteorological conditions
+and emission proﬁles remain elusive. Towards this, we estimated PM2.5 and OP over China using the Danish
+Eulerian Hemispheric Model (DEHM) system with meteorological input from the Weather Research and Fore-
+casting (WRF) model. It was found that higher values of PM2.5 and OP were primarily concentrated in urban
+agglomerations in the central and eastern regions of China, while lower values were found in the western and
+northeastern regions. Furthermore, the probability density function revealed that about 40 % of areas in China
+had annual average PM2.5 concentrations exceeding the Chinese concentration limit. For OP, 36 % of the regions
+have OP below 1 nmolmin−1 m−3, 41 % have OP between 1 and 2 nmolmin−1 m−3, and 23 % have OP above
+2 nmolmin−1 m−3, which are in line with previous measurement studies. Analysis of the simulations indicates
+that meteorological conditions contributed 46 % and 65 % to PM2.5 concentrations and OP variability, respec-
+tively, while anthropogenic emissions contributed 54 % and 35 % to PM2.5 concentrations and OP variability,
+respectively. The emission sensitivity analysis also highlighted the fact that PM2.5 and OP levels are mostly
+determined by secondary aerosol formation and biomass burning.
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+10850
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+1
+Introduction
+Fine particulate matter, with an aerodynamic diameter of
+less than 2.5 µm (PM2.5), is the primary atmospheric pol-
+lutant in China (Chen et al., 2021; Chen and Cao, 2021;
+J. Liu et al., 2023) with respect to human health. PM2.5
+exposure in China for 2017 resulted in an estimated 1.8
+(95 % CI: 1.6, 2.0) million premature deaths (M. Liu et al.,
+2021). Many recent studies have suggested that the oxida-
+tive potential (OP) of PM2.5 may better explain the negative
+impact of PM2.5 exposure on human health than the well-
+established metric of mass concentrations (Yu et al., 2019;
+Gao et al., 2020). OP refers to the ability of PM2.5 to in-
+duce oxidative stress (OS) (Yang et al., 2021). Liu et al.
+(2020) summarized OP measurements conducted in nine re-
+gions of China around 2014. The results showed that the av-
+erage OP content in northern Beijing was highest during the
+winter of 2016 (∼14.0 nmolmin−1 m−3), while the average
+OP level in Shanghai during the spring of 2016 was low-
+est (∼0.15 nmolmin−1 m−3). However, there is currently no
+exact threshold division of OP values. Exposure to high lev-
+els of OP (from compounds such as quinones and soluble
+transitional metals) induces an excess production of reactive
+oxygen species (ROS) in cells and leads to OS effects that
+ultimately trigger inﬂammation and disease. Therefore, re-
+ducing PM2.5 pollution and its associated OP (the volume-
+normalized dithiothreitol activity) is critical to addressing
+China’s environmental and environmental health issues.
+Anthropogenic emissions, as the main source of PM2.5
+pollution and environmental health risks, have been stud-
+ied extensively (Chen et al., 2019; Liu et al., 2022a). Zhu
+et al. (2018) and Pui et al. (2014) summarized the studies on
+PM sources in China and reported that secondary inorganic
+aerosols (SIAs), industry, residential combustion, biomass
+burning, industry, and transportation are the main source cat-
+egories in China in the historical and future business-as-usual
+scenarios. Due to the signiﬁcant inﬂuence of various sectors
+on PM2.5 emissions and research (Liu et al., 2018; Liu et al.,
+2020) indicating a close association between PM2.5 and OP,
+the connection between OP, serving as a toxicity indicator for
+PM2.5, and its sources (Liu et al., 2020) is becoming increas-
+ingly crucial and the topic of numerous studies. For instance,
+Yu et al. (2019) used a dithiothreitol (DTT) assay to measure
+the PM2.5 samples in Beijing throughout the year and identi-
+ﬁed vehicle emissions as the main contributing source based
+on the source analysis of OP. However, studies conducted
+in three coastal cities of the Bohai Sea region (Liu et al.,
+2018) and in Nanjing (Zhang et al., 2023) using the same
+DTT assay indicated that coal combustion was the most ac-
+tive source of OP. Together, these studies suggest that obtain-
+ing the spatial distribution characteristics of PM2.5 and OP as
+well as their links to emission sources is of paramount impor-
+tance for implementing region-speciﬁc control measures.
+Apart from anthropogenic emissions, meteorological con-
+ditions (i.e., temperature, humidity, wind speed, precipita-
+tion) also play a crucial role in the formation, accumulation,
+transformation, and dispersion of PM2.5 (Liu et al., 2022a,
+b). Utilizing a multiple linear regression model, Gong et al.
+(2022) conducted an analysis of the trends of meteorological
+elements and PM2.5 levels across various regions in China
+from 2013 to 2020. Furthermore, they separated and quanti-
+ﬁed the impacts of meteorological factors and emissions on
+these trends. The ﬁndings indicate that meteorology alone
+can account for approximately 20 %–33 % of the variability
+in PM2.5 levels. Xing et al. (2023) conducted a study in the
+Shenzhen region using DTT, ascorbic acid (AA), and glu-
+tathione (GSH) OP assays. They analyzed meteorological
+conditions and PM2.5 chemical composition to understand
+how the prevalence of monsoons in winter (northern and
+northeastern winds) and summer (southern and southeastern
+winds) affected the sources and contributed to the seasonal
+variation in PM2.5 composition and OP (mass-normalized).
+Similarly, Molina et al. (2023) and Wang et al. (2019) re-
+vealed that meteorological conditions indirectly inﬂuence OP
+(volume-normalized and mass-normalized) through their im-
+pact on the chemical properties of the components. Ainur
+et al. (2023), employing a DTT assay, investigated outdoor
+health risks associated with atmospheric particulate matter
+in Xi’an and found a positive correlation between winter OP
+(volume-normalized) and relative humidity. Although sev-
+eral studies have identiﬁed linkages between meteorological
+conditions and PM2.5 and OP, quantitative assessment of me-
+teorological conditions for both PM2.5 and OP variability is
+lacking.
+As of the present, research on the inﬂuence of both me-
+teorological conditions and anthropogenic emissions on OP
+primarily relies on measurement methods (Yu et al., 2019;
+Gao et al., 2020; Campbell et al., 2021), such as DTT, AA,
+and GSH, which are difﬁcult and costly to test and make
+it hard to provide the spatial distribution of OP comprehen-
+sively. Although mechanistic models of OP do exist (Shah-
+poury et al., 2024), their links to experimental metrics of OP
+are qualitative. For this, we propose a hybrid approach com-
+bining existing observations of OP with a chemistry transport
+model (CTM). So, OP from assays and their observed links to
+sources and chemical constituents can then be parameterized
+and implemented in a CTM for a comprehensive assessment
+of OP exposure over large areas and time periods.
+This study quantiﬁes the contribution of meteorological
+and anthropogenic emission factors (i.e., coal combustion,
+biomass burning, secondary aerosol formation that originate
+from a series of atmospheric reactions, industry, and trans-
+portation sources) to OP and PM2.5 levels throughout China
+with the Danish Eulerian Hemispheric Model (DEHM). The
+study hence provides a method for calculating OP across
+China and using OP as an indicator to assess the impacts of
+anthropogenic emission sources on human health in China.
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+https://doi.org/10.5194/acp-24-10849-2024
+
+=== PAGE 3 ===
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+10851
+Figure 1. Schematic diagram of the study strategy; NME, NMB, r, and OP are normalized mean error, normalized mean bias, correlation
+coefﬁcient, and oxidative potential, respectively.
+2
+Materials and methods
+2.1
+Methodological ﬂow
+The research strategy of this study consists of three main
+parts: model setup, spatial distribution characteristic analy-
+sis, and quantiﬁcation of meteorological conditions and an-
+thropogenic emission contributions (Fig. 1). In the ﬁrst part,
+DEHM was employed to obtain hourly pollutant concentra-
+tions, followed by model evaluation, where the Weather Re-
+search and Forecasting (WRF) model v4.1 (Skamarock et al.,
+2008) driven by either ERA5 or global climate data from
+the Community Earth System Model (CESM) was used as
+meteorological input to DEHM and with exactly same spa-
+tial setup for China as in DEHM. Sensitivity experiments
+were designed for meteorological conditions, emission in-
+ventories, and anthropogenic emission sources. From these
+simulations, the spatial-scale estimation of OP was estimated
+by incorporating simulated values of primary and secondary
+PM2.5 concentrations from various anthropogenic sources
+into Eq. (1) (see Sect. 2.2 for details).
+In the second part, the spatial distribution characteristics
+of PM2.5 and OP were determined using probability density
+functions (PDFs) and spatial distribution maps. In the third
+part, quantitative analysis was conducted based on the sim-
+ulation results from the sensitivity experiments to determine
+the extent of the inﬂuence of meteorology and emissions on
+PM2.5 and OP, as well as the primary sources of PM2.5 and
+OP.
+2.2
+Estimation of OP
+Most current data on OP of PM2.5 in China are obtained by
+means of measurement, and the research objects are basically
+limited to speciﬁc cities, which to some extent hinders con-
+ducting research on OP in a large-scale region. Considering
+that Liu et al. (2018) collected samples across four seasons
+from multiple representative locations in China, their devel-
+oped OP prediction model (Eq. 1) can support us in estimat-
+ing OP (with units of nmolmin−1 m−3) in China, thereby ex-
+ploring the spatial distribution characteristics of OP and the
+https://doi.org/10.5194/acp-24-10849-2024
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+
+=== PAGE 4 ===
+10852
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+contributions of different anthropogenic sources to OP. In the
+present study, we have used this relationship, in combination
+with the sensitivity simulations (Sect. 2.4), to calculate the
+OP.
+OP = 0.088 × re + 0.076 × bi + 0.041 × se
++ 0.034 × in + 0.017 × tr
+(1)
+Here, re, bi, in, and tr represent the primary PM2.5 concen-
+trations (with units of µg m−3) for coal combustion, biomass
+burning, industry sources, and transportation sources, re-
+spectively. The notation se (secondary aerosol formation)
+refers to the concentrations of secondary organic and inor-
+ganic (SOA and SIA, respectively) components (with units of
+µg m−3). In this study, coal combustion refers to coal heating
+from the residential sector. Biomass burning includes open
+burning of agricultural biomass, domestic biomass burn-
+ing for cooking and heating, and biomass burning from
+biomass power plants and coal-ﬁred power plants. The in-
+dustry source is mainly derived from speciﬁc industrial pro-
+cesses in iron and steel, metallurgical production plants for
+non-ferrous metals (e.g., titanium and molybdenum), and so
+on. The transportation source primarily comes from tailpipe
+emissions. It is worth mentioning that secondary aerosol for-
+mation originates from a series of atmospheric reactions.
+Some identiﬁed sources (i.e., coal combustion, biomass burn-
+ing, industrial processes, and transportation) may generate
+secondary inorganic and organic aerosols through the emis-
+sion of their precursor components. The coefﬁcient (with
+units of nmolmin−1 m−3 source−1) reﬂects the intrinsic OP
+of each source.
+2.3
+Model setup
+The DEHM can capture many features of PM well and its
+precursors’ changes in large-scale space (Christensen, 1997;
+Brandt et al., 2012; Im et al., 2019). To date, the DEHM
+has been widely used in air pollution and health risk assess-
+ment research in Europe and Asia (Brandt et al., 2013a b;
+Zare et al., 2014; Geels et al., 2015, 2021; Im et al., 2018,
+2019, 2023; Lehtomäki et al., 2020; Cramer et al., 2020;
+S. Liu et al., 2021; Thomas et al., 2022), but this will be the
+ﬁrst time that DEHM is applied to estimate OP. Thus, the
+DEHM system was used to simulate the pollutant concen-
+trations in 2014 by using a two-way nested domain in this
+study (Kumar et al., 2016). A parent domain with a resolu-
+tion of 150 km × 150 km was employed on a polar stereo-
+graphic projection, true at 60° N to cover the entire North-
+ern Hemisphere. The nested domain covered the whole of
+China, consisting of 150 × 150 grid cells with a resolution of
+50 km × 50 km, which was used for the analysis. The mother
+domain provided initial and boundary conditions for the
+nested domain. Vertically, there were 29 unevenly distributed
+layers, with the highest level reaching 100 hPa, and the low-
+est layer was approximately 20 m in height. The meteorolog-
+ical ﬁelds were simulated using the WRF model (Skamarock
+et al., 2008) with the same domain and resolution driven by
+global meteorological data obtained from the ERA5 dataset
+and the CESM global model, respectively. The simulations
+utilized the revised MM5 surface layer scheme, the Yonsei
+University (YSU) boundary layer parameterization scheme
+(Hong et al., 2006), the multi-scale Kain–Fritsch cumulus pa-
+rameterization scheme (Zheng et al., 2016), the CAM long-
+wave radiation scheme, and the CAM shortwave radiation
+scheme (Skamarock et al., 2021). The gas-phase chemistry
+module included 66 species, nine primary particles (includ-
+ing natural particles such as sea salt), and 138 chemical re-
+actions and was based on the scheme by Strand and Hov
+(1994) (Brandt et al., 2012). The gas-phase species consid-
+ered in this study included SO2, NO2, CH4, and C2H6. PM2.5
+was formed by BC, OC, sea salt, ammonium (NH+
+4 ), ni-
+trate (NO−
+3 ), sulfate (SO2−
+4 ), and secondary organic aerosols
+(SOAs), among others (Frohn et al., 2022). Biogenic volatile
+organic compounds (BVOCs), such as isoprene, contributed
+to the formation of SOA (Zare et al., 2012). Further details
+on the conﬁguration of the chemical scheme and the list of
+chemical reactions are in the literature (Zare et al., 2012;
+Brandt et al., 2012; Collin, 2020; Frohn et al., 2022). The
+SOAs were calculated using the volatility basis set (see de-
+tails in Im et al., 2019). In addition to the anthropogenic
+emissions, DEHM also includes emissions from biogenic
+emissions, such as vegetation, sea salt, lightning, and soil.
+The current version of the DEHM does not include wind-
+blown resuspended dust emissions, road dust, or aerosol–
+radiation or radiation–cloud interactions. The time resolution
+of the DEHM output is 1 h.
+In the current study, the DEHM used anthropogenic
+emissions from the Emissions Database for Global Atmo-
+spheric Research – Hemispheric Transport of Air Pollu-
+tion (EDGAR-HTAP) and Eclipse V6. The biomass burn-
+ing emissions are obtained from the Global Fire Assimila-
+tion System (GFAS) from ECMWF (Kaiser et al., 2012),
+which has a horizontal resolution of 0.1° × 0.1° on a daily
+time basis. Natural emissions for DEHM are based on the
+Global Emissions InitiAtive (GEIA, Zare et al., 2012; Frost
+et al., 2013) with monthly inventories for emissions of ni-
+trogen oxides from soil and lightning and annual inventories
+for emissions of ammonia from natural sources. The produc-
+tion of sea salt (Soares et al., 2016) and biogenic volatile
+organic compounds (Zare et al., 2014) is calculated online
+in the model as a function of meteorological parameters like
+wind speed and temperature (Frohn et al., 2022).
+2.4
+Sensitivity scenarios
+2.4.1
+Relative contributions from meteorological
+conditions and emissions
+Table 1 summarizes the scenarios for assessing the relative
+contributions of meteorological conditions and emissions to
+PM2.5 and OP variability in 2014. ERA5 (Hersbach et al.,
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+https://doi.org/10.5194/acp-24-10849-2024
+
+=== PAGE 5 ===
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+10853
+Table 1. Emission inventory and meteorological datasets in three
+simulation scenarios.
+Scenarios
+Emission inventory
+Meteorological datasets
+C1
+EDGAR-HTAP
+ERA5
+C2
+Eclipse V6
+ERA5
+C3
+Eclipse V6
+CESM
+2020; ERA, 2023) is a global reanalysis dataset that is based
+on the assimilation of historical observations and model data.
+Studies (Thomas et al., 2021; Xu et al., 2022) have demon-
+strated that ERA5 performs well relative to MERRA, NCEP,
+and ERA-Interim, with higher temporal and spatial resolu-
+tions. Therefore, scenarios C1 and C2 used ERA5 as input to
+WRF. Considering the robust representation of aerosol effec-
+tive radiative forcing and good predictive capabilities for key
+surface variables in CESM (2023) (García-Martínez et al.,
+2020; Richter et al., 2022), scenario C3 utilized meteorolog-
+ical data based on CESM version 2.1.1 (Danabasoglu et al.,
+2020) as input for WRF. Scenarios C2 and C3 employed the
+Eclipse V6 emissions inventory, while scenario C1 used the
+EDGAR-HTAP inventory.
+The ECLIPSE project by the International Institute for Ap-
+plied Systems Analysis (IIASA) aims to generate a global
+gridded anthropogenic emission inventory for various emis-
+sion scenarios. The Greenhouse Gas – Air Pollution Inter-
+actions and Synergies (GAINS) model has been employed
+to estimate emissions of air pollutants and GHGs (such as
+SO2, NOx, NH3, NMVOC, BC, OC, OM, PM2.5, PM10, CO,
+and CH4) using source characteristics and emission factors
+at a resolution of 0.5° × 0.5° latitude–longitude (Upadhyay
+et al., 2020; Eclipse, 2020). The following sectors are avail-
+able: energy, industry, solvent use, transport, domestic com-
+bustion, agriculture, open burning of agricultural waste, and
+waste treatment. A number of scenarios are provided for
+which the key economic assumptions and energy use origi-
+nate from the IEA World Energy Outlook (IEA, 2011), the
+POLES model, or Energy Technology Perspectives (IEA,
+2012) for the period 2010–2050, while statistical data for
+the period 1990–2010 came from IEA. For agriculture the
+FAO databases and long-term global projections were used
+(Alexandratos and Bruinsma, 2012). It is noteworthy that this
+inventory considers China’s 13th 5-year plan. The EDGAR-
+HTAP (Joint et al., 2011; Crippa et al., 2023) emission in-
+ventory endeavors to employ ofﬁcial or scientiﬁc invento-
+ries within a national or regional scale, with a spatial res-
+olution of 0.1° × 0.1°. EDGAR-HTAP comprehensively ac-
+counts for all major emission sectors, including residential,
+transportation, industrial, energy, and agricultural sectors.
+EDGAR offers independent emission estimates for various
+pollutants, including CO, CH4, SO2, NOx, NMVOCs, NH3,
+PM2.5, PM10, BC, and OC. These estimates follow a stan-
+dardized methodology provided by the Intergovernmental
+Panel on Climate Change (IPCC). The data from EDGAR
+allow for comparisons with emission reports published by
+European Member States or Parties under the United Nations
+Framework Convention on Climate Change (UNFCCC) (Ku-
+mar et al., 2023).
+Equations (2)–(5) were used to quantitatively evaluate the
+contributions of meteorological conditions and emission in-
+ventories.
+Con(Met) = C2 −C3
+C3
+(2)
+Con(Emi) = C1 −C2
+C2
+(3)
+NCon(Met) =
+abs(Con(Met))
+abs(Con(Met)) + abs(Con(Emi))
+(4)
+NCon(Emi) =
+abs(Con(Emi))
+abs(Con(Met)) + abs(Con(Emi))
+(5)
+C1, C2, and C3 represent the PM2.5 concentrations and OP
+from scenarios C1, C2, and C3, respectively. Con(Met) rep-
+resents the impact of changing meteorological datasets on
+changes in PM2.5 and OP. Con(Emi) represents the impact
+of changing emission inventory on changes in PM2.5 and OP.
+NCon(Met) and NCon(Emi) represent the normalized contri-
+butions of meteorology and emissions. In the equations, the
+abs function represents the absolute value of the quantity in
+parentheses.
+2.4.2
+Relative contributions from individual emissions
+As mentioned above, OP’s main source contributions include
+ﬁve categories, i.e., coal combustion, biomass burning, sec-
+ondary aerosol formation, industrial sources, and transporta-
+tion sources (Eq. 1). We conducted perturbation experiments
+targeting these ﬁve sources to quantitatively assess their con-
+tributions to PM2.5 concentrations and OP (Fig. 2). These
+experiments were carried out within the three scenarios de-
+scribed in Sect. 2.4.1, and we performed a total of 15 runs.
+Under the non-perturbation condition (referred to as the NPC
+case), all aforementioned emission sources were considered.
+Under the perturbation condition (referred to as the PC case),
+reduction designs were implemented for emissions from coal
+combustion, biomass burning, industrial sources, and trans-
+portation sources. The emissions of both primary aerosols
+and trace gases from each individual source are reduced
+by 30 %. The choice of 30 % was motivated by the con-
+sideration that the perturbation would be large enough to
+produce a sizable impact (i.e., more than numerical noise)
+even at long distances while being small enough to be in the
+near-linear atmospheric chemistry regime (Galmarini et al.,
+2017; Im et al., 2019). Notably, the transportation sector in
+the DEHM only considers tailpipe emissions, excluding non-
+exhaust emissions from vehicles like road dust, brake dust,
+and tire wear. The contribution of tailpipe emissions in the
+transportation sector to OP is estimated by incorporating sim-
+ulated values of primary PM2.5 concentrations from tailpipe
+https://doi.org/10.5194/acp-24-10849-2024
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+
+=== PAGE 6 ===
+10854
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+Figure 2. Emission reduction design for perturbed emissions (a) obtained from Yun et al. (2020) and (b) obtained from additional literature
+(Zheng et al., 2018; Tong et al., 2018; Yun et al., 2020; MEE, 2020; Wang et al., 2020; Tang et al., 2020; Lin et al., 2021; Chen et al., 2022).
+emissions into Eq. (1). In this study, the transportation sec-
+tor refers to road transport, excluding other transportation
+sources like ships and airplanes. Additionally, to estimate
+the PM2.5 concentrations and OP from coal and biomass
+burning, it is necessary to obtain the percentage contribu-
+tions of PM2.5 emissions from coal combustion for residen-
+tial heating; domestic biomass burning for cooking and heat-
+ing to PM2.5 emissions of the residential sector, respectively;
+and the percentage contributions of PM2.5 emissions from
+biomass burning in power plants to the total PM2.5 emissions
+from the power sector. The percentage contributions of each
+anthropogenic source can be estimated using Eqs. (6)–(8).
+PCre_j = Ere_j
+Ere
+(6)
+Epp_bi = EF × FQ
+(7)
+PCpp_bi_cf = Epp_bi + Epp_cf
+Epp
+(8)
+PCre_j denotes the percentage contribution of PM2.5 emis-
+sions from the residential subsector j (including coal cook-
+ing, coal heating, biomass cooking, biomass heating, clean
+energy, and nonresidential) to the total PM2.5 emissions from
+the residential sector. Ere_j represents the PM2.5 emissions
+from the residential subsector j, while Ere represents the
+total PM2.5 emissions from the residential sector. The val-
+ues of Ere_j and Ere are obtained from the literature (Yun
+et al., 2020). After calculation, the values for PCrecoal cooking,
+PCrecoal heating, PCrebiomass cooking, and PCrebiomass heating are deter-
+mined to be 21 %, 27 %, 33 %, and 19 %, respectively. Epp_bi
+refers to the PM2.5 emissions from biomass power plants,
+EF refers to the PM2.5 emission factor of biomass power
+plants, and FQ refers to the fuel quantity. PCpp_bi_cf refers
+to the percentage contribution of PM2.5 emissions from
+biomass power plants and coal-ﬁred power plants to the
+PM2.5 emissions of the power plants. To accelerate carbon
+reduction in coal-ﬁred power generation, the Chinese gov-
+ernment has issued a series of policies supporting and en-
+couraging the coupling of coal and biomass for power gener-
+ation (Mao, 2017). This undoubtedly adds complexity to dis-
+tinguishing between PM2.5 emissions from coal combustion
+and biomass fuel. Furthermore, in the energy strategy where
+biomass serves as a clean alternative to fossil fuels, the scale
+of biomass utilization and the biomass power generation in-
+dustry in China continue to expand (Lin et al., 2021). Con-
+sidering the aforementioned reasons, we include PM2.5 emis-
+sions from coal-ﬁred power plants in our analysis. Epp_cf
+refers to the PM2.5 emissions from coal-ﬁred power plants,
+and Epp refers to the PM2.5 emissions from power plants. EF,
+FQ, Epp_cf, and Epp are obtained from the literature (Zheng
+et al., 2018; Tong et al., 2018; Yun et al., 2020; MEE, 2020;
+Wang et al., 2020; Tang et al., 2020; Lin et al., 2021; Chen
+et al., 2022). After calculation, PCpp_bi_cf is determined to
+be 54 %. Previous studies (Hodan and Barnard, 2004; Chen
+et al., 2018; Zhang et al., 2022) showed that in China, the
+proportion of secondary and primary PM2.5 mass to the to-
+tal PM2.5 mass is close, so we assume that they account for
+50 %, respectively. Figure 2 shows the emission reduction de-
+sign for perturbed emissions.
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+https://doi.org/10.5194/acp-24-10849-2024
+
+=== PAGE 7 ===
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+10855
+Figure 3. Density scatterplots of model performance and validation for China in scenario C1 based on (a) annual mean PM2.5 observations
+from MEE and (b) annual mean PM2.5 derived from the Dalhousie dataset in 2014.
+Furthermore, the PM2.5 concentrations for each sector are
+calculated using Eqs. (9)–(11).
+CP,i = CNPC,i −CPC,i
+30%
+(9)
+CP,primary PM2.5 = CP,total PM2.5 −CP,SIA −CP,SOA
+(10)
+Csecondary = CNPC,SOA + CNPC,SIA
+(11)
+Here, i refers to the type of pollutants, i.e., total PM2.5, SOA,
+SIA, and primary PM2.5. CNPC,i represents concentrations of
+the pollutant i in the NPC case. CPC,i represents concentra-
+tions of the pollutant i in the PC case. CP,i represents con-
+centrations of the pollutant i by the speciﬁc emission sec-
+tor P, which is perturbed (perturbation sectors P include coal
+combustion, biomass burning, industry, and trafﬁc sources).
+CP,primary PM2.5 represents concentrations of primary PM2.5
+by the perturbation sector P. Csecondary represents PM2.5 con-
+centrations from secondary aerosol formation.
+2.5
+Probability density function
+Taking into account the substantial spatial heterogeneity of
+PM2.5 concentrations and OP, we employ PDF to character-
+ize the statistical distribution characteristics of PM2.5 con-
+centrations and OP across China. This offers a more gen-
+eralized and robust probability for criteria limits. In this
+study, all three functional types (lognormal, exponential, and
+gamma) were tested for annual average PM2.5 concentra-
+tions and OP at the monitoring stations. To determine the
+representative distributions for the datasets, we further per-
+formed goodness-of-ﬁt tests such as the sum of squared er-
+ror (SSE) and the Kolmogorov–Smirnov (K-S) test (de Melo
+et al., 2000) using the ﬁtter package in Python.
+3
+Results and discussion
+3.1
+Model evaluation
+The hourly observation data were obtained from the Min-
+istry of Ecology and Environment of China (MEE, 2014).
+The MEE website ﬁrst released PM2.5 measurement data
+in January 2013. In accordance with Chinese environmen-
+tal protection standards, the hourly PM2.5 concentrations are
+measured using the micro-oscillation balance method and
+beta absorption method, with an uncertainty of less than
+5 µg m−3 (Zeng et al., 2021). The PM2.5 monitoring sta-
+tions are primarily distributed in urban areas, particularly
+in major metropolitan areas of China (Zeng et al., 2021).
+In 2014, the observation stations were mainly concentrated
+in eastern China, while stations in western China were lim-
+ited. Therefore, in the present study, we also evaluated with
+the gridded annual mean global reanalysis Dalhousie surface
+PM2.5 dataset (van Donkelaar et al., 2021), which combines
+satellite retrievals of aerosol optical depth, chemical trans-
+port modeling, and ground-based measurements. The Dal-
+housie dataset compensated for the nonuniform distribution
+spatially of observation stations to comprehensively evalu-
+ate the performance of the DEHM. The density scatterplot of
+model performance and evaluation for China in scenario C1
+based on annual mean PM2.5 observations from MEE and
+PM2.5 derived from the Dalhousie dataset are shown in
+Fig. 3. Overall, the model performance in terms of correla-
+tion coefﬁcient (R) and normalized mean error (NME) cal-
+culated based on annual mean observations met the perfor-
+mance criteria suggested by Emery et al. (2017) (NME < 0.5,
+R > 0.4), and the normalized mean bias (NMB) was also
+close to the performance criteria suggested by Emery et al.
+(2017) (NMB < ± 0.3). Compared to the observations, the
+model performance in terms of R, NME, and NMB cal-
+culated based on the Dalhousie dataset was slightly poorer
+than but still close to the performance criteria suggested by
+Emery et al. (2017). Additionally, this study evaluated the
+https://doi.org/10.5194/acp-24-10849-2024
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+
+=== PAGE 8 ===
+10856
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+Table 2. The results of the annual mean simulated minus annual mean observed values, as well as the results of the annual mean simulated
+values minus the Dalhousie dataset for China in 2014 under scenario C1.
+Study area
+Comparison with the observed values
+Comparison with the Dalhousie dataset
+The annual mean simulated
+Bias (%)
+The annual mean simulated
+Bias (%)
+minus annual mean observed
+values minus the Dalhousie
+values (diffsi-ob, µg m−3)
+dataset (diffsi-DH, µg m−3)
+Eastern China
+−23.0
+−37 %
+−12.6
+−28 %
+Central China
+−15.7
+−21 %
+0.4
+3 %
+Northeastern China
+−29.0
+−49 %
+−19.5
+−54 %
+Western China
+−20.4
+−41 %
+−17.1
+−48 %
+China
+−21.2
+−35 %
+−12.2
+−50 %
+Note: The eastern region of China comprises Beijing, Tianjin, Hebei, Shanghai, Jiangsu, Zhejiang, Fujian, Shandong, Guangdong, Hainan,
+Hong Kong, Macao, and Taiwan. It should be noted that the eastern region in this study includes Hong Kong, Macao, and Taiwan. The central
+region of China comprises Shanxi, Anhui, Jiangxi, Henan, Hubei, and Hunan provinces. The northeastern region of China comprises
+Liaoning, Jilin, and Heilongjiang provinces. The western region of China consists of 12 provinces (autonomous regions and municipalities):
+Inner Mongolia, Guangxi, Chongqing, Sichuan, Guizhou, Yunnan, Tibet, Shaanxi, Gansu, Qinghai, Ningxia, and Xinjiang.
+model performance in scenarios C2 and C3 (Fig. S2 in the
+Supplement). It was found that under scenarios C2 and C3,
+the model performance in terms of R and NME, calculated
+based on both annual mean observations and the Dalhousie
+dataset, met the performance criteria suggested by Emery
+et al. (2017). The NMB under scenarios C2 and C3 calculated
+based on both annual mean observations and the Dalhousie
+dataset were also close to the performance criteria suggested
+by Emery et al. (2017). Therefore, the simulated annual mean
+PM2.5 concentrations in scenarios C1, C2, and C3 are consid-
+ered reliable.
+To verify the spatial accuracy, a comparison of simulated
+and observed PM2.5 from both MEE and Dalhousie was
+conducted. Table 2 shows the results of the annual mean
+simulated minus annual mean observed values (denoted as
+diffsi-ob), as well as the results of the annual mean simulated
+values minus the Dalhousie dataset (denoted as diffsi-DH).
+Table 2 indicates that the majority of regions (central and
+eastern China) exhibited differences ranging from −18 to
+0 µg m−3, which is an underestimation of 37 % compared to
+the average annual observations. The simulated PM2.5 con-
+centrations in eastern, central, northeastern, and western
+China were 37 %, 21 %, 49 %, and 41 % lower than the obser-
+vations, respectively; the simulated values were 28 %, −3 %,
+54 %, and 48 % lower than the Dalhousie dataset, respec-
+tively. The disparities in model performance across regions
+may be attributed to uncertainties in the simulation of mete-
+orological ﬁelds, coupled with insufﬁcient consideration of
+species in the reaction processes within the model. Consider-
+ing the existing literature (Huang et al., 2021; Jia and Zhang,
+2021), it is known that bias within approximately 50 % is ac-
+ceptable. For example, the PM2.5 concentrations in eastern
+China in 2014 simulated by Jia and Zhang (2021) were over-
+estimated by 48 %. Shi et al. (2021) also reported PM2.5 con-
+centrations being overestimated or underestimated by 40 %
+compared to observed values. Hence, the simulated bias in
+this study falls within an acceptable range, meeting the re-
+search requirements.
+Similarly, the model performance over timescales was also
+investigated. Density scatterplots and distribution character-
+istics of monthly average observations and simulations for
+all monitoring sites in 2014 are depicted in Fig. S1 in the
+Supplement and Fig. 4, respectively. From Fig. 4, it can be
+observed that the simulated values closely align with the ob-
+served values from April to September. However, in other
+months, there was a slightly poorer alignment between simu-
+lated and observed values. Nonetheless, considering the over-
+all performance throughout the year, as analyzed in conjunc-
+tion with Fig. S1, it can be deduced that both the correla-
+tion R and NME met the performance criteria suggested by
+Emery et al. (2017) for all months except December. Fur-
+thermore, the results in Table 2 indicate that the bias across
+various regions in DEHM is acceptable. Consequently, on an
+aggregate level for China, the model demonstrates acceptable
+performance in simulating monthly average PM2.5 concen-
+trations.
+3.2
+Spatial distribution characteristics of PM2.5 and OP
+To learn about the spatial distributions of PM2.5 concentra-
+tions and OP, we quantiﬁed the average annual PM2.5 con-
+centrations and OP across different regions of China (Fig.
+5). High PM2.5 concentrations and high OP are mainly lo-
+cated in central and eastern urban clusters. Low PM2.5 con-
+centrations and low OP are mainly distributed in north-
+eastern and western China. The results in Fig. 5 indi-
+cate that the annual average PM2.5 concentrations and
+OP in eastern, central, northeastern, and western China
+are 33 µg m−3 and 1.4 nmolmin−1 m−3, 46 µg m−3 and
+2.0 nmolmin−1 m−3, 19 µg m−3 and 0.8 nmolmin−1 m−3,
+and 12 µg m−3 and 0.5 nmolmin−1 m−3, respectively.
+Due to differences in city types, pollutant emission intensi-
+ties, and pollutant chemical components in different regions,
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+https://doi.org/10.5194/acp-24-10849-2024
+
+=== PAGE 9 ===
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+10857
+Figure 4. Violin plots of the monthly average from MEE obser-
+vations and simulations averaged over various observation stations
+for China in 2014 under scenario C1. Red and blue represent the
+statistical distribution of simulations and observations, respectively.
+The width of the violin represents the sample size, and the solid
+black line inside the violin indicates the median. The upper and
+lower dashed black lines within the violin indicate the upper quar-
+tile (the 75th percentile) and lower quartile (the 25th percentile),
+respectively.
+Figure 5. Annual mean PM2.5 concentrations and annual mean OP
+in different regions of China in 2014 under scenario C1.
+there is signiﬁcant spatial heterogeneity in PM2.5 concentra-
+tions and therefore in OP (see Sect. 3.4 and Fig. 9 for de-
+tails). Due to high population density, socioeconomic activ-
+ities, and winter heating needs, large quantities of anthro-
+pogenic emissions, especially from industry, transportation,
+coal burning, and biomass burning, exacerbate PM2.5 and
+redox-active component pollution.
+To quantitatively analyze the regional distribution charac-
+teristics of PM2.5 concentrations and OP in China, we de-
+termined the distribution function that is suitable for a spe-
+ciﬁc dataset (Table 3), investigated the frequency histogram
+(FH) of PM2.5 concentrations and OP, ﬁtted the PDF, and
+then obtained the cumulative distribution function (CDF) by
+Figure 6. Probability distribution of (a) annual mean PM2.5 con-
+centrations and (b) annual mean OP for China in 2014 under sce-
+nario C1.
+integrating PDF, as shown in Fig. 6. It was found that the
+gamma distribution performed the best in ﬁtting PM2.5 con-
+centrations and OP from Table 3. Considering the test re-
+sults, the gamma distribution was used to explore the spatial
+distribution characteristics of PM2.5 concentrations and OP.
+Figure 6a depicts the probability distribution of PM2.5 con-
+centrations, while Fig. 6b depicts the probability distribu-
+tion of OP. The wide distribution interval indicates that both
+PM2.5 concentrations and OP have a similar and large spa-
+tial heterogeneity. According to the FH, the highest fre-
+quency density of PM2.5 concentrations ranges from 10.5 to
+12.9 µg m−3; the maximum frequency density of OP ranges
+from 0.26 to 0.34 nmolmin−1 m−3. This reﬂects the overall
+pollution levels of PM2.5 and OP in the Chinese region. Tak-
+ing into account the annual average PM2.5 concentration lim-
+its set out in China’s ambient air quality standard (AAQS,
+2012), we focused on primary (15 µg m−3) and secondary
+concentration (35 µg m−3) limits. The PDF and CDF results
+showed that 85 % of the total area was above the primary
+concentration limit and 40 % was above the secondary con-
+centration limit. In addition, 36 % of regions in China have an
+OP below 1.00 nmolmin−1 m−3, 41 % have an OP between
+1.00 and 2.00 nmolmin−1 m−3, and 23 % have an OP above
+2.00 nmolmin−1 m−3.
+https://doi.org/10.5194/acp-24-10849-2024
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+
+=== PAGE 10 ===
+10858
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+Table 3. Goodness-of-ﬁt test results for China in 2014 under scenario C1.
+Item
+Goodness-of-ﬁt test
+Gamma
+Lognormal
+Exponential
+PM2.5 concentrations
+SSE
+0.002
+0.023
+0.003
+KS_pvalue
+0.329
+0.000
+0.000
+OP
+Sumsquare_error
+0.654
+0.746
+1.209
+KS_pvalue
+0.231
+0.271
+0.000
+Note: SSE is the sum of squared error; KS_pvalue is the P value of the Kolmogorov–Smirnov test.
+Table 4. The annual mean PM2.5 concentrations (in µg m−3) and annual mean OP (in nmol min−1 m−3) in different regions of China in
+2014 under different scenarios.
+Study area
+Scenario C1
+Scenario C2
+Scenario C3
+PM2.5
+OP
+PM2.5
+OP
+PM2.5
+OP
+Eastern China
+33.26
+1.42
+36.44
+1.50
+32.74
+1.32
+Central China
+45.83
+2.02
+49.62
+2.08
+44.36
+1.86
+Northeastern China
+19.24
+0.81
+20.27
+0.78
+15.51
+0.61
+Western China
+12.04
+0.50
+13.01
+0.53
+13.20
+0.53
+China
+18.81
+0.80
+20.36
+0.84
+19.14
+0.78
+Note: the meteorological datasets (emission inventories) employed for scenarios C1, C2, and C3
+are ERA5 (EDGAR-HTAP), ERA5 (Eclipse V6), and CESM (Eclipse V6), respectively.
+3.3
+Contributions of meteorological conditions and
+emission inventories to the variations in PM2.5 and
+OP
+To determine the sensitivity of PM2.5 pollution and oxida-
+tion potential (OP) to meteorological conditions (emission
+inventories), this study compared scenarios C2 and C3 (C1)
+and investigated the impacts and contributions from ERA5
+and CESM (HTAP and Eclipse V6 emission inventories) re-
+garding PM2.5 and OP. Table 4 illustrates the PM2.5 concen-
+trations and OP in different regions of China under scenar-
+ios C1, C2, and C3. Figure 7a presents the annual average
+PM2.5 concentrations and OP under different scenarios, and
+Fig. 7b shows the relative contributions of meteorological
+conditions and emission inventories. From Table 4 and Fig. 7,
+it can be observed that, compared to scenario C2, PM2.5 con-
+centrations and OP are lower in the western region under sce-
+nario C1, primarily due to changes in emission inventories at-
+tributed to the inclusion or exclusion of speciﬁc local sources
+during the compilation process. Compared to scenario C3,
+PM2.5 concentrations are lower in the western region and
+higher in some eastern areas under scenario C2, primarily at-
+tributed to meteorological contributions. For the entire China
+region, the transition in emission inventories from Eclipse V6
+to HTAP resulted in an overall decrease in PM2.5 concen-
+trations of 1.55 µg m−3, which is approximately 7.61 %, and
+a decrease in OP of 0.0339 nmolmin−1 m−3, which is ap-
+proximately 4.05 %. The shift in meteorological data from
+CESM to ERA5 led to an increase in PM2.5 concentrations
+of 1.22 µg m−3, which is approximately 6.4 %, and an in-
+crease in OP of 0.0585 nmolmin−1 m−3, which is approxi-
+mately 7.5 %. According to the normalization process using
+Eqs. (4) and (5), meteorological conditions contributed ap-
+proximately 45.6 % to the variations in PM2.5 and approxi-
+mately 65.0 % to the variations in OP. Meanwhile, emission
+inventories contributed approximately 54.4 % to the varia-
+tions in PM2.5 and approximately 35.0 % to the variations
+in OP. Our ﬁndings highlight the signiﬁcance of the quality
+of model input data, including emission inventories and me-
+teorological data, for model performance.
+3.4
+Contribution of anthropogenic emission sources to
+PM2.5 and OP
+To determine the impact of anthropogenic emissions on
+PM2.5 and OP, we quantiﬁed their percent contribution
+(Fig. 8). Secondary aerosol formation, biomass burning, in-
+dustrial, coal combustion for residential heating, and trans-
+portation sources contributed 48 %, 21 %, 21 %, 6 %, and
+4 % to PM2.5, respectively. Secondary aerosol formation,
+biomass burning, coal combustion for residential heating, in-
+dustrial sources, and transportation sources contributed 58 %,
+21 %, 11 %, 9 %, and 1 % to OP, respectively. This means
+that secondary aerosol formation and biomass burning are
+the main sources of PM2.5 and OP.
+Thus, we explored the spatial distribution characteristics
+of PM2.5 and OP from different anthropogenic sources to
+reveal the spatial contributions of PM2.5 concentrations and
+OP, as shown in Fig. 9. It was observed that the spatial dis-
+tribution features of PM2.5 concentrations and OP from each
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+https://doi.org/10.5194/acp-24-10849-2024
+
+=== PAGE 11 ===
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+10859
+Figure 7. (a) Average annual PM2.5 concentrations and average annual OP for China in 2014 under different scenarios. (b) The relative
+contribution of meteorological conditions and emission inventories to average annual PM2.5 and average annual OP for China in 2014, with
+the outer circle representing PM2.5 and the inner circle representing OP. The meteorological datasets (emission inventories) employed for
+scenarios C1, C2, and C3 are ERA5 (EDGAR-HTAP), ERA5 (Eclipse V6), and CESM (Eclipse V6), respectively.
+Figure 8. Percentage contribution of different anthropogenic
+sources (coal combustion for residential heating, biomass burn-
+ing, secondary aerosol formation, industry, and trafﬁc) to total
+PM2.5 concentrations and OP for China in 2014 under scenario C1.
+emission source are similar to those in Fig. 5, and they all
+adhere to the principle that the eastern region is higher than
+the western.
+It can be seen from Fig. 9 that the main reason that sec-
+ondary aerosol formation is the main anthropogenic source
+of both PM2.5 concentrations and OP in China is due to
+the higher pollution levels, more contributions to mass, and
+toxicity in the central and eastern regions. A relevant study
+(Molina et al., 2023) has highlighted the signiﬁcant contri-
+bution of secondary aerosol formation to particle mass and
+intrinsic OP.
+Chinese crops (especially corn straw), power plants
+mainly being concentrated in the central and eastern regions
+as well as the northeast and part of the western region, and
+the bigger intrinsic OP (Eq. 1) result in biomass burning be-
+coming the second contribution.
+In this study, coal combustion refers to coal heating from
+the residential sector. Coal burning increases secondary inor-
+ganic and organic aerosols in the air (Liu et al., 2018), which
+leads to stronger oxidative toxicity. Thus, due to greater heat-
+ing demand in locations with a high population density and
+chilly winters (e.g., the northern part of central and eastern
+China), PM2.5 concentrations and OP linked to coal burning
+are higher.
+Industrial emissions are mainly derived from speciﬁc in-
+dustrial processes in iron and steel, metallurgical production
+plants for non-ferrous metals (e.g., titanium and molybde-
+num), and so on. This is one main source for metals. Due to
+the correlation between these transition metals and OP (Fang
+et al., 2017; Liu et al., 2018), China’s four industrial zones
+(Liaozhong-South Heavy Industry Base, Beijing–Tianjin–
+Tangshan Industrial Base, Shanghai–Nanjing–Hangzhou In-
+dustrial Base, and Pearl River Delta Light Industry Base) are
+important contributors to PM2.5 and OP emissions from in-
+dustrial sources.
+The transportation sector in the DEHM only considers
+tailpipe emissions, excluding non-exhaust emissions from
+vehicles like road dust, brake dust, and tire wear, which is
+a main reason that the trafﬁc sources exhibit the lowest con-
+tribution to PM2.5 concentrations and OP. Moreover, it can
+be observed from Fig. 9 that the contribution of this sector is
+mainly concentrated in the central and eastern regions, which
+is mainly due to the high transportation emissions in a small
+number of regions, such as Henan, Hebei, and Shandong.
+This is valid for the top three provinces in terms of vehi-
+cle particulate matter and nitrogen oxide emissions in 2014
+according to the China Annual Vehicle Pollution Prevention
+and Control Report (MEE, 2015).
+3.5
+Uncertainty of OP estimates
+OP is considered an important indicator of PM2.5 toxicity
+and is associated with adverse health effects. Linking the pre-
+dicted health effects of aerosols to OP may be more relevant
+https://doi.org/10.5194/acp-24-10849-2024
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+
+=== PAGE 12 ===
+10860
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+Figure 9. The annual mean PM2.5 concentrations and annual mean OP from different anthropogenic sources in different regions of China in
+2014 under scenario C1.
+than considering PM2.5 mass alone (Alwadei et al., 2020).
+However, previous studies of OP in China have mainly fo-
+cused on local areas, and OP and its sources are very dif-
+ferent in space and time (Wen et al., 2023), which makes
+health research on OP challenging. At present, there are
+two kinds of methods for evaluating OP of PM2.5: the cel-
+lular method and non-cellular method. The reproducibility
+of cellular methods is poor, and it is difﬁcult to achieve a
+large sample size analysis. And the choice of cell type or
+cell line can signiﬁcantly affect the OP results (Xing et al.,
+2023). The non-cellular method has the advantages of fast
+speed, simple operation, high reproducibility, and low cost.
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+https://doi.org/10.5194/acp-24-10849-2024
+
+=== PAGE 13 ===
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+10861
+The most common non-cellular methods are DTT, AA, GSH,
+and 2′, 7′-dichloroﬂuorescein (DCFH) assays (Pietrogrande
+et al., 2019). However, standardized experimental methods
+for evaluating OP have not been established (Song et al.,
+2021), and it is difﬁcult to provide more consistent data on
+OP across samples at different locations and times. More-
+over, each non-cellular OP assay is speciﬁc for ROS, mean-
+ing that none of the methods are used as a standard method
+for assessing the toxicity of environmental particles. Several
+studies have used a multi-measure approach to compensate
+for the speciﬁcity of a single-probe response to ROS (Calas
+et al., 2018; Puthussery et al., 2020; Yu et al., 2021; Xu et al.,
+2021). Xu et al. (2021) used three measurement methods
+(OPDTT, OPAA, and OPGSH) to estimate the Canadian annual
+mean OP and found that the sensitivity of the three methods
+to different components varied widely. Choosing a variety of
+methods for OP measurement can lead to more comprehen-
+sive results, but it can also lead to a signiﬁcant increase in
+workload.
+For this, we propose a hybrid approach combining exist-
+ing observations of OP with a CTM. So, using OP from as-
+says and their observed links to sources and chemical con-
+stituents can then be parameterized and implemented in a
+CTM for a comprehensive assessment of OP exposure over
+large areas and time periods. The method considers the sea-
+sonal characteristics of the chemical composition of PM2.5
+and the DTT activity measurement of PM2.5. A positive ma-
+trix factorization (PMF) model and multiple linear regres-
+sion (MLR) model were used to quantify the contribution of
+PM2.5 emission sources to OP (the volume-normalized DTT
+activity, DTTv). The normalized regression equation in this
+study provides the sensitivity of OP to each identiﬁed source.
+The advantage is that directly applying predicted and readily
+available PM2.5 data makes it easy to estimate the OP and
+assess health risks over large regions and across time and
+space. This approach enables the exploration of spatial and
+seasonal variations in aerosol OP across China, providing in-
+sight into the contribution of sources, atmospheric processes,
+and meteorological conditions. There are some main limita-
+tions to this study that may lead to uncertainty in predict-
+ing OP outcomes. Firstly, the OP prediction considered is
+incomplete and does not include all sources of OP. For ex-
+ample, the transportation sector refers only to road transport,
+excluding emissions from ships and other mobile sources.
+And the transportation sector only considers tailpipe emis-
+sions in trafﬁc. These lead to some OP uncertainties. Addi-
+tionally, this study only considers the intrinsic OP of total
+SOA due to limited long-term measurements of SOA. Dif-
+ferent types of SOA may exhibit varied OP responses due to
+differences in their sources, formation pathways, and chem-
+ical compositions. Aging and fresh SOA may also exhibit
+varying toxicities (F. Liu et al., 2023). In future research, ef-
+forts should be made to comprehensively collect PM2.5 sam-
+ples from various sources and fully explore the potential rela-
+tionships between OP and PM2.5 components and sources to
+further improve OP prediction models and reduce prediction
+uncertainties. Secondly, the OP prediction model adopted in
+this paper is based on Liu et al. (2018). The data samples
+are from DTT experimental measurements conducted in var-
+ious coastal cities and from different emission sources, with
+limited data samples. In this study, they are used to predict
+the OP of cities across the country, which inevitably leads
+to a slight error in the forecast results. However, due to the
+spatiotemporal and emission source differences of the data
+samples were considered, the three cities selected are repre-
+sentative, which reduces the errors caused by the data sam-
+ples to a certain extent. Thirdly, a signiﬁcant body of liter-
+ature also indicates that vertical resolution can reﬂect atmo-
+spheric thermodynamic environments and the evolution pro-
+cesses of mesoscale systems, which are related to the diffu-
+sion and transport of PM2.5. Insufﬁcient vertical resolution
+can hinder the accurate prediction of PM2.5 surface concen-
+trations (Hara, 2011; Li et al., 2022; Li et al., 2023). There-
+fore, the conﬁguration of the DEHM (e.g., vertical resolu-
+tion) also introduces uncertainties to this study. In conclu-
+sion, the results calculated by the method proposed in this
+study are compared with existing measurement data (Liu
+et al., 2014; Liu et al., 2018; Wang et al., 2019), and good
+agreement is observed. For instance, through DTT measure-
+ments, Zhang et al. (2023) reported an average OPDTT
+V
+of
+1.33 nmolmin−1 m−3 from January 2020 to June 2021 in
+downtown Nanjing, located in the Yangtze River Delta re-
+gion of China, with a range of 0.82–2.08 nmolmin−1 m−3.
+This is close to our estimated results (Liu et al., 2024) for
+the Yangtze River Delta region, where the annual mean OP
+during 2010–2014 was 1.56 nmolmin−1 m−3, and the annual
+mean OP values for 2020 under two emission reduction sce-
+narios were 1.36 nmolmin−1 m−3 and 1.25 nmolmin−1 m−3,
+respectively. The relative errors for the two scenarios were
+2.3 % and 6.0 %. Another study (Liu et al., 2020) investigat-
+ing the OP of PM2.5 in Wuhan, located in the central China
+region, reported a mean OPDTT
+V
+of 1.8 nmolmin−1 m−3 for
+the summer of 2012 in downtown Wuhan. This aligns closely
+with our estimated results (Liu et al., 2024) for the central
+China region (1.73 nmolmin−1 m−3), with a relative error
+of 3.9 %. Therefore, the method proposed in this study is re-
+liable. The proposed method provides a possibility to solve
+the difﬁculty and high cost of OP measurement.
+4
+Conclusions
+This study established spatial modeling for PM2.5 concentra-
+tions and OP, provided a method for calculating OP across
+China, and quantitatively assessed the impacts of meteoro-
+logical conditions and anthropogenic emissions on PM2.5
+and OP variability and levels in China. The following con-
+clusions can be drawn.
+https://doi.org/10.5194/acp-24-10849-2024
+Atmos. Chem. Phys., 24, 10849–10867, 2024
+
+=== PAGE 14 ===
+10862
+J. Liu et al.: Impact of meteorology and aerosol sources on PM2.5 and OP in China
+PM2.5 and OP exhibited spatial clustering characteristics,
+with higher values mainly located in the central and eastern
+urban areas. About 85 % and 40 % of the areas had PM2.5 an-
+nual average concentrations exceeding the primary concen-
+tration limit (15 µg m−3) and secondary concentration limit
+(35 µg m−3), respectively. Additionally, about 36 % of the
+areas had OP concentrations lower than 1 nmolmin−1 m−3,
+while 23 % of the areas had OP concentrations higher than
+2 nmolmin−1 m−3.
+Variability in both PM2.5 and OP is inﬂuenced by a com-
+bination of meteorological conditions and emission inven-
+tories. Meteorological conditions contributed about 46 % of
+PM2.5 variation and 65 % of OP variation. The emission in-
+ventory contributed about 54 % of the change in PM2.5 and
+about 35 % of the change in OP.
+The percentage contributions of secondary aerosol forma-
+tion, biomass burning, industry, coal combustion for resi-
+dential heating, and trafﬁc to PM2.5 were about 48 %, 21 %,
+21 %, 6 %, and 4 %, respectively. The percentage contribu-
+tions of secondary aerosol formation, biomass burning, coal
+combustion for residential heating, industry, and trafﬁc to OP
+were approximately 58 %, 21 %, 11 %, 9 %, and 1 %, respec-
+tively.
+A main ﬁnding of this study is that meteorological vari-
+ability is the prime driver of OP variability, not emissions.
+Furthermore, secondary aerosol formation and biomass burn-
+ing are the main sources of OP. Thus, air pollution strategies
+should focus more on biomass burning and the emissions of
+the precursors taking part in secondary aerosol formation,
+and it would be efﬁcient to introduce special emissions con-
+trols during stagnation or other periods during which OP ac-
+cumulates.
+Data availability. Data from all DEHM simulations and post-
+processing codes are available from the corresponding author on
+request. The hourly observation data were obtained from the Min-
+istry of Ecology and Environment of China (MEE, 2014, https:
+//www.mee.gov.cn/).
+Supplement. Density scatterplots of model performance and val-
+idation based on monthly mean observations (Fig. S1) are provided
+in the Supplement. The supplement related to this article is available
+online at: https://doi.org/10.5194/acp-24-10849-2024-supplement.
+Author contributions. JL performed the simulation and its vali-
+dation and worked on data analysis, investigation, and writing (orig-
+inal draft). JHC conducted investigation, worked on methodology,
+and performed validation. ZY conducted the investigation, data
+analysis, and methodology. SD provided suggestions for data anal-
+ysis and manuscript feedback. CG conducted the investigation and
+provided suggestions on the simulation. JB conducted the investiga-
+tion. AN conducted the investigation and provided manuscript feed-
+back. YY provided manuscript feedback, supervision, and fund-
+ing. UI provided the resources, supervised this work, provided
+manuscript feedback, and managed the project administration. All
+authors discussed the results and commented on the manuscript.
+Competing interests. The contact author has declared that none
+of the authors has any competing interests.
+Disclaimer. Publisher’s note: Copernicus Publications remains
+neutral with regard to jurisdictional claims made in the text, pub-
+lished maps, institutional afﬁliations, or any other geographical rep-
+resentation in this paper. While Copernicus Publications makes ev-
+ery effort to include appropriate place names, the ﬁnal responsibility
+lies with the authors.
+Acknowledgements. This study was supported by the National
+Natural Science Foundation of China (grant no. 52041601). The
+work of Liu Jiemei was also supported by the China Scholarship
+Council (CSC) under the State Scholarship Fund. Athanasios Nenes
+acknowledges support from the project PyroTRACH (ERC-2016-
+COG) (funded from H2020-EU.1.1. – Excellent Science – Euro-
+pean Research Council – ERC, project ID 726165) and from the Eu-
+ropean Union project EASVOLEE funded from HORIZON-CL5-
+2022-D5-01 (project ID 101095457).
+Financial support. This research has been supported by the Na-
+tional Natural Science Foundation of China (grant no. 52041601),
+the China Scholarship Council (CSC, grant no. 202206120146),
+the project PyroTRACH (ERC-2016-COG) (funded from H2020-
+EU.1.1. – Excellent Science – European Research Council – ERC,
+project ID 726165), and the European Union project EASVOLEE
+funded from HORIZON-CL5-2022-D5-01 (project ID 101095457).
+Review statement. This paper was edited by Frank Keutsch and
+reviewed by two anonymous referees.

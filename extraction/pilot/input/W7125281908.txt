@@ -1,0 +1,954 @@
+=== PAGE 1 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+https://doi.org/10.1007/s11869-026-01885-x
+et al. 2021). The burden is driven by a complex mixture of 
+local emissions—traffic, residential biomass, construction 
+dust—and regional inflow of gaseous pollutants (SO₂, NO₂, 
+CO, volatile organic compounds) and aerosols (Choudhary 
+et al. 2023; Kumar et al. 2020). These pollutants alter the 
+surface radiative balance, reduce visibility, and have been 
+linked to excess mortality (Feng And Christopher 2013).
+Atmospheric aerosols consist of natural and anthropo
+genic particles, including soil dust, sea salt, sulphates, black 
+carbon, organic compounds, and secondary inorganics (Hus
+sain et al. 2023; Mahato et al. 2023). In the Indo-Gangetic 
+Plain, one of the most important anthropogenic contributors 
+is large-scale crop-residue burning (CRB) (Vijaykumar et 
+al. 2024). Farmers in Punjab and Haryana routinely ignite 
+paddy straw during October–November and wheat straw 
+during April–May to clear fields between cropping cycles 
+(Roy et al. 2022; Sarkar et al. 2018). In 2023 alone, an 
+Introduction
+Rapid urban expansion, population growth, and intensified 
+industrial activity have pushed ambient air quality in many 
+Indian megacities beyond safe limits. Delhi National Capital 
+Region (NCR) registers some of the highest fine-particulate 
+(PM₂.₅ and PM₁₀) levels worldwide, creating chronic public-
+health risks and economic losses (Nair et al. 2021; Pandey 
+	
+ Venkataramana Sridhar
+vsri@vt.edu
+1	
+Department of Civil Engineering, G Pulla Reddy Engineering 
+College, Kurnool, India
+2	
+Department of Biological Systems Engineering, Virginia 
+Polytechnic Institute and State University, Blacksburg, 
+VA 24061, USA
+Abstract
+New Delhi, the capital city of India, routinely records hazardous fine-particle concentrations during the post-monsoon sea
+son, yet the quantitative link between regional crop-residue burning and episodic haze remains contested. This study inte
+grates multi-sensor satellite products with atmospheric trajectory modelling to attribute the late-October–early-November 
+aerosol enhancement over the capital during 2020–2024. Columnar aerosol optical depth (AOD) at 550 nm was extracted 
+from MODIS Terra–Aqua (10 km); active-fire detections were taken from VIIRS S-NPP (375 m); harvest dynamics were 
+approximated from MODIS NDVI (250 m); and 120 h forward air-mass trajectories at 500–1000 m a.g.l. were gener
+ated with NOAA-HYSPLIT driven by GDAS 1° fields. Seasonal-trend decomposition and Theil–Sen statistics revealed a 
+consistent AOD surge of 0.35 ± 0.06 above pre-monsoon levels (p < 0.05). Punjab contributed 90% of regional fire counts 
+in 2020 but only 40% in 2024, whereas Haryana showed a marginal decline. Daily fire counts within Punjab–Haryana 
+explained 78% of Delhi AOD variance during October–November (r = 0.78, p ≪ 0.01). NDVI differencing confirmed 
+harvest-related vegetation loss across > 90% of cropland pixels in week 43 each year. Cluster analysis indicated that 60% 
+of trajectories originating overactive-burn zones intersected Delhi within 36 h, increasing the probability of AOD > 1.2 by 
+a factor of five. These convergent lines of evidence identify stubble combustion as the primary driver of Delhi’s recurring 
+autumn haze. Accelerated deployment of in-situ straw incorporation, baler-mulcher systems, and regional burning-ban 
+enforcement, supported by real-time satellite surveillance, is recommended to achieve National Clean Air Programme 
+particulate-matter targets and to safeguard regional public health. Economic co-benefits are anticipated through fuel sav
+ings, improved soil organic carbon, and rural air-quality gains across the Indo-Gangetic Plain.
+Keywords  AOD · Active fire events · NOAA-HYSPLIT trajectory · NDVI · Stubble burning
+Received: 1 July 2025 / Accepted: 24 December 2025 / Published online: 21 January 2026
+© The Author(s) 2026
+Tracing the haze: satellite-based assessment of stubble burning and 
+air quality in Delhi
+Tharani Kotrike1 · Venkataramana Sridhar2
+1 3
+
+=== PAGE 2 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+estimated 500 Mt of residue were burned, producing exten
+sive smoke plumes advected towards Delhi by prevailing 
+north-westerlies (Lan et al. 2022). Under post-monsoon 
+temperature inversions and a shallow planetary boundary 
+layer, these plumes can transform Delhi’s atmosphere into 
+a “toxic gas chamber,” sustaining “poor” or “very poor” air-
+quality categories for days (Goel et al. 2021; Kulkarni et al. 
+2020).
+Ground-based monitors offer high-frequency observa
+tions but provide limited spatial coverage and cannot resolve 
+the origin of transported pollutants. Satellite remote sensing 
+has therefore become indispensable for regional attribution 
+studies (Kumar et al. 2020; Kotrike et al. 2021; Jodhani et 
+al. 2024a). Instruments such as MODIS, VIIRS, MISR, and 
+AVHRR deliver daily aerosol optical depth (AOD) retriev
+als, fire detections, and vegetation indices with kilometer-
+scale resolution. MODIS 550 nm AOD, in particular, has 
+been widely adopted as a proxy for column-integrated par
+ticulate loading in urban environments (Kumar et al. 2024). 
+When combined with Lagrangian dispersion tools such 
+as the National Oceanic and Atmospheric Administration 
+Hybrid Single-Particle Lagrangian Integrated Trajectory 
+model (NOAA-HYSPLIT), satellite data enable quantita
+tive source–receptor analysis of CRB episodes.
+Despite multiple case studies, the strength of the CRB 
+signal relative to other sources remains a matter of debate, 
+complicated by year-to-year variability in residue-man
+agement policies, meteorology, and emissions inventories 
+(Mogno et al. 2023). To craft evidence-based interventions 
+under the National Clean Air Programme (NCAP), a mul
+tiyear, high-resolution examination of Delhi’s post-mon
+soon aerosol climatology is required (Mangaraj et al. 2025; 
+Abdurrahman et al. 2020). Similar multi-sensor remote 
+sensing frameworks have been effectively applied to study 
+extreme weather and hydrometeorological events across 
+Indian cities, reinforcing the utility of satellite-derived indi
+cators for climate and air quality analyses (Kotrike et al. 
+2024). Integrating remote sensing with ground observations 
+improves spatial attribution of environmental variables, as 
+established in comparative precipitation and soil moisture 
+studies over in several regions including India (Sridhar et al. 
+2013; Setti et al. 2020a).
+The present work aims to (1) map the spatiotemporal 
+variability of aerosols over Delhi between 2020 and 2024, 
+(2) perform a statistical assessment of MODIS 550 nm 
+AOD trends, (3) identify extreme active-fire periods in Pun
+jab–Haryana and relate them to Delhi aerosol peaks, and 
+(4) verify the transport pathway of smoke using NOAA-
+HYSPLIT forward trajectories. By integrating multi-sensor 
+satellite products with trajectory analysis, the study pro
+vides an updated, quantitative attribution of autumn haze 
+episodes and offers actionable insights for regional air-qual
+ity management.
+Study area
+The analysis covers three administrative units in northern 
+India—Punjab, Haryana, and the National Capital Territory 
+(NCT) of Delhi—whose geographic setting is illustrated in 
+Fig. 1. Together they form the principal upwind corridor 
+that influences Delhi’s post-monsoon air quality.
+Punjab (50, 362 km²) occupies the north-western Indo-
+Gangetic Plain. It is flanked by the Union Territory of Jammu 
+& Kashmir to the north, Himachal Pradesh to the north-east, 
+Haryana to the south-east, and Rajasthan to the south-west. 
+The state consists almost entirely of alluvial plains dissected 
+by five perennial rivers and an extensive canal-irrigation net
+work. Mean elevation is ~ 300 m a.s.l., varying from > 500 
+m along the Shivalik foothills in the north-east to ~ 180 m 
+in the arid south-west, where the landscape grades into the 
+Thar Desert. Punjab experiences a subtropical climate with 
+large seasonal temperature amplitudes: mean minima of 
+≈ 12 °C in January and mean maxima approaching 47 °C in 
+Fig. 1  Study Area Map Showing Delhi and Adjacent Regions of Pun
+jab and Haryana Affected by Stubble Burning
+ 
+1 3
+9 
+Page 2 of 12
+
+=== PAGE 3 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+June. The predominance of rice–wheat double cropping and 
+strict turnaround times encourage large-scale crop-residue 
+burning each October–November.
+Haryana (4.42 million ha) is land-locked between 
+27°39′–30°35′ N and 74°28′–77°36′ E, bordering Rajast
+han to the west–south, Punjab and Himachal Pradesh to the 
+north, and Uttar Pradesh to the east. It surrounds Delhi on 
+three sides (north, west, south). Most of the state lies on 
+the fertile Ghaggar plain—part of the Indo-Gangetic fluvial 
+system—supporting intensive mechanized agriculture that 
+likewise relies on open-field burning to clear paddy straw.
+Delhi–NCT (1 483 km²; 28.61° N, 77.23° E) comprises 
+the national capital, New Delhi, and surrounding urban dis
+tricts. Topography is defined by the Yamuna River flood
+plain and the Delhi Ridge, an extension of the Aravalli 
+hills. The city has a hot semi-arid climate: mean daily highs 
+exceed 39 °C during March–June, while November–Janu
+ary lows average ~ 7 °C. Delhi routinely records hazard
+ous particulate concentrations; Air Quality Index values 
+remain Moderate (101–200) through most of the year but 
+deteriorate to Very Poor (301–400), Severe (401–500), or 
+Hazardous (> 500) during October–December (Horn and 
+Dasgupta 2024). The seasonal deterioration coincides with 
+north-westerly transport of smoke from crop-residue fires in 
+Punjab and Haryana under stagnant boundary-layer condi
+tions, making the tri-state region a natural focus for source–
+receptor analysis of autumn haze.
+Datasets and pre-processing
+This study utilizes multiple remote sensing datasets to 
+assess aerosol variability, active fire locations, and veg
+etation phenology across Punjab, Haryana, and Delhi dur
+ing 2020–2024. The data include MODIS Aerosol Optical 
+Depth (AOD), VIIRS active fire detections, MODIS NDVI 
+composites, and NOAA HYSPLIT forward trajectories. A 
+summary of the datasets is presented in Table 1.
+Aerosol optical depth
+Satellite-based AOD products serve as a critical resource 
+for understanding the spatiotemporal distribution of aero
+sols. In this study, MODIS Level 2 Collection 6.1 AOD data 
+(MOD04_L2) at 550 nm were used. These data are retrieved 
+from the Moderate Resolution Imaging Spectroradiometer 
+(MODIS) aboard the Terra and Aqua satellites, which oper
+ate at an altitude of approximately 705 km and have local 
+overpass times of 10:30 IST (Terra) and 13:30 IST (Aqua), 
+respectively. MODIS provides AOD measurements at a spa
+tial resolution of 10 km × 10 km with near-global coverage.
+The retrieval algorithm estimates top-of-atmosphere 
+radiances at 470 nm and 670 nm using radiative transfer 
+look-up tables, and the Angström exponential law is then 
+applied to derive AOD at 550 nm (Vijaykumar et al., 2018; 
+Kotrike et al. 2021). These data allow for daily monitoring 
+of aerosol loadings, making them valuable for air quality 
+analysis over Delhi and its surroundings. According to Tong 
+et al. 2020 the AOD obtained from MODIS is in good agree
+ment with AERONET AOD in Asia.
+ Active fire data
+To identify fire activity in the region, active fire data from 
+the Visible Infrared Imaging Radiometer Suite (VIIRS) 
+onboard the Suomi-NPP satellite were used. VIIRS pro
+vides data across 22 spectral bands, ranging from visible 
+to longwave infrared, with two spatial resolutions: 375 m 
+(I-band) and 750 m (M-band).
+For this study, thermal anomaly detections at 375 m reso
+lution were utilized to estimate active fire locations. These 
+fire detections are based on thermal infrared brightness tem
+peratures and contextual tests for distinguishing fire pixels 
+from background surfaces (Schroeder et al. 2014). VIIRS 
+Table 1  Summary of datasets used in the study, including satellite 
+products, Temporal coverage, Spatial resolution, and data sources. The 
+datasets were integrated to assess the impact of crop residue burning 
+on air quality in Delhi using aerosol, vegetation, fire, and atmospheric 
+transport indicators
+Dataset
+Description
+Temporal 
+Resolution
+Spatial 
+Resolution
+Source
+MODIS AOD 
+(MOD04_L2)
+Daily 
+aerosol opti
+cal depth 
+at 550 nm 
+from Terra 
+and Aqua 
+satellites
+Daily
+10 km × 10 
+km
+NASA 
+LAADS 
+DAAC
+VIIRS S-NPP
+Thermal 
+anomalies 
+indicating 
+active fire 
+locations
+Daily
+375 m
+NASA 
+Firms
+MODIS NDVI 
+(MOD13A1)
+16-day com
+posite of 
+Normalized 
+Difference 
+Vegetation 
+Index
+16-day 
+composite
+500 m
+NASA 
+Earth
+data
+NOAA 
+HYSPLIT
+Forward and 
+backward 
+air-mass 
+trajectories 
+using GDAS 
+meteorolog
+ical fields
+6-hourly 
+initialization
+1° × 1°
+NOAA 
+Ready
+1 3
+Page 3 of 12 
+9
+
+=== PAGE 4 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+Approach
+The workflow adopted to quantify the influence of crop-
+residue burning on Delhi’s aerosol loading is summarised 
+in Fig. 2 and consists of three sequential components: (i) 
+Spatio-temporal analysis of aerosol optical depth (AOD) 
+and vegetation state, (ii) statistical identification of extreme 
+fire days, and (iii) Lagrangian forward-trajectory diagnosis 
+of smoke transport.
+Satellite-data processing and exploratory analysis
+AOD mosaics – Level-2 MODIS Terra-Aqua 550 nm AOD 
+scenes (Collection 6.1) for January 2020–December 2024 
+were downloaded from the LAADS-DAAC portal. Pixels 
+flagged as cloud-contaminated or “no-data” were discarded. 
+The remaining retrievals from the two overpasses were aver
+aged to obtain a single daily field at 10 km × 10 km. Annual 
+means were calculated on a pixel-by-pixel basis, producing 
+five gridded maps that reveal spatial gradients across Punjab, 
+Haryana, and Delhi as well as inter-annual changes. A second 
+aggregation targeted only the post-monsoon season (weeks 
+40–48) to isolate the period most affected by stubble burning.
+Vegetation phenology – MODIS 16-day NDVI compos
+ites (MOD13A1, 500 m) were re-projected to a common 
+WGS-84 grid. Quality-assurance (QA) flags were applied 
+to mask cloud, cirrus, and high-view-angle pixels. The time 
+series was differenced between week 41 and week 44 each 
+year to map abrupt declines in canopy greenness that coin
+cide with paddy harvest and field clearing.
+fire data offer high spatial and temporal resolution, allowing 
+accurate identification of stubble-burning hotspots across 
+Punjab and Haryana during the peak burning seasons of 
+October–November (paddy residue) and April–May (wheat 
+residue).
+MODIS NDVI
+Vegetation condition and phenological changes were 
+assessed using the MODIS 16-Day NDVI composite prod
+uct (MOD13A1), which provides a spatial resolution of 500 
+m. NDVI serves as a robust indicator of vegetation health, 
+derived from red and near-infrared reflectance that respond 
+to leaf chlorophyll content, canopy structure, and leaf area. 
+NDVI data have been proven effective proxies for tracking 
+crop conditions and inferring biomass changes linked to 
+harvest cycles (Anand et al. 2024).
+The MOD13A1 product uses daily, atmosphere-cor
+rected, bidirectional surface reflectance and applies a 
+compositing algorithm to retain only high-quality pixels. 
+Low-quality observations affected by clouds or poor view 
+angles are discarded based on MODIS-specific quality 
+assurance (QA) measures. From the remaining high-quality 
+data, the pixel with the best viewing geometry is selected to 
+represent each 16-day period.
+In this study, NDVI was used to identify post-monsoon 
+vegetation decline in the last week of October, correspond
+ing to paddy harvest and subsequent residue burning. A 
+reduction in NDVI across > 90% of cropland pixels served 
+as a proxy for biomass removal prior to fire activity.
+Fig. 2  Methodological frame
+work adopted for the study, 
+integrating MODIS AOD, VIIRS 
+active fire data, MODIS NDVI, 
+and NOAA HYSPLIT trajectory 
+analysis to evaluate the spatio
+temporal impact of stubble burn
+ing on air quality in Delhi from 
+2020 to 2024
+ 
+1 3
+9 
+Page 4 of 12
+
+=== PAGE 5 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+Trajectory (HYSPLIT) model, using 1° × 1° GDAS meteo
+rological fields. Start heights were fixed at 500 m and 1000 
+m a.g.l., representative of Delhi’s mixed-layer top during 
+the post-monsoon season. Trajectories were overlaid on the 
+VIIRS fire mask to determine the fraction intersecting the 
+Punjab-Haryana burn corridor.
+Model output was verified against concurrent meteoro
+logical observations (surface temperature, relative humidity, 
+and prevailing wind direction) from the India Meteorologi
+cal Department’s stations across NCR. In addition, 10-day 
+AOD composites following each extreme-fire day were 
+examined to detect monotonic aerosol build-up over Delhi, 
+while near-surface temperature anomalies were used as an 
+indirect indicator of elevated absorbing-aerosol (black-car
+bon) load.
+By integrating high-resolution satellite observations with 
+trajectory physics, this approach links emission intensity, 
+transport pathways, and downwind aerosol enhancements, 
+thereby providing a robust attribution of Delhi’s recurrent 
+post-monsoon haze to crop-residue burning in Punjab and 
+Haryana.
+Results and discussions
+Annual spatio-temporal distribution of AOD
+Land use and climate dynamics have been shown to shape 
+aerosol behavior and surface energy balances in other 
+Active-fire catalogue – VIIRS I-band 375 m thermal-
+anomaly detections were ingested from NASA FIRMS. 
+Only “Nominal” and “High” confidence records within 
+Punjab, Haryana, and Delhi were retained. For each detec
+tion, the brightness-temperature (BT) attribute was used as a 
+proxy for combustion intensity. While recognizing BT does 
+not directly represent combustion intensity, it was chosen as 
+the primary indicator because this study focuses on active 
+fire detection.
+Identification of extreme fire events
+Daily VIIRS detections were spatially joined to district 
+polygons in ArcMap 10.2 and summed to produce an area-
+normalized fire count. Brightness-Temperature (BT) values 
+for all detections in a given calendar year were sorted in 
+ascending order in Microsoft Excel; the 98th-percentile BT 
+was taken as an empirical threshold. Any detection with 
+BT > T98 was labelled an “extreme fire.” A day was classi
+fied as an extreme-fire day if more than 10 such detections 
+occurred within Punjab-Haryana on that date. The proce
+dure yielded a concise list of high-intensity episodes (Table 
+2) that anchor the trajectory analysis.
+Forward-trajectory diagnosis (NOAA-HYSPLIT)
+For every extreme-fire day, 120-h forward air-mass trajec
+tories were generated at 6-h initializations (00, 06, 12, 18 
+UTC) with the Hybrid Single-Particle Lagrangian Integrated 
+S.No
+Date
+Brightness Temperature(K)
+S.No
+Date
+Brightness Temperature(K)
+1
+14-Oct-2024
+341.72
+24
+06-Nov-2024
+347.28
+2
+17-Oct − 2024
+344.74
+25
+08-Nov-2024
+348.71
+3
+19- Oct-2024
+349.71
+26
+08-Nov-2024
+343.39
+4
+27- Oct-2024
+349.84
+27
+08-Nov-2024
+342.69
+5
+29- Oct-2024
+343.42
+28
+08-Nov-2024
+351.83
+6
+29- Oct-2024
+343.06
+29
+08-Nov-2024
+342.73
+7
+29- Oct-2024
+346.52
+30
+13-Nov-2024
+347.64
+8
+29- Oct-2024
+346.69
+31
+15-Nov-2024
+345.64
+9
+29- Oct-2024
+344.49
+32
+18-Nov-2024
+349.52
+10
+30- Oct-2024
+360.17
+33
+18-Nov-2024
+352.99
+11
+31- Oct-2024
+342.21
+34
+18-Nov-2024
+348.93
+12
+31- Oct-2024
+352.65
+35
+18-Nov-2024
+341.95
+13
+31- Oct-2024
+353.65
+36
+18-Nov-2024
+386.74
+14
+31-Oct-2024
+353.08
+37
+18-Nov-2024
+344.49
+15
+01-Nov-2024
+343.06
+38
+18-Nov-2024
+353.39
+16
+03-Nov-2024
+345.05
+39
+18-Nov-2024
+344.42
+17
+03-Nov-2024
+342.55
+40
+21-Nov-2024
+345.81
+18
+03-Nov-2024
+346.62
+41
+21-Nov-2024
+342.51
+19
+03-Nov-2024
+341.95
+42
+23-Nov-2024
+349.80
+20
+03-Nov-2024
+343.24
+43
+23-Nov-2024
+342.32
+21
+03-Nov-2024
+346.55
+44
+25-Nov-2024
+345.54
+22
+05-Nov-2024
+341.91
+45
+14-Dec-2024
+355.14
+23
+05-Nov-2024
+342.21
+46
+14-Dec-2024
+363.92
+Table 2  Summary of extreme 
+fire events in the study area in 
+2024, identified based on the 98th 
+percentile threshold of VIIRS 
+active fire count data. The table 
+highlights the dates and intensity 
+of peak fire activity, primarily 
+concentrated in Punjab and Hary
+ana during the post-monsoon 
+season
+ 
+1 3
+Page 5 of 12 
+9
+
+=== PAGE 6 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+influenced by their health concerns, perceived risks, and 
+social networks rather than their technical coping capacity 
+or supply chain access.
+Post-monsoon (Oct–Nov) distribution of AOD
+The post-monsoon composites (Fig. 4a–e) emphasize the 
+season of maximum haze. Pixels exceeding 0.70 AOD 
+covered 1.42 × 105 ha in 2020, dipped to 1.22 × 105 ha in 
+2021—coincident with the first round of federal restric
+tions on stubble burning (Bhuvaneswari et al., 2019)—
+then more than doubled to 2.62 × 105 ha in 2022 and 
+3.06 × 105 ha in 2023. The area exploded to 6.02 × 105 ha 
+in 2024, enveloping Delhi and large swaths of south-east
+ern Punjab and northern Haryana. Escalating fines under 
+the 2024 Amendment Rules (Commission for Air Quality 
+Management, 2024) were evidently insufficient to curb 
+burning intensity.
+Active-fire counts (AFC)
+Total AFC peaked in 2021 (Fig. 5), with ~ 75% of detections 
+occurring in the post-monsoon window. Relative to 2021, 
+study-wide counts fell 28% in 2022, 49% in 2023, and 65% 
+Indian basins, which may indirectly influence transport and 
+retention of particulate matter (Loukika et al. 2025). Mean 
+550 nm AOD for 2020–2024 (Fig. 3a–e) ranges from 0.2 
+to 0.7 across Punjab, Haryana, and Delhi. In 2020 roughly 
+5.7 × 105 ha—principally central Punjab and adjoining 
+Haryana—registered values between 0.50 and 0.60, while 
+Delhi recorded the highest class (0.70–0.80) over ~ 2 × 103 
+ha. The regional mean climbed in 2021, with 0.60–0.70 
+AOD expanding to ~ 5.6 × 105 ha and the 0.70–0.80 class 
+engulfing all of Delhi plus 1.21 × 105 ha of southern-eastern 
+Haryana.
+AOD intensity moderated in 2022: the 0.50–0.60 class 
+shrank to ~ 4.9 × 105 ha, although Delhi retained persistent 
+0.70–0.80 values (0.19 × 105 ha). In 2023 the 0.60–0.70 
+patch over Punjab migrated westward and total 0.50–0.60 
+coverage fell to ~ 4.6 × 105 ha, yet Delhi again exhibited the 
+highest class, albeit over a reduced 0.089 × 105 ha. AOD 
+rebounded in 2024 across Punjab–Haryana but declined 
+over Delhi, a contrast tentatively attributed to (i) the Mini
+mum Support Price (MSP)–linked offtake of rice straw 
+reducing local burning near Delhi and (ii) the findings of 
+the survey reported by Tewari et al. (2025) wherein the 
+farmers are aware of the health and environmental risks of 
+stubble burning, adoption of sustainable practices is mainly 
+Fig. 3  Spatiotemporal distribu
+tion of annual mean Aerosol 
+Optical Depth (AOD) over Delhi 
+and surrounding regions for the 
+years (a) 2020, (b) 2021, (c) 
+2022, (d) 2023, and (e) 2024. The 
+maps illustrate interannual vari
+ability in aerosol concentrations, 
+highlighting persistent high AOD 
+levels and changes in spatial pat
+terns associated with crop residue 
+burning
+ 
+1 3
+9 
+Page 6 of 12
+
+=== PAGE 7 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+or unfavorably timed burns can still drive high particulate 
+concentrations. As discussed by Mangaraj et al. (2025), the 
+increase in AOD might not only be due to stubble burning 
+but also due to various anthropogenic emissions, dust trans
+port and secondary aerosol formation. Recent modeling 
+efforts in India underscore the complexity of fire–aerosol 
+relationships under changing climate and land-use regimes 
+(Buri et al. 2025).
+in 2024, mirroring the phased implementation of penalties 
+and subsidy schemes for straw management equipment. 
+State-resolved data (Fig. 6) show Punjab dominating every 
+year; its AFC in 2024 was 83% lower than in 2021, while 
+Haryana’s dropped 56%. Paradoxically, 2024 post-monsoon 
+AOD still rose, consistent with the non-linear relationship 
+between fire counts, PM2.5 and down-wind aerosol load 
+reported by Mangaraj et al. (2025): fewer yet more intense 
+Fig. 6  Annual variation in active fire counts across Punjab and Hary
+ana from 2020 to 2024 based on VIIRS satellite observations. The 
+graph illustrates temporal trends in crop residue burning activities, 
+with notable peaks and reductions across years
+ 
+Fig. 5  Graphical representation of annual active fire counts detected 
+in the study area from 2020 to 2024. Data derived from VIIRS active 
+fire products highlight temporal fluctuations in fire intensity and fre
+quency, particularly during the post-monsoon season, corresponding to 
+crop residue burning in Punjab and Haryana
+ 
+Fig. 4  Spatiotemporal variation 
+of post-monsoon Aerosol Optical 
+Depth (AOD) over Delhi and 
+surrounding regions for the years 
+(a) 2020, (b) 2021, (c) 2022, (d) 
+2023, and (e) 2024. The maps 
+emphasize seasonal AOD dynam
+ics during the stubble burning 
+period (October–November), 
+revealing interannual differences 
+in aerosol loading and potential 
+transport pathways
+ 
+1 3
+Page 7 of 12 
+9
+
+=== PAGE 8 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+NDVI dynamics during post-monsoon 2024
+MODIS NDVI composites (Fig. 7 a–e) show healthy vege
+tation on 29 September, followed by progressive browning. 
+By 15 October ~ 40% of cropland exhibited NDVI loss; by 
+31 October the affected area reached 86%, and suppressed 
+greenness persisted through mid-November. Spatiotempo
+ral modeling of vegetation changes across Indian basins 
+supports the linkage between NDVI loss and post-harvest 
+land clearing (Loukika et al. 2023). The rapid decline con
+firms large-scale paddy harvesting and field clearing. Such 
+phenological signatures, coupled with fire detections, sub
+stantiate that open burning—not mechanical removal—is 
+the dominant residue-disposal method (Panjala et al. 2025). 
+Also, these phenological shifts are consistent with modeled 
+vegetation transitions under combined LULC and climate 
+change scenarios (Loukika et al. 2022).
+Extreme-fire analysis
+For 2024, the 98th-percentile brightness-temperature 
+threshold (341 K) isolated 423 extreme fire pixels (5.1% 
+of total detections). Forty-six events fell between 15 and 
+31 October, coinciding with the steepest NDVI decline. 
+These high-intensity burns serve as temporal anchors for 
+trajectory diagnosis and aerosol build-up assessments. 
+Regional GRACE and remote sensing studies highlight 
+how terrestrial signals, including vegetation and moisture 
+anomalies, co-vary with atmospheric pollution events 
+(Satish Kumar et al. 2021, 2023; Kang and Sridhar 2020). 
+Also, as seen in riverine systems, sediment and aerosol 
+transport are highly sensitive to localized land distur
+bances, including fire-driven vegetation loss (Nagireddy 
+et al. 2022).
+Fig. 7  Spatiotemporal variation of post-monsoon Normalized Differ
+ence Vegetation Index (NDVI) over the study area on (a) September 
+29, 2024, (b) October 15, 2024, (c) October 31, 2024, (d) November 
+16, 2024, and (e) December 2, 2024. The maps capture the pheno
+logical changes in vegetation during the crop residue burning season, 
+reflecting patterns of harvest, field clearing, and regrowth across Pun
+jab, Haryana, and adjoining regions
+ 
+1 3
+9 
+Page 8 of 12
+
+=== PAGE 9 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+Delhi’s daily mean AOD (Fig. 9) climbed from ~ 0.60 on 24 
+October to a peak of ~ 0.95 on 1 November before gradu
+ally subsiding. The temporal alignment between trajectory 
+arrivals and AOD escalation, coupled with reduced local fire 
+activity, implicates transported biomass-burning aerosols 
+as the principal driver. Additional inputs—such as Diwali 
+HYSPLIT trajectory assessment
+Ensemble forward trajectories for 24–27 October 2024 (Fig. 
+8) trace air parcels from Punjab and Haryana directly into 
+the Delhi mixing layer within 36–48 h, corroborating long-
+range smoke transport (Baghel et al. 2023). Concurrently, 
+Fig. 8  NOAA HYSPLIT forward trajectory simulations originating 
+from (a) and (b) Punjab and (c) and (d) Haryana during October 2024. 
+The trajectories illustrate potential atmospheric transport pathways 
+of emissions from stubble burning regions, with plume movements 
+extending toward and surpassing Delhi, indicating likely downwind 
+impact on urban air quality. (Legend shows the elevation in MSL)
+ 
+1 3
+Page 9 of 12 
+9
+
+=== PAGE 10 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+(AOD), VIIRS 375 m active-fire detections, MODIS 16-day 
+NDVI composites, and five-day NOAA-HYSPLIT trajec
+tories for 2020–2024, this study refined that attribution and 
+quantified recent trends. Key outcomes are:
+	
+●
+Persistent high aerosol loading: Pixels with AOD > 0.70 
+were present every year across the tri-state domain. Al
+though Delhi’s annual mean AOD dipped slightly in 
+2024, its post-monsoon mean increased, underscoring 
+the seasonal influence of transported biomass smoke.
+	
+●
+Fire-activity trends: Active-fire counts (AFC) peaked 
+in 2021; by 2024 AFC had fallen 83% in Punjab and 
+56% in Haryana, reflecting the introduction of enhanced 
+regulatory measures and expanded support for residue-
+management alternatives. Extreme-fire days—defined 
+by the 98th-percentile brightness-temperature threshold 
+(341 K)—clustered in the third and fourth weeks of Oc
+tober 2024.
+	
+●
+Vegetation phenology as burn proxy: NDVI declined 
+across ~ 86% of cropland between 15 and 31 October 
+2024, confirming synchronous paddy harvesting and 
+field burning.
+	
+●
+Smoke transport: HYSPLIT forward trajectories for ex
+treme-fire days delivered air parcels from Punjab–Hary
+ana to Delhi within 36–48 h; daily AOD in Delhi rose 
+from ≈ 0.60 to ≈ 0.95 immediately thereafter, producing 
+severe smog episodes in late October and early Novem
+ber 2024.
+	
+●
+The analysis concludes that stubble burning is one of the 
+causes in the transport of pollutants to Delhi which gets 
+amplified with the vehicular emissions and fire-works in 
+the post monsoon season.
+The results emphasize the urgency of targeted post-mon
+soon mitigation. Recommended actions include (i) acceler
+ated adoption of in-situ straw incorporation, baler–mulcher, 
+and bio-energy pathways in hotspot districts; (ii) effective 
+implementation of stubble-burning regulatory frameworks, 
+supported by real-time satellite surveillance and community 
+engagement; and (iii) parallel reductions in urban vehicular 
+and industrial emissions to avoid compounding episodes. 
+Addressing agricultural emissions must consider crop yield 
+resilience and farmer incentives under changing climate 
+scenarios (Debnath et al. 2020). The yearly interpretations 
+between AOD and AFC might be uncertain because of differ
+ences in spatial resolution, detection sensitivity, and temporal 
+coverage between the MODIS-based AOD and active fire 
+datasets. In addition to this, the current study does not con
+centrate on the contribution of the individual aerosol sources 
+that limits direct attribution to observed AOD in the region.
+Future work should couple CRB inventories with high-
+resolution meteorological drivers (e.g., WRF-GFS) and 
+fire-crackers in early November—may have compounded 
+the peak but do not explain the initial rise.
+The passage of air parcels from Punjab to Delhi at eleva
+tions of 1500 and 2500 m above mean sea level is depicted 
+in Fig. 8 (a and b). For both elevations, the dispersion is 
+about 30% through Delhi. The passage of air parcels from 
+Haryana to Delhi at elevations of 1500 and 2500 m above 
+mean sea level is depicted in Fig. 6(c and d). For both eleva
+tions, the dispersion is about 50% through Delhi. Addition
+ally, most of the air parcels from both locations are between 
+2000 and 3000 m above sea level. In contrast, the air par
+cels that cause Delhi’s AOD to rise during the final week of 
+October are caused by air from Punjab and Haryana which 
+is in coincidence with the decrease in NDVI during the 
+same period.
+Overall, the multi-sensor evidence chain—declining 
+NDVI, clustered extreme fires, coherent back-trajectories, 
+and synchronous AOD surges—confirms that crop-residue 
+burning in Punjab and Haryana remains a dominant epi
+sodic source of Delhi’s autumn haze despite recent policy 
+measures. Integrated analyses combining trajectory mod
+els and land-surface changes have been effective in tracing 
+environmental shifts in Indian basins (Setti et al. 2020b). 
+Continuous satellite monitoring, stricter enforcement, and 
+accelerated adoption of in-situ straw incorporation are 
+therefore critical to achieving sustained air-quality improve
+ments across the Indo-Gangetic Plain.
+Conclusions
+Ground-based monitors and satellite records consistently 
+point to crop-residue burning (CRB) in Punjab and Hary
+ana as a dominant episodic driver of Delhi’s post-monsoon 
+haze. By integrating MODIS 550 nm aerosol optical depth 
+Fig. 9  Daily mean Aerosol Optical Depth (AOD) over Delhi during 
+October and November 2024. The time series highlights short-term 
+fluctuations in aerosol loading, with noticeable peaks corresponding to 
+periods of intense stubble burning activity in upwind regions such as 
+Punjab and Haryana
+ 
+1 3
+9 
+Page 10 of 12
+
+=== PAGE 11 ===
+Air Quality, Atmosphere & Health (2026) 19:9
+Anand A, Keesara VR, Sridhar V (2024) Studying the relationship 
+between satellite-derived evapotranspiration and crop yield: a 
+case study of the cauvery river basin. Agri Eng 6:2640–2655
+Baghel N, Singh K, Lakhani A, Kumari KM, Satsangi A (2023) A 
+study of real-time and satellite data of atmospheric pollutants 
+during agricultural crop residue burning at a downwind site in the 
+Indo-Gangetic plain. Pollutants 3(1):166–180
+Bhuvaneshwari S, Hettiarachchi H, Meegoda JN (2019) Crop residue 
+burning in india: policy challenges and potential solutions. Int J 
+Environ Res Public Health 16(5):832
+Buri ES, Keesara VR, Loukika KN, Sridhar V, Dzwairo B, Monte
+negro S (2025) Climate-adaptive optimal water resources man
+agement: a multi-sectoral approach for the Munneru River Basin, 
+India. J Environ Manage 374:124014. https://doi.org/10.1016/j.j
+envman.2024.124014
+Choudhary A, Kumar P, Pradhan C, Sahu SK, Chaudhary SK, Joshi 
+PK, Pandey DN, Prakash D, Mohanty A (2023) Evaluating air 
+quality and criteria pollutants prediction disparities by data min
+ing along a stretch of urban-rural agglomeration includes coal-
+mine belts and thermal power plants. Frontiers in Environmental 
+Science 11:1132159
+Debnath S, Mishra A, Mailapalli DR, Raghuwanshi NS, Sridhar V 
+(2020) Rice yield gap assessment under projected climate sce
+nario in India. J Water Clim Change. https://doi.org/10.2166/wcc
+.2020.086/772030/jwc2020086.pdf
+Feng N, Christopher SA (2013) Satellite and surface-based remote 
+sensing of Southeast Asian aerosols and their radiative effects. 
+Atmos Res 122:544–554
+Goel V, Hazarika N, Kumar M, Singh V (2021) Source apportionment 
+of black carbon over Delhi: a case study of extreme biomass 
+burning events and Diwali festival. Urban Clim 39:100926
+Hussain AJ, Ambade B, Sankar TK, Mohammad F, Soleiman AA, 
+Gautam S (2023) Black carbon emissions in the rural Indian 
+households: sources, exposure, and associated threats. Geol J 
+58(12):4349–4359
+Horn SA, Dasgupta PK (2024) The Air Quality Index (AQI) in his
+torical and analytical perspective: A tutorial review. Talanta 
+267:125260. https://doi.org/10.1016/j.talanta.2023.125260
+Jodhani KH, Gupta N, Parmar AD, Bhavsar JD, Patel D, Singh SK, 
+Mishra U, Omar PJ, Omar GJ (2024a) Unveiling seasonal fluc
+tuations in air quality using Google Earth Engine: a case study for 
+Gujarat, India. Top Catal 67(15):961–982
+Kang H, Sridhar V (2020) A near-term drought assessment using 
+hydrological and climate forecasting in the Mekong river basin. 
+Int J Climatol. https://doi.org/10.1002/joc.6860
+Kotrike T, Pratap D, Keesara VR (2021) Validation and trend analysis 
+of satellite-based AOD data over Southern India. Aerosol Sci Eng 
+5:32–43
+Kotrike T, Keesara VR, Sridhar V (2024) Analysis of the causes of 
+extreme precipitation in major cities of peninsular India using 
+remotely sensed data. Remote Sensing Applications: Society and 
+Environment 33:101082
+Kulkarni SH, Ghude SD, Jena C, Karumuri RK, Sinha B, Sinha V, 
+Kumar R, Soni VK, Khare M (2020) How much does large-scale 
+crop residue burning affect the air quality in Delhi? Environ Sci 
+Technol 54(8):4790–4799
+Kumar A, Ambade B, Sankar TK, Sethi SS, Kurwadkar S (2020) 
+Source identification and health risk assessment of atmospheric 
+PM2. 5-bound polycyclic aromatic hydrocarbons in Jamshedpur, 
+India. Sustainable cities and society 52:101801
+Kumar RP, Singh R, Kumar P, Kumar R, Nahid S, Singh SK, Nijjar 
+CS (2024) Aerosol-PM2. 5 dynamics: in-situ and satellite obser
+vations under the influence of regional crop residue burning in 
+post-monsoon over Delhi-NCR, India. Environ Res 255:119141
+chemical transport models to resolve synergistic effects 
+among regional fires, boundary-layer dynamics, and local 
+sources that shape Delhi’s extreme air-quality events. Fire 
+radiative power (FRP) could be included in future studies 
+to give a more reliable indicator of emissions. A thorough 
+climatological comparison was outside the current research, 
+but similar meteorological anomalies, like wind stagnation 
+during the 2024 post-monsoon period helps in expanding 
+such analyses to long-term circulation and ventilation pat
+terns would further improve attribution of aerosol loading.
+Author contributions  Tharani Kotrike (TK) Conceptualization; Data 
+curation; Formal analysis; Investigation; Software; Writing – original 
+draft; review & editing, Venkataramana Sridhar (VS) Conceptualiza
+tion; Data curation; Methodology; Supervision; Validation; Visualiza
+tion; Roles/Writing – original draft; Writing – review & editing.
+Funding  The corresponding author (V. Sridhar) acknowledges support 
+from the Virginia Agricultural Experiment Station (Blacksburg) and 
+the Hatch Program of the National Institute of Food and Agriculture, 
+U.S. Department of Agriculture (Washington, DC). Additional support 
+was provided through NASA Grant Number 80NSSC24M0196. The 
+author also acknowledges collaborative efforts undertaken in India as a 
+Fulbright-Nehru Senior Scholar, supported by the United States–India 
+Educational Foundation.
+Data Availability  Datasets will be made available upon request to the 
+authors.
+Declarations
+Ethics approval and consent to participate  We approve and consent 
+to participate.
+Consent for publication  We consent for publication.
+Competing interests  The authors declare no competing interest.
+Open Access  This article is licensed under a Creative Commons 
+Attribution 4.0 International License, which permits use, sharing, 
+adaptation, distribution and reproduction in any medium or format, 
+as long as you give appropriate credit to the original author(s) and the 
+source, provide a link to the Creative Commons licence, and indicate 
+if changes were made. The images or other third party material in this 
+article are included in the article’s Creative Commons licence, unless 
+indicated otherwise in a credit line to the material. If material is not 
+included in the article’s Creative Commons licence and your intended 
+use is not permitted by statutory regulation or exceeds the permitted 
+use, you will need to obtain permission directly from the copyright 
+holder. To view a copy of this licence, visit http://creativecommons.o
+rg/licenses/by/4.0/.

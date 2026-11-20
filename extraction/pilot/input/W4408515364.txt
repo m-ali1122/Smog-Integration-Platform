@@ -1,0 +1,1342 @@
+=== PAGE 1 ===
+HAL Id: hal-05045809
+https://hal.science/hal-05045809v1
+Submitted on 24 Apr 2025
+HAL is a multi-disciplinary open access archive
+for the deposit and dissemination of scientific re-
+search documents, whether they are published or not.
+The documents may come from teaching and research
+institutions in France or abroad, or from public or pri-
+vate research centers.
+L’archive ouverte pluridisciplinaire HAL, est des-
+tinée au dépôt et à la diffusion de documents scien-
+tifiques de niveau recherche, publiés ou non, émanant
+des établissements d’enseignement et de recherche
+français ou étrangers, des laboratoires publics ou
+privés.
+Distributed under a Creative Commons CC BY 4.0 - Attribution - International License
+Transboundary emission contribution to PM2.5
+concentrations in Indian cities
+Raj M Lal, Ajay S Nagpure, Abhinav Anand, Sujit Maji, Kushal Tibrewal, Ganesh
+Gupta, Chandra Venkataraman, Kangkang Tong
+To cite this version:
+Raj M Lal, Ajay S Nagpure, Abhinav Anand, Sujit Maji, Kushal Tibrewal, et al.. Transboundary emission
+contribution to PM2.5 concentrations in Indian cities. Environmental Research Letters, 2025, 20 (5), pp.054008.
+⟨10.1088/1748-9326/adc147⟩. ⟨hal-05045809⟩
+
+=== PAGE 2 ===
+LETTER • OPEN ACCESS
+Transboundary emission contribution to PM2.5
+concentrations in Indian cities
+To cite this article: Raj M Lal et al 2025 Environ. Res. Lett. 20 054008
+ 
+View the article online for updates and enhancements.
+You may also like
+No detectable decrease in extreme cold-
+related mortality in Canada from Arctic sea
+ice loss
+Emily Ball, Y T Eunice Lo, Peter AG
+Watson et al.
+-
+Assessing transboundary air pollution and
+joint prevention control policies: evidence
+from China
+Lina Mai, Shixiong Mai, Xiaodong Yang et
+al.
+-
+Chemically enhanced transboundary
+ozone pollution suppresses city-level
+emission control benefits
+Lulu Chen, Jintai Lin, Junwei Xu et al.
+-
+This content was downloaded from IP address 157.136.75.78 on 24/04/2025 at 14:16
+
+=== PAGE 3 ===
+Environ. Res. Lett. 20 (2025) 054008
+https://doi.org/10.1088/1748-9326/adc147
+OPEN ACCESS
+RECEIVED
+4 October 2024
+REVISED
+24 February 2025
+ACCEPTED FOR PUBLICATION
+17 March 2025
+PUBLISHED
+8 April 2025
+Original content from
+this work may be used
+under the terms of the
+Creative Commons
+Attribution 4.0 licence.
+Any further distribution
+of this work must
+maintain attribution to
+the author(s) and the title
+of the work, journal
+citation and DOI.
+LETTER
+Transboundary emission contribution to PM2.5 concentrations in
+Indian cities
+Raj M Lal1,2,∗, Ajay S Nagpure3,4, Abhinav Anand1,5, Sujit Maji6, Kushal Tibrewal7,
+Ganesh Gupta1, Chandra Venkataraman1,2and Kangkang Tong8
+1 Interdisciplinary Program in Climate Studies, Indian Institute of Technology Bombay, Mumbai, India
+2 Department of Chemical Engineering, Indian Institute of Technology Bombay, Mumbai, India
+3 Department of Civil and Environmental Engineering, Princeton University, Princeton, NJ, United States of America
+4 World Resources Institute, New Delhi, India
+5 Department of Mechanical Engineering, Colorado State University, Ft. Collins, CO, United States of America
+6 Ministry of Earth Sciences, Indian Institute of Tropical Meteorology, Pune, India
+7 Laboratoire des Sciences du Climat et de l’Environnement (LSCE), Paris, France
+8 China-UK Low Carbon College, Shanghai Jiao Tong University, Shanghai, People’s Republic of China
+∗Author to whom any correspondence should be addressed.
+E-mail: rajlal@umich.edu
+Keywords: urban air quality, National Clean Air Program, transboundary emissions, STILT, WRF-chem
+Supplementary material for this article is available online
+Abstract
+Targeting urban air quality improvements in India, the National Clean Air Program (NCAP) was
+launched in 2019 to reduce PM2.5 concentrations by 20%–30% in 122 initial cities over a 7 year
+period (2017–2024). However, considering the regional nature of air pollution nationwide and the
+significant emission load from rural areas, a potentially large fraction of urban PM2.5 might
+originate from emissions outside of a city’s boundary, i.e. transboundary emissions. Here, we
+couple top-down (STILT-PM2.5) and bottom-up (WRF-Chem) modeling approaches with a new,
+nationwide, monthly-resolved, and fine-scale (5 km × 5 km) anthropogenic emission inventory to
+assess the impact of transboundary emissions to urban PM2.5 concentrations across 143 cities (122
+NCAP and 67 million plus -cities with population >1 million, among which 46 cities are also
+NCAP cities). We find that, on average, ∼85% (STILT-PM2.5: 82% [95% CI: 80–85%; IQR:
+77%–94%] & WRF-Chem: 89% [95% CI: 87%–91%; IQR: 88%–96%]) of urban PM2.5 across the
+143 cities originates from transboundary emissions, with domestic biomass burning (32%), energy
+generation (16%) and industry (15%) being the leading average emission sources to the
+transboundary contribution. In addition, 107 of the 122 NCAP cities from both modeling
+approaches have annual transboundary PM2.5 contributions exceeding 80%, indicating that an
+entire mitigation of within-boundary emissions alone in these cities will not achieve the most
+conservative targets outlined as part of NCAP. Our findings underscore the need for multi-scale,
+regional action planning and implementation to achieve PM2.5-air quality targets throughout
+India.
+1. Introduction
+India is widely recognized for its poor air quality,
+frequently reporting some of the highest levels of
+PM2.5 (particulate matter with aerodynamic diameter
+2.5 µms or less) globally. Given that exposure to
+PM2.5 is one of the leading causes of premature mor-
+tality globally—in India specifically, it contributes
+to ∼1.6 million premature mortalities each year [1,
+2]—understanding PM2.5 profiles and subsequently
+implementing interventions to reduce exposures can
+have far reaching health benefits. Throughout India,
+much of the ambient air quality focus exists in urban
+areas (e.g. the vast majority of regulatory monitors are
+stationed in urban areas [3–5] and a number of policy
+initiatives have been urban centric [6, 7]), despite
+© 2025 The Author(s). Published by IOP Publishing Ltd
+
+=== PAGE 4 ===
+Environ. Res. Lett. 20 (2025) 054008
+R M Lal et al
+two-thirds of the population residing in rural areas
+and recent studies concluding that ambient air pollu-
+tion is a regional phenomenon [8–10].
+The National Clean Air Program (NCAP) was
+launched in 2019 to address urban air quality, set-
+ting out an initial goal of reducing PM2.5 concentra-
+tions by 20%–30% in 2024 from 2017 levels across
+122 cities initially [6]. As part of NCAP, participat-
+ing cities were required to submit action plans that
+outlined emission reduction strategies. Domestic bio-
+mass burning, a mostly rural activity [11] for cook-
+ing, heating, lighting, and waste reduction, etc [12].,
+is understood to be the leading anthropogenic source
+contributor to nationwide PM2.5 levels [13]. Given
+this, in addition to the large volume of emissions from
+other sectors that occur outside of cities, it suggests
+that a potentially large fraction of urban PM2.5 con-
+centrations may be from sources that are outside of
+the city itself, i.e. transboundary.
+Prior NCAP studies have focused on emission
+and monitoring summaries in each of the study
+cities [6, 14], city-specific assessments of PM2.5 and
+PM10 trends [15, 16] and evaluation of progress
+and expenditures during the implementation period
+[17]. These studies, which have addressed various
+aspects of NCAP, have found that there has been pro-
+gress on certain critical components for the scheme,
+including an increase in institutional monitoring and
+inventory development capital, identifying and out-
+lining city-specific emission reduction strategies, and
+implementing interventions for specific sources (e.g.
+mobile sources).
+Here, we add to the existing body of NCAP lit-
+erature by assessing the source-specific, transbound-
+ary contributions to urban PM2.5 in 143 Indian cit-
+ies (122 NCAP and 67 million plus (MP, cities with
+population >1 million) among which 46 are also
+NCAP cities) using top-down and bottom-up mod-
+eling approaches. We couple a new, spatially-resolved
+(5 km × 5 km) anthropogenic emission inventory
+(Tibrewal et al in revision [18]) with existing back-
+and-forward modeling frameworks to quantify the
+impact of transboundary emissions on PM2.5 in cities
+in the year 2019. We then identify which emission sec-
+tors contribute to the transboundary impact across
+the 143 study cities. Finally, we discuss the important
+policy implications of this work.
+2. Methods
+2.1. Defining urban boundaries for 143 NCAP and
+MP cities
+To ultimately quantify the transboundary contribu-
+tion to the 143 cities studied here (figure 1, SI figure
+1, and SI table 1), we first defined the geographic
+boundaries of each urban domain, which has been
+an ongoing point of discord in studies of urban areas
+globally [14, 19–21]. Here, we utilize Google and
+Open Street Maps to define urban boundaries for
+each of the 143 cities, consistent with the approach
+outlined in previous work defining urban boundaries
+[22]. This approach resulted in a strong agreement
+between the modeled city areas (km2) and population
+with that reported in local/government handbooks
+and census data (SI figure 2 for a map of each city’s
+boundary & SI figure 3 for modeled and reported area
+and population evaluation).
+2.2. Speciated MultipOllutant Generator-India
+(SMoG-India) fine-scale (5 km × 5 km) emission
+inventory
+SMoG-India is a detailed inventory of monthly emis-
+sions in India for 2019 that covers eight anthro-
+pogenic emission sectors: agricultural waste burn-
+ing, domestic, energy, industry, shipping, solvent
+use, transportation, and urban fugitive dust, while
+agriculture [23], forest fire and grassland fire [24],
+and waste burning [25] emissions are introduced
+from
+global
+inventories.
+SMoG-India
+provides
+nationwide, high-resolution (5 km × 5 km) emis-
+sion data for BC, CH4, CO, CO2, anthropogenic
+mineral matter (MM), N2O, NH3, NOx, OC, and
+SO2. Detailed inventory methods, underlying data,
+and evaluation are available in Tibrewal et al (in revi-
+sion) [18]. Briefly, this inventory builds on an exist-
+ing engineering, technology-linked, energy emission
+modeling approach that includes technology para-
+meters for process and emissions control technolo-
+gies, including technology type, efficiency, specific
+fuel consumption, and technology-linked emission
+factors (g pollutant kg−1 fuel) [12, 26–28]. Natural
+dust emissions, which are understood to be a mean-
+ingful contributor to the atmospheric aerosol bur-
+den in India [29, 30], from Meng et al [31] and sur-
+face emissions outside India from the Community
+Emissions Data System (CEDS; 0.5 × 0.5◦) [23] are
+used for the modeling effort outlined below.
+2.3. Top-down and bottom-up PM2.5-air quality
+modeling and evaluation for transboundary
+emission contribution estimates
+We leverage top-down and bottom-up modeling
+approaches to most comprehensively characterize
+and assess transboundary emission contributions on
+the study cities. Traditional assessments of trans-
+boundary impacts are on the national or continental
+boundary scale; in this study, transboundary refers to
+transport across the city-boundary scale. Top-down,
+back-trajectory modeling was performed using the
+Stochastic Time Inverted Lagrangian Transport
+(STILT) model version 2 [32, 33] that we coupled
+with a first-order aerosol module to estimate PM2.5
+concentrations and spatially and temporally resolved
+source contributions. STILT is generally used for
+2
+
+=== PAGE 5 ===
+Environ. Res. Lett. 20 (2025) 054008
+R M Lal et al
+Figure 1. Location and classification of the 143 study cities where transboundary PM2.5 profiles were assessed (NCAP = National
+Clean Air Program; MP = million plus; CPCB = Central Pollution Control Board). Maps of each city type plotted separately are
+available in SI figure 1.
+long-lived, inert tracer species, but has previously
+been used in studies of PM2.5 and its components
+following similar first-order aerosol parameteriz-
+ations as used here [34, 35]. Our aerosol module
+incorporates first-order chemical growth (e.g. SO2
+to SO42−, NH3 to NH4+, NOx to NO3−), and wet and
+dry deposition schemes; the modeling framework is
+herewith referred as STILT-PM2.5. We refer the read-
+ers to SI section 1 for a detailed overview of these
+approaches, including an explanation of the depos-
+ition tuning methodology used to optimize model
+performance. STILT outputs a surface sensitivity
+footprint (
+ppm
+µmol/m2 −sec
+) that when coupled with
+surface emission fluxes (
+kg
+m2−sec), e.g. from SMoG-
+India, can generate fine-scale, upstream PM2.5 source
+contributions by:
+PM2.5source contribution
+( µg
+m3
+)
+= Footprint
+(
+ppm
+µmol/
+m2 −sec
+)
+∗Emission Rate
+(
+kg
+m2 −sec
+)
+∗UCF(T)
+where UCF (T) is a unit conversion factor derived
+from the ideal gas law as a function of ambient tem-
+perature, T (SI section 2).
+We released 400 air parcels from the geographic
+center of each of the 143 cities, 10 m above ground
+level, and tracked them for 5 d back in time
+(roughly the lifetime of PM2.5 in the atmosphere)—
+consistent with parameterizations used in other tra-
+jectory studies of urban/India PM2.5 [36, 37]. The
+3
+
+=== PAGE 6 ===
+Environ. Res. Lett. 20 (2025) 054008
+R M Lal et al
+modeling domain consists of a fine-resolution grid
+(0.05◦× 0.05◦) over India (6–39◦N; 67–99◦E) and
+a coarse-resolution grid (0.5◦× 0.5◦; 0–60◦N; 0–
+150◦E) that was used to capture regional influ-
+ences and covered areas outside of India in the
+Northern Hemisphere (SI figure 4). STILT-PM2.5 was
+driven with meteorological inputs from Global Data
+Assimilation System (GDAS) 0.5◦× 0.5◦resolu-
+tion product (January 2019–June 2019) and Global
+Forecast System (GFS) 0.25◦× 0.25◦resolution
+(June 2019–December 2019) product. The higher res-
+olution GFS meteorological product was launched
+in June 2019 and GDAS was retired concurrently,
+explaining why we had to utilize two separate met-
+eorological products for this modeling effort. From
+each receptor we released parcels at a random time
+each day of the year and then generated monthly-
+averaged surface sensitivity footprints to align with
+the monthly resolution of SMoG-India (SI figure
+5 for sample monthly-averaged, 5 d back-in-time
+footprint for Aligarh, UP in January & SI figure 6
+for emissions from each SMoG-India sector within
+the same domain). The rationale for using a ran-
+dom release time is to capture the temporal variab-
+ility of atmospheric conditions to most representat-
+ively assess and reconstruct PM2.5 concentrations and
+source contributions.
+The focus of this reduced-complexity, top-down
+modeling approach is to create representative PM2.5
+profiles and sectoral contributions using a com-
+putationally efficient framework to address policy-
+relevant questions, consistent with the approach out-
+lined in a suite of recent reduced-complexity model-
+ing application studies [38–40]. To quantify the frac-
+tion of modeled urban PM2.5 that is transboundary,
+we calculate the within-city and out-of-city-origin
+PM2.5 source contributions. We further assess these
+contributions based on the emission sector and addi-
+tionally quantify the fraction of the transboundary
+contribution that occurs from other cities. The source
+apportionment results presented in this work should
+be treated as representative source profiles due to the
+complexity of PM2.5 modeling in a highly polluted
+environment with distinct chemical pathways and the
+simplifications used in this modeling approach. Since
+SMoG-India does not include VOC emissions, we are
+unable to use a first-order approach to capture poten-
+tial SOA loadings/contributions to the PM2.5 profiles
+generated here, which would have inherent restric-
+tions due to the highly non-linear nature of SOA
+formation. Observational estimates of SOA’s contri-
+bution to PM1,2.5 budgets vary considerably across
+urban areas: 20%–35% in Delhi [41, 42], ∼20%–
+40% in Kanpur [43, 44], ∼30% in Ahmedabad [45],
+∼20% in Chennai [46], and ∼15% in Mumbai [47].
+On the other hand, most nationwide modeling stud-
+ies that use state-of-the-science chemical pathways
+show that SOA is often a minor (<10%) contributor
+to PM2.5 budgets [2, 48–50], suggesting that mod-
+eling of primary and SNA species can be used to
+generate representative source profiles across these
+study cities.
+The deposition tuning used to improve the
+modeled PM2.5 concentration performance against
+observations will also influence the source profiles of
+cities—a higher deposition velocity would minimize
+the influence of transboundary emissions and amp-
+lify the influence of near-field emissions. We conduc-
+ted a first-order sensitivity assessment and found that
+there were marginal differences between source con-
+tributions across cities between the endpoints of the
+range of deposition velocities (0.1 and 1.0 cm s−1)
+used in this study (SI table 2). The source profiles
+reported in this paper are the findings associated with
+the deposition velocities that optimized PM2.5 model
+performance.
+The WRF-Chem model version 3.9.1 was used
+for one base case and one all city zero-out scenario
+simulation to assess transboundary contributions to
+urban PM2.5. Model runs were performed between
+12◦S–40◦N and 39◦E–121◦E at a horizontal res-
+olution of 27 km × 27 km (225 grids × 327 grids)
+with 48 vertical layers from the surface to 50hPa.
+We used the Regional Acid Deposition Model version
+2 (RADM2) [51] and the Modal Aerosol Dynamics
+model [52] for gas-phase and aerosol chemistry,
+respectively, and implemented cyclic data assimila-
+tion and nudging techniques as detailed in Sharma
+et al [48] and Venkataraman et al [49]. Following
+the approach introduced by Mogno et al [53] to
+reduce computational demands in their WRF-Chem
+modeling campaign over the Indo-Gangetic Plain, we
+simulated 1 month of each season (Winter-January;
+Pre-Monsoon-April; Monsoon-July; Post-Monsoon-
+October) with a 1 month spin-up. SMoG-India with
+emissions from CEDS and GFED described above was
+coupled with anthropogenic emissions from CEDS
+outside of India and BVOC emissions from the Model
+of Emissions of Gases and Aerosols from Nature
+[54] for baseline model simulations. In the all city
+zero-out scenario simulation, all anthropogenic emis-
+sions within the 143 city boundaries were set to
+zero. We then compared the difference in modeled
+PM2.5 concentrations at each cities’ centroid from
+the zero-out simulation with the baseline simulation
+to estimate the PM2.5 transboundary emission con-
+tribution. By zeroing out the anthropogenic emis-
+sions within each city’s boundary, only emissions
+that occur outside of the city, i.e. transboundary, are
+contributing to each city’s PM2.5 load, allowing us
+to estimate the transboundary PM2.5 contribution.
+This first-order approach assumes that each urban
+area is uninfluenced by emissions from other urban
+areas; our results from STILT-PM2.5 found ∼2.4%
+of average urban PM2.5 originates from other cities’
+emissions.
+4
+
+=== PAGE 7 ===
+Environ. Res. Lett. 20 (2025) 054008
+R M Lal et al
+Monthly modeled PM2.5 concentrations from
+both STILT-PM2.5 and WRF-Chem modeling frame-
+works were evaluated with monthly-averaged Central
+Pollution Control Board (CPCB) monitored data
+(n = 52 cities) and the same satellite-derived, surface-
+level PM2.5 product used by the Global Burden
+of Disease in their global health assessments [55].
+We additionally compare our STILT-PM2.5 modeled
+source apportionment and PM2.5 species composi-
+tion with observations from nine cities where source
+apportionment studies have been performed [56–67]
+3. Results
+3.1. Transboundary contribution to urban PM2.5
+Across all 143 cities we find, on average, ∼85%
+(STILT-PM2.5: 82% [95% CI: 80%–85%; IQR: 77%–
+94%] and WRF-Chem: 89% [95% CI: 87%–91%;
+IQR: 88%–96%]) of urban PM2.5 is from transbound-
+ary emissions (figures 2 and 3). 107 of 122 NCAP cit-
+ies had annual transboundary contributions >80%
+in both modeling approaches—these cities will be
+unable to achieve the most conservative NCAP target
+under an entire mitigation of in-boundary anthro-
+pogenic emissions. Further, only 10 NCAP cities can
+achieve the ambitious NCAP target of 30% reduction
+in PM2.5 concentrations from in-boundary actions
+alone. The 122 NCAP cities generally had a higher
+transboundary contribution than the 67 MP cities
+(87% (average of STILT-PM2.5 and WRF-Chem res-
+ults) compared to 81%), expected given that MP cities
+are generally larger and more populated than NCAP
+cities (SI figure 7). The largest, most populated, and
+often most polluted cities had some of the lowest
+transboundary PM2.5-contributions of the study cit-
+ies (e.g. Delhi (65%), Mumbai (46%), Kolkata (47%),
+and Bangalore (60%)).
+WRF-Chem modeling resulted in a slightly
+higher, on average, transboundary contribution
+compared to the STILT-PM2.5 modeled contribu-
+tion across cities (figures 2, SI 8 and 9). This is
+likely due to the coarser grid resolution of WRF-
+Chem (27 km × 27 km) than that of STILT-PM2.5
+(5 km × 5 km), which would dampen the contribu-
+tion of immediate, near-field PM2.5 impacts at the city
+scale. In addition, WRF-Chem includes SOA model-
+ing while STILT-PM2.5 does not, which will further
+amplify the influence of transboundary contributions
+to urban PM2.5 across longer spatial scales. There was
+no clear regional trend in the transboundary per-
+formance bias between the two modeling frameworks
+(SI figure 8).
+Domestic biomass burning (32% [95% CI: 27%–
+37%; IQR: 18%–43%]), energy generation (16%
+[95% CI: 13%–19%; IQR: 5%–17%]), and industry
+(15% [95% CI: 12%–18%; IQR: 13%–28%]) are
+the leading source contributors to the transbound-
+ary urban PM2.5 burden nationwide (figure 3 and SI
+table 3). Seasonally, the highest transboundary con-
+tributions occurred during non-monsoon periods (SI
+table 3 and SI figures 10 and 12) as the monsoons
+will limit long-range transport potential and accord-
+ingly reduce transboundary influences. During the
+monsoon months, consequently, we see a larger frac-
+tion of urban sources contributing to average PM2.5
+source profiles; the contribution from urban fugit-
+ive dust and industry increased from 6% and 20%
+non-monsoon periods to 9% and 24% during the
+monsoon, respectively (SI table 4). Low mixing layer
+heights, particularly in the mountainous regions and
+during wintertime, were expected to result in a lower
+transboundary contribution; however, this was not
+observed in either modeling framework (SI figure 8
+and SI table 3). This was again likely attributed to the
+generally small size of the cities in these regions relat-
+ive to the modeling grid size. Jamshedpur, Jharkhand
+and Korba, Chhattisgarh had the lowest modeled
+annual-average PM2.5 transboundary contribution of
+all cities, at 31 and 34%, respectively. In both of the
+NCAP cities, a high-volume power generation point
+source is in-boundary, likely driving the high in-
+boundary PM2.5 contribution (SI figure 13). Across
+cities, only 2.4% [95% CI: 2%–3%; IQR: 0%–3%] of
+the average urban PM2.5 transboundary contribution
+originated from other cities’ emissions, despite the
+relatively close proximity of many of the study cities
+and higher emission intensities in urban areas com-
+pared to their rural counterparts (table 1).
+3.2. Model evaluation
+We found reasonable agreement between both STILT-
+PM2.5 and WRF-Chem PM2.5 modeling results
+with the observed PM2.5 concentrations (figure 4),
+although a seasonal bias exists in the performance
+(see SI table 5). Across model-observation combin-
+ation evaluations, we found that both models, on
+average, over-predicted observations (figures 4 and SI
+14). Spatially, we observe a noticeable over-prediction
+in South India and under-prediction throughout
+Central and East India from both STILT-PM2.5 and
+WRF-Chem. STILT-PM2.5 under-predicted obser-
+vations in North India, while WRF-Chem over-
+predicted those levels (SI figure 15). A number of
+factors may be contributing to these biases, includ-
+ing unresolved emissions, unresolved chemical/de-
+position loss mechanisms, or potentially systemic
+biases with the observations. The STILT-PM2.5 results
+showed slightly better performance than the WRF-
+Chem model results; in STILT-PM2.5 the deposition
+tuning approach was specifically employed to reduce
+bias against PM2.5 observations, which explains why
+we see better performance compared to the WRF-
+Chem model outputs. We found better agreement
+from both models with the satellite-retrieved PM2.5
+data compared to the in-situ monitoring data. This
+may be the result of the high heterogeneity of PM2.5
+5
+
+=== PAGE 8 ===
+Environ. Res. Lett. 20 (2025) 054008
+R M Lal et al
+Figure 2. Transboundary emission contribution distribution to urban PM2.5 across 143 cities (122 National Clean Air Program
+(NCAP) and 67 million plus (MP)) from (top left) top-down, STILT-PM2.5 modeling, (top right) bottom-up, WRF-Chem
+modeling, and (bottom) box plots of both modeling approaches. The red diamonds on the box plots indicate the average
+transboundary contribution across cities. Shown on all figures are the NCAP conservative (20%) and ambitious (30%) PM2.5
+reduction targets.
+concentrations in cities nationwide—a single model-
+ing grid could have orders of magnitude variances in
+PM2.5 levels—and the known uncertainties of CPCB-
+reported monitoring data [3].
+Deposition tuning within the range of reported
+urban deposition velocities, which improved STILT-
+PM2.5 performance, had little impact on the average
+transboundary PM2.5 contributions—the primary
+focus of this paper (SI section 3 and SI figure 16).
+Additionally, we find modest agreement of STILT-
+PM2.5 sectoral profiles with recent source apportion-
+ment results across nine cities (SI table 6), suggesting
+our reduced-complexity, back-trajectory modeling
+framework can provide representative PM2.5 source
+profiles that align with observations. In each of the
+nine cities where source apportionment results were
+available, while most of the sectors showed consistent
+observed apportionment with our modeling results,
+there was a large variation in mobile source contribu-
+tions across each of the cities. While this might be due
+to speciation profiles or how mobile source impacts
+are quantified in source apportionment modeling,
+SMOG-India and its predecessor version [12] have
+both received feedback that mobile source PM2.5
+and precursor emissions may be underestimated.
+However, after updating methodologies and activ-
+ity data to generate the former, the contribution of
+mobile sources to the nationwide PM2.5 emissions
+budget was still found to be minor. A comprehens-
+ive evaluation of baseline WRF-Chem PM2.5 fields is
+available in Venkataraman et al [49]. Furthermore,
+given similar transboundary contribution estimates
+across cities between the reduced-form top-down and
+state-of-the-science bottom-up modeling approach,
+it suggests this reduced-form approach can be used
+in future studies to assess transboundary PM2.5 con-
+tributions in cities.
+4. Discussion
+Improving ambient air quality has been a focal
+point of recent nationwide environmental policies.
+Specifically targeting urban air quality, NCAP was
+introduced and participating cities were required to
+submit action plans outlining policies and emission
+mitigation strategies. While the focus of emission
+reduction strategies has largely been on in-boundary
+strategies, as determined here, emissions from out-
+side of cities, i.e. transboundary, are driving urban
+PM2.5 budgets nationwide. The limited prior lit-
+erature on nationwide transboundary air pollution
+assessments—which have either been at coarse (e.g.
+state/regional) scales [68], of a small subset of cit-
+ies using reduced complexity modeling only [69], or
+from single sources (e.g. power plants) [70]—have
+also implicated the importance of transboundary
+6
+
+=== PAGE 9 ===
+Environ. Res. Lett. 20 (2025) 054008
+R M Lal et al
+Figure 3. Average of STILT-PM2.5 and WRF-Chem PM2.5 transboundary emission contribution in 143 cities and
+STILT-PM2.5-modeled in-boundary, transboundary, and all contribution PM2.5 source profiles for the seven most-populous cities
+and seven regionally representative National Clean Air Program (NCAP) cities. Listed for each city is the average of the
+STILT-PM2.5 and WRF-Chem-modeled PM2.5 concentration and transboundary PM2.5 contribution. Monthly profiles and
+average transboundary contributions are shown in SI figure 10 and SI table 3, respectively. Annual-average sectoral contribution
+profiles for all 143 cities, including separated STILT-PM2.5 and WRF-Chem concentrations and contributions, are shown in SI
+figure 11.
+emissions and regional actions to improving PM2.5
+concentrations. Globally, the impact of transbound-
+ary emissions, long-range transport, and the form-
+ation of secondary aerosols has been more stud-
+ied; such studies, which have spanned from the city
+to the continental scale, have also implicated the
+important role of cross-boundary impacts to PM2.5
+concentrations [71–73].
+To achieve urban PM2.5 reduction targets—
+including those outlined by NCAP—control of trans-
+boundary emissions and multi-scale, regional action
+planning, in addition to urban emission mitigation
+actions, is necessary. Despite little evidence that cit-
+ies have made progress toward the initial NCAP tar-
+gets, the program recently announced an updated
+goal of 40% PM10 concentration reductions in these
+cities over an additional 2 years following the ini-
+tial 7 year outline, further emphasizing the import-
+ant role that addressing transboundary emissions will
+play in achieving proposed urban air quality targets.
+City-specific action planning, taking into account the
+source profiles generated in this study, and identify-
+ing specific transboundary emission sources will be
+a necessary strategy for city planners and urban air
+quality managers when developing clean air action
+plans.
+Although there has historically been an urban-
+centric focus in air quality management, the find-
+ings from this study add support to the growing
+body of literature that air pollution is a regional
+7
+
+=== PAGE 10 ===
+Environ. Res. Lett. 20 (2025) 054008
+R M Lal et al
+Table 1. Nationwide anthropogenic and dust primary PM2.5 species and precursor emissions (Mt yr−1) and intensities (ton km−2 yr−1 and kg capita−1 yr−1) for urban and rural India.
+Nationwide Emissions (Mt yr−1)
+Urban
+Rural
+BC
+MM
+OC
+NOx
+NH3
+SO2
+BC
+MM
+OC
+NOx
+NH3
+SO2
+Emission Sector
+Agriculture
+0
+0
+0
+0
+0.07
+0
+0
+0
+0
+0.34
+7.15
+0
+Agricultural waste burning
+0
+0
+0
+0
+0
+0
+0.04
+0.21
+0.22
+0.15
+0.02
+0.08
+Domestic
+0.01
+0.01
+0.01
+0.02
+0
+0.01
+0.40
+0.26
+1.77
+0.82
+0.21
+0.09
+Dust
+0
+0
+0
+0
+0
+0.00
+0
+3.04
+0
+0
+0
+0
+Energy
+0.01
+0.22
+0.01
+0.27
+0
+0.64
+0.05
+1.01
+0.05
+1.91
+0.07
+3.83
+Forest fire
+0
+0
+0
+0
+0
+0
+0
+0
+0.06
+0.02
+0.01
+0.01
+Grassland fire
+0
+0
+0
+0
+0
+0
+0
+0
+0.02
+0.03
+0
+0
+Industrial
+0.02
+0.08
+0.02
+0.26
+0
+0.52
+0.18
+0.73
+0.11
+1.36
+0.03
+2.93
+Shipping
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0.03
+0
+0.02
+Solvent
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+Transportation
+0.01
+0
+0.01
+0.27
+0
+0.01
+0.13
+0.02
+0.05
+2.96
+0.01
+0.07
+Urban fugitive dust
+0
+0.05
+0
+0
+0
+0
+0
+0.38
+0
+0
+0
+0
+Waste burning
+0
+0
+0
+0
+0.02
+0
+0.03
+0
+0.19
+0.27
+1.49
+0.02
+Total
+0.05
+0.36
+0.04
+0.82
+0.09
+1.18
+0.84
+5.64
+2.48
+7.88
+8.99
+7.06
+Nationwide average emission intensity (ton km−2 yr−1)
+Urban
+Rural
+BC
+MM
+OC
+NOx
+NH3
+SO2
+BC
+MM
+OC
+NOx
+NH3
+SO2
+Emission Sector
+Agriculture
+0
+0
+0
+0.13
+2.88
+0
+0
+0
+0
+0.12
+2.45
+0
+Agricultural waste burning
+0.01
+0.07
+0.07
+0.05
+0.01
+0.03
+0.02
+0.13
+0.14
+0.09
+0.02
+0.05
+Domestic
+0.29
+0.35
+0.37
+1.04
+0.10
+0.35
+0.14
+0.10
+0.61
+0.28
+0.07
+0.03
+Dust
+0
+0.31
+0
+0
+0
+0
+0
+11.41
+0
+0
+0
+0
+Energy
+0.60
+13.15
+6.80
+14.53
+0.09
+35.09
+0.08
+2.20
+0.33
+3.22
+0.02
+6.59
+Forest fire
+0.01
+0
+0.10
+0.02
+0.01
+0.01
+0.02
+0
+0.33
+0.08
+0.04
+0.04
+Grassland fire
+0
+0
+0
+0
+0
+0
+0
+0
+0.01
+0.02
+0
+0
+Industrial
+1.34
+4.46
+0.89
+13.95
+0.05
+28.80
+0.10
+0.82
+0.10
+1.25
+0.01
+2.47
+Shipping
+0
+0
+0
+0.09
+0
+0.05
+0
+0
+0
+0.05
+0
+0.03
+Solvent
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+Transportation
+0.49
+0.12
+0.28
+12.79
+0.01
+0.28
+0.05
+0.01
+0.02
+1.14
+0
+0.03
+Urban fugitive dust
+0
+2.31
+0
+0
+0
+0
+0
+0.16
+0
+0
+0
+0
+Waste burning
+0.02
+0
+0.10
+0.14
+0.75
+0.01
+0.01
+0
+0.07
+0.09
+0.51
+0.01
+Total
+2.76
+20.8
+8.61
+42.7
+3.91
+64.6
+0.43
+14.8
+1.60
+6.35
+3.13
+9.24
+(Continued.)
+8
+
+=== PAGE 11 ===
+Environ. Res. Lett. 20 (2025) 054008
+R M Lal et al
+Table 1. (Continued.)
+Nationwide average emission intensity (kg person−1 yr−1)
+Urban
+Rural
+BC
+MM
+OC
+NOx
+NH3
+SO2
+BC
+MM
+OC
+NOx
+NH3
+SO2
+Emission Sector
+Agriculture
+0
+0
+0
+0.03
+0.74
+0
+0
+0
+0
+0.27
+5.71
+0
+Agricultural waste burning
+0
+0.01
+0.01
+0.01
+0
+0
+0.03
+0.17
+0.18
+0.12
+0.01
+0.06
+Domestic
+0.07
+0.08
+0.09
+0.24
+0.03
+0.08
+0.32
+0.21
+1.42
+0.65
+0.16
+0.07
+Dust
+0
+0
+0
+0
+0
+0
+0
+2.42
+0
+0
+0
+0
+Energy
+0.12
+2.69
+0.09
+3.16
+0.02
+7.43
+0.04
+0.80
+0.04
+1.52
+0.05
+3.06
+Forest fire
+0
+0
+0
+0
+0
+0
+0
+0
+0.05
+0.01
+0.01
+0.01
+Grassland fire
+0
+0
+0
+0
+0
+0
+0
+0
+0.01
+0.02
+0
+0
+Industrial
+0.27
+0.92
+0.18
+2.95
+0.01
+6.08
+0.15
+0.58
+0.09
+1.09
+0.03
+2.34
+Shipping
+0
+0
+0
+0.01
+0
+0
+0
+0
+0
+0.03
+0
+0.02
+Solvent
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+Transportation
+0.12
+0.03
+0.06
+2.98
+0
+0.06
+0.10
+0.02
+0.04
+2.37
+0.01
+0.05
+Urban fugitive dust
+0
+0.53
+0
+0
+0
+0
+0
+0.30
+0
+0
+0
+0
+Waste burning
+0
+0
+0.02
+0.03
+0.19
+0
+0.02
+0
+0.15
+0.22
+1.19
+0.02
+Total
+0.58
+4.26
+0.47
+9.41
+0.99
+13.7
+0.67
+4.51
+1.98
+6.30
+7.18
+5.63
+9
+
+=== PAGE 12 ===
+Environ. Res. Lett. 20 (2025) 054008
+R M Lal et al
+Figure 4. Evaluation of STILT-PM2.5 and WRF-Chem modeled annual PM2.5 concentrations in the 143 study cities with Central
+Pollution Control Board (CPCB)-monitored and satellite-derived surface-level PM2.5 concentrations. See SI figures 14 and 15 for
+individual evaluation and spatial evaluation, respectively, plots of each of the four model-observation combinations.
+phenomenon nationwide [9, 11]. As such, rural emis-
+sion mitigation efforts to improve urban air qual-
+ity will have an added co-benefit of improving rural
+air quality, leading to potential health and well-being
+outcomes. Domestic biomass burning is understood
+to be the leading contributor to nationwide ambi-
+ent PM2.5 emissions, despite being an indoor activ-
+ity. It was also the leading source contributor, on
+average, to transboundary PM2.5 contributions across
+cities. Targeting these emissions for urban air qual-
+ity purposes will improve household PM2.5 levels in
+rural, mostly low-income homes that rely on bio-
+mass fuels for cooking and heating, which can res-
+ult in large health benefits from reduced household
+PM2.5 exposures. It is suggested that there maintains
+continued emphasis on clean cooking interventions
+in rural areas. Finally, combating rural emissions for
+urban air quality improvements offers large mitiga-
+tion potential of rural climate-forcing gas emissions,
+which is particularly relevant given India is the fast-
+est growing greenhouse-gas emitting country in the
+world.
+Addressing and combatting ambient air pollu-
+tion has been a growing point of emphasis in India.
+From recent increases in monitoring capacity to
+higher investments in air quality management to the
+proposal and implementation of emission reduction
+policies, strong nationwide efforts are being made to
+improve air quality. With a specific focus on urban air
+quality, NCAP sets out a series of ambitious targets to
+reduce PM2.5 levels in cities. Here, we show that trans-
+boundary emissions are often a driving contributor
+to urban PM2.5 levels, which will prevent these cities
+from achieving NCAP targets from within-boundary
+actions alone. The findings from this study under-
+score the importance of city-specific, targeted multi-
+scale, regional action planning to achieve nationwide
+PM2.5-air quality targets.
+Data availability statement
+All data that support the findings of this study are
+included within the article (and any supplementary
+files).
+Acknowledgments
+This work was supported by a Fulbright Kalam-
+Climate Fellowship and the Indian MoEFCC under
+the NCAP-COALESCE Project Grant# 14/10/2014-
+CC(Vol.II). We thank Eric Kort and Natasha Dacic
+at the University of Michigan, Kaushik Reddy of IIT-
+Bombay, and Sarath Guttikunda of Urban Emissions
+for providing resources and feedback to the manu-
+script pre-submission. The SMoG emission invent-
+ory datasets are the research outcome of the NCAP-
+COALESCE consortium (www.ncapcoalesce.iitb.ac.
+in).
+Author contributions
+RML conceptualized, designed, and performed the
+research and wrote the manuscript. A S N, C V, and
+K K T advised the research. K T, G G, and C V
+developed SMoG-India and prepared model ready
+emission files and A A, S M, and C V performed WRF-
+Chem modeling.
+Conflict of interest
+The authors declare no conflicts of interest.
+ORCID iDs
+Raj M Lal https://orcid.org/0000-0001-6024-0629
+Ajay S Nagpure https://orcid.org/0000-0002-
+4817-7329
+10
+
+=== PAGE 13 ===
+Environ. Res. Lett. 20 (2025) 054008
+R M Lal et al
+Abhinav Anand https://orcid.org/0009-0003-
+8117-2882
+Sujit Maji https://orcid.org/0000-0001-9175-3339
+Kushal Tibrewal https://orcid.org/0000-0003-
+1009-4250
+Chandra Venkataraman https://orcid.org/0000-
+0002-2280-3360
+Kangkang Tong https://orcid.org/0000-0002-
+8515-4812

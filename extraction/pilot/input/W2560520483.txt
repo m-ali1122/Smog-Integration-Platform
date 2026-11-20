@@ -1,0 +1,1493 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+https://doi.org/10.5194/acp-17-14393-2017
+© Author(s) 2017. This work is distributed under
+the Creative Commons Attribution 3.0 License.
+WRF-Chem simulated surface ozone over south Asia
+during the pre-monsoon: effects of emission
+inventories and chemical mechanisms
+Amit Sharma1,2, Narendra Ojha2, Andrea Pozzer2, Kathleen A. Mar3, Gufran Beig4, Jos Lelieveld2,5, and
+Sachin S. Gunthe1
+1Department of Civil Engineering, Indian Institute of Technology Madras, Chennai, India
+2Atmospheric Chemistry Department, Max Planck Institute for Chemistry, Mainz, Germany
+3Institute for Advanced Sustainability Studies, Potsdam, Germany
+4Indian Institute for Tropical Meteorology, Pune, India
+5Energy, Environment and Water Research Center, The Cyprus Institute, Nicosia, Cyprus
+Correspondence to: Amit Sharma (amit.iit87@gmail.com) and Narendra Ojha (narendra.ojha@mpic.de)
+Received: 1 December 2016 – Discussion started: 9 December 2016
+Revised: 28 October 2017 – Accepted: 2 November 2017 – Published: 5 December 2017
+Abstract. We evaluate numerical simulations of surface
+ozone mixing ratios over the south Asian region during the
+pre-monsoon season, employing three different emission in-
+ventories in the Weather Research and Forecasting model
+with Chemistry (WRF-Chem) with the second-generation
+Regional Acid Deposition Model (RADM2) chemical mech-
+anism: the Emissions Database for Global Atmospheric Re-
+search – Hemispheric Transport of Air Pollution (EDGAR-
+HTAP), the Intercontinental Chemical Transport Experiment
+phase B (INTEX-B) and the Southeast Asia Composition,
+Cloud, Climate Coupling Regional Study (SEAC4RS). Eval-
+uation of diurnal variability in modelled ozone compared to
+observational data from 15 monitoring stations across south
+Asia shows the model ability to reproduce the clean, rural
+and polluted urban conditions over this region. In contrast to
+the diurnal average, the modelled ozone mixing ratios dur-
+ing noontime, i.e. hours of intense photochemistry (11:30–
+16:30 IST – Indian Standard Time – UTC +5:30), are found
+to differ among the three inventories. This suggests that
+evaluations of the modelled ozone limited to 24 h average
+are insufﬁcient to assess uncertainties associated with ozone
+buildup. HTAP generally shows 10–30 ppbv higher noontime
+ozone mixing ratios than SEAC4RS and INTEX-B, espe-
+cially over the north-west Indo-Gangetic Plain (IGP), cen-
+tral India and southern India. The HTAP simulation repeated
+with the alternative Model for Ozone and Related Chemical
+Tracers (MOZART) chemical mechanism showed even more
+strongly enhanced surface ozone mixing ratios due to vertical
+mixing of enhanced ozone that has been produced aloft. Our
+study indicates the need to also evaluate the O3 precursors
+across a network of stations and the development of high-
+resolution regional inventories for the anthropogenic emis-
+sions over south Asia accounting for year-to-year changes to
+further reduce uncertainties in modelled ozone over this re-
+gion.
+1
+Introduction
+Tropospheric ozone plays central roles in atmospheric chem-
+istry, air quality and climate change. Unlike primary pol-
+lutants, which are emitted directly, tropospheric ozone
+forms photochemically, involving precursors such as car-
+bon monoxide (CO), volatile organic compounds (VOCs)
+and oxides of nitrogen (NOx), supplemented by transport
+from the stratosphere (e.g. Crutzen, 1974; Atkinson, 2000;
+Monks et al., 2015). It can be transported over long distances
+resulting in enhanced concentrations even in areas remote
+from the sources of precursors (Cox et al., 1975). The pho-
+tochemical production of ozone and its impacts on agricul-
+tural crops and human health are especially pronounced near
+the surface. Numerous studies have shown that elevated sur-
+face ozone levels signiﬁcantly reduce crop yields (e.g. Krupa
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+14394
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+et al., 1998; Emberson et al., 2009; Ainsworth et al., 2012;
+Wilkinson et al., 2012), in addition to having adverse human
+health effects that cause premature mortality (e.g. Bell et al.,
+2004; Jerrett et al., 2009; Anenberg et. al., 2010; Lelieveld
+et al., 2015).
+An accurate representation of anthropogenic emissions of
+ozone precursors is essential to understand the photochem-
+ical production of ozone and support policy making. While
+anthropogenic emissions have been nearly stable or decreas-
+ing over North America and Europe (e.g. Yoon and Pozzer,
+2014), there has been substantial enhancement over the east
+and south Asian regions in recent decades (e.g. Akimoto,
+2003; Ohara et al., 2007; Logan et al., 2012; Gurjar et al.,
+2016). The number of premature mortalities per year due to
+outdoor air pollution is anticipated to double by the year 2050
+as compared to the year 2010 in a business-as-usual scenario,
+predominantly in Asia (Lelieveld et al., 2015). The multi-
+pollutant index over all populated regions in the Northern
+Hemisphere shows a general increase, with south Asia being
+the major hotspot of deteriorating air quality (Pozzer et al.,
+2012).
+The growth of anthropogenic emissions over south Asia
+has regional implications and is also predicted to inﬂuence
+air quality on a hemispheric scale (Lelieveld and Dentener,
+2000). It was shown that the anthropogenic emissions and
+their subsequent photochemical degradation over south Asia
+inﬂuence air quality over the Himalayas (e.g. Ojha et al.,
+2012; Sarangi et al., 2014) and the Tibetan Plateau (Lüthi
+et al., 2015) as well as the marine environment downwind
+of India (e.g. Lawrence and Lelieveld, 2010). Additionally,
+the prevailing synoptic-scale weather patterns make this re-
+gion highly conducive to long-range export of pollutants (e.g.
+Lelieveld et al., 2002; Lawrence et al., 2003; Ojha et al.,
+2014; Zanis et al., 2014). Therefore, the accurate estimation
+of anthropogenic emissions over south Asia and their repre-
+sentation in chemical transport models are essential to quan-
+tify the effects on regional as well as global air quality.
+The Weather Research and Forecasting model with Chem-
+istry (WRF-Chem) (Grell et al., 2005; Fast et al., 2006), a re-
+gional simulation system, has been popular for use over the
+south Asian region in numerous recent studies to simulate the
+meteorology and spatiotemporal distribution of ozone and re-
+lated trace gases (e.g. Kumar et al., 2012a, b; Michael et al.,
+2013; Gupta et al., 2015; Jena et al., 2015; Ansari et al.,
+2016; Ojha et al., 2016; Girach et al., 2017). WRF-Chem
+simulations at higher spatial resolution employing regional
+emission inventories have been shown to better reproduce
+the observed spatial and temporal heterogeneities in ozone
+over this region as compared to the global models (e.g. Ku-
+mar et al., 2012b; Ojha et al., 2016). However, an evaluation
+of modelled ozone based on data from a network of stations
+across south Asia is imperative considering very large spa-
+tiotemporal heterogeneity in the distribution of ozone over
+this region (e.g. Kumar et al., 2010; Ojha et al., 2012; Kumar
+et al., 2012b) mainly resulting from heterogeneous precur-
+sor sources and population distribution. WRF-Chem simu-
+lated ozone distributions have also been utilized to assess the
+losses in crop yields, and it was suggested that the estimated
+crop losses would be sufﬁcient to feed about 94 million peo-
+ple living below the poverty line in this region (Ghude et al.,
+2014). Further, WRF-Chem has been used to estimate that
+premature mortality rate in India caused by chronic obstruc-
+tive pulmonary disease (COPD) due to surface O3 exposure
+was ∼12000 people in the year 2011 (Ghude et al., 2016).
+Despite these applications, there is room for improvement in
+modelled concentrations, as some limited studies evaluating
+ozone on diurnal scales revealed a signiﬁcant overestimation
+of noontime ozone, e.g. by as much as 20 ppbv in Kanpur
+(Michael et al., 2013) and 30 ppbv in Delhi (Gupta and Mo-
+han, 2015).
+Using WRF-Chem, Amnuaylojaroen et al. (2014) showed
+that over continental southeast Asia surface ozone mix-
+ing ratios vary little (∼4.5 %) among simulations employ-
+ing different emission inventories. A recent study by Mar
+et al. (2016) highlighted the dependence of WRF-Chem pre-
+dicted ozone air quality (over Europe) on the chosen chemi-
+cal mechanism. These results indicate the need for evaluating
+the effects of emission inventories and chemical mechanisms
+on the model performance using a network of stations across
+south Asia, which has not been carried out thus far. The main
+objectives of the present study are
+a. to evaluate WRF-Chem simulated ozone over south
+Asia, especially the diurnal variability, against recent in
+situ measurements from stations representing different
+chemical environments (urban, rural, clean, etc.);
+b. to intercompare model-simulated O3 among different
+emission inventories; and
+c. to intercompare model-simulated O3 between two ex-
+tensively used chemical mechanisms (Model for Ozone
+and Related Chemical Tracers – MOZART, and the
+second-generation Regional Acid Deposition Model –
+RADM2) with the same emission inventory.
+We focus on the pre-monsoon season (March–May) for
+the study, as O3 mixing ratios at the surface are generally
+the highest over most of south Asia during this period (Jain
+et al., 2005; Debaje et al., 2006; Reddy et al., 2010; Ojha
+et al., 2012; Gaur et al., 2014; Renuka et al., 2014; Bhuyan
+et al., 2014; Sarangi et al., 2014; Yadav et al., 2014; Sarkar
+et al., 2015). This is because photochemistry over south Asia
+is most intense during this season due to the combined ef-
+fects of high pollution loading, biomass-burning emissions
+and a lack of precipitation. The effects of biomass burn-
+ing on ozone in southern Asia have been studied by Jena
+et al. (2014), reporting O3 enhancements of 4–10 ppb (25–
+50 %) in the eastern region including Burma, 1–3 ppb (10–
+25 %) in central India and 1–7 ppb (4–10 %) in the Indo-
+Gangetic region. Further, the O3 enhancement was found to
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+www.atmos-chem-phys.net/17/14393/2017/
+
+=== PAGE 3 ===
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+14395
+be about 2–6 ppb (8–20 %) over the Bay of Bengal in March,
+which was attributed to transport from the eastern region.
+Section 2 presents the model description, including physics
+and chemistry options, emission inputs and the observational
+data. Model evaluation focussing on the effects of different
+emission inventories on ozone is presented in Sect. 3. The
+intercomparison between the RADM2 and MOZART chem-
+ical mechanisms is discussed in Sect. 4. The subregional
+and south Asian domain evaluation and recommendations on
+model conﬁguration are provided in Sect. 5, followed by the
+summary and conclusions drawn from the study in Sect. 6.
+The abbreviations and acronyms used in this paper are listed
+in Table 1.
+2
+Methodology
+2.1
+WRF-Chem
+In this study, we use the Weather Research and Forecasting
+model coupled with chemistry (WRF-Chem version 3.5.1),
+which is an online mesoscale model capable of simulat-
+ing meteorological and chemical processes simultaneously
+(Grell et al., 2005; Fast et al., 2006). The model domain
+(Fig. 1) is deﬁned on a Mercator projection and is centred
+at 22◦N, 83◦E with 274 and 352 grid points in the east–
+west and north–south directions, respectively, at the hori-
+zontal resolution of 12km × 12km. The land use dataset
+is incorporated from the US Geological Survey (USGS)
+based on 24 land use categories. The ERA-Interim reanalysis
+dataset from ECMWF (http://www.ecmwf.int/en/research/
+climate-reanalysis/browse-reanalysis-datasets), archived at
+the horizontal resolution of about 0.7◦and temporal reso-
+lution of 6 h, is used to provide the initial and lateral bound-
+ary conditions for the meteorological calculations. All sim-
+ulations in the study have been conducted for the period of
+26 February–31 May 2013 at a time step of 72 s. The model
+output is stored every hour for analysis. The ﬁrst 3 days of
+model output have been discarded as model spin-up.
+Radiative transfer in the model has been represented us-
+ing the Rapid Radiative Transfer Model (RRTM) longwave
+scheme (Mlawer, 1997) and the Goddard shortwave scheme
+(Chou and Suarez, 1994). Surface physics is parameter-
+ized using the uniﬁed Noah land surface model (Tewari
+et al., 2004) along with ETA similarity option (Monin
+and Obukhov, 1954; Janjic, 1994, 1996), and the planetary
+boundary layer (PBL) is based on the Mellor–Yamada–Janjic
+(MYJ) scheme (Mellor and Yamada, 1982; Janjic, 2002). The
+cloud microphysics is represented by the Lin et al. scheme
+(Lin et. al., 1983), and cumulus convection is parameter-
+ized using the Grell 3-D ensemble scheme (Grell, 1993;
+Grell and Devenyi, 2002). Four-dimensional data assimila-
+tion (FDDA) is incorporated for nudging to limit the drift in
+the model-simulated meteorology from the ERA-Interim re-
+analysis (Stauffer and Seaman, 1990; Liu et al., 2008). Hor-
+Figure 1. Simulation domain showing terrain height (in metres) and
+observation sites. The white region indicates that the terrain height
+is equal to or exceeds 1 km. The domain is subdivided into ﬁve re-
+gions, i.e. North (N), south (S), east (E), west (W) and central (C),
+as shown by red rectangles.
+izontal winds are nudged at all vertical levels, whereas tem-
+perature and water vapour mixing ratios are nudged above
+the PBL (Stauffer et al., 1990, 1991). The nudging co-
+efﬁcients for temperature and horizontal winds are set as
+3 × 10−4 s−1 and as 10−5 s−1 for water vapour mixing ratio
+(Otte, 2008).
+This study utilizes two different chemical mechanisms:
+RADM2 (Stockwell et al., 1990) and MOZART-4 (Em-
+mons et al., 2010). RADM2 chemistry includes 63 chem-
+ical species participating in 136 gas-phase and 21 photol-
+ysis reactions. MOZART chemistry includes 81 chemical
+species participating in 159 gas-phase and 38 photolysis re-
+actions. Aerosols are represented using the Modal Aerosol
+Dynamics Model for Europe/Secondary Organic Aerosol
+Model (MADE/SORGAM) (Ackermann et al., 1998; Schell
+et al., 2001) with RADM2 and Global Ozone Chemistry
+Aerosol Radiation and Transport (GOCART) (Chin et al.,
+2000) with MOZART. The photolysis rates are calculated us-
+ing the Fast-J photolysis scheme (Wild et al., 2000) in the
+RADM2 simulations and the Madronich Fast Tropospheric
+Ultraviolet-Visible (FTUV) scheme in the MOZART sim-
+ulation. In WRF-Chem, the Madronich FTUV photolysis
+scheme uses climatological O3 and O2 overhead columns.
+The treatment of dry deposition process also differs between
+RADM2 and MOZART due to differences in Henry’s law
+coefﬁcients and diffusion coefﬁcients. The chemical initial
+and lateral boundary conditions are provided from 6-hourly
+ﬁelds from MOZART-4/GEOS5 (http://www.acom.ucar.edu/
+wrf-chem/mozart.shtml).
+www.atmos-chem-phys.net/17/14393/2017/
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+
+=== PAGE 4 ===
+14396
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+Table 1. Abbreviations and acronyms.
+EDGAR
+Emissions Database for Global Atmospheric Research
+HTAP
+Hemispheric Transport of Air Pollution
+IGP
+Indo-Gangetic Plain
+IST
+Indian Standard Time
+INTEX-B
+Intercontinental Chemical Transport Experiment phase B
+MB
+Mean bias
+MOZART
+Model for Ozone and Related Chemical Tracers
+NMB
+Normalized mean bias
+PBL
+Planetary boundary layer
+RMSD
+Centred root mean square difference
+RRTM
+Rapid Radiative Transfer Model
+SEAC4RS
+Southeast Asia Composition, Cloud, Climate Coupling Regional Study
+WRF-Chem
+Weather Research and Forecasting model coupled with chemistry
+2.2
+Emission inputs
+This study utilizes three different inventories for the anthro-
+pogenic emissions: the Emissions Database for Global At-
+mospheric Research – Hemispheric Transport of Air Pollu-
+tion (EDGAR-HTAP), the Intercontinental Chemical Trans-
+port Experiment phase B (INTEX-B) and the Southeast
+Asia Composition, Cloud, Climate Coupling Regional Study
+(SEAC4RS), which are brieﬂy described here. The HTAP in-
+ventory (Janssens-Maenhout et al., 2015) for anthropogenic
+emissions (http://edgar.jrc.ec.europa.eu/htap_v2/index.php?
+SECURE=_123) available for the year 2010 has been used.
+The HTAP inventory has been developed by complement-
+ing various regional emissions with EDGAR data, in which
+Asian region including India is represented by the Model In-
+tercomparison Study for Asia (MICS-Asia) inventory, which
+is at a horizontal resolution of 0.25◦× 0.25◦(Carmichael
+et al., 2008). The resultant global inventory is regridded at the
+spatial resolution of 0.1◦× 0.1◦and temporal resolution of
+1 month. HTAP includes emissions of CO, NOx, SO2, non-
+methane volatile organic compounds (NMVOCs), particulate
+matter (PM), black carbon (BC) and organic carbon (OC)
+from power, industry, residential, agriculture, ground trans-
+port and shipping sectors. The INTEX-B inventory (Zhang
+et al., 2009), developed to support the INTEX-B ﬁeld cam-
+paign by the National Aeronautics and Space Administration
+(NASA) in spring 2006, is the second inventory used in this
+study. It provides total emissions for the year 2006 at a hor-
+izontal resolution of 0.5◦× 0.5◦. The emission sectors in-
+clude power generation, industry, residential and transporta-
+tion. The SEAC4RS inventory (Lu and Streets, 2012), pre-
+pared for the NASA SEAC4RS ﬁeld campaign, is the third
+inventory used in this study. It provides total emissions for
+the year 2012 at a spatial resolution of 0.1◦×0.1◦. SEAC4RS
+and INTEX-B did not cover regions in the north-western part
+of the domain, and therefore we complemented this region
+(longitude < 75◦E and latitude > 25◦N) by HTAP emission
+data. The emissions of CO, NMVOCs and NOx emissions
+among the three emission inventories, as included in the sim-
+ulations, are shown in Fig. 2. Table 2 provides estimates of
+total emissions over different regions (as deﬁned in Fig. 1)
+from the three inventories. The total emissions over all re-
+gions show that HTAP has about 43 % higher and SEAC4RS
+about 46 % higher NOx emissions compared to the INTEX-
+B inventory. Also, HTAP has about 37 % higher VOC emis-
+sions compared to SEAC4RS and about 49 % higher com-
+pared to the INTEX-B inventory. Hence, SEAC4RS, the most
+recent inventory of the three, has similar total NOx emis-
+sions to those in HTAP but the total VOC source is closer to
+INTEX-B, which is the oldest of the three inventories. Con-
+sidering the non-linear dependence of O3 formation on pre-
+cursors, numerical experiments are necessary to assess the
+inﬂuence of such large differences among the inventories.
+The emissions from biomass burning are included using the
+Fire Inventory from NCAR (FINN) version 1.0 (Wiedinmyer
+et al., 2011). The Model of Emissions of Gases and Aerosols
+from Nature (MEGAN) is used to include the biogenic emis-
+sions (Guenther et al., 2006) in the model.
+The HTAP inventory is available at monthly temporal res-
+olution, while INTEX-B and SEAC4RS are available as an-
+nual averages; however, seasonal variability in anthropogenic
+emissions may not have a major effect in this study as we fo-
+cus here on spring (pre-monsoon), for which monthly emis-
+sions are similar to the annual mean (seasonal factor close
+to unity) (Fig. S1 in the Supplement; also see Fig. 2b in
+Kumar et al., 2012b). Nevertheless, seasonal inﬂuence dur-
+ing spring is strongest for biomass-burning emissions, which
+have been accounted for. The emissions from all inventories
+were injected in the lowest model layer. The diurnal proﬁles
+of the anthropogenic emissions of ozone precursors, speciﬁc
+to south Asia, are not available. A sensitivity simulation im-
+plementing the diurnal emission proﬁle available for Europe
+(Mar et al., 2016 and references therein) showed a little im-
+pact on predicted noontime ozone over south Asia (Fig. S2).
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+www.atmos-chem-phys.net/17/14393/2017/
+
+=== PAGE 5 ===
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+14397
+Table 2. Subregional estimates of anthropogenic emissions (in million molh−1) in the three emission inventories used.
+HTAP
+INTEX-B
+SEAC4RS
+Region
+NOx
+NMVOC
+CO
+NOx
+NMVOC
+CO
+NOx
+NMVOC
+CO
+North
+8.1
+14.0
+110.0
+6.3
+10.0
+96.1
+8.7
+10.7
+86.9
+East
+5.8
+10.1
+102.9
+6.0
+6.9
+78.8
+6.7
+8.2
+72.4
+West
+2.9
+4.6
+31.0
+1.8
+2.1
+24.7
+3.7
+2.9
+24.3
+Central
+4.6
+4.2
+44.6
+2.0
+2.9
+34.7
+4.9
+3.1
+26.2
+South
+5.4
+5.8
+37.2
+2.7
+4.1
+46.2
+3.5
+3.4
+28.3
+Total
+26.8
+38.7
+325.7
+18.8
+26.0
+280.5
+27.5
+28.3
+238
+Figure 2. Comparison of (a) CO, (b) NMVOC and (c) NOx emissions between the three inventories used (see Sect. 2.2 for description).
+2.3
+Simulations
+We have conducted four different numerical simulations, as
+summarized in Table 3 and brieﬂy described here. Three
+simulations correspond to three different emission invento-
+ries (HTAP, INTEX-B and SEAC4RS) for the anthropogenic
+emissions of ozone precursors, employing the RADM2
+chemical mechanism. These simulations are named HTAP-
+RADM2, INTEX-RADM2 and S4RS-RADM2, respectively.
+The emissions of aerosols have been kept the same (HTAP)
+among these three simulations and aerosol–radiation feed-
+back has been switched off to speciﬁcally identify the effects
+www.atmos-chem-phys.net/17/14393/2017/
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+
+=== PAGE 6 ===
+14398
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+of emissions of O3 precursors on modelled ozone. An ad-
+ditional simulation (HTAP-MOZ) has been conducted to in-
+vestigate the sensitivity of ozone to the employed chemical
+mechanism (MOZART vs. RADM2) by keeping the emis-
+sions ﬁxed to HTAP.
+2.4
+Observational dataset
+Previous studies have shown that WRF-Chem accurately re-
+produces the synoptic-scale meteorology over the Indian re-
+gion, justifying its use for atmospheric chemical simulations
+(e.g. Kumar et al., 2012a). Further, nudging towards reanaly-
+sis data limits deviations in simulated meteorology (e.g. Ku-
+mar et al., 2012a; Ojha et al., 2016; Girach et al., 2017). Nev-
+ertheless, we include an evaluation of model-simulated wa-
+ter vapour, temperature and wind speed against radiosonde
+observations (Fig. S3). Vertical proﬁles of the monthly aver-
+age (April) water vapour mixing ratio (gKg−1), temperature
+(◦C) and horizontal wind speed (ms−1) have been obtained
+from radiosonde data (available at http://weather.uwyo.edu/
+upperair/sounding.html) for evaluation of modelled meteo-
+rology over Delhi (in north India), Bhubaneswar (in east In-
+dia) and Ahmedabad (in west India). We ﬁnd that model-
+simulated meteorology is in good agreement (within 1 stan-
+dard deviation (SD) variability) with the observations.
+Surface ozone data are acquired from various studies and
+sources, as given in Table 4. In general, surface O3 mea-
+surements over these stations have been conducted using
+the well-known technique of UV light absorption by ozone
+molecules at about 254 nm, making use of the Beer–Lambert
+law. The accuracy of these measurements is reported to be
+about 5 % (Kleinmann et al., 1994). The response time of
+such instruments is about 20 s and instruments have a lower
+detection limit of 1 ppbv (Ojha et al., 2012). Here, we have
+used the hourly and monthly average data for the model
+evaluation. The details of the instrument and calibrations
+at individual stations can be found in the references given
+in Table 4. It is to be noted that most of the observa-
+tions are conducted generally inside the campuses of uni-
+versities/institutes, reasonably away from the direct road-
+side emissions/exhaust (see references provided in Table 4)
+and therefore not inﬂuenced by concentrated local pollution
+sources.
+As simultaneous measurements at different stations are
+very sparse over south Asia, the model evaluation has often
+been conducted using observations of the same season/month
+of a different year (e.g. Kumar et al., 2012b, 2015; Ojha
+et al., 2016). However, to minimize the effect of temporal
+differences, we preferentially used measurements of recent
+years; i.e. the observations at the stations used in this study
+are for the period of 2009–2013. For four stations – Delhi
+(north India), Jabalpur (central India), Pune (west India) and
+Thumba (south India) – the observations and simulations are
+for the same year (2013). Finally, we investigated the effects
+of temporal differences on the results and model biases pre-
+sented here by conducting another simulation for a different
+year (2010) (Fig. S4).
+There is also a need to evaluate precursor mixing ratios
+over the region to further reduce uncertainties in modelled
+ozone over south Asia. However, very limited data are avail-
+able for ozone precursors in India and adjacent countries (es-
+pecially for NMVOCs). We include an evaluation of mod-
+elled NOx, ethane and ethene mixing ratios against several
+recent observations in the Supplement (see Table S1). More
+sensitive techniques (e.g. blue light converter for NO2) in fu-
+ture would provide better insights into model performance in
+reproducing NOx over India.
+3
+Effects of emission inventories
+3.1
+Spatial distribution of ozone
+The
+spatial
+distribution
+of
+WRF-Chem
+simulated
+24 h monthly average ozone during April is shown in
+Fig. 3a for the three different emission inventories (HTAP,
+INTEX and SEAC4RS). Generally, the months of March
+and May are marked with seasonal transition from winter to
+summer and summer to monsoon, respectively. Hence, the
+month of April is chosen to represent the pre-monsoon sea-
+son, as it is not inﬂuenced by these seasonal transitions, and
+the observational data are available for a maximum number
+of stations during this month for the comparison. The 24 h
+average ozone mixing ratios are found to be 40–55 ppbv over
+most of the Indian subcontinent for all the three inventories.
+Model-simulated ozone levels over the coastal regions are
+also similar (30–40 ppbv) among the three inventories. The
+highest ozone mixing ratios (55 ppbv and higher) predicted
+in the south Asian region are found over northern India
+and the Tibetan Plateau. The WRF-Chem simulated spatial
+distributions of average ozone shown here are in agreement
+with a previous evaluation study over south Asia (Kumar
+et al., 2012b). Further, it is found that qualitatively as well
+as quantitatively the HTAP, INTEX-B and SEAC4RS can
+lead to very similar distributions of 24 h average ozone over
+most of the south Asian region. The 24 h monthly average
+ozone from observations is superimposed on the model
+results in Fig. 3a for comparison. WRF-Chem simulated
+distributions of average O3 are in general agreement with
+the observational data (Fig. 3a), except at a few stations near
+coasts (e.g. Kannur and Thumba) and in complex terrain
+(Pantnagar and Dibrugarh). In contrast to the distribution
+of 24 h average O3, the noontime (11:30–16:30 IST) O3
+mixing ratios over continental south Asia exhibit signiﬁcant
+differences among the three emission inventories (Fig. 3b).
+HTAP clearly leads to higher noontime O3 mixing ratios, the
+difference being up to 10 ppbv over the Indo-Gangetic Plain
+(IGP), 20 ppbv over central India and 30 ppbv over southern
+India, compared to INTEX-B and SEAC4RS. The mean bias
+(MB) (model–observation) for 24 h and noontime average
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+www.atmos-chem-phys.net/17/14393/2017/
+
+=== PAGE 7 ===
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+14399
+Table 3. A brief description of the different WRF-Chem simulations conducted. “Sr. no.” indicates the serial number.
+Sr. no.
+Simulation
+Emission
+Year of emission
+Spatial resolution of
+Chemical
+name
+inventory
+emission inventory
+inventory
+mechanism
+1
+HTAP-RADM2
+HTAP
+2010
+0.1◦× 0.1◦
+RADM2
+2
+INTEX-RADM2
+INTEX-B
+2006
+0.5◦× 0.5◦
+RADM2
+3
+S4RS-RADM2
+SEAC4RS
+2012
+0.1◦× 0.1◦
+RADM2
+4
+HTAP-MOZ
+HTAP
+2010
+0.1◦× 0.1◦
+MOZART-4
+Table 4. List of observation sites and data sources used. Site nomenclature in brackets in column 1 is used in Figs. 1, 5, 6, 9 and 10.
+Site
+Type
+Latitude
+Longitude
+Altitude
+Data period
+Reference
+(m a.s.l)
+Mohali (MOH)
+Urban
+30.7◦N
+76.7◦N
+310
+May 2012
+Sinha et al. (2014)
+Nainital (NTL)
+Highly complex
+29.37◦N
+79.45◦E
+1958
+Apr 2011
+Sarangi et al. (2014)
+Pantnagar (PNT)
+Urban/complex
+29.0◦N
+79.5◦E
+231
+Apr 2009–2011
+Ojha et al. (2012)
+Delhi (DEL)
+Urban
+28.65◦N
+77.27◦E
+220
+Apr 2013
+SAFAR data
+Dibrugarh (DBG)
+Rural/complex
+27.4◦N
+94.9◦E
+111
+Apr 2010–2013
+Bhuyan et al. (2014)
+Kanpur (KNP)
+Urban
+26.46◦N
+80.33◦E
+125
+Mar–May 2010–2013
+Gaur et al. (2014)
+Udaipur (UDP)
+Urban
+24.58◦N
+73.68◦E
+598
+Apr 2010
+Yadav et al. (2014)
+Jabalpur (JBL)
+Complex
+23.17◦N
+79.92◦E
+411
+Apr 2013
+Sarkar et al. (2015)
+Ahmedabad (ABD)
+Urban
+23.03◦N
+72.58◦E
+53
+May 2011
+Mallik et al. (2015)
+Bhubaneswar (BBR)
+Urban
+21.25◦N
+85.25◦E
+45
+Mar–May 2010
+Mahapatra et al. (2012)
+Pune (PUN)
+Urban
+18.54◦N
+73.81◦E
+559
+Mar–May 2013
+SAFAR data; Beig et al. (2007)
+Anantapur (ANP)
+Rural
+14.62◦N
+77.65◦E
+331
+Apr 2009
+Reddy et al. (2010)
+Gadanki (GDK)
+Rural
+13.48◦N
+79.18◦E
+375
+Mar–May 2010–2011
+Renuka et al. (2014)
+Kannur (KNR)
+Rural/coastal
+11.9◦N
+75.4◦E
+5
+Apr 2010
+Nishanth et al. (2012)
+Thumba/Trivendrum (TRI)
+Urban/coastal
+8.55◦N
+77◦E
+3
+Apr 2009
+David et al. (2011)
+ozone at individual stations is provided in the Supplement
+(Tables S2 and S3). A sensitivity simulation is conducted to
+reveal the inﬂuence of a different cumulus parameterization
+(Kain–Fritsch scheme) on our conclusions. The differences
+in the modelled surface ozone mixing ratios over most of
+the Indian domain are found to be within ±5 % (Fig. S5).
+The relatively large differences over some of the Indian
+region indicate that the Kain–Fritsch scheme tends to predict
+higher surface ozone mixing ratios relative to the base run
+(incorporating Grell 3-D ensemble scheme), which would
+only add up to biases in the original runs. Therefore, our
+conclusions are not affected.
+The net photochemical O3 production rate (ppbvh−1)
+from sunrise to noontime (06:30–12:30 IST), when most of
+the photochemical buildup of ozone takes place leading to
+its peak noontime mixing ratio, has been calculated utiliz-
+ing the chemical tendencies in WRF-Chem (Barth et al.,
+2012; Girach et al., 2017). A comparison of monthly av-
+erage O3 production rates among the three inventories is
+shown in Fig. 4. As seen also from the O3 mixing ratios
+(Fig. 3b), the HTAP emissions result in faster O3 produc-
+tion (∼9 ppbvh−1) throughout the IGP region. The highest
+O3 production rates for INTEX-B and SEAC4RS inventories
+are simulated only in the east Indian regions including the
+eastern parts of the IGP. It is noted that the rate of O3 produc-
+tion is lower (4–8 ppbvh−1) over most of the south-western
+Figure 3. Monthly (April) average surface ozone calculated for (a)
+24 h and (b) noontime (11:30–16:30 IST). The average ozone mix-
+ing ratios (ppbv) from observations are also shown for comparison
+on the same colour scale. Note the difference in colour scales in the
+top and bottom rows.
+IGP for the INTEX-B and SEAC4RS inventories. Differ-
+ences are also found over the southern Indian region with
+stronger ozone production in HTAP, followed by INTEX-B
+and SEAC4RS.
+www.atmos-chem-phys.net/17/14393/2017/
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+
+=== PAGE 8 ===
+14400
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+Figure 4. Net daytime surface ozone chemical tendency (in ppbvh−1) for the month of April during 06:30–12:30 IST.
+Figure 5. Net daytime surface CH2O to NOy ratio in simulations with different inventories for the month of April during 06:30–12:30 IST.
+Figure 5 provides insight into the spatial distribution of
+O3 production regimes estimated through the CH2O/NOy
+ratio (Geng et al., 2007; Kumar et al., 2012b), calculated
+during 06:30–12:30 IST, to help explain the differences in
+modelled ozone mixing ratios among the three simulations.
+The metric CH2O/NOy, as described by Sillman (1995), is
+suggested to be a useful diagnostic to determine the ozone
+production regime. Sillman (1995) evaluated the correla-
+tion between O3–NOx–VOC sensitivity predicted by pho-
+tochemical model and CH2O/NOy ratio. The correlation
+has been derived combining results from serial computa-
+tions with the model by varying the anthropogenic and bio-
+genic emissions, and meteorology. The method has been suc-
+cessfully employed in investigating ozone distribution over
+south Asia (Kumar et al., 2012b), east Asia (Geng et al.,
+2007; Tie et al., 2013) and Europe (Mar et al., 2016). Tie
+et al. (2013) reported similarities between the results based
+on the CH2O/NOy ratio and those following another method
+described by Kleinmann et al. (2003) over Shanghai. A value
+of 0.28 for the CH2O/NOy ratio is suggested to be the tran-
+sitional value from the VOC-limited regime to NOx-limited
+regime. The spatial distribution of regimes in all simulations
+in the present study is largely consistent with the ﬁndings
+of Kumar et al. (2012b) although the latter performed the
+analysis for afternoon hours (11:30–14:30 IST). The S4RS-
+RADM2 simulation predicts the entire IGP to be VOC sen-
+sitive, whereas in the HTAP-RADM2 and INTEX-RADM2
+simulations, though the north-west IGP and eastern IGP are
+VOC sensitive, the central IGP is mostly NOx limited. The
+coastal regions are also predicted to be VOC limited in all the
+three simulations. With the north-western IGP being VOC
+limited in all simulations, the noontime ozone mixing ratios
+are found to be higher in this region in the HTAP-RADM2
+simulation because of high NMVOC emissions in the HTAP
+inventory as evident from Fig. 2 and Table 2. Similar differ-
+ences are also apparent in southern India.
+Some of the ozone precursors (NOx/NOy, ethane and
+ethene) are also compared between the model and recent
+measurements over few stations (Table S1). Signiﬁcant dif-
+ferences are seen in model-simulated NOx mixing ratios
+among different emission inventories (e.g. 6.5–30.5 ppbv at
+Kanpur) over the urban stations in the IGP. The model typ-
+ically overestimated NOx mixing ratios at Delhi except in
+the INTEX-RADM2 simulation, which showed an agree-
+ment with observations within 1 SD. Total nitrogen oxides
+(NOy) showed relatively similar levels among different in-
+ventories (2.7–3.2 ppbv) at a high-altitude station (Nainital)
+in north India and were only slightly higher than the observed
+mean (1.8 ± 1.6 ppbv). In contrast with the stations in north-
+ern India, NOx levels over a rural station (Udaipur) in west-
+ern India are underestimated by a factor of 4. On the other
+hand, modelled ethane mixing ratios are underpredicted by
+a factor of about 2, whereas modelled ethene mixing ra-
+tios agree relatively well with observed values at Nainital in
+INTEX-RADM2 and S4RS–RADM2 as compared to HTAP-
+RADM2. More in situ observations, especially of ozone pre-
+cursors, may provide better insights into the performance
+of the numerical models and employed emission inventories
+over this region.
+In summary, these results show similar 24 h average ozone
+distributions but large differences in the ozone buildup un-
+til noon. The net photochemical ozone production in the
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+www.atmos-chem-phys.net/17/14393/2017/
+
+=== PAGE 9 ===
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+14401
+morning hours (06:30–12:30 IST) is shown to be sensitive to
+the different inventories over this region, which is attributed
+to differences in total NOx and/or NMVOC emissions. We
+therefore suggest that a focus on 24 h averages only would
+be insufﬁcient to evaluate the ozone budget and implications
+for human health and crop yield. Next, we compare the mod-
+elled diurnal ozone variations from three inventories with in
+situ measurements over 15 stations across south Asia.
+3.2
+Diurnal variation
+A comparison of WRF-Chem simulated diurnal ozone vari-
+ability with recent in situ measurements over a network of
+15 stations in the south Asian region is shown in Fig. 6.
+WRF-Chem is found to successfully reproduce the char-
+acteristic diurnal ozone patterns observed over the urban
+(e.g. Mohali, Delhi, Kanpur, Ahmedabad, Bhubaneswar and
+Pune) and rural (e.g. Anantapur, Gadanki) stations, indicat-
+ing strong ozone buildup from sunrise to noontime and the
+predominance of chemical titration (by NO) and deposition
+losses during the night. In general, WRF-Chem captures the
+daily amplitude of O3 changes at relatively cleaner and high-
+altitude stations, typically showing less pronounced diurnal
+variability, such as Nainital in the Himalayas, although with
+differences in timing when the model and observations at-
+tain minimum ozone mixing ratios, thus leading to relatively
+low correlation coefﬁcients (see later in the text). The diur-
+nal variability in O3 indicated by 1O3, i.e. the difference
+between diurnal mean and hourly values, is further com-
+pared between the model and observations at all the stations
+(Fig. S6). This comparison intends to focus more on evaluat-
+ing the model’s ability to reproduce different diurnal patterns
+over urban, rural and clean chemical environments and mini-
+mizing the representation of absolute ozone levels. It is seen
+that model successfully captures the observed variability in
+ozone at most of the sites in this region. However, a limi-
+tation is noticed in resolving the stations well in the vicin-
+ity of complex terrain (such as in Jabalpur), attributed to the
+stronger spatial heterogeneity due to forests, hills and moun-
+tains within a small area (Sarkar et al., 2015).
+To brieﬂy evaluate the possible effects due to the differ-
+ence in meteorological year between the model and observa-
+tions, we repeated the HTAP-RADM2 simulation for a dif-
+ferent year (2010) as shown in the Supplement (Fig. S4).
+The effect of changing the meteorological year in the model
+simulation is generally small (mostly within ±3 ppbv in
+3 years), except at a few stations in the north (Nainital and
+Pantnagar) and east (Bhubaneswar). The effect is seen to
+vary from 4.8 to 6 ppbv (in 3 years) at these three stations.
+These differences are found to be associated with the inter-
+annual variations in the regional and transported biomass-
+burning emissions, as seen from MODIS ﬁre counts and
+MOZART/GEOS5 boundary conditions (not shown here).
+The model ability to reproduce diurnal variations at all sta-
+tions is summarized using a Taylor diagram (Taylor, 2001)
+in Fig. 7. The statistics presented are normalized SD, nor-
+malized centred root mean square difference (RMSD) and
+the correlation coefﬁcient. The normalization of both SD
+and RMSD is done using the SD of the respective obser-
+vational data. The point indicated as “REF” represents the
+observational data against which the model results are eval-
+uated. WRF-Chem simulations show reasonable agreement
+with observations showing correlation coefﬁcients generally
+greater than 0.7 for most sites. The locations such as Nainital
+and Jabalpur for which r values are lower (0.3–0.7) are asso-
+ciated with unresolved complex terrain, as mentioned earlier.
+Note that the Taylor diagram has been used to present eval-
+uation statistics for a general overview and intercomparison,
+i.e. how the model reproduces the diurnal variation at differ-
+ent stations, irrespective of the emission inventory.
+4
+Effects of chemical mechanism (RADM2 vs.
+MOZART)
+Choice of chemical mechanisms in the regional models can
+also be an important element in the prediction of ozone. In-
+clusion of additional chemical species along with insufﬁcient
+information on region-speciﬁc speciation factors could in-
+duce uncertainties to the predicted ozone. Further, in order to
+reduce the computational costs most chemical mechanisms
+in the models make use of the lumping approach to reduce
+the number of chemical reactions, thus avoiding treatment of
+all chemical species (Zaveri et al., 1999; Sarkar et al., 2016).
+In addition, different reaction rate constants, photolysis and
+dry deposition schemes used in the mechanisms are some
+of the factors leading to the uncertainties. A recent WRF-
+Chem evaluation over Europe showed better agreement with
+in situ measurements when the MOZART chemical mecha-
+nism was employed, compared to RADM2 (Mar et al., 2016).
+Following up on this, here we compare modelled ozone mix-
+ing ratios obtained with these two extensively used chemical
+mechanisms over south Asia: RADM2 (e.g. Michael et al.,
+2013; Ojha et al., 2016; Girach et al., 2017) and MOZART
+(e.g. Ghude et al., 2014, 2016), by keeping the same in-
+put emission inventory (HTAP). In the present study, the
+photolysis rates are calculated using the Fast-J photolysis
+scheme (Wild et al., 2000) in RADM2 simulations and the
+Madronich FTUV scheme in the MOZART simulation. In
+WRF-Chem, the Madronich FTUV photolysis scheme uses
+climatological O3 and O2 overhead columns. The treatment
+of dry deposition process also differs between RADM2 and
+MOZART due to differences in Henry’s law coefﬁcients and
+diffusion coefﬁcients. Thus, the following sensitivity analy-
+sis is aimed at exploring if the use of the more detailed chem-
+ical mechanism of MOZART could improve the model per-
+formance.
+www.atmos-chem-phys.net/17/14393/2017/
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+
+=== PAGE 10 ===
+14402
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+Figure 6. Comparison of monthly average diurnal variation of surface ozone simulated using different emission inventories at various
+observation sites. The observational data are available for the period indicated in the ﬁgure, whereas all model simulations are for the
+year 2013. Error bars represent the temporal standard deviations (SDs) of the monthly averages. All model simulations are with RADM2
+chemistry.
+4.1
+Spatial distribution of surface O3
+The WRF-Chem simulated spatial distributions of 24 h av-
+erage and noontime average surface ozone are compared in
+Fig. 8. The monthly values of the 24 h and noontime ozone
+mixing ratios from measurements are also shown. Overall,
+the average ozone mixing ratios over south Asia are sim-
+ulated to be higher with the MOZART chemical mecha-
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+www.atmos-chem-phys.net/17/14393/2017/
+
+=== PAGE 11 ===
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+14403
+Figure 7. Taylor diagram with summary model statistics (r, nor-
+malized SD and RMSD) at all sites. The correlation is the cosine of
+the angle from the horizontal axis, the root mean square difference
+is the distance from the reference point (REF) and the SD is the
+distance from the origin.
+nism compared to RADM2, which is consistent with the
+results of Mar et al. (2016) for the European domain. The
+24 h average ozone mixing ratios over India simulated with
+MOZART chemistry are found to be higher than those with
+RADM2 chemistry, especially over the eastern Indian re-
+gion (∼60 ppbv and more for MOZART compared to ∼40–
+55 ppbv for RADM2). Average ozone levels over the coastal
+regions are found to be similar between the two mechanisms
+(30–40 ppbv). MOZART chemistry also predicts high 24 h
+average ozone mixing ratios (55 ppbv and higher) over the
+Tibetan Plateau region, similar to RADM2. A striking dif-
+ference between the two chemical mechanisms is found over
+the marine regions adjacent to south Asia (Bay of Bengal and
+northern Indian Ocean), with MOZART predicting signiﬁ-
+cantly higher 24 h average ozone levels (35–50 ppbv) com-
+pared to RADM2 (25–40 ppbv). A comparison of noontime
+average ozone distributions between the two chemical mech-
+anisms shows that MOZART predicts higher ozone concen-
+trations than RADM2 over most of the Indian region by
+about 5–20 ppbv, except over western India. The differences
+are up to 20 ppbv and more over the southern Indian re-
+gion, highlighting the impacts of chemical mechanisms on
+modelled ozone in this region. The mean bias (MB) values
+(model-observation) for 24 h and noontime average ozone at
+individual stations is provided in the Supplement (Tables S2
+and S3).
+Figure 9a shows a comparison of the monthly average
+chemical O3 tendency (ppbvh−1) from 06:30 to 12:30 IST.
+In contrast with average O3 mixing ratios, which were found
+to be higher in HTAP-MOZ, the net O3 production rates at
+the surface are higher in HTAP-RADM2 over most of the do-
+main, especially in the IGP and central India. The net O3 pro-
+duction rates at the surface with HTAP-RADM2 are found
+to be 6 to 9 ppbvh−1 and more over the IGP, whereas these
+values are generally lower in HTAP-MOZ (4–8 ppbvh−1),
+except in the north-eastern IGP (> 9 ppbvh−1). Figure 9b
+shows the sum of the chemical tendency and vertical mixing
+tendency at the surface for the HTAP-RADM2 and HTAP-
+MOZ. Analysis of the vertical mixing tendency revealed that
+higher surface ozone mixing ratios in the MOZART simula-
+tion are due to mixing with ozone-rich air from aloft. In the
+HTAP-RADM2 simulation, vertical mixing dilutes the effect
+of strong chemical surface ozone production. Further anal-
+ysis of vertical distributions of chemical O3 tendencies re-
+veals stronger photochemical production of ozone aloft with
+MOZART compared to RADM2 (Fig. S7). This leads to
+higher ozone mixing ratios aloft in MOZART simulations.
+A sensitivity simulation is conducted using a different PBL
+parameterization (Yonsei University scheme) to examine its
+inﬂuence on our conclusions. Comparison of monthly aver-
+age (in April) planetary boundary layer heights between the
+two PBL schemes revealed that the differences are mostly
+within ±150 m with Yonsei scheme generally resulting in
+higher PBL heights over India (Fig. S9). Nevertheless, the
+chemical tendencies combined with vertical mixing tenden-
+cies of surface O3 are found to be nearly similar with Yonsei
+scheme (Fig. S10) as in the base runs using the MYJ scheme
+(Fig. 9b) with MOZART still producing higher ozone aloft
+(not shown) as in the original runs. Thus, changing the PBL
+scheme still results in production of more ozone aloft in
+MOZART, which is getting mixed with near surface air,
+which corroborates that our conclusions are not affected.
+Mar et al. (2016) showed that RADM2 exhibits greater
+VOC sensitivity than MOZART (i.e. producing higher
+changes in ozone given a perturbation in VOC emissions)
+under noontime summer conditions over Europe. This is con-
+sistent with our ﬁndings as well, that the net surface pho-
+tochemical ozone production is greater for HTAP-RADM2
+than for HTAP-MOZART, given the high VOC emissions in
+the HTAP inventory. At the surface, the MOZART mecha-
+nism predicts larger areas of VOC-sensitivity (as diagnosed
+by the CH2O/NOy indicator, Fig. 10) and lower net photo-
+chemical ozone production than RADM2. With increasing
+altitude, both the HTAP-RADM2 and HTAP-MOZART sim-
+ulations show a general increase of CH2O/NOy over India;
+i.e. the chemistry tends to exhibit increased NOx sensitivity
+with increasing height (Fig. S11). At model levels above the
+surface, HTAP-MOZART shows greater net photochemical
+production of ozone than HTAP-RADM2 (Fig. S7), which
+is what Mar et al. (2016) have also reported for the sur-
+face O3 over Europe. When these effects are combined, mix-
+ing leads to higher surface ozone mixing ratios for HTAP-
+MOZART than for HTAP-RADM2. A sensitivity simulation
+using a different photolysis scheme (Madronich TUV photol-
+ysis scheme) with HTAP-RADM2 setup revealed similar sur-
+face ozone mixing ratios and chemical tendencies at various
+www.atmos-chem-phys.net/17/14393/2017/
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+
+=== PAGE 12 ===
+14404
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+Figure 8. Monthly (April) average surface ozone calculated for (a)
+24 h and (b) noontime (11:30–16:30 IST), comparing the chemical
+mechanisms (RADM2 and MOZART). The average ozone mixing
+ratios (ppbv) from observations are also shown for comparison on
+the same colour scale. Note the difference in colour scales in the top
+and bottom rows.
+Figure 9. Average (a) net daytime surface ozone chemical tendency
+(in ppbvh−1) (b) net daytime surface ozone chemical + vertical
+mixing tendency (in ppbvh−1) for April during 06:30–12:30 IST
+model levels with small differences (< 5 %) over most of the
+Indian region (not shown). So our results would be similar
+if we use Madronich TUV scheme instead of Fast-J scheme
+Figure 10. Net daytime surface CH2O to NOy ratio in simulations
+with different chemical mechanisms for the month of April during
+06:30–12:30 IST.
+with RADM2. Further, Mar et al. (2016) used Madronich
+TUV scheme with RADM2 and Madronich F-TUV scheme
+with MOZART chemical mechanism and reported that the
+two different Madronich photolysis schemes had only a small
+contribution to the differences in the predicted ozone by two
+chemical mechanisms. The major difference between the two
+chemical mechanisms was due to differences in inorganic re-
+action rates (Mar et al., 2016). Hence, we conclude that in
+our study too, the differences over Indian region are primar-
+ily due to the choice of the chemical mechanisms irrespective
+of photolysis scheme used. Also note that the aerosol radia-
+tion feedback is turned off, so that the calculated differences
+mainly result from the representation of gas-phase chemistry
+rather than of aerosols between MOZART and RADM2. Our
+analysis also shows the importance of chemical regime in
+understanding differences between the chemical mechanisms
+and highlights the signiﬁcant effects of the employed chemi-
+cal mechanism on modelled ozone over south Asia.
+4.2
+Diurnal variation
+Figure 11 shows a comparison of WRF-Chem simulated
+ozone variations on diurnal timescales with recent in situ
+measurements over a network of stations across south Asia
+for the two chemical mechanisms (MOZART and RADM2);
+again with the same emission inventory (HTAP). Qualita-
+tively, both simulations produce very similar diurnal patterns
+(see also Fig. S12); however, the absolute O3 mixing ratios
+are found to differ signiﬁcantly (Fig. 11) between the two
+chemical mechanisms. Noontime ozone mixing ratios pre-
+dicted by MOZART are either signiﬁcantly higher (at 9 out
+of 15 stations) or nearly similar (at 6 stations). MOZART-
+predicted O3 at Dibrugarh, Kanpur, Jabalpur, Bhubaneswar,
+Gadanki and Thumba was found to be higher by ∼12 ppbv,
+5, 8 ppbv, 10, 11 and 12 ppbv, respectively, compared to
+RADM2 (Table S3). Over several urban and rural stations in
+India (e.g. Delhi, Ahmedabad, Pune, Kannur and Thumba)
+MOZART is found to titrate ozone more strongly during the
+night while resulting in higher or similar ozone levels around
+noon. The contrasting comparison between noon and night-
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+www.atmos-chem-phys.net/17/14393/2017/
+
+=== PAGE 13 ===
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+14405
+time found at these sites suggests that evaluation limited to
+24 h averages would not be sufﬁcient and that model perfor-
+mance on a diurnal timescale should be considered to assess
+the photochemical buildup of O3.
+The model performance of two chemical mechanisms in
+reproducing diurnal variation at all stations is summarized
+using a Taylor diagram in Fig. 12. Both chemical mecha-
+nisms show reasonably good agreement (r > 0.7) at most of
+the sites, except one station associated with highly complex
+terrain (Nainital). On the Taylor diagram, most of the HTAP-
+RADM2 results are found to be closer to the “REF”, as com-
+pared to HTAP-MOZ results, suggesting that the RADM2
+chemical mechanism is better suited to simulate diurnal vari-
+ation of ozone over this region.
+5
+Overall evaluation
+In this section, we present a subregional evaluation of all
+simulations by subdividing the domain into ﬁve geograph-
+ical areas, i.e. north, south, east, west and central India, as
+shown in Fig. 1. The temporal correlation coefﬁcients of di-
+urnally varying O3, spatially averaged over each of the ﬁve
+different subregions, are found to be reasonably high, gen-
+erally exceeding 0.7 (Table 5). The r values for individual
+subregions are found to be similar among the four simula-
+tions. For example, over north India, the r values vary from
+0.86 to 0.90. The model performance differs among several
+subregions, with correlations being lower for central India
+(r = 0.67–0.75). Since the latter is based on only one station
+associated with complex terrain (Jabalpur), we suggest that
+observations over additional stations should be conducted to
+evaluate the model performance in the central Indian region.
+The mean bias values around noontime are provided in the
+Supplement (Table S5). These results show that the perfor-
+mance of emission inventories is regionally different and that
+these biases should be considered in utilizing model for as-
+sessment of air quality and impacts on human health and crop
+yield.
+We ﬁnally evaluate the different simulations in the context
+of the entire south Asian region. Figure 13 shows a compar-
+ison of model results and measurements with diurnal box-
+and-whisker plots, combining all stations for the four dif-
+ferent simulations. It is clearly seen that HTAP-MOZ yields
+the highest noontime surface ozone mixing ratios among
+all simulations, followed by HTAP-RADM2. These results
+further suggest that assessment of the tropospheric ozone
+budget as well as implications for public health and crop
+loss are associated with considerable uncertainty, and bi-
+ases need to be considered. A recent study (Ghude et al.,
+2016) utilizing MOZART chemistry, for example, subtracted
+15 ppbv from the WRF-Chem simulated ozone mixing ra-
+tios before deriving premature mortalities over the Indian
+region. The results of the present study are summarized in
+the form of a polar plot (Fig. 14) showing the monthly
+mean diurnal variation from all runs for the entire south
+Asian domain. The noontime normalized mean bias val-
+ues with respect to observed values are ∼9.7 % (S4RS-
+RADM2), ∼11.5 % (INTEX-RADM2), ∼20.9 % (HTAP-
+RADM2) and ∼34.2 % (HTAP-MOZ). It is to be noted that
+comparison of absolute ozone levels from the model with
+observations has a limitation due to non-consideration of
+aerosol impacts and the resolution at which the model re-
+sults are obtained; nevertheless, it provides an estimate of
+the uncertainties in model predictions of ozone using dif-
+ferent emission inventories. It is interesting to note that
+the SEAC4RS inventory (representative of the year 2012)
+yields quite a similar domain-wide average bias value to the
+INTEX-B inventory (representative of the year 2006).
+6
+Summary and conclusions
+In this paper, we compare the WRF-Chem simulated surface
+ozone over south Asia during the pre-monsoon season by em-
+ploying three different inventories (EDGAR-HTAP, INTEX-
+B and SEAC4RS) for anthropogenic emissions with the
+RADM2 chemical mechanism. WRF-Chem simulated ozone
+distributions showed highest ozone mixing ratios (∼55 ppbv
+and higher) over northern India and the Tibetan Plateau. In
+general, modelled average ozone distributions from different
+inventories are found to be in agreement with previous stud-
+ies over this region. Evaluation on diurnal timescales demon-
+strates the ability of the model to reproduce observed O3 pat-
+terns at urban and rural stations, showing strong noontime
+ozone buildup, and chemical titration and deposition loss
+during the nighttime. WRF-Chem also captures the smaller
+diurnal amplitudes observed over high-altitude, relatively
+pristine stations. However, the model showed limitations in
+capturing ozone mixing ratios in the vicinity of the com-
+plex terrain, indicating that even a relatively high horizon-
+tal resolution of 12km × 12km could not fully resolve the
+topography-induced effects.
+Overall, WRF-Chem simulations show reasonable agree-
+ment with observations, with correlation coefﬁcients gener-
+ally higher than 0.7 for most of the sites. It is found that the
+HTAP, INTEX-B and SEAC4RS inventories can lead to very
+similar distributions of 24 h average ozone over this region.
+This is corroborated by the quantitative similarity in simu-
+lated surface ozone among the three simulations for both 24 h
+and noontime (11:30–16:30 IST) averages at all grids in the
+domain (Table S6). However, noontime (11:30–16:30 IST)
+O3 mixing ratios over continental south Asia differ signiﬁ-
+cantly among the three inventories. This can also be seen in
+the quantitative assessment of similarity (Table S6), where
+the variance of the residual shows that the scatter is greater
+for the noontime averages than for the 24 h averages. HTAP
+inventory generally leads to noontime O3 mixing ratios
+higher by 10 ppbv over the IGP, 20 ppbv over central India
+and 30 ppbv over southern India, compared to the INTEX-B
+www.atmos-chem-phys.net/17/14393/2017/
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+
+=== PAGE 14 ===
+14406
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+Figure 11. Comparison of monthly average diurnal variation of surface ozone simulated using different chemical mechanisms at various
+observation sites. The observational data are available for the period indicated in the ﬁgure, whereas all the model simulations are for the
+year 2013. Error bars represent the temporal SDs of the monthly averages. All model simulations are with the HTAP inventory.
+and SEAC4RS inventories. A comparison of the monthly av-
+erage O3 net production rate during 06:30–12:30 IST among
+the three inventories shows that the HTAP emissions re-
+sult in faster O3 production (∼9 ppbvh−1) throughout the
+IGP region compared to the other two inventories. Differ-
+ences are also found over the southern Indian region with
+stronger ozone production in HTAP, followed by INTEX-
+B and SEAC4RS. The results show similar 24 h average
+ozone distributions but large differences in noontime ozone
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+www.atmos-chem-phys.net/17/14393/2017/
+
+=== PAGE 15 ===
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+14407
+Table 5. A comparison of correlation coefﬁcients (r) over different regions for the four simulations.
+Region
+HTAP-RADM2
+INTEX-RADM2
+S4RS-RADM2
+HTAP-MOZ
+North
+0.90
+0.86
+0.88
+0.90
+East
+0.98
+0.97
+0.97
+0.98
+West
+0.99
+0.98
+0.98
+0.99
+Central
+0.70
+0.67
+0.69
+0.75
+South
+0.99
+0.98
+0.97
+0.97
+Overall
+0.98
+0.97
+0.97
+0.99
+Figure 12. Taylor diagram with summary model statistics (r, nor-
+malized SD and RMSD) at all sites. The correlation is the cosine of
+the angle from the horizontal axis, the root mean square difference
+is the distance from the reference point (REF) and the SD is the
+distance from the origin.
+buildup, pointing to the uncertainties in emission inventories
+over this region.
+We further investigated the sensitivity of modelled ozone
+to two extensively used chemical mechanisms, RADM2 and
+MOZART, by maintaining the HTAP emissions. Noontime
+average surface ozone distributions predicted by MOZART
+show signiﬁcant enhancements (10–15 ppbv) with respect to
+RADM2 over most of the Indian region, except over western
+India. MOZART predicts higher ozone concentrations than
+RADM2 by up to 20 ppbv and more over the south Indian re-
+gion. Monthly average ozone mixing ratios are predicted to
+be higher by the MOZART chemical mechanism compared
+to RADM2, as was also found over Europe (Mar et al., 2016).
+The differences in ozone production between the MOZART
+and RADM2 chemical mechanisms are mainly attributed to
+the additional chemical species and reactions, differences in
+the rate constants for several inorganic reactions and pho-
+tolysis schemes used. The difference in photolysis rates for
+O1D and NO2 can be seen in the Supplement (Fig. S13) for
+a surface point in the centre of the domain. A comparison of
+the monthly average chemical O3 tendency (ppbvh−1) dur-
+ing 06:30–12:30 IST shows that in contrast with average O3
+mixing ratios, which were found to be higher in MOZART,
+the net O3 production rates at the surface are higher with
+RADM2 chemistry, especially over the IGP and central In-
+dia. The net O3 production rates at the surface with RADM2
+are found to be 6 to 9 ppbvh−1, and higher over the IGP,
+whereas these rates are generally lower with MOZART (4–
+8 ppbvh−1), except in the north-eastern IGP (> 9 ppbvh−1).
+Analysis of the vertical mixing tendency revealed that higher
+surface ozone mixing ratios in the MOZART simulation are
+due to mixing with ozone-rich air from aloft. Analysis of ver-
+tical distributions of chemical O3 tendencies reveals stronger
+photochemical production of ozone aloft with MOZART
+compared to RADM2. Our analysis highlights the signiﬁcant
+effects of the employed chemical mechanism on model pre-
+dicted ozone over south Asia.
+Qualitatively, RADM2 and MOZART simulations predict
+similar diurnal patterns. However, over several urban and ru-
+ral stations in India, MOZART is found to titrate ozone rela-
+tively well during the night, while producing higher or simi-
+lar ozone levels during noontime compared to RADM2. The
+contrasting evaluation results between daytime (noon) and
+nighttime could counterbalance in evaluation studies limited
+to 24 h averages, possibly showing better agreement, and
+therefore it is pertinent to consider the diurnally resolved
+model performance.
+Model results averaged over all observation sites encom-
+passing the south Asian region revealed that HTAP-MOZ
+predicts highest noontime ozone mixing ratios followed by
+HTAP-RADM2. The noontime normalized mean bias com-
+pared to observations is lowest for the SEAC4RS inven-
+tory with the RADM2 chemical mechanism (∼9.7 %), fol-
+lowed by INTEX-B with RADM2 (∼11.5 %), HTAP with
+RADM2 (∼20.9 %) and HTAP with MOZART (∼34.2 %).
+These results further suggest that the assessment of the tro-
+pospheric ozone budget and consequently its implications on
+public health and agricultural output should be carried out
+cautiously by considering the large uncertainties associated
+with use of emission inventories and chemical mechanism
+incorporated. As we report considerable differences in the
+noontime ozone levels among different inventories, further
+www.atmos-chem-phys.net/17/14393/2017/
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+
+=== PAGE 16 ===
+14408
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+Figure 13. Box-and-whisker plot comparison of the monthly average diurnal variation of surface ozone from model runs and observations
+over the entire domain (after spatially averaging the results). Upper and lower boundaries of boxes denote the 75th and 25th percentiles, and
+whiskers represent the 95th and 5th percentiles. The line in the box is the median.
+Figure 14. Polar plot for monthly mean diurnal variation of surface ozone (in ppbv) from all model simulations and observations, each
+spatially averaged over all sites. The numbers on the outermost circle represent the hour of the day, and the radial distance from the centre
+represents surface ozone mixing ratios in ppbv. The normalized mean biases (NMBs in %) for noontime surface ozone are indicated in the
+caption box.
+Atmos. Chem. Phys., 17, 14393–14413, 2017
+www.atmos-chem-phys.net/17/14393/2017/
+
+=== PAGE 17 ===
+A. Sharma et al.: WRF-Chem simulated surface ozone over south Asia during the pre-monsoon
+14409
+work is needed to account for aerosol feedback and eval-
+uation of ozone precursors to identify best-suited emission
+inventory for this region. Modelled levels of ozone precur-
+sors showed signiﬁcant differences among simulations em-
+ploying the three emission inventories, with an overestima-
+tion of NOx levels at urban stations in the IGP. Evaluation of
+model-simulated levels of ozone precursors over a network
+of observations is highly desirable, as conducted for ozone in
+this study. It is interesting to note that the SEAC4RS inven-
+tory (representative of 2012) yields results comparable to the
+INTEX-B inventory (for 2006), even though the SECA4RS
+inventory has about 46 % higher NOx, 9 % higher NMVOC
+and 15 % lower CO emissions compared to INTEX-B.
+Brown carbon aerosol can effectively absorb solar radia-
+tion (Alexander et al., 2008; Hecobian et al., 2010; Kirchstet-
+ter and Thatcher, 2012; Kirchstetter et al., 2004; Yang et al.,
+2009; Jo et al., 2016), leading to a reduction in NO2 photoly-
+sis rates and subsequently in surface ozone mixing ratios (Jo
+et al., 2016). Jo et al. (2016) reported that, on an annual aver-
+age basis, changes in surface ozone mixing ratios related to
+brown carbon aerosol absorption over south Asia are < 5 %.
+Further studies should be done in the future to investigate the
+impact of aerosols on surface ozone, also with regional mod-
+els like WRF-Chem. The current and other modelling efforts,
+constrained by limited measurement data, stress the need for
+more comprehensive observations, e.g. in a network of sta-
+tions, and making the data available through projects such as
+TOAR (http://toar-data.fz-juelich.de/). Our study highlights
+the need to also evaluate O3 precursors, similar to that con-
+ducted here for ozone, to further reduce uncertainties in mod-
+elled ozone over south Asia for the better assessment of im-
+plications of surface ozone on public health and crop yield. In
+order to make better model predictions at further higher res-
+olution (than 12 km), development of ﬁner-resolution inven-
+tories than the ones used in the current study is also required
+over the region. Thus, we also recommend preparing high-
+resolution regional inventories for the anthropogenic emis-
+sions of O3 precursors over south Asia, also accounting for
+year-to-year changes.
+Data availability. The model output from all the numerical sim-
+ulations is available at the MPG supercomputer HYDRA (http://
+www.mpcdf.mpg.de/services/computing/hydra) and is provided by
+contacting the corresponding authors. The observed values shown
+for comparison are from previous papers with a complete list of
+references provided in Table 4. New observations for the Delhi
+and Pune stations are available from the SAFAR programme (http:
+//safar.tropmet.res.in/).
+The Supplement related to this article is available
+online at https://doi.org/10.5194/acp-17-14393-2017-
+supplement.
+Acknowledgements. Amit Sharma acknowledges the fellowship
+from the Max Planck Institute for Chemistry (MPI-C) to carry
+out this study. Sachin S. Gunthe acknowledges the support
+from DST-Max Planck partner group at IIT Madras and Min-
+istry of Earth Sciences (MoES), Government of India. Model
+simulations have been performed on the MPG supercomputer HY-
+DRA
+(http://www.mpcdf.mpg.de/services/computing/hydra).
+Initial
+and
+boundary
+condition
+data
+for
+meteorological
+ﬁelds
+were
+obtained
+from
+the
+ECMWF
+website
+(http:
+//www.ecmwf.int/en/research/climate-reanalysis/era-interim).
+The HTAP v2 anthropogenic emissions were obtained from
+http://edgar.jrc.ec.europa.eu/htap_v2/index.php?SECURE=123.
+The authors are grateful to Yafang Cheng (MPI-C) for providing
+SEAC4RS emission. The INTEX-B anthropogenic emissions were
+obtained from http://bio.cgrer.uiowa.edu/EMISSION_DATA_new/
+data/intex-b_emissions/. MOZART-4/GEOS5 output used as initial
+and boundary conditions for chemical ﬁelds is acknowledged.
+The preprocessors and inputs for biogenic and biomass-burning
+emissions were obtained from the NCAR Atmospheric Chem-
+istry
+website
+(www.acom.ucar.edu/wrf-chem/download.shtml).
+Radiosonde data of water vapour mixing ratio, temperature and
+wind speed were obtained from the University of Wyoming website
+(http://weather.uwyo.edu/upperair/sounding.html). The authors are
+also thankful for the use of HPC supercluster and to the staff at
+the P. G. Senapathy Computer Center at IIT Madras. Constructive
+comments and suggestions from two anonymous reviewers and the
+handling editor, William Bloss, are gratefully acknowledged.
+The article processing charges for this open-access
+publication were covered by the Max Planck Society.
+Edited by: William Bloss
+Reviewed by: two anonymous referees

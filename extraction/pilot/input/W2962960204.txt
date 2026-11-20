@@ -1,0 +1,1826 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+https://doi.org/10.5194/acp-20-7393-2020
+© Author(s) 2020. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Why do models perform differently on particulate matter over East
+Asia? A multi-model intercomparison study for MICS-Asia III
+Jiani Tan1,2, Joshua S. Fu1, Gregory R. Carmichael3, Syuichi Itahashi4, Zhining Tao5, Kan Huang1,6, Xinyi Dong1,
+Kazuyo Yamaji7, Tatsuya Nagashima8, Xuemei Wang9, Yiming Liu9, Hyo-Jung Lee10, Chuan-Yao Lin11,
+Baozhu Ge12, Mizuo Kajino13, Jia Zhu12, Meigen Zhang12, Hong Liao14, and Zifa Wang12
+1Department of Civil and Environmental Engineering, University of Tennessee, Knoxville, TN 37996, USA
+2Multiphase Chemistry Department, Max Planck Institute for Chemistry, Mainz 55128, Germany
+3Center for Global and Regional Environmental Research, University of Iowa, Iowa City, IA 52242, USA
+4Central Research Institute of Electric Power Industry, Abiko, Chiba 270-1194, Japan
+5Universities Space Research Association, Columbia, MD 21046, USA
+6Department of Environmental Science and Engineering, Fudan University, Shanghai 200433, China
+7Graduate School of Maritime Sciences, Kobe University, Kobe, Hyogo 658-0022, Japan
+8National Institute for Environmental Studies, Tsukuba, Ibaraki 305-8506, Japan
+9Institute for Environment and Climate Research, Jinan University, Guangzhou 511443, China
+10Department of Atmospheric Sciences, Pusan National University, Busan 609-735, South Korea
+11Research Center for Environmental Changes Academia Sinica, Taipei, Nankang 11529, Taiwan
+12Institute of Atmospheric Physics, Chinese Academy of Science, Beijing 100029, China
+13Meteorological Research Institute, Japan Meteorological Agency, Tsukuba, Ibaraki 305-0052, Japan
+14School of Environmental, Science and Engineering, Nanjing University of Information Science & Technology,
+Nanjing 210044, China
+Correspondence: Joshua S. Fu (jsfu@utk.edu)
+Received: 25 April 2019 – Discussion started: 22 July 2019
+Revised: 4 May 2020 – Accepted: 6 May 2020 – Published: 25 June 2020
+Abstract. This study compares the performance of 12 re-
+gional chemical transport models (CTMs) from the third
+phase of the Model Inter-Comparison Study for Asia (MICS-
+Asia III) on simulating the particulate matter (PM) over
+East Asia (EA) in 2010. The participating models include
+the Weather Research and Forecasting model coupled with
+Community Multiscale Air Quality (WRF-CMAQ; v4.7.1
+and v5.0.2), the Regional Atmospheric Modeling System
+coupled with CMAQ (RAMS-CMAQ; v4.7.1 and v5.0.2),
+the Weather Research and Forecasting model coupled with
+chemistry (WRF-Chem; v3.6.1 and v3.7.1), Goddard Earth
+Observing System coupled with chemistry (GEOS-Chem),
+a non-hydrostatic model coupled with chemistry (NHM-
+Chem), the Nested Air Quality Prediction Modeling System
+(NAQPMS) and the NASA-Uniﬁed WRF (NU-WRF). This
+study investigates three model processes as the possible rea-
+sons for different model performances on PM. (1) Models
+perform very differently in the gas–particle conversion of
+sulfur (S) and oxidized nitrogen (N). The model differences
+in sulfur oxidation ratio (50 %) are of the same magnitude
+as that in SO2−
+4
+concentrations. The gas–particle conversion
+is one of the main reasons for different model performances
+on ﬁne mode PM. (2) Models without dust emission mod-
+ules can perform well on PM10 at non-dust-affected sites but
+largely underestimate (up to 50 %) the PM10 concentrations
+at dust sites. The implementation of dust emission modules in
+the models has largely improved the model accuracies at dust
+sites (reduce model bias to −20 %). However, both the mag-
+nitude and distribution of dust pollution are not fully cap-
+tured. (3) The amounts of modeled depositions vary among
+models by 75 %, 39 %, 21 % and 38 % for S wet, S dry, N
+wet and N dry depositions, respectively. Large inter-model
+differences are found in the washout ratios of wet deposition
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+7394
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+(at most 170 % in India) and dry deposition velocities (gen-
+erally 0.3–2 cm s−1 differences over inland regions).
+1
+Introduction
+Atmospheric pollution due to particulate matter (PM) has
+raised worldwide attention for its relationship with envi-
+ronmental and public health issues (Fuzzi et al., 2015;
+Nel, 2005). Fine particles (PM2.5) are associated with
+cardiovascular- and respiratory-related cancers and prema-
+ture death (Hoek and Raaschou-Nielsen, 2014; Knol et al.,
+2009). Outdoor PM2.5 pollution is estimated to cause 2.1–
+5.2 million premature deaths worldwide annually (Lelieveld
+et al., 2015; Rao et al., 2012; Silva et al., 2013). It accounted
+for 8 % of global mortality in 2015 and ranks ﬁfth in the
+list of global mortality risk (Cohen et al., 2017). East Asia
+(EA) has been suffering from severe PM pollution due to an-
+thropogenic emissions and natural dust emissions (Akimoto,
+2003). China and India are the top two countries suffering
+from outdoor air pollution, which altogether accounted for
+20 % of global mortality caused by PM2.5 exposure in 2010
+(Lelieveld et al., 2015). The mixing of dust with anthro-
+pogenic pollutants can even increase the effects of pollution
+(Li et al., 2012). However, the impact evaluation of PM pol-
+lution is of high uncertainty due to the unclearness of the
+toxicity of PM components (Lippmann, 2014) and difﬁculty
+in the measurement and prediction of PM concentrations.
+For a better understanding of PM pollution, a modeling ap-
+proach has been adopted to study the spatial distributions of
+PM with the aid of measurements. The multi-model ensem-
+ble approach, which interprets modeling results with com-
+bined information from several models, has been proven
+to increase the reliability of model accuracy (Tebaldi and
+Knutti, 2007). This method has been widely used for studies
+in Europe (Bessagnet et al., 2016; Vivanco et al., 2017) and at
+global scales (Lamarque et al., 2013; Galmarini et al., 2017)
+on air quality issues. The Model Inter-Comparison Study for
+Asia (MICS-Asia) aims at understanding the air quality is-
+sues in EA. The ﬁrst phase of MICS-Asia (MICS-Asia I)
+was carried out in the 1990s with eight regional chemical
+transport models (CTMs). The study focused on air pollu-
+tion issues related to sulfur (S, including SO2, SO2−
+4
+and wet
+SO2−
+4
+deposition). The second phase of MICS-Asia (MICS-
+Asia II) was launched in the early 2000s with nine CTMs
+(Carmichael and Ueda, 2008). The study covered the chem-
+istry and transport of S, nitrogen (N), PM and acid depo-
+sition. Multi-model results on SO2−
+4 , NO−
+3 and NH+
+4 (SNA)
+were evaluated with measurements from 14 sites of Acid De-
+position Monitoring Network in East Asia (EANET) and the
+Fukue site in Japan. However, a non-exhaustive evaluation
+on PM10 concentrations in China with scarce datasets left
+an unclear view of the models’ ability in this area, a region
+recognized as one of the most heavily polluted in EA. Mean-
+while, model results were found with high inconsistencies on
+simulating both gas and aerosol phases of S and N (Hayami
+et al., 2008). Further efforts are needed to investigate the rea-
+sons for model differences to improve model accuracies.
+This study compares the performance of 12 regional mod-
+els which participated in the third phase of MICS-Asia
+(MICS-Asia III) on simulating PM over EA. The comparison
+among models aims at identifying the reasons for different
+model performances. The models involved in this study in-
+clude the Weather Research and Forecasting Model (WRF)
+coupled with Community Multiscale Air Quality (CMAQ)
+modeling (version 4.7.1 and v5.0.2), the Regional Atmo-
+spheric Modeling System coupled with CMAQ (RAMS-
+CMAQ), WRF model coupled with chemistry (WRF-Chem)
+(v3.6.1 and v3.7.1), Goddard Earth Observing System cou-
+pled with chemistry (GEOS-Chem), a non-hydrostatic model
+coupled with chemistry (NHM-Chem), the Nested Air Qual-
+ity Prediction Modeling System (NAQPMS) and the NASA-
+Uniﬁed WRF (NU-WRF). The models’ performance on sim-
+ulating PM has been reported in a companion paper (Chen et
+al., 2019). The main ﬁndings are described in Sect. 3.1. Sec-
+tion 3.2–3.4 examine the inﬂuences of three model processes
+on model performance: (1) formation of ﬁne particles (PMF)
+– model differences in the gas–particle conversion; (2) for-
+mation of coarse particles (PMC) – model improvements by
+implementing dust emission modules for simulating PM and
+the remaining problems; and (3) removal processes of parti-
+cles from the atmosphere – uncertainties lie in the efﬁciencies
+of wet and dry depositions. Section 4 concludes the ﬁndings
+of this study and provides suggestions for further study.
+2
+Methodology
+2.1
+Framework of MICS-Asia
+MICS-Asia is a model intercomparison study with contribu-
+tions from international modeling groups to simulate the air
+quality and deposition over EA. MICS-Asia I focused on air
+quality issues related to S. The multi-model performances
+on simulating SO2 and SO2−
+4
+concentrations and SO2−
+4
+wet
+deposition were evaluated with observations from 18 sta-
+tions (Carmichael et al., 2002). A source–receptor relation-
+ship of S deposition was developed based on the sensitiv-
+ity simulations for seven prescribed receptor regions: Ko-
+mae, Oki, Fukue, Yangyang, Beijing, Nanjing and Taichung
+(Carmichael et al., 2002).
+MICS-Asia II was initiated in 2003. Nine regional mod-
+els simulated the air quality for 4 months (March, July
+and December of 2001 and March of 2002) to study the
+chemistry and transport of air pollutants and acid deposition
+(Carmichael and Ueda, 2008). All modeling groups were en-
+forced to use the same emission: the Transport and Chemical
+Evolution over the Paciﬁc (TRACE-P) emission of 2000 and
+common initial condition (IC) and boundary condition (BC)
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+https://doi.org/10.5194/acp-20-7393-2020
+
+=== PAGE 3 ===
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+7395
+Table 1. Multi-model performance on simulating annual average concentrations of PM10 at the dust and non-dust sites (unit: µgm−3).
+Dust site
+M1
+M2
+M4
+M5
+M6
+M7
+M8
+M10
+M11
+M12
+M14
+MMM
+Mean obs
+120.7
+Mean MMM
+77.2
+82.2
+81.6
+51.7
+65.6
+47.5
+44.3
+102.5
+73.5
+77.3
+92.1
+69.2
+Sa
+0.4
+0.4
+0.4
+0.3
+0.3
+0.2
+0.2
+0.1
+0.2
+0.2
+0.3
+0.3
+MB
+−43.5
+−38.5
+−39.2
+−69.0
+−55.1
+−73.2
+−76.4
+−18.2
+−47.2
+−43.4
+−28.6
+−51.5
+R
+0.4
+0.4
+0.4
+0.4
+0.4
+0.2
+0.2
+0.1
+0.2
+0.2
+0.2
+0.3
+F b
+66.7
+69.2
+69.2
+38.5
+56.4
+35.9
+33.3
+84.6
+59.0
+66.7
+66.7
+66.7
+NMB (%)
+−36.1
+−31.9
+−32.4
+−57.2
+−45.7
+−60.6
+−63.3
+−15.1
+−39.1
+−36.0
+−23.7
+−42.6
+NMEc (%)
+38.3
+35.4
+36.4
+57.2
+46.2
+60.6
+63.3
+32.8
+42.3
+40.5
+36.1
+42.7
+MFBd (%)
+−49.4
+−44.6
+−44.6
+−83.4
+−64.1
+−92.9
+−98.8
+−19.3
+−51.8
+−46.8
+−31.7
+−56.9
+MFEe (%)
+51.8
+48.3
+48.7
+83.4
+64.7
+92.9
+98.8
+36.1
+55.3
+51.7
+44.5
+56.9
+Number of sites
+39
+Non-dust site
+M1
+M2
+M4
+M5
+M6
+M7
+M8
+M10
+M11
+M12
+M14
+MMM
+Mean obs
+77.2
+Mean MMM
+58.2
+58.5
+66.5
+45.2
+55.2
+44.8
+39.0
+90.0
+64.4
+66.3
+89.5
+57.8
+S
+1.0
+1.1
+1.2
+0.8
+1.0
+0.7
+0.6
+1.0
+1.0
+0.9
+1.1
+0.9
+MB
+−19.0
+−18.7
+−10.8
+−32.1
+−22.1
+−32.5
+−38.3
+12.7
+−12.9
+−10.9
+12.2
+−19.4
+R
+0.7
+0.8
+0.7
+0.8
+0.8
+0.6
+0.6
+0.7
+0.7
+0.7
+0.6
+0.8
+F
+82.5
+81.0
+84.1
+66.7
+82.5
+52.4
+46.0
+85.7
+90.5
+93.7
+84.1
+82.5
+NMB (%)
+−24.6
+−24.2
+−14.0
+−41.5
+−28.6
+−42.0
+−49.5
+16.5
+−16.6
+−14.1
+15.8
+−25.1
+NME (%)
+30.7
+30.7
+27.3
+41.5
+31.4
+43.9
+50.7
+25.7
+26.3
+26.1
+30.8
+28.0
+MFB (%)
+−36.8
+−37.5
+−25.1
+−59.2
+−41.8
+−62.0
+−75.0
+13.1
+−24.9
+−20.3
+8.3
+−34.6
+MFE (%)
+42.0
+42.8
+35.3
+59.2
+44.4
+64.0
+76.1
+23.4
+33.5
+31.3
+29.1
+37.5
+Number of sites
+63
+a S stands for linear ﬁt slope. b F stands for fraction (of model results) within ±50 % of observation. c NME stands for normalized mean error. d MFB stands for mean
+fractional bias. e MFE stands for mean fractional gross error.
+to facilitate a comparison between the physical and chemical
+mechanisms of the models. The modeling species expanded
+to S, N, O3, PM and acid deposition. Model evaluations and
+major ﬁndings can be found in the literature (Carmichael et
+al., 2008; Fu et al., 2008; Han et al., 2008; Hayami et al.,
+2008).
+MICS-Asia III was launched in 2010. The simulation time
+covers the whole year of 2010. All modeling groups are re-
+quired to use the prescribed anthropogenic emissions and
+natural inputs (including biogenic emissions, biomass burn-
+ing emissions and volcanic SO2 emissions. Dust and sea-
+salt emissions are produced by the corresponding modules
+in different models) (Li et al., 2017). Three purposes are set
+for this project. Topic I aims at evaluating the strengths and
+weaknesses of current multi-scale air quality models in sim-
+ulating air qualities over EA and providing suggestions to
+reduce uncertainty for future simulations. Topic II intends to
+develop a reliable anthropogenic emission inventory for EA.
+The purpose of Topic III is to investigate the interaction of
+aerosol–weather–climate by using online coupled air quality
+models. This study focuses on Topic I.
+2.2
+Model conﬁgurations
+The model setup can be found in Table 1 of Chen et
+al. (2019). Fourteen modeling groups (M1-M14) partici-
+pated, but M3 and M9 are not included in this study due
+to uncompleted model submissions. The M14 model has a
+smaller simulation domain than the others; therefore, it is not
+included in the multi-model mean (MMM) results. The gas
+and aerosol modules and dust schemes employed by the par-
+ticipating models were introduced in detail in Sect. 2.1 of
+Chen et al. (2019). The following are the descriptions on the
+model setup for wet and dry depositions.
+Wet deposition removes gases and aerosols from the atmo-
+sphere by rain droplets, involving both in-cloud scavenging
+(rainout) and below-cloud scavenging (washout). The gases
+in the atmosphere are dissolved in the raindrop and then re-
+moved from the atmosphere. For the nonreactive gases, the
+removal rate depends on the solubility of gases and is a func-
+tion of Henry’s law. Particles take part in the cloud condensa-
+tion nuclei in the presence of supersaturated water vapor and
+then grow into cloud droplets. In this study, only M2, M4,
+M6, M11 and M12 submitted the main components of S and
+N depositions. All these models use the same wet deposition
+https://doi.org/10.5194/acp-20-7393-2020
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+
+=== PAGE 4 ===
+7396
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+scheme based on Henry’s law. The efﬁciency of wet deposi-
+tion is assessed by the so-called “washout ratio”, calculated
+as the ratio of particle concentrations in deposition to particle
+concentrations in surface air as shown in Eq. (1).
+λwet =
+Cdepo
+Csurface_air
+× 100%,
+(1)
+where λwet (%) is the washout ratio for wet deposition, Cdepo
+(µgm−3) is the concentration of particles in deposition and
+Csurface_air (µgm−3) is the concentration of particles at near-
+surface atmosphere.
+Dry deposition is mainly driven by turbulent and molecu-
+lar diffusion processes. All models except M12 use the same
+dry deposition scheme from Wesely (1989). The dry deposi-
+tion ﬂux is proportional to the concentration of pollutants at
+height. The dry deposition velocity is calculated with Eq. (2).
+Vd = −Fc /Ca,
+(2)
+Vd =
+1.0
+rsurf + ra + rbc
+,
+(3)
+where Fc (mg m−2 yr−1) is the dry deposition ﬂux, Vd
+(cm s−1) is the deposition velocity and Ca (µgm−3) is the
+concentration of species at height. The negative mark indi-
+cates the direction of the dry deposition velocity. The Vd is
+determined by the resistance of the air layer (r). The total r
+is composed of three factors (Eq. 3): the aerodynamic resis-
+tance (ra), boundary layer resistance (rbc) and canopy resis-
+tance (rsurf).
+M12 uses the general approach from Wesely (1989) and
+updates from Zhang et al. (2003). Zhang et al. (2003) update
+the value of non-stomatal resistance (rns), which is a com-
+ponent of rsurf related to the soil uptake and cuticle uptake
+of dry deposition. A model evaluation shows the updates can
+improve the model prediction of dry deposition velocities of
+SO2 (Zhang et al., 2003).
+2.3
+Observational data
+To make the discussion clear, we deﬁne the regions used in
+the following analysis here: northern EA (Russia and Mon-
+golia), central EA (China), eastern EA (Japan and the Korean
+Peninsula) and southern EA (Cambodia, Lao PDR, Myan-
+mar, Thailand, Vietnam, Indonesia, Malaysia and the Philip-
+pines). The following monitoring datasets are used in the
+analysis in Sect. 3.2–3.4. The air pollution index (API) pro-
+vides monthly average PM10 data from 86 sites (A1–A86 in
+Fig. 1) (http://www.mee.gov.cn/, last access: 17 June 2020).
+This dataset has been widely used to study PM pollution (Qu
+et al., 2010; Chen et al., 2008; Deng et al., 2011), as well as
+for model evaluation (Wang et al., 2012; Xing et al., 2015)
+in China. It was replaced by the air quality index (AQI) in
+2013. The API data cover eastern China well with inten-
+sively located sites, but sites in western China are very lim-
+ited. EANET (E1-E54) provides monthly average concentra-
+tions of PM10 and SNA, as well as S and N depositions, from
+Figure 1. The geographical locations of observation networks of
+API (red color, A1–A86), EANET (blue color, E1–E54; only sites
+with available observations during simulation time are shown) and
+Ref (green color, R1–R35) sites. Gray shaded regions have been
+reported to be affected by dust storms.
+54 sites (http://www.eanet.asia/, last access: 28 May 2018).
+For PM10, this dataset has a very limited number of sites in
+China. The sites are generally located along the east coast of
+China and could not cover the areas with high PM10 pollution
+well, such as the Hebei–Beijing–Tianjin (HBT) region (Fig.
+1). The data completeness in northern EA is not as satisfy-
+ing as the other regions. Only three sites located in Rishiri
+(E15), Ochiishi (E16) and Oki (E21) in Japan have PM2.5
+observations during our study period. R1-R35 (green) are 35
+reference (Ref) sites provided by the Institute of Atmospheric
+Physics Chinese Academy of Science (IAP-CAS). The sites
+are concentrated in three regions: HBT region, Pearl River
+Delta (PRD) and Taiwan.
+3
+Result and discussion
+3.1
+Brief results of model performance evaluation
+All models have submitted the monthly average concentra-
+tions of PM10, PM2.5 and SNA at the surface layer except
+PM10 from M13 and NO−
+3 and NH+
+4 from M10. An evalua-
+tion of the models’ performance on aerosols can be found in
+our companion paper (Chen et al., 2019). The following are
+the main ﬁndings. The differences between MMM and ob-
+servational and satellite data for the surface concentrations
+of PM10, PM2.5, SO2−
+4 , NO−
+3 and NH+
+4 and the column in-
+tegrated aerosol optical depth (AOD) were −32.6 %, 4.4 %,
+−19.1 %, 4.9 %, 14.0 % and 18.7 %, respectively (calculated
+with normalized mean biases, NMBs). PM10 concentrations
+were generally underestimated over the simulation domain.
+PM2.5 concentrations were also underestimated over east-
+ern EA but were simulated well in central EA. The models
+failed to reproduce the high peaks of SO2−
+4
+concentrations in
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+https://doi.org/10.5194/acp-20-7393-2020
+
+=== PAGE 5 ===
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+7397
+central EA probably due to missing SO2−
+4
+formation mecha-
+nisms (such as heterogeneous SO2−
+4
+chemistry), which have
+been reported as an important formation pathway of SO2−
+4
+in China. NO−
+3 concentrations were overpredicted by most
+models over the simulation domain and were associated with
+the underestimation of SO2−
+4 . The M7 and M8 models pro-
+duced signiﬁcantly lower NO−
+3 concentrations than observa-
+tions and other models due to the underestimation of NH3
+concentrations, which might be caused by low NH3 emis-
+sions, and missing N2O5 heterogeneous reactions, which
+serve as an important formation pathway of NO−
+3 (Chen et
+al., 2019). The spatial distributions of AOD were generally
+simulated well, but several models were found to underesti-
+mate the AOD values around the Himalaya mountains, Tak-
+lamakan Desert and Gobi Desert.
+This study compares the models’ performance with a
+global-scale model study. The Task Force on Hemispheric
+Transport of Air Pollution (TF HTAP) is an intercompari-
+son study of global and regional models to assess the impact
+of the hemispheric transport of air pollutants on regional at-
+mosphere. The second phase of HTAP (HTAP-II) involved
+more than 20 global models to simulate the air quality in
+2010 (Galmarini et al., 2017). Most models utilize coarse-
+resolution grids at about 2–3◦. HTAP-II and MICS-Asia III
+share some common points like using the same emission in-
+ventory in East Asia (Li et al., 2017) and using the same ob-
+servational dataset to evaluate PM10 (more than 100 EANET
+and API sites) and PM2.5 (two EANET sites) (Dong et al.,
+2018). The mean bias (MB) of PM10 over EA is −30.7 and
+−18.6 µgm−3 for HTAP-II and this study, respectively (val-
+ues for sites used by both studies). The MB of PM2.5 is −1.6
+and −4.3 µgm−3 for HTAP-II and this study, respectively.
+Both studies ﬁnd an underestimation of PM10 concentrations,
+while PM2.5 concentrations are produced well. The models
+of MICS-Asia III perform slightly better than those of HTAP-
+II with lower model bias in PM10, probably taking advantage
+of ﬁner resolutions of model grids.
+The so-called “diagnostic evaluation” approach is adopted
+to check the model bias oriented by individual processes
+(Dennis et al., 2010). Although all modeling groups are re-
+quired to use the prescribed emission inventory, a mismatch
+was found during the temporal and vertical treatments of
+emission ﬁles by different modeling groups which has caused
+differences in the model inputs (Itahashi et al., 2020). To
+avoid the possible impacts on the inter-model comparison,
+we compare the indicators (i.e., sulfur oxidation ratio, SOR)
+instead of direct model outputs (i.e., SO2−
+4
+concentrations) to
+focus on the differences caused by model mechanisms. The
+following three processes are examined.
+1. Formation of PMF. Section 3.2 investigates the differ-
+ences in the gas–particle conversion of S and N among
+different models.
+2. Formation of PMC. Section 3.3 assesses the models’
+ability to reproduce the spatial and temporal distribu-
+tions of PM in regions affected by dust storms. A com-
+parison is conducted between models with and without
+dust emission modules.
+3. Removal of particles from the atmosphere. Section 3.4
+compares the models’ performance in simulating the
+amounts of deposition and the efﬁciencies of wet and
+dry depositions.
+3.2
+Gas–particle conversion
+The following two indicators are calculated to illustrate the
+gas–particle conversions of S and N.
+SOR =
+n −SO2−
+4
+n −SO2−
+4
++ n −SO2
+,
+(4)
+C(NO2) =
+n −NO−
+3
+n −NO−
+3 + n −NO2
+,
+(5)
+where n-SO2−
+4 , n-SO2, n-NO−
+3 and n-NO2 (mol m−3) are the
+mole concentrations of SO2−
+4
+particles, SO2 gas, NO−
+3 parti-
+cles and NO2 gas. The C(NO2) (%) indicator only has NO−
+3
+and NO2 in the denominator due to the limitations of ob-
+servational data, but it still can portray the conversion of N
+between the gas phase and the particle phase.
+Figures 2 and 3 show the distributions of the SOR and
+C(NO2) values of the models. The SOR values are lowest
+around the HBT region in northeastern China (10 %–40 %)
+and highest in southwestern China (60 %–80 %) (Fig. 2).
+The CMAQ models (including WRF-CMAQ and RAMS-
+CMAQ) produce similar SOR patterns, except that the
+CMAQv5.0.2 models (M1 and M2) predict a 10 % higher
+SOR in the HBT region than the CMAQv4.7.1 models (M4,
+M5 and M6). CMAQv502 updated the production of SO2−
+4
+in
+the aqueous reaction of the older version (Appel et al., 2013;
+Fountoukis and Nenes, 2007). The explicit treatment of Fe
+and Mn allows a more consistent treatment of aqueous re-
+actions from SO2 to SO2−
+4 . For the Chem models (including
+WRF-Chem, GEOS-Chem and NHM-Chem), the two WRF-
+Chem models (M7 and M8) produce similar SOR magni-
+tudes and distributions in all regions except southwestern
+China (around Tibet in Fig. 1) and the open oceans, while
+the NHM-Chem (M12) and GEOS-Chem (M13) models pro-
+duce slightly higher SOR values over the whole simulation
+domain. The differences between the CMAQ and the Chem
+models are signiﬁcant over the inland regions of northern and
+eastern China, Japan, and southern EA. The CMAQ mod-
+els generally predict 5 %–20 % higher SOR values than the
+Chem models. Similarly, the CMAQ models generally give
+20 % higher C(NO2) values than the WRF-Chem models es-
+pecially in eastern EA (Fig. 3). The C(NO2) of M8 is ex-
+tremely low due to unreasonably low NO−
+3 concentrations.
+https://doi.org/10.5194/acp-20-7393-2020
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+
+=== PAGE 6 ===
+7398
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+Figure 2. SOR values at the surface layer for models (unit: %). The SOR is calculated by SO2−
+4 /(SO2 + SO2−
+4 ) × 100 %. The SO2 and
+SO2−
+4
+concentrations are converted from (ppb) and (µgm−3) to (mol (S) m−3) before calculating the SOR. Values are calculated by annual
+average data.
+Figure 4 shows the gas–particle conversions of S and
+N by models and observations at the EANET sites. The
+red bars represent concentrations of gases, and the black
+bars represent concentrations of aerosols. The values with
+the blue color above the bars are observed and modeled
+SORs and C(NO2) values. Results for individual sites are
+available in the Supplement Fig. S1. According to Fig. 4a,
+the total amount of S (SO2 gas+SO2−
+4
+particle) is about
+0.15 µmol(S)m−3. Most models have biases on this value es-
+pecially the moderate underestimation by M7, M8 and M13.
+On the other hand, the SOR value (0.25) is well simulated
+by M1 (0.26), M2 (0.20), M10 (0.29) and M13 (0.26). Other
+models generally underpredict the SOR value except M12
+(0.33) and M14 (0.57). The WRF-CMAQv5.0.2 models (M1
+and M2) produce higher SORs than the WRF-CMAQv4.7.1
+models (M4, M5 and M6), probably attributed to the updates
+in the formation pathway of SO2−
+4 .
+Figure 4b–e show the results in different regions. In north-
+ern EA, the total amount of S is underestimated by all mod-
+els except M13 and M14. However, the SOR value (0.12)
+is reproduced well by most models (0.08–0.20) except M12
+(0.25) and M10 (0.32). There is only one site available for
+central EA. Most models (except M12 and M13) have largely
+underestimated the SOR value, while M14 has largely over-
+estimated it. For eastern EA, the total amount of S is cap-
+tured well by all models except M11, M12 and M14. The
+SOR value (0.55) is generally underestimated by all mod-
+els except M10 (0.55) and M14 (0.71). For southern EA, the
+total amount of S is generally overestimated by all models
+except M13, while the SOR value is underestimated by all
+models except M13 and M14. Overall, the models have both
+positive and negative biases in simulating the total amounts
+of S, but they generally underestimate the SOR values in all
+regions. Furthermore, the modeled SOR values vary largely
+among models (ranging from 0.12 to 0.57), resulting in a
+large inter-model difference (1 standard deviation %, SD %,
+= 50 %, SD % is calculated as 100% × 1 SD / MMM). This
+variation is of the same magnitude as the variation of SO2−
+4
+concentrations (1 SD % = 50 % in Supplement Fig. S2). The
+results suggest that differences in gas–particle conversion
+among models could account largely for the models’ incon-
+sistency in simulating the SO2−
+4
+concentrations.
+Figure 4f–h compare the gas–particle conversion of N with
+the C(NO2) indicator. Only one site in China and one site in
+Japan have both NO2 and NO−
+3 observations. At the Hong-
+wen sites in China, all models except M5 underestimate the
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+https://doi.org/10.5194/acp-20-7393-2020
+
+=== PAGE 7 ===
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+7399
+Figure 3. Same as Fig. 2 but for C(NO2) (unit: %). C(NO2) is calculated by NO−
+3 /(NO2+NO−
+3 )×100 %. The C(NO2) of M8 is extremely
+low due to the unreasonably low NO−
+3 concentration, which is considered an outlier in this study. Values are calculated by annual average
+data.
+sum of NO2 and NO−
+3 , but the modeled C(NO2) values are
+close to the observation (0.18) except M5 (0.07), M8 (0.00)
+and M12 (0.40). Similar to the results of S conversion, the
+newer version of the WRF-CMAQ model generally produces
+higher C(NO2) than the older version, but the differences be-
+tween the two in C(NO2) are smaller than those for SOR. At
+the Banryu site in Japan, the sum of NO2 and NO−
+3 is sim-
+ulated well by all models except M8. The C(NO2) (0.19)
+value is also simulated well by all models except M8 (0.00),
+M12 (0.53) and M14 (0.77). Overall, the model accuracy
+of C(NO2) is slightly higher than that of SOR according to
+the comparison with observed values. The models also have
+higher consistencies with C(NO2) than SOR. However, fur-
+ther validation is required due to the limited number of ob-
+servations for the conversion of N.
+Besides the inter-model differences in the pathways of
+SO2−
+4
+and NO−
+3 formation, the interaction between aerosols
+and atmospheric oxidants can also affect the formation of
+aerosols (Liao et al., 2003). Aerosols affect the tropospheric
+oxidant (i.e., HOx) budget by altering the photolysis rates
+and uptake of reactive gases (Tie et al., 2005; Li et al., 2018).
+In turn, the abundance of HOx affects the gas–aerosol con-
+version of S and N. In addition, the conversion between sul-
+furic acid and SO2−
+4
+depends on the abundance of neutraliz-
+ers such as Na+ and NH+
+4 .
+3.3
+Implementation of dust emission modules in the
+models
+The PMC concentrations at the surface layer are calculated
+by subtracting PM2.5 from PM10. Figure 5 shows the spa-
+tial distribution of annual average PMC in the models. Most
+models show very low (< 2 µgm−3) concentrations of PMC
+around the Taklamakan Desert and the Gobi Desert in north-
+ern China except M10, M11 and M14. These three models
+use dust emission modules in simulations (Chen et al., 2019).
+M12 also includes dust emissions, but its PM10 concentra-
+tions over northern China are much lower than the three mod-
+els. The predicted PMC concentrations of the three models
+differ largely. The domain-average concentrations of PMC
+are 21, 7 and 12 µgm−3 for M10, M11 and M14, respectively.
+The distributions of PMC also differ largely over northwest-
+ern China, where the impacts of dust are most signiﬁcant.
+The differences among the models mainly come from the
+different parameterizations such as source functions, dust-
+lifting mechanisms and the size distributions of particles
+(Chen et al., 2019). Different PMC concentrations are also
+https://doi.org/10.5194/acp-20-7393-2020
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+
+=== PAGE 8 ===
+7400
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+Figure 4. Gas–particle conversions of S and N from observations and models at EANET sites. The unit is micromoles of sulfur or nitrogen
+per cubic meter (µmol (S or N) m−3). The red bars and black bars represent the concentrations of gases and aerosols. The blue-colored values
+above the bars are observed and modeled SORs and C(NO2). Values are calculated with annual average concentrations. The concentrations
+of gases and aerosols are all converted to (µmol (S or N) m−3) before calculation. The blue-colored numbers to the top right (e.g., E22) are
+site numbers. The locations of the sites are illustrated in Fig. 1. Results for individual sites are shown in Supplement Fig. S1.
+found over oceans, mainly attributed to the sea-salt emissions
+in this study. The sea-salt emissions are parameterized in the
+models with various formulas (Chen et al., 2019). In this
+study, the WRF-Chem models (M7 and M8) turned off the
+sea-salt emissions; thus, their PMC concentrations over the
+oceans and seas are not deﬁned. The two WRF-CMAQ mod-
+els use the in-line sea-salt emission module of Gong (2003)
+with updates by Kelly et al. (2010). They predict consistent
+distributions of PMC over oceans. M10 and M11 use the
+same module as the CMAQ models (Gong, 2003) but pro-
+duce higher PMC over oceans. M12 adopts the method of
+breaking waves over the seashore by Clarke et al. (2006) and
+produces the highest PMC over oceans among all models.
+The implementation of dust emissions is expected to im-
+prove the models’ performance, but how signiﬁcant could
+the improvement be? Can models predict the PM concen-
+trations reasonably at regions affected by dust with current
+dust emission modules? To answer these questions, all sites
+are grouped as dust and non-dust sites according to their
+locations. The sites located in regions that have been re-
+ported to receive severe impacts and the rapid deposition of
+dust are marked as dust sites (Shao and Dong, 2006) (gray-
+colored shaded areas in Fig. 1). Figure 6a–b and Table 1
+compare the models’ performance at the dust and non-dust
+sites. For the non-dust sites (Fig. 6b), most models have cap-
+tured well the magnitudes of PM10 at the “API non-coastal,
+non-dust” sites (MB = −8 % and NMB = −8 %). The sites
+marked “API coastal”, which are located close to the coastal
+regions, are all slightly underestimated by about 25 µgm−3
+(30 %). Similarly, the PRD and Taiwan sites, which are also
+located near the coastal regions, are all underestimated by
+about 20 µgm−3 (37 %). Bias in sea-salt emissions is the pos-
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+https://doi.org/10.5194/acp-20-7393-2020
+
+=== PAGE 9 ===
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+7401
+Figure 5. Annual average PMC concentrations at the surface layer of individual models (µgm−3). The value is calculated by subtracting
+PM2.5 from PM10. The values in the bottom left are domain average (Avg) and maximum (Max) values.
+sible reason. Sea-salt emissions are reported to contribute
+20 %–40 % of SNA and PM10 over coastal regions (Liu et
+al., 2015). Including the sea-salt emissions in model simu-
+lations can improve the model accuracy with an 8 %–20 %
+increase in PM10, SNA, Na+ and Cl−(Kelly et al., 2010; Im,
+2013). The inﬂuence of sea-salt emissions is not the focus of
+this study, but further study is strongly recommended.
+For the dust sites (Fig. 6a), most models have generally
+underestimated the PM10 concentrations by 10–40 µgm−3
+(15 %–50 %). The three models with dust modules perform
+better than the others at the dust sites, especially site A2,
+A30, A68, A69, R5 and R18. However, they miss the high
+PM10 concentrations at sites like R1–R3 and R11 and overes-
+timate the PM10 concentrations at sites such as A60 and A80.
+This indicates that the dust emission modules involved in this
+study can not fully capture the magnitudes and distributions
+of dust pollution over EA. In addition, the modeled PMC
+differs a lot with different dust emission modules (Fig. 5).
+The M10 model produces very high PMC over the whole of
+eastern China, while the M11 model only predicts high PMC
+https://doi.org/10.5194/acp-20-7393-2020
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+
+=== PAGE 10 ===
+7402
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+Figure 6. Multi-model performances on simulating (a–b) annual average PM10 concentrations at the dust sites and non-dust sites and (c–
+d) monthly average PM10 concentrations at the dust sites and non-dust sites. The x axis for (a–b) indicates site numbers. The locations of
+the sites are illustrated in Fig. 1. The yellow bars are observations, the blue lines are the MMM and different markers represent individual
+model results. The R values (e) between model results and observations at the dust and non-dust sites.
+around the HBT region. Overall, the models’ performance
+with PM over dust regions can be improved largely by in-
+cluding dust emission modules. However, the concentrations
+and distributions are not yet captured well, and large incon-
+sistencies are found among different dust emission modules.
+Figure 6c–d compare the modeled monthly trends of PM10
+with observations at the dust and non-dust sites, and Fig. 6e
+shows the correlation (R) values between models and obser-
+vations. For the non-dust sites (Fig. 6d), the trends are caught
+well by most models. The R values are close to 0.70 for all
+models except M7 (0.62), M8 (0.58) and M14 (0.63). The
+WRF-Chem models (M7 and M8) simulate too low PM10
+concentrations in winter. The M14 model overestimates the
+PM10 concentrations from March to May. Most models have
+much lower R values at the dust sites than the non-dust sites
+(Fig. 6e) due to the underestimation of the PM10 concen-
+trations during winter. For instance, R values of M10 drop
+from 0.7 at the non-dust sites to 0.11 at the dust sites. Spring
+(March, April and May) has the largest model biases at the
+dust sites, which is coincident with the dust storm season in
+Asia (Arimoto et al., 2006). The M10 and M14 models per-
+form well in most months at both the dust and non-dust sites,
+taking advantage of their dust emission modules, but their R
+values at the dust sites are still low. Future study is strongly
+suggested for a better understanding of the seasonal varia-
+tions of dust pollution.
+3.4
+Wet and dry depositions
+Figure 7 and Table 2 show the models’ performance on sim-
+ulating wet deposition. For wet SO2−
+4
+deposition, despite the
+fact that the two sites with the highest deposition (E2 and E3)
+in China are underestimated, the other sites are generally well
+simulated by MMM with a low MB of −8 %. The individual
+model bias varies from −22 % to 41 %. The CMAQ models
+(M2, M4 and M6) all underestimate the wet SO2−
+4
+deposi-
+tion. There are large differences between CMAQv4.7.1 and
+CMAQv5.0.2 in Japan, where the CMAQv4.7.1 models (M4
+and M6) slightly overestimate the wet SO2−
+4
+deposition at
+E19 and E23, while the CMAQv5.0.2 model (M2) slightly
+underestimates the value at these sites. The M11 model pro-
+duces a considerably higher wet deposition of SO2−
+4
+and
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+https://doi.org/10.5194/acp-20-7393-2020
+
+=== PAGE 11 ===
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+7403
+Table 2. Multi-model performances on simulating wet deposition (unit: mg (S or N) m−2 yr−1).
+Wet SO2−
+4
+deposition
+Wet NO−
+3 deposition
+M2
+M4
+M6
+M11
+M12
+MMM
+M2
+M4
+M6
+M11
+M12
+MMM
+Mean obs
+931.3
+931.3
+931.3
+931.3
+931.3
+931.3
+460.9
+460.9
+460.9
+460.9
+460.9
+460.9
+Mean MMM
+633.7
+724.2
+775
+1313.2
+826.2
+854.5
+187.5
+266.7
+279.5
+597.8
+308.3
+328
+S
+0.3
+0.3
+0.3
+0.3
+0.2
+0.3
+0.1
+0.1
+0.1
+0.2
+0.1
+0.1
+MB
+−297.7
+−207.1
+−156.3
+381.9
+−105.1
+−76.9
+−273.4
+−194.2
+−181.4
+137
+−152.6
+−132.9
+R
+0.5
+0.4
+0.4
+0.2
+0.3
+0.4
+0.1
+0.2
+0.2
+0.2
+0.1
+0.2
+F
+61.2
+61.2
+61.2
+24.5
+40.8
+51
+38.8
+49
+46.9
+44.9
+38.8
+46.9
+NMB
+−32
+−22.2
+−16.8
+41
+−11.3
+−8.3
+−59.3
+−42.1
+−39.4
+29.7
+−33.1
+−28.8
+NME
+49.3
+50.2
+51.5
+117.3
+62.8
+53.6
+66.2
+60.9
+60.6
+78.4
+68.8
+58.2
+MFB
+−37.4
+−23.4
+−15.8
+4.6
+−11.4
+−4.6
+−75.8
+−49.8
+−42.1
+25.8
+−40.9
+−27.6
+MFE
+57.8
+55.9
+53.7
+93.8
+66.7
+57.6
+84.9
+71.2
+69.3
+61
+74.6
+62.3
+Number of sites
+49
+49
+49
+49
+49
+49
+49
+49
+49
+49
+49
+49
+Wet NH+
+4 deposition
+M2
+M4
+M6
+M11
+M12
+MMM
+Mean obs
+558.4
+558.4
+558.4
+558.4
+558.4
+558.4
+Mean MMM
+459.9
+349.4
+497.4
+505
+478
+337.6
+S
+0.3
+0.1
+0.3
+0.3
+0.2
+0.2
+MB
+−98.5
+−208.9
+−61
+−53.4
+−80.4
+−220.7
+R
+0.3
+0.2
+0.3
+0.4
+0.4
+0.3
+F
+40.8
+44.9
+44.9
+51
+46.9
+38.8
+NMB
+−17.6
+−37.4
+−10.9
+−9.6
+−14.4
+−39.5
+NME
+64.8
+65.5
+64.9
+58.2
+57
+63.6
+MFB
+−21.2
+−42.4
+−14.4
+−18
+−12.6
+−41.9
+MFE
+70.7
+77.9
+69.1
+65.9
+62.9
+76.1
+Number of sites
+49
+49
+49
+49
+49
+49
+NO−
+3 than the other models in eastern EA. The possible rea-
+sons are discussed later. The MMM underestimates the NO−
+3
+wet deposition by 29 % due to the large underprediction in
+southern EA. Southern EA has several sites with very high
+depositions, such as the E29 site in Malaysia and the E35 and
+E36 sites in the Philippines, but all models fail to catch those
+high peaks. The individual model bias varies from −59 %
+to 30 % among the models. M2, M4, M6 and M12 perform
+similarly with a high underestimation ranging from 39 % to
+59 %. M11 is the only model that succeeds in capturing the
+high wet NO−
+3 deposition at E2 and E3 in China, but it over-
+estimates most sites in China, Japan and the Korean Penin-
+sula. In the case of wet NH+
+4 deposition, the MMM generally
+underestimates the amount at all sites with a bias of −40 %
+especially at E2–E4 in China, E45 in Thailand, and E35 and
+E36 in the Philippines. The individual model bias varies from
+−10 % to −37 %. The M2, M4 and M6 models perform sim-
+ilarly, while the M11 and M12 models predict higher deposi-
+tions at all sites. Overall, large inter-model disagreements are
+found in eastern EA for wet depositions of SO2−
+4
+and NO−
+3
+and in southern EA for the wet NH+
+4 deposition. The ob-
+servations of dry depositions are composed by the observed
+concentration of air pollutants and the simulated deposition
+velocity. Since the EANET network only provides the for-
+mer, a complete evaluation of the dry deposition is not avail-
+able in this study (complete observation for dry deposition
+with velocity is available after 2013).
+Table
+3
+lists
+the
+domain-total,
+annual-accumulated
+amounts of S and N depositions by the models. The total
+wet S deposition (DSwet) includes wet depositions of SO2,
+H2SO4 and SO2−
+4 . The total dry S deposition (DSdry) in-
+cludes dry depositions of SO2, H2SO4 and SO2−
+4 . The total
+wet N deposition (DNwet) includes wet depositions of NO−
+3 ,
+NH+
+4 , HNO3 and NH3. The total dry N deposition (DNdry)
+includes dry depositions of NO, NO2, NO−
+3 , NH+
+4 , HNO3
+and NH3. DSwet values range from 10.5 to 31.3 Tg (S) yr−1
+among models (1 SD % = 75 %). The estimation by the M11
+model is 2-fold higher than the other four models. The
+inter-model difference is signiﬁcant even among the same
+type of models with different versions. The CMAQv4.7.1
+models (M4 and M6) produce 12.5 Tg (S) yr−1 (M4) and
+13.8 Tg (S) yr−1 (M6) of DSwet, while the prediction by the
+CMAQv5.0.2 model (M2) is 25 % lower. Despite the large
+discrepancies in the total amount, all ﬁve models agree
+that over 95 % of DSwet is wet SO2−
+4
+deposition. The total
+amounts of DSdry range from 4.3 to 10.6 Tg (S) yr−1 among
+models (1 SD % = 39 %). M11 predicts higher DSdry than
+the other models, and the CMAQv5.0.2 model (M2) predicts
+45 % lower DSdry than the two CMAQv4.7.1 models (M4 and
+M6). Similar to DSwet, all models have strong agreements
+https://doi.org/10.5194/acp-20-7393-2020
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+
+=== PAGE 12 ===
+7404
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+Figure 7. Modeled annual-accumulated wet depositions of SO2−
+4 , NO−
+3 and NH+
+4 compared with observations from the EANET network.
+The units are (mg (S or N) m−2 yr−1). Abbreviation for regions: RU – Russia, MN – Mongolia, CH – China, JP – Japan, KR – the Korean
+Peninsula, KH – Cambodia, MN – Myanmar, TH – Thailand, VN – Vietnam, ID – Indonesia, MY – Malaysia and PH – the Philippines.
+on the proportions of the components. DNwet ranges from
+12.2 to 20.0 Tg (N) yr−1 among models (1 SD % = 21 %).
+The CMAQ models (M2, M4 and M6) simulate close re-
+sults (12–15 Tg (N) yr−1), while M11 (20.0 Tg (N) yr−1) and
+M12 (16.5 Tg (N) yr−1) simulate slightly higher amounts. As
+for the proportion of components, the M2, M4, M6 and
+M12 models predict high proportions of wet NO−
+3 and wet
+NH+
+4 depositions (particle phase), while the M11 model pro-
+duces higher percentages of wet HNO3 and wet NH3 deposi-
+tions (gas phase). DNdry ranges from 3.9 to 14.1 Tg (N) yr−1
+(1 SD % = 38 %). M12 gives a considerably lower amount
+than the other models. The models are quite consistent on
+the proportions of components. The amount of wet deposi-
+tion is determined by the Csurface_air and λwet (mentioned in
+Sect. 2.2). In this study, Csurface_air may be partially inﬂu-
+enced by different model inputs, caused by a mismatch oc-
+curring in the vertical and temporal allocation of emission
+inputs and the employment of different mechanisms to pro-
+duce dust and sea-salt emissions. Thus, we used λwet, instead
+of direct model outputs of wet deposition, as an indicator to
+reveal the inter-model differences of wet deposition in the
+following analysis. For the same reason, we used Vd as an
+indicator for the inter-model comparison of dry deposition.
+Figure 8a–e show λwet of S deposition (λswet) by the mod-
+els. The CMAQ models (M2, M4 and M6) have similar pat-
+terns for λswet over the inland regions, while the M12 model
+predicts 30 %–90 % lower ratios in India. The M11 model
+generally predicts about 20 %–70 % lower λswet than the
+other four models except India, where the difference could
+reach up to 170 %. For λwet of N deposition (λNwet) (Fig. 8f–
+j), the CMAQv4.7.1 models (M4 and M6) and M12 perform
+similarly, but the CMAQv5.0.2 model (M2) predicts 30 %
+lower λNwet in India, Japan and the Korean Peninsula. M11
+generally predicts lower ratios in India (60 % lower), Indone-
+sia and the Philippines (120 % lower) than the CMAQ mod-
+els. Figure 9 shows the spatial distributions of Vd. For Vd
+of S deposition (VSd) (Fig. 9a–e), the CMAQ models (M2,
+M4 and M6) simulate very similar spatial distributions. The
+M11 and M12 models predict a 0.5 cm s−1 lower VSd than
+the CMAQ models over the whole inland regions especially
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+https://doi.org/10.5194/acp-20-7393-2020
+
+=== PAGE 13 ===
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+7405
+Table 3. Domain-total annual-accumulated S and N depositions of models (Tg (S or N) yr−1). Empty values mean no model submissions or
+the values are 0.
+Model
+Wet S deposition
+Dry S deposition
+SO2
+H2SO4
+SO2−
+4
+Total wet S
+SO2
+H2SO4
+SO2−
+4
+Total dry S
+M1
+0.06
+–
+–
+–
+–
+–
+–
+–
+M2
+0.04
+–
+10.4
+10.5
+3.4
+0.01
+0.9
+4.3
+M4
+0.06
+–
+12.5
+12.5
+6.6
+0.01
+1.1
+7.6
+M5
+–
+–
+–
+–
+–
+–
+–
+–
+M6
+0.05
+–
+13.7
+13.8
+6.3
+0.01
+1.4
+7.7
+M7
+–
+–
+–
+–
+–
+–
+–
+–
+M8
+–
+–
+–
+–
+–
+–
+–
+–
+M10
+–
+–
+–
+–
+–
+–
+–
+–
+M11
+1.1
+0.3
+29.9
+31.3
+6.9
+2.2
+1.5
+10.6
+M12
+–
+–
+16.3
+16.3
+3.7
+–
+0.4
+4.2
+M13
+6.0
+–
+–
+–
+–
+–
+–
+–
+M14
+0.02
+–
+6.2
+–
+5.4
+–
+3.2
+–
+Model
+Wet N deposition
+Dry N deposition
+NO−
+3
+NH+
+4
+HNO3
+NH3
+Total wet N
+NO
+NO2
+NO−
+3
+NH+
+4
+HNO3
+NH3
+Total dry N
+M1
+–
+–
+–
+–
+–
+–
+–
+–
+–
+4.3
+6.9
+–
+M2
+4.0
+8.3
+–
+–
+12.2
+0.03
+0.4
+0.6
+0.6
+2.0
+7.5
+11.0
+M4
+5.4
+7.4
+–
+–
+12.8
+0.03
+0.3
+0.7
+0.5
+2.8
+4.7
+9.0
+M5
+–
+–
+–
+–
+–
+–
+0.5
+–
+–
+–
+–
+–
+M6
+5.6
+9.1
+–
+–
+14.6
+0.02
+0.3
+0.8
+0.7
+2.9
+6.5
+11.1
+M7
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+M8
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+M10
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+M11
+1.5
+2.8
+8.1
+7.6
+20.0
+–
+–
+1.3
+2.4
+3.3
+7.1
+14.1
+M12
+5.4
+11.0
+–
+–
+16.5
+0.04
+0.4
+0.4
+0.3
+0.5
+2.2
+3.9
+M13
+–
+–
+4.1
+–
+–
+–
+–
+–
+–
+4.5
+4.6
+–
+M14
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+–
+in eastern China and the Indian peninsula. For Vd of N de-
+position (VNd) (Fig. 9f–j), the CMAQ models (M2, M4 and
+M6) predict very similar distributions. M11 and M12 pre-
+dict about a 0.3 and 1–2 cm s−1 lower VNd than the CMAQ
+models over the inland regions. Both λwet and Vd of M11
+are much lower than the other models especially over eastern
+EA. This is a possible reason for the biased performance of
+M11 for wet deposition (Fig. 7). Overall, large inter-model
+differences are found in predicting both the amounts of de-
+positions and the efﬁciencies of depositions.
+4
+Conclusions
+Topic I of the MICS-Asia III aims at (i) evaluating the
+strengths and weaknesses of current multiscale air quality
+models in simulating concentration and deposition ﬁelds
+over East Asia and (ii) providing suggestions for future
+model developments. This study compares the performance
+of 12 regional models for the prediction of PM concen-
+trations over EA. The participating models include WRF-
+CMAQ (v4.7.1 and v5.0.2), RAMS-CMAQ, WRF-Chem
+(v3.6.1 and v3.7.1), GEOS-Chem, NHM-Chem, NAQPMS
+and NU-WRF. Three processes/mechanisms are investigated
+to identify the causes of inter-model differences.
+For the formation of PMF, SOR and C(NO2) values are
+used to demonstrate the inter-model differences in gas–
+particle conversions. The SOR values are generally under-
+estimated by most models at the EANET sites. A gen-
+eral trend is found that the WRF-CMAQv5.0.2 models pro-
+duce the highest SOR values among all models, followed
+by the WRF-CMAQv4.7.1 models (10 % lower in the HBT
+region), the WRF-Chem models and other models (5 %–
+20 % lower over inland regions). The inter-model variation
+of SOR (1 SD % = 50 %) is of the same magnitude as that of
+SO2−
+4
+concentrations. Similar results are found in C(NO2),
+but models have stronger agreements on C(NO2) than SOR.
+The different treatments of gas–particle conversions account
+largely for the different model performances on simulating
+PMF.
+For the formation of PMC, the models without dust emis-
+sion modules generate very low (< 2 µgm−3) PMC concen-
+trations. They can capture well the PM10 concentrations at
+non-dust-affected sites but underestimate the PM10 concen-
+trations at sites affected by dust storms by up to 50 %. This
+underestimation is largely improved by implementing dust
+https://doi.org/10.5194/acp-20-7393-2020
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+
+=== PAGE 14 ===
+7406
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+Figure 8. Washout ratios (λwet) of (a–e) S deposition and (f–j) N deposition of models. Values are calculated with annual accumulated
+depositions. The unit is percent (%).
+emission modules (bias reduced to around −20 %). However,
+both the magnitude and distribution of dust pollution are not
+fully captured. In addition, models employing different dust
+emission modules show strong disagreements on the distri-
+bution of PMC.
+For the removal of PM from the atmosphere, the amounts
+of atmospheric deposition vary largely among models
+(1 SD %) by 75 %, 39 %, 21 % and 38 % for DSwet, DSdry,
+DNwet and DNdry, respectively. The λwet and Vd indicators
+are used to exclude the inﬂuences brought by model in-
+puts. For λwet, models agree more on the DSwet than DNwet.
+The largest model inconsistencies are found in India (up to
+170 %), Indonesia and the Philippines (up to 120 %). For Vd,
+models differ more on DNdry than DSdry. The inter-model dif-
+ferences are widely found over the inland regions for DSdry
+(about 0.5 cm s−1) and DNdry (0.3–2 cm s−1).
+The following are the main observations of this study.
+(1) We compare the modeled conversions of S and N between
+gas and particle phases with observations, which makes it
+possible to both quantify the inter-model differences and tell
+which module might be more reasonable. (2) Several new
+updates on dust modules have been published in recent lit-
+erature, but there is limited study on the intercomparison.
+This study provides an opportunity to bring together the new
+updates on dust emission modules and review their perfor-
+mance in EA. (3) The study provides a comprehensive view
+on the total budget of S and N aerosols by including the anal-
+ysis of the removal processes. It turns out that this process
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+https://doi.org/10.5194/acp-20-7393-2020
+
+=== PAGE 15 ===
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+7407
+Figure 9. Dry deposition velocities (Vd) of (a–e) S deposition and (f–j) N deposition of models. Values are calculated with annual accumu-
+lated depositions. The unit is (cm s−1).
+brings signiﬁcant uncertainties to inter-model differences. It
+should be noted that other factors such as vertical diffusion
+can also contribute to model differences. Meanwhile, this
+study focuses on comparing the models’ ability in simulating
+PM in 2010. The chemical regimes may have changed dras-
+tically due to the rapid changes in emissions and the imple-
+mentation of control policies in Asia. Studies on more recent
+years and heavily polluted episodes are under preparation.
+Data availability. The observation data are introduced with details
+in Sect. 2.3 with web links of publicly available datasets. The model
+data are available upon request.
+Supplement. The supplement related to this article is available on-
+line at: https://doi.org/10.5194/acp-20-7393-2020-supplement.
+Author contributions. JT and JSF designed the study. JT processed
+and analyzed the data. JSF, GRC, SI and ZT contributed to the re-
+sults and discussions. JSF, ZT, KH, SI, KY, TN, YM, XW, YL, HJL,
+JEK, CYL, BG, MK, JZ, MZ, LH and ZW provided modeling data.
+All co-authors provided comments on the paper.
+https://doi.org/10.5194/acp-20-7393-2020
+Atmos. Chem. Phys., 20, 7393–7410, 2020
+
+=== PAGE 16 ===
+7408
+J. Tan et al.: Why do models perform differently on particulate matter over East Asia?
+Competing interests. The authors declare that they have no conﬂict
+of interest.
+Special issue statement. This article is part of the special issue “Re-
+gional assessment of air pollution and climate change over East and
+Southeast Asia: results from MICS-Asia Phase III”. It is not associ-
+ated with a conference.
+Acknowledgements. We thank all participating modeling groups of
+MICS-Asia III. We acknowledge the support of the Advanced Com-
+puting Facility (ACF), Joint Institute for Computational Sciences of
+the University of Tennessee. We are also thankful for the support
+of the Oak Ridge National Laboratory for computational resources,
+which is supported by the Ofﬁce of Science of the U.S. Department
+of Energy (contract DE-AC05-00OR22725).
+Review statement. This paper was edited by Alma Hodzic and Bar-
+bara Ervens and reviewed by three anonymous referees.

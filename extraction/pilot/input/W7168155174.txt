@@ -1,0 +1,1134 @@
+=== PAGE 1 ===
+Assessment of the contribution of regional 
+transport on severe air pollution episodes 
+in the Delhi‑NCT region using WRF‑Chem model
+Rahul Chaurasia1,2* and Manju Mohan1 
+1  Introduction
+Air pollution has emerged as one of the most critical environmental and public health 
+issues globally, particularly affecting rapidly urbanizing regions [1]. In metropolitan 
+cities of developing countries, such as India’s capital, Delhi, the situation is alarming. 
+This densely populated city of over 20 million residents has suffered from poor air 
+quality for decades [2, 3]. Rapid urbanization, industrial growth, and a surge in vehicular 
+numbers have led to an increase in anthropogenic emissions [4]. Furthermore, adverse 
+meteorological conditions, such as low wind speeds, high humidity, temperature 
+inversions, and reduced planetary boundary layer height, exacerbate pollution levels 
+Abstract 
+Severe particulate pollution in Delhi arises from the interaction of local emissions 
+and regional transport, yet their relative contributions under different meteorological 
+regimes remains insufficiently quantified for policy use. This study applies 
+the WRF‑Chem model to three representative episodes—a pre‑monsoon dust storm, 
+a post‑monsoon crop residue burning (CRB), and a winter pollution event—to estimate 
+background concentrations and separate local from regional contributions using 
+emission zero‑out experiments. WRF-Chem reproduces the observed magnitude 
+and temporal evolution of PM₂.₅ reasonably well, though peak timing and wind fields 
+show notable uncertainties. The analysis shows that Delhi’s event severity is highly 
+season-dependent: regional inflow dominates during dust-storm and post-monsoon 
+burning conditions, whereas winter peaks are comparatively more controlled by local 
+accumulation under unfavourable dispersion. These results underscore that while local 
+emission controls are vital for wintertime improvements, mitigation strategies 
+for summer and post-monsoon episodes require a coordinated, cross-regional airshed 
+management framework. The results are subject to limitations associated with global 
+anthropogenic emission inventories, wind speed biases, and the short simulation 
+periods, which should be addressed in future work through refined local inventories, 
+data assimilation, and longer multi‑year simulations.
+Keywords:  Background concentrations, KZ Filter, Backward trajectory, Air quality
+Open Access
+© The Author(s) 2026. Open Access  This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 
+International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long 
+as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you 
+modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of 
+it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise 
+in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted 
+by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy 
+of this licence, visit http://creativecommons.org/licenses/by-nc-nd/4.0/.
+RESEARCH
+Chaurasia and Mohan Discover Environment           (2026) 4:349  
+https://doi.org/10.1007/s44274-026-00586-7
+Discover Environment
+*Correspondence:   
+rahulchaurasia727@gmail.com
+1 Centre for Atmospheric 
+Sciences, Indian Institute 
+of Technology Delhi, Hauz Khas, 
+New Delhi 110016, India
+2 Center for Sustainability, 
+Mahindra University, Hyderabad, 
+India
+
+=== PAGE 2 ===
+Page 2 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+[5–7]. The deteriorated air quality over a region has detrimental effects on both the local 
+environment as well as human health.
+Previous studies have related poor air quality, especially particulate matter, to many 
+severe diseases. Poor air quality is also a contributing factor to haze formation, and 
+its impact is particularly pronounced during winter, affecting multiple spheres of life. 
+Depending on the meteorological conditions and intensity of the emission sources, 
+pollutants emitted into the atmosphere can travel around the globe, affecting the air 
+quality at distant locations [8–11]. Determining the background concentration levels 
+of air pollutants is recognized as the initial phase in formulating a successful plan for 
+controlling the emissions of specific pollutants. Background concentration denotes the 
+level of a specific species present in the atmosphere at a particular location and is not 
+influenced by local sources of pollution [12, 13]. According to Zannetti [14], depending 
+on the distance from the emitting source, five types of scales can be distinguished: near-
+field phenomena (< 1  km from the source), short-range transport (< 10  km from the 
+source), long-range (regional or interstate) transport (> 100 km) from the source, and 
+global effects.
+Numerous studies have been conducted to quantify the contribution of regional or 
+long-range transport to the background concentration level of an airshed [15–17]. The 
+main aim of present study is to estimate the background concentration for the Delhi 
+National Capital Territory (NCT) using the WRF-Chem model. Additionally, the study 
+design facilitated an investigation of the contribution of regional transport to severe air 
+pollution events in the region.
+Studying the impact of regional transport on local air pollution is essential 
+for accurately assessing air quality, designing effective mitigation strategies, and 
+informing cross-regional policy frameworks. Pollutants such as PM₂.₅, ozone, and 
+dust particles can travel hundreds to thousands of kilometres from their source 
+regions, significantly contributing to pollution levels in areas far removed from the 
+original emission sources [18]. This phenomenon is further compounded by seasonal 
+variations, which affect both the intensity and direction of pollutant transport. 
+As noted by Auvray and Bey [19] and Zhao et  al. [20], pollutants from industrial 
+zones, biomass burning regions, and desert environments are often carried across 
+national and continental boundaries during specific seasons, significantly altering 
+downwind air quality. High levels of air pollution are generally the outcome of a 
+variety of contributing factors, including local anthropogenic emissions, unfavourable 
+weather conditions, topography, and long-distance transportation [11]. In recent 
+years, advanced air quality models have been utilized on a large scale to examine 
+the prominent mechanisms responsible for the accumulation and dispersion of 
+pollutants. Numerous studies have demonstrated that regional long-range transport 
+significantly contribute to local air pollutant concentrations, often surpassing local 
+emission sources during certain periods. For instance, Wang et al. [21] highlighted 
+the broad impact of regional transport on pollutant levels, emphasizing its role 
+as a critical factor in air quality deterioration. In a study conducted in Berlin, 
+Kerschbaumer and Lutz [18] found that long-range transport accounted for up to 70% 
+of total PM₁₀ concentrations, underscoring the dominance of external sources over 
+local emissions in urban air pollution. Similarly, Chen et al. [22] examined the Pearl
+
+=== PAGE 3 ===
+Page 3 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+	
+River Delta region and concluded that regional transport contributed approximately 
+56.6% of PM₂.₅ concentrations, reinforcing the importance of understanding cross-
+boundary pollutant flow. A more comprehensive review by Sun et al. [23], covering 
+key metropolitan regions such as Beijing, Shanghai, Hangzhou, Guangzhou, Hong 
+Kong, and Chengdu, reported that during relatively polluted periods, more than 50% 
+of total PM concentrations originated from long-range transport.
+Pollutants can travel thousands of kilometres downwind, carried by prevailing winds 
+and atmospheric currents, leading to elevated PM and secondary pollutant levels in 
+regions far from their emission sources [24]. Notably, the altitude range of 200–500 m 
+plays a crucial role in regional pollutant transport, as this layer often exhibits increased 
+concentrations with height due to vertical mixing. Further evidence of transcontinental 
+pollution comes from Zhao et al. [20], who detected that approximately 11.5% of East 
+Asian dust reached North America via trans-Pacific transport. Similarly, desert dust 
+from the Sahara and Middle East has triggered severe air pollution events in countries 
+such as Greece, Italy, Iraq, Saudi Arabia, Spain, and India, as documented by Katsoulis 
+[25], Draxler et al. [26], Rodriguez et al. [27], and Aswini et al. [28].
+Air quality in the Delhi region has also been significantly impacted by long-range 
+transport resulting from dust storm events and crop residue burning (CRB). Empirical 
+evidence has demonstrated that long-range transport is a significant contributor to 
+elevated levels of air pollution. Gupta and Mohan [10] used a WRF-Chem model 
+to simulate PM10 concentrations in Delhi and found that pollutant levels remained 
+persistently high and often exceeded air quality standards. Emissions from Delhi 
+accounted for only 11–41% of PM10, with the majority coming from sources outside 
+Delhi. Similarly, in a recent study, Nagar and Sharma [29] studied the impact of crop 
+residue burning emissions on PM₂.₅ and secondary aerosols in north India using a model 
+and measurements in Delhi and Kanpur. A hybrid model was developed to improve 
+the predictions, which were adequately performed. Crop residue burning contributed 
+to 31 ± 16% of PM₂.₅ in Delhi and 21 ± 15% in Kanpur. In addition to investigating the 
+role of long-range transport in PM₂.₅ pollution, the present study has focussed on the 
+other criteria air pollutants using advanced modelling techniques. A similar modeling 
+study by Chen et al. [30] demonstrate that regional transport originating outside Delhi 
+contributes up to 60–80% of the city’s PM2.5 burden, particularly during night-time and 
+pre-monsoon periods. This trans-boundary inflow dominates the particulate load, often 
+surpassing local vehicular emissions which instead primarily drive daytime ozone peaks. 
+Such heightened levels of pollution owing to long-range transport are known to have 
+deleterious effects on both human health and the environment [31, 32]. Asia, which 
+is witnessing a very high level of economic development, is becoming a source of air 
+pollution for other regions in its surroundings.
+High emissions from natural sources, such as desert dust and forest fires, also 
+frequently affect the air quality of faraway regions due to the long-range transport of 
+pollutants. Asian dust storms mainly originate during the spring season in the Gobi and 
+Taklamakan deserts. Yellow sand or dust storms occurring frequently in the arid deserts 
+of China and Mongolia have been reported to cause high PM levels in Taiwan, Korea, 
+Japan, and even North America [33–35]. Studies related to regional transport are very 
+limited in India and the Indo-Gangetic Plain.
+
+=== PAGE 4 ===
+Page 4 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+Despite significant advancements in regional transport studies, there remains a 
+notable research gap in understanding this phenomenon within the Indo-Gangetic 
+Plain. This study aims to evaluate the role of regional transport in Delhi’s air pollution, 
+with a focus on three distinct seasons in 2018: pre-monsoon, post-monsoon, and winter. 
+Additionally, this work seeks to quantify background concentration levels and local 
+emission contributions to severe pollution episodes, providing a comprehensive insight 
+into the dynamics of air pollution in Delhi.
+2  Data and methodology
+2.1  Datasets used
+This study has utilised multiple datasets for support model inputs and validation. 
+The initial and boundary conditions were derived from the National Centers for 
+Environmental Prediction (NCEP) Final Operational Global Analysis (FNL) data 
+available at a spatial resolution of 1°. The static terrestrial input data were obtained 
+from 24 category U.S. Geological Survey (USGS) land use land cover data with spatial 
+resolution of 30″. The chemical module of the model requires emission input which is 
+obtained from Emission Database for Global Atmospheric Research (EDGAR) at spatial 
+resolution of 0.1°.The use of NCEP/NCAR FNL data along with the USGS LULC dataset 
+has been widely validated in previous atmospheric modeling studies over the Delhi 
+region, demonstrating reliable performance in reproducing near-surface meteorology 
+and boundary-layer processes [36, 37]. The study used Central Pollution Control Board 
+(CPCB) station data to access temperature,relative humidity, wind speed, wind direction 
+and PM₂.₅ data for model validation available at https://airquality.cpcb.gov.in/ccr/#/
+caaqm-dashboard-all/caaqm-landing.
+2.2  The WRF‑Chem model setup
+The Weather Research and Forecasting model coupled with Chemistry (WRF-Chem, 
+version 3.8.1), developed by the National Oceanic and Atmospheric Administration 
+(NOAA) in collaboration with the National Centre for Atmospheric Research (NCAR), 
+was employed to analyze and quantify the impact of regional transport on particulate 
+matter (PM) concentrations over the National Capital Territory (NCT) of Delhi. 
+Figure  1 summarizes the nested WRF-Chem domains and highlights the Delhi-NCT 
+focus region, ensuring that major upwind pathways relevant for regional transport are 
+represented within the parent domain while the innermost domain resolves near-surface 
+concentration gradients over Delhi.
+Three distinct cases of severe pollution events were selected over a one-year period. 
+The first event was a summer dust storm, which peaked on June 14, 2018, as a result of a 
+strong dust storm affecting the region. The study area consistently experiences such dust 
+storms annually, particularly in May and June, leading to marked increases in particulate 
+concentrations that justify a detailed scientific examination. The second simulation 
+period was chosen from October 12 to October 22, 2018, and was associated with 
+agricultural crop burning in the northwestern states of Punjab and Haryana. Farmers in 
+these regions commonly burn stubbles after harvest to expedite field preparation for the 
+next crop cycle, resulting in substantial atmospheric pollution. The third selected event 
+occurred from December 8 to December 18, 2018, representing a period of elevated
+
+=== PAGE 5 ===
+Page 5 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+	
+pollution associated with winter conditions with prevalence of calm winds, extremely 
+stable atmospheric conditions and very low height of the boundary layer.
+The selection of physics and chemistry schemes for the WRF/WRF-Chem 
+setup in this study was guided by meticulous prior studies conducted earlier 
+for over Delhi region. Studies like Mohan & Bhati [38], Gunwani et  al. [39] and 
+Sati & Mohan [40, 41] consistently show that customized scheme selection (e.g., 
+CBMZ + YSU + Lin + RRTM + Noah 
+LSM + UCM) 
+enhances 
+model 
+accuracy, 
+especially under the urban complexity of Delhi. Gunwani et al. [39] conducted multi-
+scheme sensitivity tests to evaluate WRF performance using 5 combinations of PBL, 
+microphysics, land surface models, and radiation schemes for Delhi. Validation was 
+carried using observed 2-m temperature and relative humidity from IITM SAFAR 
+stations. The study inferred that ACM2 better captured nocturnal cooling and boundary 
+layer evolution compared to YSU. Sati & Mohan [40] concluded that chemical schemes 
+such as CBMZ (Carbon Bond Mechanism Z) for gas-phase chemistry and MOSAIC 
+for aerosol module works well in this study region. For physics YSU, Noah LSM, 
+RRTM and Lin scheme were found to work well for PBL, land surface, radiation and 
+microphysics respectively. The present study implemented the above selection based 
+on earlier validation studies over NCR and past experience with realistic performance 
+in complex terrains. These schemes were selected based on previous studies over Delhi 
+that demonstrated their efficacy and provided the underlying rationale for their use in 
+this region. Table ST1 lists the various studies conducted over Delhi which employed the 
+above mentioned physical and chemical schemes with reason.
+In this study, a two-day spin-up period (48 h) was implemented to reduce the influence 
+of the initial conditions and nested domains. A two-day spin-up period was applied to 
+minimize the influence of initial conditions and the three nested domains. Several studies 
+Fig. 1  WRF–ARW (v3.8.1) modeling configuration showing the model domain(s) and the study area 
+boundary over Delhi NCT, India, along with the locations of monitoring sites considered for model validation
+
+=== PAGE 6 ===
+Page 6 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+have consistently demonstrated that employing a shorter modelling period, specifically 
+seven days or less, leads to superior model results compared to longer periods, such as 
+those spanning weeks or months [42]. These results have significant implications for the 
+optimization of predictive models in various disciplines, underscoring the importance 
+of choosing an appropriate modelling period to improve the model accuracy [43, 44]. 
+Zhang et  al. [43] suggested that a shorter modelling period produces outcomes that 
+are more consistent with observational data. This recommendation underscores 
+the importance of employing shorter timeframes to obtain more precise results. 
+Accordingly, the duration of each simulation run was fixed at six days or less.
+The parent domain (D01) had a horizontal resolution of 25 × 25  km and included 
+northern India, Pakistan, and part of northwestern China (Fig. 1). It was designed to 
+encompass all the possible pathways affecting the air quality of the Delhi NCT through 
+regional transport. The subdomain (D02) had a horizontal resolution of 9 × 9 km and 
+included Haryana, Parts of Punjab Rajasthan and Uttar Pradesh. The innermost domain 
+has the highest resolution (1 km × 1 km) and covers the Delhi NCR completely. Each 
+domain had 50 vertical layers extending from the surface to the 50-hPa level. The study 
+applied MOZART gas-phase chemistry and GOCART aerosols to the WRF-Chem 
+model. The physics parameterization schemes used along with other details are given in 
+Table 1. Anthropogenic emissions were taken from the Emissions Database for Global 
+Atmospheric Research (EDGAR)  version 5.0, with a grid resolution of 0.1° × 0.1°. The 
+Model of Emissions and Gases and Aerosols from Nature (MEGAN) (Guenther et al. 
+2006) was used to calculate online biogenic emissions.
+To assess the influence of long-range transport on the local air quality, three sensitivity 
+tests were conducted. The primary objective was to quantify the contribution of 
+pollutants originating from outside the study area using the zero-out emission method, 
+as described in Table 2. The zero-out method has been widely used to accurately evaluate 
+Table 1   Model configuration used in the study
+Parameters
+Configuration
+Microphysics
+Morrison double-moment scheme
+Boundary layer
+MYNN
+Land surface
+Noah-MP scheme
+Surface layer
+MYNN (Nakanishi and Niino PBL’s 
+surface layer scheme)
+Shortwave radiation
+RRTMG
+Longwave radiation
+RRTMG
+Urban
+UCM
+Cumulus
+Kain-Fritsch scheme
+Table 2  The sensitivity experiments used in study
+Experiment name
+Descriptions
+Control (CTL)
+All emissions turn on
+Background concentration (BC)
+Turn of anthropogenic emissions over Delhi NCT
+Regional transport (RT)
+Turn off anthropogenic emission for 150 km radius from Delhi NCT region
+Local concentration (LC)
+To quantify local contribution to total pollution level (CTL-BC)
+
+=== PAGE 7 ===
+Page 7 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+	
+the proportion of pollutants originating from local and transport sources [45]. The first 
+sensitivity test involved the exclusion of all anthropogenic emissions from Delhi NCT. 
+This experimental design was used to estimate the background concentration levels in 
+the study region. This determination is a crucial aspect of environmental monitoring 
+and research as it establishes a baseline level for each ambient pollutant for the study 
+area. According to Zannetti [14], any pollutant source located more than 100 km away 
+from the study area is considered regional transport. Therefore, in the second test, the 
+emissions from sources located within a 150 km radius of the study area were excluded 
+to study the impact of regional transport on total pollutant concentration during severe 
+events.
+3  Results and discussions
+3.1  Model evaluation
+Assessment of model performance is essential to ensure the reliability of the model 
+results. The performance of a model can be influenced by several factors such as the 
+quality of the input data and the chosen algorithm, thus making it challenging to 
+determine the optimal functioning of the model. To validate the model output, various 
+statistical metrics were employed, including the Correlation Coefficient (R2), Index of 
+Agreement (IOA), Mean Bias Error (MBE), Root Mean Squared Error (RMSE), and 
+Fractional Bias. The correlation coefficient and index of agreement are measures used to 
+evaluate the relationship between variables, with the former indicating the strength and 
+direction of linear association, and the latter indicating the level of agreement between 
+two sets of values. Prediction accuracy can be assessed using the Root Mean Squared 
+Error (RMSE) and Mean Bias Error (MBE), with lower RMSE values indicating a better 
+fit and a value of 0 signifying a perfect prediction. An MBE with a value of 0 indicates 
+perfect prediction, and positive or negative values indicate systematic over- or under-
+prediction. The results obtained from the model were compared with meteorological 
+data, including temperature, relative humidity, wind speed, and wind direction, obtained 
+from three well-established weather stations located at the Anand Vihar Terminal 
+(ANVT), Punjabi Bagh (PB), and R K Puram (RKP). The WRF Chem model data were 
+extracted according to the location of the monitoring station and compared with the 
+observation data.
+The meteorological parameters i.e. 2-m temperature (T2), 2-m relative humidity 
+(RH2), and 10-m wind velocity (Wspd), were compared against observational data at the 
+stations ANVT, PB, and RKP as shown in the Supplementary Figures S1–S4 (time-series 
+comparisons across the study periods). WRF-Chem effectively captured the diurnal 
+patterns of 2-m temperature (T2) across all stations, showing strong temporal agreement 
+with observations (Fig. S1). While humidity trends were generally well-reproduced (Fig. 
+S2), the model exhibited a tendency to overestimate wind speeds, particularly during 
+peak daytime hours, as evident in the time-series comparisons (Fig. S3).
+The statistical evaluation presented in Table  3 indicates model’s efficiency in 
+simulating 2-m temperature (T2). In almost all cases, correlation coefficients surpassed 
+0.5, placing the model within the acceptable range for excellent performance. Regarding 
+the performance of the model in simulating relative humidity (RH), the correlation 
+coefficient (R2) values ranged between 0.56–0.75. According to Zawar-Reza et al. [46],
+
+=== PAGE 8 ===
+Page 8 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+an Index of Agreement (IOA) of ≥ 0.5, is indicative of satisfactory model performance. 
+In this study, the IOA exceeded 0.5 for both temperature and relative humidity, 
+demonstrating the reliability of the model in simulating these meteorological parameters. 
+Fractional bias is a commonly employed statistical measure used to assess the extent of 
+overprediction and underprediction in a model. Spak and Holloway (2009) introduced 
+the fractional bias (FB) and reported that for an average performance by the model, FB 
+should be ± 0.6 and ± 0.3 & ± 0.15 for good and excellent performance respectively. As 
+observed from Tables 3 and 4, the value of FB falls between ± 0.1 and ± 0.3, indicating 
+a good and excellent performance for the prediction of temperature and humidity, 
+respectively. The FB value falls under excellent performance at Punjabi Bagh station 
+in most cases, whereas it falls under good performance at the ANVT and RK Puram 
+stations. The positive and negative FB values indicated that the model overpredicted the 
+temperature and underpredicted the humidity. As observed in Table 6, the FB value falls 
+under excellent performance at the ANVT station for June and October. For Punjabi 
+Bagh and RK Puram, the model performance falls under the good-to-average category 
+for different months. However, the IOA values at the ANVT and Punjabi Bagh Station 
+were ≥ 0.5, indicating good model performance. The model performance based on IOA 
+statistics was acceptable for June and December, but poor for October. Based on the 
+chosen statistical indices, it was concluded that the WRF model exhibits a higher degree 
+of concurrence for temperature and relative humidity than for wind speed.
+Table 3  Model statistics for temperature at three stations i.e. Anand Vihar Terminus, RK Puram and 
+Punjabi Bagh
+Station
+R2 (correlation 
+coefficient)
+IOA
+MBE
+RMSE
+FB
+ANVT
+June
+Oct
+Dec
+0.58
+0.65
+0.68
+0.56
+0.63
+0.64
+21.67
+10.28
+9.01
+1.37
+1.56
+2.21
+0.28
+− 0.24
+0.18
+RKP
+June
+Oct
+Dec
+0.73
+0.72
+0.57
+0.70
+0.68
+0.62
+11.86
+11.23
+22.58
+1.90
+1.83
+2.59
+0.11
+0.12
+0.24
+PB
+June
+Oct
+Dec
+0.54
+0.74
+0.67
+0.51
+0.71
+0.64
+23.07
+13.72
+16.94
+3.87
+2.01
+1.5
+0.30
+0.12
+0.19
+Table 4  Model statistics for relative humidity at three stations i.e. Anand Vihar Terminus, RK Puram 
+and Punjabi Bagh
+Station
+R2 (correlation 
+coefficient)
+IOA
+MBE
+RMSE
+FB
+ANVT
+June
+Oct
+Dec
+0.59
+0.75
+0.65
+0.58
+0.68
+0.61
+− 16.3
+− 6.83
+− 9.83
+3.88
+1.23
+2.10
+− 0.26
+− 0.11
+− 0.20
+RKP
+June
+Oct
+Dec
+0.56
+0.67
+0.70
+0.53
+0.64
+0. 65
+15.83
+− 7.53
+− 17.7
+4.80
+2.14
+1.76
+− 0.29
+− 0.23
+− 0.19
+PB
+June
+Oct
+Dec
+0.57
+0.70
+0.68
+0.55
+0.66
+0.64
+− 5.59
+− 16.87
+− 10.17
+2.23
+2.46
+2.16
+− 0.28
+− 0.13
+− 0.18
+
+=== PAGE 9 ===
+Page 9 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+	
+It is noted that the WRF-Chem exhibits limitations in accurately reproducing near-
+surface wind speeds, particularly during stable meteorological conditions. It attributes to 
+the difficulty in resolving sub-grid urban roughness and stable nocturnal boundary layer 
+dynamics at kilometre-scale resolution. This difficulty in capturing low-wind dynamics 
+is a well-documented challenge in WRF-Chem applications over complex urban terrains 
+like the Indo-Gangetic Plain, attributed to uncertainties in resolving sub-grid surface 
+roughness and boundary layer processes [36, 47, 48]. Prior studies focused specifically 
+on Delhi have also identified the WRF model’s inability to accurately replicate wind 
+speed and direction [37, 49]. Therefore, while the underestimation likely affects absolute 
+concentrations, the model performance is considered adequate for diagnosing episode 
+evolution and relative source contributions. Wind direction analysis further confirms 
+that the model correctly captured the prevailing north-westerly flows during the study 
+periods (Fig. S4). The summarized details of the model statistics are listed in Tables 3, 4, 
+5 and 6.
+To further evaluate the model’s structural performance, scatter plots of observed 
+versus modeled PM2.5 concentrations along with other meteorological parameters were 
+analysed (Fig. S5). The model demonstrates a reasonable degree of agreement, with a 
+Pearson correlation coefficient (r) of 0.57. Notably, the scatter plot reveals that 92% of 
+the data points fall within the factor-of-two (FAC2) lines (1:2 and 2:1), indicating that the 
+model successfully captures the magnitude of pollution events within a realistic range, 
+Table 5  Model statistics for wind speed at three stations i.e. Anand Vihar Terminus, RK Puram and 
+Punjabi Bagh
+Station
+R2 (correlation 
+coefficient)
+IOA
+MBE
+RMSE
+FB
+ANVT
+June
+Oct
+Dec
+0.27
+0.05
+0.11
+0.24
+0.08
+0.10
+43.40
+45.43
+43.13
+1.89
+2.59
+2.11
+0.52
+0.85
+0.59
+RKP
+June
+Oct
+Dec
+0.25
+0.09
+0.22
+0.19
+0.14
+0.13
+3.83
+1.35
+2.11
+4.69
+4.53
+6.27
+0.59
+0.68
+0.68
+PB
+June
+Oct
+Dec
+0.23
+0.023
+0.20
+0.21
+0.09
+0.18
+3.93
+1.08
+1.834
+2.42
+1.43
+2.96
+0.56
+0.83
+0.59
+Table 6  Model statistics for PM₂.₅ at three stations i.e. Anand Vihar Terminus, RK Puram and Punjabi 
+Bagh
+Station
+R2 (correlation 
+coefficient)
+IOA
+MBE
+RMSE
+FB
+ANVT
+June
+Oct
+Dec
+0.65
+0.56
+0.48
+0.61
+0.71
+0.54
+1.67
+0.28
+2.01
+1.37
+1.56
+2.21
+− 0.27
+− 0.31
+− 0.50
+RKP
+June
+Oct
+Dec
+0.63
+0.49
+0.45
+0.47
+0.44
+0.41
+1.86
+− 54.3
+2.58
+2.89
+65
+2.59
+− 0.49
+− 0.40
+− 0.45
+PB
+June
+Oct
+Dec
+0.64
+0.57
+0.47
+0.61
+0.59
+0.49
+3.07
+3.72
+0.94
+1.87
+2.01
+2.5
+− 0.45
+− 0.38
+− 0.53
+
+=== PAGE 10 ===
+Page 10 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+avoiding severe outliers. However, the regression slope of 0.49 suggests a tendency 
+to damp extreme variability, likely due to the inherent smoothing of grid-averaged 
+emissions in the model compared to point-source observations.
+To assess the statistical robustness of the model estimates, 95% Confidence Intervals 
+(CI) were calculated for the key performance metrics using bootstrap resampling 
+(N = 654). The analysis yields an MBE of − 8.76 ± 6.71  µg/m3 and an RMSE with a 
+confidence bound of 70.23–105.15 µg/m3. The relatively narrow CI for the bias indicates 
+that while the model systematically underestimates concentrations, the magnitude 
+of this error is stable across the simulation period. In terms of error propagation, the 
+uncertainties in meteorological drivers, specifically the underestimation of wind 
+speed reported in Fig. S3—propagate non-linearly into the chemical transport 
+module. A lower wind speed typically reduces dispersion, which would theoretically 
+lead to overestimation of local pollutants; however, our results show a negative bias 
+(underestimation) for PM2.5. This suggests that the meteorological error (reduced 
+ventilation) is likely compensating for a larger structural uncertainty in the emission 
+inventory (underestimated sources), a phenomenon frequently observed in CTM 
+applications over the Indo-Gangetic Plain. Therefore, the reported source contributions 
+should be interpreted as conservative estimates of the regional transport fraction.
+3.2  Background concentration for the study area
+Background Concentration is defined as the concentration of a pollutant in a given 
+air mass when there is no mixing of impurities due to local anthropogenic sources 
+and natural and anthropogenic sources from outside the air shed [50]. Estimation of 
+background concentration is an important step in developing an effective emission-
+control strategy for selected pollutants. As previously discussed in Sect.  2.1, the BC 
+experiment was devised to assess the background concentration using the WRF/Chem 
+model. This method necessitated the exclusion of local anthropogenic emissions over 
+Delhi NCT by setting their value to zero. The results were compared with the findings 
+of previous study by Chaurasia and Mohan [51] which used statistical technique to 
+estimate background concentration for the study area.
+The study used emission zero out method to estimate background concentration for 
+the study area also the seasonal concentration were estimated for each pollutants. The 
+average annual background concentration for PM₂.₅, PM10, NO2, SO2 and CO were 
+found to be 33.5, 47.5, 17, 4.62 and 465 µg m−3 respectively. A detailed comparison of 
+the results have been summarised in Table 7.
+3.2.1  Comparison of results with statistical method (Chaurasia and Mohan 2022)
+The results of the present study are compared with the background concentration 
+estimated over Delhi by Chaurasia and Mohan [51] from a statistical modelling 
+approach which used a Kolmogorov-Zurbenko (KZ) filter to estimate background 
+concentration. Table 7 shows a close agreement between the background pollutant 
+concentrations estimated using the WRF-Chem model and the statistical approach 
+by Chaurasia and Mohan [51], across several seasons and pollutants. For example, 
+both methods yield comparable PM₂.₅ concentrations during the monsoon and 
+winter seasons, and similar trends are observed for NO₂ and CO, indicating overall
+
+=== PAGE 11 ===
+Page 11 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+	
+Table 7  Comparison of background concentration level between WRF-Chem (current study)and Statistical approach (Chaurasia and Mohan, 2022)
+Season
+PM10 (µg m−3)
+PM₂.₅ (µg m−3)
+NO2 (µg m−3)
+SO2 (µg m−3)
+CO (µg m−3)
+using WRF-
+Chem
+Chaurasia and 
+Mohan (2022)
+Using WRF-
+Chem
+Chaurasia and 
+Mohan (2022)
+Using WRF-
+Chem
+Chaurasia and 
+Mohan (2022)
+Using WRF-
+Chem
+Chaurasia and 
+Mohan (2022)
+Using WRF-
+Chem
+Chaurasia and 
+Mohan (2022)
+Pre-Monsoon
+32
+49.5
+24
+38.25
+11
+20
+3.11
+4.25
+343
+490
+Monsoon
+27
+40
+15
+28
+10
+17
+2.1
+3.25
+264
+375
+Post-Monsoon
+75
+68
+56
+45
+31
+22
+7.3
+5.5
+639
+575
+Winter
+56
+74
+39
+47
+17
+24
+6
+8.60
+613
+703
+
+=== PAGE 12 ===
+Page 12 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+consistency in the representation of seasonal background levels. This alignment 
+underscores the robustness of both methodologies in capturing baseline pollution 
+levels, despite their differing frameworks.
+However, some discrepancies do emerge, most notably during the pre-monsoon 
+period, where WRF-Chem estimates significantly lower concentrations for PM₁₀ 
+(32  µg  m−3) and CO (343  µg  m−3) compared to the statistical estimates of 49.5 
+and 490  µg  m  µg  m−3, respectively. These differences can be attributed to the 
+fundamental nature of the two methods. The WRF-Chem model, a process-based 
+chemical transport model, simulates atmospheric chemistry and physics (e.g., 
+advection, diffusion, deposition, and chemical transformation) while excluding 
+local anthropogenic emissions through an emission zero-out method. In doing so, 
+it generates a more idealized and controlled estimate of background concentration. 
+The higher concentrations can be attributed to specific mechanisms such as ability of 
+WRF-Chem model to potentially account pollution transport and secondary reactions 
+that the statistical method doesn’t quite capture. In contrast, the statistical approach 
+by Chaurasia and Mohan [51] relies on ambient observations. Also, residual emissions 
+from essential services, domestic combustion, and biomass burning likely contributed 
+to elevated values, especially for CO and SO₂, leading to higher estimates.
+Interestingly, in the post-monsoon season also, WRF-Chem reports higher 
+background levels for PM₂.₅ and NO₂, which may be explained by its ability to simulate 
+long-range pollutant transport and secondary formation under stable meteorological 
+conditions phenomena that purely statistical models cannot replicate [5].
+Both techniques, i.e., statistical and Chemical transport model, have their 
+own advantages and disadvantages. CTMs simulate real physical and chemical 
+atmospheric 
+processes 
+(e.g., 
+advection, 
+diffusion, 
+deposition, 
+chemical 
+transformation), allowing a mechanistic estimate of background levels. Furthermore, 
+CTMs can isolate background contributions from specific regions, sectors, or sources 
+(e.g., transboundary transport), which is not feasible with purely statistical models. 
+They also allow controlled simulations, such as turning off local emissions entirely 
+to estimate background concentrations—something statistical techniques cannot 
+replicate directly. On the other hand, statistical models are significantly less resource-
+intensive. They are well-suited for application over extended periods (spanning years 
+or even decades) and across broad spatial domains. Their low computational cost 
+makes them ideal for large-scale or long-term assessments, especially in data-sparse 
+or resource-limited settings. In contrast, CTMs require substantial computational 
+power, detailed input datasets, and significant financial investment. Therefore, while 
+statistical methods provide efficient, empirical solutions for large-scale analysis, 
+CTMs offer a more comprehensive, physically-based, and policy-relevant approach 
+for understanding and estimating background pollutant levels.
+3.3  Severe pollution events
+For this study, severe pollution cases are selected based on the criterion of 
+exceptionally elevated atmospheric pollutant levels, alongside a confirmed likelihood 
+of regional transport contributing to these elevated concentrations.
+
+=== PAGE 13 ===
+Page 13 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+	
+3.3.1  Occurrence of dust storm June 07 to 17, 2018
+During the June dust storm episode, the contribution of regional transport was 
+quantified using a set of zero‑out experiments focused on anthropogenic emissions over 
+and around Delhi NCT. In the control (CTL) experiment, all anthropogenic, biogenic, 
+and natural emissions were included, representing the total PM₂.₅ burden during the 
+event, whereas in the regional transport (RT) experiment, anthropogenic emissions 
+within a 150 km radius of Delhi were turned off, isolating the contribution from sources 
+located outside this buffer. The difference between these simulations therefore provides 
+an estimate of the fraction of PM₂.₅ attributable to long‑range transported dust and 
+upwind anthropogenic sources.
+WRF-Chem generally underestimated the PM₂.₅ concentration but it was able to 
+capture the local peak in PM₂.₅ concentration. The temporal evolution of observed and 
+simulated PM₂.₅ during the June dust storm is presented in Fig. 2, which shows that the 
+model reproduces the build-up and decay of the event but shifts the peak by about two 
+days relative to observations. A closer examination of the synoptic meteorology reveals 
+that the event was significantly intensified by a low-pressure system at 950 hPa, which 
+strengthened the north-westerly flow. As shown in Fig. 3, the associated convergence of 
+wind vectors toward this zone facilitated the long-range transport of dust into the Delhi 
+NCT. This low-pressure system peaked on June 11th and gradually weakened over the 
+subsequent days. Previous studies [52, 53] have demonstrated that the development of a 
+low-pressure system induces upward movement of air, creating a surface-level vacuum. 
+This pressure deficit draws air from surrounding areas, generating convergent wind 
+patterns directed toward the low-pressure zone. Such movement of air towards the low-
+pressure system can facilitate the transport of air pollutants over long distances, as the 
+wind carries the pollutants along with it.
+At 950 hPa, prevailing winds were predominantly from the west direction, while at 
+550 hPa, they were from the northwest direction (Fig. 3). The simulations also indicated 
+that a considerable proportion of the air parcels observed in Delhi NCT during the 
+episodes have transited through the principal sources of dust, namely the Thar Desert 
+and the arid sandy region of north Pakistan, prior to their arrival in the city. Furthermore, 
+utilizing the Hy-split model, a back-trajectory analyses for the entire year was conducted 
+Fig. 2   The observed and simulated daily PM₂.₅ concentration (in μg m−3) over Delhi NCT during the 
+9–10 days window. The dashed vertical line indicate the episode day(s)
+
+=== PAGE 14 ===
+Page 14 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+and created seasonal plots at heights of 1000 and 1500 m (Fig. 4a). The results of the 
+study indicate that the trajectories recorded at the aforementioned elevations during 
+the episodes of dust storms were predominantly originating from the western region, 
+traversing over the Thar desert, which is a prominent source of particulate matter. The 
+trajectories at altitudes of 3000 m and above, were from the northwest direction (Fig. 4b), 
+which aligns with the model findings. Consistent with this, Fig. 4a suggests dominant 
+westerly influence at lower trajectory heights (1000–1500 m), while Fig. 4b indicates a 
+stronger north-westerly component at higher levels (≥ 2500 m), jointly supporting the 
+identified transport pathway during the dust-storm phase (Fig. 5).
+WRF-Chem depicts the temporal evolution of PM₂.₅ during the June episode run, 
+clearly capturing the sharp onset, pronounced peak, and subsequent decay of the dust 
+storm over Delhi. WRF-Chem simulates a rapid increase in concentrations leading up to 
+11 June, followed by a gradual decline, consistent with the passage and weakening of the 
+synoptic‑scale low‑pressure system discussed earlier. This temporal structure highlights 
+the propagation of regional dust intrusions which quickly elevates surface PM₂.₅ to 
+severe levels before dispersing as the meteorological forcing relaxes. The spatial patterns 
+Fig. 3  Day to Day variation in surface level pressure and wind vectors over the model domain from 10 to 13 
+June. The wind vectors are shown at 550 hPa
+
+=== PAGE 15 ===
+Page 15 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+	
+on the peak day (11 June) are shown in Fig. 6a–c for the CTL, background concentration 
+(BC), and RT experiments, respectively. In the CTL case (Fig. 6a), near‑surface PM₂.₅ 
+exhibits a broad plume extending from the Thar Desert and north‑western India into 
+the Delhi region, indicating strong inflow of dust‑laden air along the north‑westerly 
+corridor. The BC experiment (Fig. 6b), where local Delhi anthropogenic emissions are 
+Fig. 4  The seasonal trajectories a for Delhi NCT at 1000 and 1500 mt altitudes. b Showing trajectories at 2500 
+and 3000 mt height, for the period 8 June to 15 June 2018
+Fig. 5  Plot showing the peak and dissipation phase of the dust storm event. The peak was observed on 11th 
+June 2018. This CTRL case was performed with all the emissions turned on
+
+=== PAGE 16 ===
+Page 16 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+removed, still shows elevated PM₂.₅ across Delhi and its surroundings, confirming that 
+a substantial portion of the pollution on this day arises from transported background 
+rather than local sources alone. In the RT experiment (Fig. 6c), in which anthropogenic 
+emissions within 150 km of Delhi are switched off, the spatial field continues to show a 
+strong dust plume entering the domain from the west, while concentrations directly over 
+Delhi are reduced compared with CTL, reflecting the removal of nearby anthropogenic 
+contributions. Comparing Fig. 6a–c thus demonstrates that the June event is dominated 
+by long‑range dust transport, with local emissions acting primarily to modulate, rather 
+than drive, the peak concentrations.
+Quantitatively, the average contribution of regional transport during the dust storm is 
+estimated to be 65–75% of total PM₂.₅, reaching up to about 85% during the peak phase 
+on 11 June. The temporal evolution of these fractional contributions is summarized in 
+Fig. 9a, which shows regional transport dominating throughout the episode, while the 
+local contribution remains comparatively small and becomes more relevant only during 
+the build‑up and decay stages.
+This analysis underscores that severe pre-monsoon PM₂.₅ episodes in Delhi during 
+dust storms are primarily controlled by large-scale regional inflow rather than local 
+anthropogenic activity. These findings are supported by existing literature; for instance, 
+Sharma et al. [54] reported that back trajectories in the 500–1500 m layer consistently 
+trace dust transport from the Thar Desert into the Indo-Gangetic Plain during major 
+Fig. 6  Spatial distribution of the distribution of the daily average near surface PM₂.₅ concentration on 11th 
+June simulated by the a CTL, b LC and c RT experiments
+
+=== PAGE 17 ===
+Page 17 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+	
+storm events. Recent studies on the May 2018 dust storm further corroborate this, 
+showing that 1000 m trajectories from receptor sites in northern India point directly 
+back to the deserts of Pakistan and the Thar region, confirming the existence of a 
+persistent regional transport pathway at these altitudes.
+3.3.2  October stubble burning event
+During October and November, Delhi frequently experiences critical air-quality 
+degradation associated with post-monsoon crop-residue burning in the upwind 
+agricultural states of Punjab and Haryana, where open-field burning is used to rapidly 
+clear residues and prepare fields for the next sowing cycle. In this season, the prevailing 
+north-westerly to westerly flow acts as the primary synoptic driver, efficiently advecting 
+smoke-laden air masses into the Delhi-NCT airshed. Figure  7a, b compares fire 
+occurrences between the third week of September and the second week of October, 
+while Fig. 7c shows the cumulative fire counts through 30 October, highlighting a clear 
+escalation from the first week of October and a peak during 28–31 October. To quantify 
+the mean influence of transported pollution during this episode, simulations were 
+conducted for 15–29 October. Although WRF-Chem underestimates absolute PM₂.₅ 
+levels, it reproduces the observed diurnal structure and the episodic peaks associated 
+Fig. 7  a, b Comparison of the total cases of crop burning during the months a September, b October, c 
+Showing cumulative number of fire incidents from September to November
+
+=== PAGE 18 ===
+Page 18 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+with crop-burning activity, indicating that the timing and evolution of the event are 
+captured (Fig. 7).
+Meteorologically, the October episode is mechanistically distinct because elevated 
+PM₂.₅ is controlled by a transport–thermodynamic coupling rather than local stagnation 
+alone. First, horizontal advection under persistent north-westerly winds provides an 
+efficient corridor connecting Delhi to the primary burning source regions, leading to 
+sustained import of smoke and associated aerosols. Second, post-monsoon transition 
+conditions produce a moderately deep daytime boundary layer but increasingly stable 
+nocturnal stratification, with the formation of shallow night time inversions that 
+suppress vertical mixing and allow accumulation of both transported and locally emitted 
+pollutants near the surface. Consistent with this physical interpretation, the spatial 
+fields on 19 October show that the transported component remains substantial (Fig. 8c), 
+and the time-varying partitioning indicates sustained regional influence across the 
+simulation window (Fig. 9b).
+Overall, the sensitivity experiments (CTL, BC, RT) indicate that the mean contribution 
+from crop-residue burning–related transported pollution ranges from 42 to 59%, with 
+a peak contribution of ~ 64% during the episode. These estimates are comparable in 
+magnitude to earlier assessments that also identify a significant regional contribution of 
+crop-residue burning to Delhi’s post-monsoon PM₂.₅ burden (e.g., Nagar and Sharma, 
+2022 reported an average CRB contribution of 16–31% across October–November 2013, 
+noting substantial day-to-day variability driven by transport and meteorology).
+Our sensitivity experiments (CTL, BC, RT) estimate that the mean contribution of 
+regional transport (primarily CRB-related) to Delhi’s PM₂.₅ burden during this episode 
+ranges from 42 to 59%, with peak daily contributions reaching ~ 64%. These findings 
+align well with, and in some cases exceed, estimates from recent literature, reflecting 
+the varying intensity of fire seasons and meteorological conditions. Beig et  al. [55] 
+reported that during the peak burning period (late October to early November), the 
+contribution of stubble burning to Delhi’s PM₂.₅ can surge to ~ 40–50% on days with 
+favourable north-westerly transport, while remaining lower (< 10%) during calm or 
+easterly wind regimes. Nagar and Sharma [29] estimated a seasonal average CRB 
+Fig. 8  Spatial distribution of the distribution of the daily average near surface PM₂.₅ concentration on 18th 
+October simulated by the CTL a, LC, b and RT, c experiments
+
+=== PAGE 19 ===
+Page 19 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+	
+contribution of 16–31% for the October–November period of 2013, highlighting 
+significant day-to-day variability driven by transport efficiency. Kulkarni et  al. [56] 
+have also identified CRB as a critical driver, with contributions often exceeding 50% 
+during severe episodic events, supporting our modeled peak of ~ 64%.
+Comparison with these studies reinforces the conclusion that while local sources 
+are ever-present, the severe air quality degradation in October is disproportionately 
+controlled by the long-range transport of biomass burning plumes from the 
+northwest. The high contributions simulated here (~ 60%) likely correspond to 
+periods of peak fire activity and optimal transport meteorology, similar to the "severe" 
+event categories analyzed by Beig et al. [55].
+Fig. 9  WRF-Chem simulated concentrations with attribution to local and RT (Within city boundaries and 
+outside of the city boundary) transport and local during a dust storm event (June, 2019), b crop residue 
+burning (October, 2019) and c severe pollution event in winter month (December, 2019)
+
+=== PAGE 20 ===
+Page 20 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+3.3.3  Winter severe pollution event
+During the study period (10–24 December), air pollution increased progressively and 
+peaked around 17–19 December. WRF-Chem reproduced the timing and overall 
+evolution of the episode, but it underestimated total PM₂.₅ by ~ 90–130 μg m⁻3 (Fig. 10). 
+Such underprediction has also been reported for WRF-Chem applications over the 
+Indo-Gangetic Plain (IGP) (Nagar and Sharma 2022), reflecting the continued challenge 
+of representing wintertime aerosol loadings and associated processes in this region. 
+Attribution diagnostics indicate that regional transport accounted for ~ 33–44% of the 
+pollution during this event (Fig. 9c), implying that the episode was predominantly driven 
+by local conditions and emissions. This local dominance is mechanistically consistent 
+with the concurrent meteorological evolution: the planetary boundary layer (PBL) height 
+and wind speed decreased (by ~ 34%), while relative humidity increased by ~ 28–36% 
+and reached a maximum of ~ 62%. Together, these changes point to a winter stagnation 
+regime in which ventilation weakens and the effective mixing volume collapses, enabling 
+rapid accumulation of locally emitted pollutants.
+In particular, the December episode appears governed by wintertime stagnation and 
+boundary-layer suppression, which substantially increase pollutant residence time over 
+Delhi–NCT. Under typical winter synoptic conditions, near-surface winds are weak and 
+Fig. 10  Spatial distribution of the distribution near surface PM₂.₅ concentration on 17 Dec 2018 simulated by 
+the CTL (a), BC (b) and RT (c) experiments
+
+=== PAGE 21 ===
+Page 21 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+	
+the atmosphere frequently exhibits persistent nocturnal inversions with very low PBL 
+heights, especially at night and during early morning hours. This strongly limits vertical 
+dilution, allowing primary PM₂.₅ and its gaseous precursors from local sources to build 
+up across successive diurnal cycles. In parallel, high relative humidity and frequent haze/
+fog promote aerosol water uptake and can enhance secondary aerosol production (for 
+instance, nitrate formation under cool, humid conditions), further amplifying PM₂.₅ 
+concentrations even without strong regional inflow. Consistent with this physical 
+picture, the sensitivity simulations show a comparatively stronger local influence and a 
+reduced contribution from regional transport during December relative to the June dust 
+storm and October CRB episode (Figs. 9c, 10a–c). In other words, the winter peak is best 
+explained by a stagnation–inversion mechanism: weak ventilation and shallow mixing 
+intensify local accumulation, and humid conditions magnify particulate loading, yielding 
+the predominantly local character inferred from the attribution diagnostics (Figs.  9c, 
+10b, c). Table 8 summarizes the fractional contributions of local emissions and regional 
+transport to PM₂.₅ for the three analysed events, highlighting the dominance of regional 
+transport during the June dust storm and October CRB episode, and the predominance of 
+local sources during the December winter pollution episode. 
+4  Conclusion
+The present study utilized the WRF-Chem model (CTM) and emission zero‑out 
+experiments to estimate background pollutant concentrations and compared the 
+findings with those from a previous study by Chaurasia and Mohan (2022), which 
+employed a statistical approach and the COVID-19 lockdown for background estimation 
+and validation. Both techniques have its own advantages and disadvantages. The study 
+later assessed the relative roles of local emissions and regional transport in three severe 
+PM₂.₅ episodes over Delhi in 2018. The analysis shows that long‑range transport from the 
+Thar Desert and upwind agricultural burning regions dominates pre‑ and post‑monsoon 
+events, whereas winter pollution episodes are primarily driven by locally emitted 
+pollutants trapped within a shallow, highly stable boundary layer. These results highlight 
+that air‑quality management in Delhi cannot rely solely on local emission controls. For 
+dust and CRB‑driven episodes, substantial reductions require coordinated interventions 
+across the broader Indo‑Gangetic Plain, including dust‑source management and 
+alternatives to open burning in Punjab and Haryana, alongside local measures targeting 
+transport, industry, and residential combustion.
+Table 8  Summary of the fractional contributions of local emissions and regional transport to PM₂.₅ 
+for the three analysed events
+Event / Case
+Dominant episode type
+Local 
+contribution to 
+PM₂.₅ (%)
+Regional transport 
+contribution to PM₂.₅ 
+(%)
+June 2018 pre-monsoon dust storm
+Desert dust intrusion
+25–35
+65–75 (peaks up to ~ 85)
+October 2018 post-monsoon CRB 
+episode
+Crop residue burning plume
+41–58
+42–59 (peaks up to ~ 64)
+December 2018 winter pollution 
+episode
+Stable, low-wind conditions
+64–72
+28–36
+
+=== PAGE 22 ===
+Page 22 of 24
+Chaurasia and Mohan Discover Environment           (2026) 4:349 
+The study explicitly demonstrates that Delhi’s air quality cannot be managed within its 
+political boundaries alone. Effective mitigation requires a unified Airshed Management 
+Framework that integrates regulatory bodies across Haryana, Punjab, Rajasthan, and UP 
+to target upwind sources like agricultural burning and other emissions.
+Supplementary Information
+The online version contains supplementary material available at https://doi.org/10.1007/s44274-026-00586-7.
+Below is the link to the electronic supplementary material.Supplementary file1 (DOCX 2576 kb)
+Acknowledgements
+The authors acknowledge and thank the Central Pollution Control Board for making available various meteorological and 
+ambient air quality data. Authors also thank Centre for Atmospheric Sciences, Indian Institute of Technology Delhi for 
+providing necessary facilities to conduct the research work. The present study is part of the Ph.D. dissertation of the first 
+author with guidance from the second author.
+Author contributions
+Rahul Chaurasia: Methodology, Data curation, Formal analysis, Software, Investigation, Writing—Original Draft. Manju 
+Mohan: Conceptualization, Methodology, Writing—Review and Editing, Supervision.
+Funding
+Author Rahul Chaurasia acknowledges University Grants Commission (UGC) for financial support as Research Fellowship.
+Data availability
+Daily pollutant concentration of pollutants were obtained from Central Pollution Control Board (CPCB); Emission 
+inventory for WRF-Chem was obtained from EDGAR (HTAP); Initial and boundary condition input for WRF was obtained 
+for NCEP FNL (Final) Operational Global Analysis data from the Global Data Assimilation System (GDAS).
+Declarations
+Ethics approval and consent to participate
+Not Applicable.
+Consent for publication
+Not Applicable.
+Competing interest
+The authors declare no competing interests.
+Received: 24 October 2025   Accepted: 8 February 2026

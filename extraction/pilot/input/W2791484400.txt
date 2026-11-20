@@ -1,0 +1,1449 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+https://doi.org/10.5194/acp-18-10157-2018
+© Author(s) 2018. This work is distributed under
+the Creative Commons Attribution 4.0 License.
+Exploring the relationship between surface PM2.5 and
+meteorology in Northern India
+Jordan L. Schnell1,2,a, Vaishali Naik1, Larry W. Horowitz1, Fabien Paulot3, Jingqiu Mao1,2,b, Paul Ginoux1,
+Ming Zhao1, and Kirpa Ram4
+1NOAA Geophysical Fluid Dynamics Laboratory, Princeton, New Jersey, USA
+2Program in Atmospheric and Oceanic Sciences, Princeton University, Princeton, New Jersey, USA
+3Cooperative Institute for Climate Science, Princeton University, New Jersey, USA
+4Institute of Environment and Sustainable Development, Banaras Hindu University, Varanasi, India
+anow at: Department of Earth and Planetary Sciences, Northwestern University, Evanston, Illinois, USA
+bnow at: Department of Chemistry and Biochemistry, University of Alaska, Fairbanks, Fairbanks, Alaska, USA
+Correspondence: Jordan L. Schnell (jordan.schnell@northwestern.edu)
+Received: 9 January 2018 – Discussion started: 5 March 2018
+Revised: 8 June 2018 – Accepted: 2 July 2018 – Published: 17 July 2018
+Abstract. Northern India (23–31◦N, 68–90◦E) is one of the
+most densely populated and polluted regions in world. Ac-
+curately modeling pollution in the region is difﬁcult due to
+the extreme conditions with respect to emissions, meteorol-
+ogy, and topography, but it is paramount in order to under-
+stand how future changes in emissions and climate may alter
+the region’s pollution regime. We evaluate the ability of a
+developmental version of the new-generation NOAA GFDL
+Atmospheric Model, version 4 (AM4) to simulate observed
+wintertime ﬁne particulate matter (PM2.5) and its relation-
+ship to meteorology over Northern India. We compare two
+simulations of GFDL-AM4 nudged to observed meteorol-
+ogy for the period 1980–2016 driven by pollutant emissions
+from two global inventories developed in support of the Cou-
+pled Model Intercomparison Project Phases 5 (CMIP5) and
+6 (CMIP6), and compare results with ground-based observa-
+tions from India’s Central Pollution Control Board (CPCB)
+for the period 1 October 2015–31 March 2016. Overall, our
+results indicate that the simulation with CMIP6 emissions
+produces improved concentrations of pollutants over the re-
+gion relative to the CMIP5-driven simulation.
+While the particulate concentrations simulated by AM4
+are biased low overall, the model generally simulates the
+magnitude and daily variability of observed total PM2.5.
+Nitrate and organic matter are the primary components of
+PM2.5 over Northern India in the model. On the basis of
+correlations of the individual model components with total
+observed PM2.5 and correlations between the two simula-
+tions, meteorology is the primary driver of daily variabil-
+ity. The model correctly reproduces the shape and magni-
+tude of the seasonal cycle of PM2.5, but the simulated diur-
+nal cycle misses the early evening rise and secondary maxi-
+mum found in the observations. Observed PM2.5 abundances
+are by far the highest within the densely populated Indo-
+Gangetic Plain, where they are closely related to bound-
+ary layer meteorology, speciﬁcally relative humidity, wind
+speed, boundary layer height, and inversion strength. The
+GFDL AM4 model reproduces the overall observed pollu-
+tion gradient over Northern India as well as the strength of
+the meteorology–PM2.5 relationship in most locations.
+1
+Introduction
+Air pollution in India has become a serious problem in re-
+cent years, with particulate matter of aerodynamic diameter
+less than 2.5 µm (PM2.5) accounting for over 1 million pre-
+mature deaths in 2015 (Health Effects Institute, 2017). The
+Indo-Gangetic Plain (IGP) is an extremely densely popu-
+lated area in Northern India (23–31◦N, 68–90◦E) that ex-
+periences some of the highest PM2.5 levels in the world.
+Considering that there are limited measurements of the spa-
+tiotemporal distribution of PM2.5 and its aerosol components
+over this region, we must rely on chemistry-climate models
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+10158
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+to investigate their abundances, long-range transport, trends
+and variability, and predict their distributions in the future
+with changing climate and emissions. Here we evaluate the
+ability of a state-of-the-art global chemistry-climate model
+to reproduce surface PM2.5 abundances using recently avail-
+able hourly surface observations covering a large portion of
+Northern India over an entire extended winter season (Octo-
+ber 2015–March 2016).
+Simulating PM2.5 is a difﬁcult task as it entails correctly
+modeling its individual components, which requires an ac-
+curate representation of emissions, chemistry, and transport.
+The task is especially challenging for simulating the distri-
+bution of PM2.5 over Northern India due to its extreme phys-
+ical (i.e., complex topography), chemical (concentrated and
+abundant primary and precursor emissions), as well as dy-
+namical meteorological (i.e., shallow boundary layer heights
+with frequent inversions during winter) conditions. While
+summer months are characterized by the southwest mon-
+soon and relatively low pollution levels, the region’s win-
+tertime meteorology greatly favors PM2.5 buildup; i.e., low
+wind speeds, shallow boundary layer heights, and high rel-
+ative humidity (e.g., Nair et al., 2007). Additionally, multi-
+ple feedback mechanisms between meteorology and surface
+PM2.5 exist such that, if they are not adequately represented,
+can amplify problems with a given model. For example, high
+aerosol loading at the surface, particularly absorbing aerosols
+such as black carbon, can cause surface cooling and warm-
+ing aloft, which can lead to an enhanced boundary layer
+inversion that allows greater aerosol accumulation (Acker-
+man et al., 2000; Ramanathan et al., 2005; Gao et al., 2015;
+Yang et al., 2017). The stabilization of the boundary layer
+caused by high aerosol concentrations can also lead to re-
+duced wind speeds and thus decreased ventilation, as well as
+increased relative humidity and thus increased hygroscopic
+aerosol growth (Ram et al., 2014; Chen et al., 2017).
+The dominant source of emissions of primary PM2.5 and
+of precursors of secondary PM2.5 on the IGP originate from
+coal-ﬁred power plants and brick-kiln industries scattered
+throughout the region (Prasad et al., 2006) with other major
+sources including agricultural biomass burning, transporta-
+tion, and burning of biofuels used for heating and cook-
+ing (e.g., Reddy and Venkataraman, 2002). Some sources,
+primarily crop residue burning, are less steady than those
+from other anthropogenic sources like power generation, but
+can intermittently drastically impact air quality. While the
+sources of these emissions are relatively well-known, there
+are large uncertainties in emission estimates across inven-
+tories (e.g., Jena et al., 2015; Zhong et al., 2016). Indeed,
+correctly simulating the extremely high PM2.5 abundances in
+the IGP has proved troublesome for current global chemistry
+models (Reddy et al., 2004; Mian Chin et al., 2009; Ganguly
+et al., 2009; Menon et al., 2010; Henriksson et al., 2011; Goto
+et al., 2011; Nair et al., 2012; Cherian et al., 2013; Moorthy et
+al., 2013; Sanap et al., 2014; Pan et al., 2015). A multi-model
+evaluation by Pan et al. (2015) concluded that an underes-
+timation of wintertime biofuel emissions was the dominant
+cause of the models’ low biases. With model simulations for
+the upcoming Coupled Aerosol Chemistry Model Intercom-
+parison Project (AerChemMIP) endorsed by the Coupled
+Model Intercomparison Project Phase 6 (CMIP6) in support
+of the sixth IPCC assessment report (AR6) presently begin-
+ning, a standing question is whether the newly updated emis-
+sions will remedy these frequently found low biases. For this
+analysis, we use two different emission datasets, those devel-
+oped for the CMIP5 (Lamarque et al., 2010) and the CMIP6
+(Hoesly et al., 2018; van Marle et al., 2017) to test their im-
+pact on modeled PM2.5. We also assess the model’s ability
+to reproduce the observed relationships between site level
+PM2.5 abundances and meteorology. We then show which
+meteorological indicators have consistency in their ability to
+predict PM2.5 over the past few decades so that the effect of
+future potential changes in meteorology and their impact on
+PM2.5 abundances can be assessed. The paper is organized
+as follows: in Sect. 2 we describe the observational datasets
+and the model used in this study; Sect. 3 describes the results,
+and our conclusions and discussion are in Sect. 4.
+2
+Materials and methods
+2.1
+Observations of surface PM2.5
+We use surface observations of hourly PM2.5 abundances
+(µg m−3) provided by India’s Central Pollution Control
+Board (CPCB; http://www.cpcb.gov.in/CAAQM/mapPage/
+frmindiamap.aspx). We consider the time period 1 Octo-
+ber 2015–31 March 2016 as the highest PM2.5 abundances in
+Northern India typically occur during late fall to early spring
+(Moorthy et al., 2013) and very few observations are avail-
+able for years prior to this period. A total of 22 sites across
+Northern India provide data for this time period; however,
+many of these sites span areas of only a few tens of kilome-
+ters (e.g., 9 are located in a single area of about 25 × 25 km
+in and around New Delhi). Table 1 provides a summary of
+the sites used. The data contains obvious repetitive “ﬁll” val-
+ues when presumably the monitor obtains a null value or the
+measurement is outside of the detectable range (e.g., 985,
+1985 µg m−3). However, these values are not ﬂagged and are
+also considered in the daily averages that CPCB provides.
+Most of these ﬁll values are well over 1000 µg m−3 and so we
+exclude any PM2.5 abundance ≥985 µg m−3, although such
+high levels have occasionally been observed in similarly pol-
+luted environments (e.g., Liu et al., 2017). This process ﬁlters
+812 observations, or ∼1 % of the total hourly data. Daily av-
+erages are calculated from each site’s hourly abundances as
+long as there is at least one valid value.
+We also use surface observations of total PM2.5 and its
+chemical composition collected at Kanpur (26.5◦N, 80.3◦E,
+142 m a.s.l.) over the period 25 October 2008–30 Jan-
+uary 2009. The chemical composition data includes organic
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+www.atmos-chem-phys.net/18/10157/2018/
+
+=== PAGE 3 ===
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+10159
+Table 1. Description of observation sites
+No.
+State
+City
+Station
+Lat. (◦N)
+Lon. (◦E)
+Elev. (m)
+% daysa
+(1)
+Bihar
+Gaya
+Gaya Collectorate
+24.75
+84.94
+111
+59.6
+(2)
+Bihar
+Muzaffarpur
+Muzaffarpur Collectorate
+26.08
+85.51
+60
+87.4
+(3)
+Bihar
+Patna
+IGSC Planetarium Complex
+25.36
+85.08
+53
+94.5
+(4)
+Delhi
+New Delhi
+Anand Vihar
+28.65
+77.30
+205
+84.7
+(5)
+Delhi
+New Delhi
+Dwarka
+28.61
+77.04
+213b
+80.3
+(6)
+Delhi
+New Delhi
+IHBAS
+28.61
+77.21
+213b
+35.5
+(7)
+Delhi
+New Delhi
+Mandir Marg
+28.64
+77.20
+213b
+89.6
+(8)
+Delhi
+New Delhi
+Punjabi Bagh
+28.67
+77.13
+216
+92.3
+(9)
+Delhi
+New Delhi
+R K Purnam
+28.57
+77.18
+213b
+92.9
+(10)
+Delhi
+New Delhi
+Shadipur
+28.65
+77.16
+213b
+98.9
+(11)
+Gujarat
+Ahmedabad
+Maninagar
+23.00
+72.60
+53
+20.2
+(12)
+Haryana
+Faridabad
+Sector 16A Faridabad
+28.41
+77.31
+198
+95.1
+(13)
+Haryana
+Gurgaon
+HSPC Gurgaon
+28.45
+77.03
+217
+19.7
+(14)
+Haryana
+Panchkula
+Panchkula
+30.71
+76.85
+365
+54.1
+(15)
+Rajasthan
+Jaipur
+Jaipur
+26.97
+75.77
+431
+67.8
+(16)
+Rajasthan
+Jodhpur
+Jodhpur
+26.29
+73.04
+231
+72.1
+(17)
+Uttar Pradesh
+Agra
+Sanja Palace
+27.20
+78.01
+171
+97.8
+(18)
+Uttar Pradesh
+Kanpur
+Nehru Nagar
+26.47
+80.33
+126
+96.2
+(19)
+Uttar Pradesh
+Lucknow
+Central School
+26.85
+81.00
+123
+97.3
+(20)
+Uttar Pradesh
+Lucknow
+Lalbagh
+26.85
+80.94
+123
+98.9
+(21)
+Uttar Pradesh
+Lucknow
+Talkatora
+26.83
+80.89
+123
+92.3
+(22)
+Uttar Pradesh
+Varanasi
+Ardhali Bazar
+25.35
+82.98
+80.7
+98.9
+a Percentage of days (out of 183) with a valid value.
+b Elevation estimate.
+carbon (OC) converted to organic matter (OM) using a fac-
+tor of 1.6, elemental carbon (EC), ammonium (NH+
+4 ), sul-
+fate (SO2−
+4 ), nitrate (NO−
+3 ), Na+, K+, Mg2+, Ca2+, Cl−,
+and HCO−
+3 . A thorough description of the sampling details
+and measurements is provided by Ram and Sarin (2011) and
+Ram et al. (2012a, b, 2014).
+2.2
+Meteorological reanalysis data
+We use reanalysis ﬁelds (2.5◦× 2.5◦linearly interpolated
+to 1◦× 1◦) from the National Centers for Environmental
+Prediction (NCEP/NCAR) (version 1; http://www.esrl.noaa.
+gov/psd/) of several variables known to inﬂuence PM2.5
+abundances including relative humidity (RH), surface (2 m)
+temperature, precipitation, and wind speed and direction at
+the surface (10 m), 850, and 500 mb, each of which are
+provided at 6-hourly intervals. We also use boundary layer
+height (BLH) reanalysis from ECMWF ERA-Interim (Dee
+et al., 2011) as NCEP/NCAR does not provide this variable;
+we note that there is uncertainty in BLH from reanalysis data.
+We calculate an inversion strength (INV) as the difference
+between the 850 mb and surface (2 m) temperature (Gutiér-
+rez et al., 2013).
+We additionally derive metrics from the reanalysis data
+that relate to air stagnation, as stagnation describes the basic
+meteorological conditions that are thought to exacerbate the
+worst pollution levels (e.g., Jacob and Winner, 2009; Fiore
+et al., 2012, 2015; and references therein). Stagnation has
+also been used as a proxy for air quality under future climate
+change (e.g., Horton et al., 2014). The ﬁrst metric we con-
+sider is the modiﬁed air stagnation index (ASI) (Wang and
+Angel, 1999; Horton et al., 2012), which is a Boolean index
+that is true (i.e., the air mass is considered stagnant) when
+(i) daily average 10 m wind speed < 3.2 m s−1, (ii) daily aver-
+age 500 mb wind speed < 13.0 m s−1, and (iii) daily total pre-
+cipitation is less than < 1.0 mm. We also calculate the wind
+run and recirculation factor, which characterize stagnation
+and recirculation of surface level ﬂow, respectively, as de-
+scribed in detail by Allwine and Whiteman (1994). While the
+wind run and recirculation factor do not utilize upper level
+wind data like the ASI, their advantage is that they provide
+a measure of the magnitude of stagnation. The recirculation
+factor takes values between 0 and 1, with 1 meaning total
+recirculation of an air parcel and 0 meaning complete venti-
+lation. The wind run is a measure of cumulative wind with
+a value of 276.5 km, equivalent to the daily 3.2 m s−1 cutoff
+for the 10 m wind speed.
+2.3
+GFDL-AM4
+We use a developmental version of the new-generation
+NOAA Geophysical Fluid Dynamics Laboratory Atmo-
+spheric Model, version 4 (GFDL AM4) for our analysis
+(Zhao et al., 2018a, b). The standard model setup as de-
+www.atmos-chem-phys.net/18/10157/2018/
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+
+=== PAGE 4 ===
+10160
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+scribed by Zhao et al. (2017a, b) consists of a cubed sphere
+ﬁnite-volume dynamical core with a horizontal resolution of
+∼100 km on a cubed sphere grid (96 × 96 grid boxes per
+cube face) with 33 levels extending from the surface up to
+about 50 km (1 hPa).
+The physical atmospheric model (AM4) differs from the
+previous version (AM3) as described by Zhao et al. (2018b).
+AM4 contains increased resolution compared to AM3
+(∼200 km). AM4 has signiﬁcantly updated the GFDL ra-
+diative transfer code, with reﬁtting to line-by-line calcula-
+tions using the latest spectroscopy and adding 10 micron CO2
+bands, among other changes. The shortwave radiation time-
+step is reduced from 3 h (AM3) to 1 h. In addition AM4 uses
+a new topographic gravity wave drag parameterization de-
+scribed by Garner (2005) and a new double plume moist con-
+vection scheme developed based on the University of Wash-
+ington shallow cumulus scheme (Bretherton et al., 2004).
+The new scheme represents shallow and deep convection,
+with stronger (weaker) lateral mixing into the shallow (deep
+plume), with convective inhibition closure for the shallow
+plume mass ﬂux and cloud work function relaxation closure
+for the deep plume. The deep plume lateral mixing is also
+prescribed to vary with the environmental relative humidity.
+The base version of AM4 described by Zhao et al. (2017a,
+b) includes interactive aerosols, but only “simple” chemistry
+needed to drive aerosol formation by oxidation of precur-
+sors. We modify this conﬁguration by adding detailed tropo-
+spheric and stratospheric chemistry, and expand the vertical
+extent of the model to 49 levels (extending up to ∼80 km
+or 1 Pa). This vertical resolution is similar to that in AM3,
+except an extra layer is placed near the surface so that the
+model’s lowermost layer is thinner.
+The chemistry and aerosol physics module in our “full
+chemistry” version of AM4 are similar in structure to AM3,
+but with signiﬁcant modiﬁcations. In particular, the efﬁ-
+ciency of removal of tracers by convective precipitation is
+signiﬁcantly increased (Paulot et al., 2016) compared to the
+unrealistic weak removal in AM3 (Fang et al., 2011), while
+the wet removal by frozen precipitation produced by the
+Bergeron process is strongly reduced (Liu et al., 2011; Paulot
+et al., 2017). As a result, the spatial distribution of aerosol
+climatology and seasonal cycle simulated by AM4 has been
+signiﬁcantly improved relative to AM3.
+The base chemical mechanism used is from AM3, as de-
+scribed by Naik et al. (2013), with gas-phase and heteroge-
+neous chemistry updates from Mao et al. (2013a, b), and up-
+dates to the treatment of sulfate and nitrate chemistry and re-
+vised treatment of wet deposition (Paulot et al., 2016, 2017).
+Here we do not take into account the uptake of SO2 and
+HNO3 on dust. The heterogeneous uptake coefﬁcients used
+here are provided in Table S1 in the Supplement (Mao et al.,
+2013a). The model includes the FAST-JX version 7.1 (Li et
+al., 2016) photolysis code and interactive biogenic isoprene
+emissions, following Guenther et al. (2006), as implemented
+by Li et al. (2016).
+Modeled aerosol species include black carbon (BC), pri-
+mary OM, anthropogenic secondary organic aerosol (SOA),
+NH+
+4 , SO2−
+4 , NO−
+3 , sea salt, and mineral dust. Hydrophobic
+BC and OM are converted to hydrophilic with a 1.44 days
+e-folding time. Sea salt and mineral dust are partitioned into
+ﬁve size bins (e.g., dust1, dust2, ssalt1, ssalt2; see Eq. 1) with
+constant volume size bin distributions. The thermodynamic
+equilibrium of the SO2−
+4 –NO−
+3 –NH+
+4 system is simulated
+using ISORROPIA (Fountoukis and Nenes, 2007) with the
+equilibrium between gas and aerosol assumed to be reached
+at each model time step (30 min). Modeled dry PM2.5 abun-
+dances are deﬁned using Eq. (1). We consider 100 % of each
+aerosol species to be included in PM2.5, except for sea salt
+and mineral dust where only the bin or fraction of the bin
+with diameter < 2.5 µm is used. We calculate the dry mass of
+PM2.5 as follows:
+PM2.5(dry) = SOA + dust1 + 0.25dust2 + ssalt1 + ssalt2
++ 0.167ssalt3 + BC + OM + NH+
+4 + NO−
+3 + SO2−
+4 .
+(1)
+This formulation (Eq. 1) does not consider the mass of
+aerosol water (i.e., hygroscopic growth). Due to diagnos-
+tic limitations, assumptions of the SO2−
+4 –NO−
+3 –NH+
+4 system
+must be made in terms of partitioning NH+
+4 between NO−
+3
+and SO2−
+4 , in order to retrieve hourly abundances of PM2.5
+that includes hygroscopic growth, as the growth factors are
+described for NH4NO3 and (NH4)2SO4. At each hourly
+time step, we calculate the fraction (α) of NH+
+4 present as
+(NH4)2SO4 using the following equation:
+∝= 2SO2−
+4 /
+
+NO−
+3 + 2SO2−
+4
+
+.
+(2)
+The remaining NH+
+4 forms NH4NO3. We partition NH+
+4
+this way as (NH4)2SO4 is more stable. The (NH4)2SO4 hy-
+groscopic growth factor is then applied to SO2−
+4 + ∝NH+
+4
+and thus the NH4NO3 growth factor is applied to NO−
+3 +
+(1−∝)NH+
+4 . We recognize using this method (as opposed to
+online calculation using ISORROPIA) introduces some un-
+certainty into the modeled aerosol mass. However, we use
+this method as we want to apply constant hygroscopic growth
+factors at 50 % RH in order to realistically compare mod-
+eled results to the observations, as this RH value is opera-
+tionally deﬁned by CPCB. In addition, there are variations
+in how different models represent hygroscopic growth. For
+example, the GEOS-CHEM chemical transport model (Mar-
+tin et al., 2003) applies the same hygroscopic mass growth
+factor at 50 % RH of 1.51 to NH+
+4 , NO−
+3 , and SO2−
+4 , which
+is slightly higher than our growth factors for NH4NO3 (1.32)
+and (NH4)2SO4 (1.46). In addition, GEOS-CHEM includes a
+growth factor of 1.24 for hydrophilic OM and SOA, whereas
+our parameterization has no hygroscopic growth of organics
+at 50 % RH (Ming and Russel, 2004). Sea salt has the largest
+growth factor (2.32). In any case, we present both dry and
+wet aerosol mass whenever possible in order to highlight the
+uncertainty involved with aerosol water content. Equation (3)
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+www.atmos-chem-phys.net/18/10157/2018/
+
+=== PAGE 5 ===
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+10161
+shows the calculation of PM2.5 mass including water (hence
+wet PM2.5).
+PM2.5 (wet@50%RH) = SOA + dust1 + 0.25dust2
+(3)
++ 2.32(ssalt1 + ssalt2 + 0.167ssalt3) + BC + OM
++ 1.32
+NO−
+3 + (1−∝)NH+
+4
+
++ 1.46(SO2−
+4 + ∝NH+
+4 )
+The model is nudged with NCEP-NCAR reanalysis winds
+(Lin et al., 2012) using a pressure-dependent nudging tech-
+nique and a relaxation time scale of 6 h at the surface and
+weakening to ∼60 h by 100 ha; this facilitates a consistent
+comparison of modeled and observed daily PM2.5 abun-
+dances.
+We perform two simulations, each of 36 years and
+3 months duration (1 January 1980–31 March 2016), with
+the ﬁrst year used as model spin-up. The ﬁrst simulation,
+denoted as AM4-CMIP5, is driven by emissions developed
+in support of the CMIP5 (Lamarque et al., 2010) and is ex-
+tended from 2000 to 2016 following the Representative Con-
+centration Pathway 8.5 (RCP8.5; van Vuuren et al., 2011).
+The second simulation, referred to as AM4-CMIP6, is driven
+by emissions developed for the upcoming CMIP6 (Hoesly et
+al., 2018; van Marle et al., 2017) wherein the period from
+2000 to 2014 represents historical emissions rather than pro-
+jections. Years 2015–2016 emissions were set to year 2014
+values.
+The spatial patterns (1◦× 1◦) of the CMIP6 total anthro-
+pogenic extended wintertime (October–March 2015–2016)
+emissions (Gg) of BC, OM, NO, SO2, and NH3 used over
+India in the AM4-CMIP6 simulation are shown in Fig. 1a–
+e, respectively. Emissions are largest for all species over the
+IGP and lowest over the oceans and the Himalayan Plateau.
+The patterns of BC, OM, NO, and NH3 are fairly uniform
+over the IGP while SO2 emissions (Fig. 1d) are highly local-
+ized due to large emissions from coal-ﬁred power plants.
+Figure 1f–i show the percent difference between CMIP6
+and CMIP5 emissions for the same time period and for the
+ﬁve species in Fig. 1a–e. For BC, OM, NO, and NH3 emis-
+sions, most grid cells within the IGP show differences of 50–
+100 %. Differences in SO2 emissions are more variable, with
+some grid cells showing moderate differences while others
+greater than 100 %. Figures S1–S5 in the Supplement com-
+pare the evolution of these emissions over the full time period
+of the model simulation for ten sub-regions in India. For al-
+most every region and every species, the difference between
+CMIP5 and CMIP6 emissions is largest over 2000–2016 pe-
+riod (i.e., when CMIP5 is extended using RCP8.5); however,
+some large differences are also seen in earlier years. Over-
+all, anthropogenic emissions in the CMIP6 dataset are much
+higher than those in the CMIP5 dataset.
+3
+Results
+In this section we use the surface measurements of PM2.5
+to evaluate the ability of GFDL-AM4 to reproduce the daily
+concentrations of PM2.5 and their relationship with meteoro-
+logical variables, large-scale percentile patterns, and diurnal
+and seasonal cycles.
+3.1
+Daily Variability
+Figure 2a, b show the 6-month time series of daily average
+PM2.5 for two grid cells with multiple observation sites. Nine
+observations sites are located in the grid cell over New Delhi
+(Fig. 2a), and they show extreme variability between them
+despite being within ∼25 km of one another. The average
+difference among the maximum and minimum abundance of
+the sites on a given day is 160 µg m−3, sometimes reaching
+over 400 µg m−3. The AM4-CMIP5 abundances are a factor
+of ∼2–4 less than the observations, but the actual magni-
+tude of the bias clearly depends on which observation is be-
+ing compared against. The AM4-CMIP6 abundances are also
+generally biased low, mainly in December–January, but often
+fall within the range of the observations for other months.
+The correlation coefﬁcient (r) between the two simulations
+is 0.96 and 0.94 for New Delhi and Kanpur/Lucknow, re-
+spectively, highlighting the strong control of meteorology on
+daily variability. The correlation of the AM4-CMIP6 dry and
+wet PM2.5 with the average of the observations is 0.57 and
+0.56, respectively. The four sites located in the grid cell over
+the cities of Kanpur and Lucknow (∼75 km apart) (Fig. 2b)
+show less variability between them than those over New
+Delhi, with an average min-to-max difference of 94 µg m−3.
+The correlation of AM4-CMIP6 with the average of the ob-
+servations is slightly better for this grid cell, 0.65 (dry) and
+0.63 (wet). In both grid cells, the inclusion of aerosol water
+slightly decreases the correlation between models and aver-
+age observations; however, it reduces the normalized mean
+bias (NMB) from −41 to −28 % and −26 to −10 % over
+New Delhi and Lucknow/Kanpur, respectively. This is true
+for most of the individual sites as well: only four sites show
+an improvement in correlation and all but two sites show a re-
+duction in the NMB (Table S2 in the Supplement). Notewor-
+thy is the model bias for both locations during the 5-day fes-
+tival of Diwali (shown by the vertical dashed lines in Fig. 2),
+which is a period marked with extensive ﬁreworks celebra-
+tions and thus high aerosol loading (Tiwari et al., 2012) that
+the model obviously would not reproduce as the emission
+inventories used here have monthly resolution. These plots
+show that PM2.5 abundances can vary substantially over re-
+gions smaller than a model grid cell (i.e., ∼100 km), espe-
+cially in megacities such as New Delhi (∼22 million peo-
+ple) and Lucknow/Kanpur (∼6 million people). The model
+abundances represent an average over the grid cell while the
+observations represent a point measurement, and thus this in-
+commensurability necessitates caution when comparing the
+two (e.g., Schnell et al., 2014).
+Figure S6a–d show the same time series for the obser-
+vations and both simulations but separates modeled total
+PM2.5 into its individual components. For both grid cells
+www.atmos-chem-phys.net/18/10157/2018/
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+
+=== PAGE 6 ===
+10162
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+Figure 1. (a–e) Total CMIP6 anthropogenic emissions (Gg) of (a) black carbon (BC), (b) organic matter (OM), (c) NO, (d) SO2, and (e) NH3
+over 1 October 2015–31 March 2016. Total emissions over the domain (in Tg) are provided in the panel titles. (f–j) Difference (%) between
+CMIP6 and CMIP5 emissions (CMIP6 minus CMIP5) for the species in panels (a–e).
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+www.atmos-chem-phys.net/18/10157/2018/
+
+=== PAGE 7 ===
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+10163
+Figure 2. Time series of daily average PM2.5 (1 October 2015–31 March 2016) for the grid cells over (a) New Delhi and (b) Kan-
+pur/Lucknow, Uttar Pradesh. The min-to-max range of the multiple observations sites are shown in grey with their median in black. The
+number of sites is given in the panel titles. Modeled abundances are shown in (blue) CMIP5-wet, (red) CMIP6-dry, (green) CMIP6-wet, and
+(magenta) CMIP6-wet calculated with the GEOS-CHEM hygroscopic growth factors. The dashed vertical lines represent the 5-day festival
+of Diwali.
+and simulations, NO−
+3 is the dominant driver of modeled
+PM2.5 variability, accounting on average around one-third of
+PM2.5, largest on days with the highest total PM2.5. Thus,
+the model’s ability to match the time series of PM2.5 ob-
+servations is largely dependent on NO−
+3 variability. OM is
+the second largest contributor to total PM2.5 (∼25 %), but is
+less variable than NO−
+3 . Table S2 also shows the correlation
+of each site’s observed PM2.5 time series with each of the
+modeled components of PM2.5. For most sites, the correla-
+tion with either OM or BC is highest (shown by the bolded
+numbers).
+We next compare the fractional contribution of each PM2.5
+component to the speciation measurements in Kanpur dur-
+ing October 2008–January 2009. The observations include
+an “unidentiﬁed” component so we separately show the ob-
+served fractions excluding the unidentiﬁed fraction (Fig. 3a)
+and including it (Fig. 3b). The results for AM4-CMIP5 and
+AM4-CMIP6 are shown in Fig. 3c and d, respectively. The
+average total PM2.5 abundance is shown below each pie
+chart. The largest model-measurement discrepancy is for the
+OM and NO−
+3 component fractions. The model underesti-
+mates the OM contribution by 12–27 % for AM4-CMIP5
+and 19–34 % for AM4-CMIP6, depending on whether the
+unidentiﬁed fraction is included. The model overestimates
+the NO−
+3 contribution by 19–21 % for AM4-CMIP5 and
+30–32 % for AM4-CMIP6, again depending on whether
+the unidentiﬁed fraction is included. In absolute terms, the
+AM4-CMIP5 and AM4-CMIP6 is overestimating NO−
+3 by
+17 µg m−3 (217 %) and 53 µg m−3 (680 %), respectively. For
+OM, AM4-CMIP5 underestimates it by 6 µg m−3 (−15 %)
+while AM4-CMIP6 overestimates it by 7 µg m−3 (18 %).
+The unidentiﬁed fraction is quite large (42 % of total PM2.5,
+Fig. 3b), which Ram and Sarin (2011) hypothesize to be min-
+eral dust; while the AM4 may underestimate wintertime dust
+like previous versions of the model (Ganguly et al., 2009), it
+is unlikely the underestimate is this large.
+3.2
+Spatial patterns of PM2.5 and related meteorology
+Figure 4a–c respectively show the 5th, 50th, and 95th per-
+centile of the AM4-CMIP6 (wet) daily average PM2.5 abun-
+dances for 1 October 2015–31 March 2016 overlain with the
+observed site values over the same time period. As expected
+from the emission patterns in Fig. 1, the highest PM2.5 abun-
+dances in Northern India are found throughout the IGP for
+all percentiles. Within the IGP, the eastern edge shows the
+highest abundances in both observations and AM4 simula-
+tions. This feature is most evident at the 95th percentile,
+where the observed values in the east exceed those in the
+north and central IGP by up to 50 %, with the 95th per-
+centile value at one site reaching ∼400 µg m−3–16 times
+the WHO-recommended health standard for a 24 h aver-
+age abundance (WHO, 2005). The AM4-CMIP6 simulation
+www.atmos-chem-phys.net/18/10157/2018/
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+
+=== PAGE 8 ===
+10164
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+Figure 3. Fractional (%) mass contribution of each component (dust and salt, black carbon (BC), organic matter (OM), ammonium (NH+
+4 ),
+sulfate (SO2−
+4 ), and nitrate (NO−
+3 )) to total PM2.5 for the (a, b) observations collected at Kanpur (26.5◦N, 80.3◦E, 142 m a.s.l.) over the
+period 25 October 2008–30 January 2009 (Ram and Sarin, 2011), where panel (a) excludes the “unidentiﬁed” component that is shown in
+panels (b), (c) AM4-CMIP5, and (d) AM4-CMIP6.
+Figure 4. (a) 5th (b) 50th, and (c) 95th percentile of 24 h average PM2.5 (µg m−3) over 1 October 2015–31 March 2016 for the observations
+(circles), and the AM4-CMIP6-wet (background).
+is biased slightly low at the 50th (normalized mean bias
+(NMB) = −19 %) and 95th percentiles (NMB = −22 %) for
+most sites, while slightly high for some sites at the 5th per-
+centile (NMB = +4 %). This is a major improvement com-
+pared to the AM4-CMIP5 (wet) simulation (Fig. S7 in the
+Supplement), which has NMBs at the 5th, 50th, and 95th per-
+centile of −35, −53, and −57 %, respectively. The changes
+from CMIP5 to CMIP6 are almost entirely in terms of mag-
+nitude as the spatial correlations between the AM4-CMIP5
+and AM4-CMIP6 percentile maps are all around r = 0.99.
+Figure 5 shows modeled (AM4-CMIP6) and observed RH,
+BLH, INV, and 10 m, 850 mb, and 500 mb wind speed and
+direction averaged over the 1 October 2015–31 March 2016
+time period. Note that the reference wind vectors in Fig. 5d
+and f are the ASI cutoffs for 10 m and 500 mb wind speeds,
+respectively. Overall, the AM4 simulates these meteorologi-
+cal quantities reasonably well, as should be expected as the
+wind ﬁelds in AM4 are nudged to reanalysis data. Ideally,
+these comparisons should be made with surface observations
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+www.atmos-chem-phys.net/18/10157/2018/
+
+=== PAGE 9 ===
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+10165
+wind
+layer
+wind
+wind
+Reference vector
+Reference vector
+Reference vector
+Figure 5. (a–f) Average meteorological conditions and (g–l) their correlations with daily average PM2.5 for the observations (ﬁlled circles)
+and the AM4-CMIP6-wet (background) over 1 October 2015–31 March 2016. (a, g) Relative humidity (RH, %), (b, h) boundary layer height
+(BLH, m), (c, i) temperature difference between 850 mb and 2 m (INV, K), (d, j) 10 m wind ﬂow and speed (m s−1), (e, k) 850 mb wind
+ﬂow and speed (m s−1), and (f, l) 500 mb wind ﬂow and speed (m s−1). For panels (g–l), only areas with correlations signiﬁcant at the 95 %
+conﬁdence level based on a Student’s t test are shown for the model; circles with an “x” denote the same for the observations.
+www.atmos-chem-phys.net/18/10157/2018/
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+
+=== PAGE 10 ===
+10166
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+and soundings; however, data limitations hinder a complete
+evaluation of modeled meteorology.
+The general northwesterly direction of the 10 m and
+850 mb winds (generally biased high for 850 mb) along the
+IGP (Fig. 5d, e) allows for accumulation of aerosols as air
+masses ﬂow to the southeast across the high-emission IGP
+region (e.g., Nair et al., 2007; Kumar et al., 2015; Sen et al.,
+2017). Nair et al. (2007) highlights the role of this transport
+mechanism by showing PM2.5 levels in the IGP increased
+with the distance the air mass had traveled from the west.
+Nair et al. (2007) note that this also applies to the transport
+of weather phenomena conducive to aerosol buildup such as
+a cold air mass. The surface winds are light and variable at
+the eastern edge of the IGP, a recirculation pattern that in-
+hibits outﬂow into the Bay of Bengal. The winds at 500 mb
+are strong westerlies with the largest values (∼18 m s−1) in
+the central and eastern IGP.
+The modeled and observed correlations of daily average
+PM2.5 with the meteorological variables in Fig.5a–f is shown
+in Fig. 5g–l, respectively. Only model correlations signiﬁ-
+cant at the 95 % conﬁdence level based on a Student’s t test
+are shown, and signiﬁcant observed correlations are denoted
+with an “x”. Overall, AM4 reproduces most of the observed
+PM2.5–meteorology correlation patterns well, especially in
+the eastern IGP, which consistently shows the strongest mag-
+nitude correlations for most variables. As for the meteoro-
+logical variables, INV and BLH generally show the strongest
+correlations (|r| > 0.6 in the eastern IGP). RH is positively
+correlated with PM2.5 over all of Northern India except for
+the western edge bordering the coast. Small negative correla-
+tions are found for 850 mb winds while, unexpectedly, posi-
+tive correlations are found between PM2.5 and 500 mb wind
+speed. NO−
+3 is the dominant driver of this positive correlation
+with 500 mb winds (see below; Fig. S8 in the Supplement),
+but all anthropogenic aerosol components show high positive
+correlation over the far eastern edge. The negative correla-
+tion of PM2.5 with surface and 850 mb winds and positive
+correlation with 500 mb winds suggest that the surface and
+upper-level airﬂow are independent. This ﬁnding is explored
+further in Sect. 3.3 in the context of the ASI.
+The correlations of the meteorological variables with the
+components of PM2.5 are not always comparable to those
+with total PM2.5. Figure S8 shows the correlations with each
+of the main components of PM2.5 (i.e., dust, sea salt, BC,
+OM, SOA, NH+
+4 , SO2−
+4 , and NO−
+3 ) with the same meteoro-
+logical variables as in Fig. 5. The correlations in Fig. S8 are
+computed over 2011–2015 to reduce the inﬂuence of interan-
+nual variability. For most variables and regions, particularly
+in the IGP, the individual PM2.5 components have the same
+sign and similar magnitude correlations as those for total
+PM2.5. Because NO−
+3 is the dominant component of PM2.5
+in most regions (Fig. S9 in the Supplement), the correlations
+for NO−
+3 are very similar to those for total PM2.5. But, in
+some cases, differences reﬂect the source of the component
+(e.g., dust vs. BC) and aerosol chemistry. At some locations,
+dust and sea salt have several correlations that are opposite
+in sign than the rest of the components. The positive correla-
+tions with surface wind are expected given that emissions of
+dust and sea salt are simulated as a function of wind speed
+(Ginoux et al., 2001), which is especially evident near strong
+source regions such as the western coast (sea salt) and the
+Thar Desert (dust).
+As both the modeled and observed PM2.5 reﬂect constant
+50 % RH conditions, the correlation of RH and PM2.5 is not
+due to hygroscopic growth. In Fig. S8 the correlation with
+RH is positive for all PM2.5 components except dust. As
+NO−
+3 and OM are the dominant components of total PM2.5
+over most locations (Fig.
+S9), their correlations with RH
+(and thus the other meteorological variables) are what is pre-
+dominantly reﬂected in terms of total PM2.5. We also exam-
+ine the correlation of RH with the other meteorological vari-
+ables to determine the underlying driver of the correlations
+of RH and PM2.5 and its components. RH has large nega-
+tive correlations with surface wind speeds and is positively
+correlated with INV and low cloud cover (not shown), which
+all are indicative of a stable boundary layer (e.g., Chen et
+al., 2017) and would cause PM2.5 to accumulate (e.g., high
+RH ∼low wind speeds, low ventilation →high PM2.5). Es-
+sentially, the positive correlation of PM2.5 with RH likely re-
+ﬂects that high RH is indicative of other meteorological con-
+ditions that allow PM2.5 to accumulate. For SO2−
+4 , the posi-
+tive RH relationship may also reﬂect in-cloud SO2 oxidation
+(e.g., Ram et al., 2012a).
+3.3
+Seasonal and diurnal cycles
+The seasonal cycle of total PM2.5 over the IGP is driven
+by a combination of meteorology and emissions. For exam-
+ple, the relatively cold winters in the IGP (∼7 ◦C average
+daily December–January minimum over Kanpur/Lucknow)
+increases overall energy demand and leads to additional
+burning of fuel for indoor heating. The colder temperatures
+also play a role in the chemistry of PM2.5 (e.g., nitrate is more
+stable at colder temperatures). The strong radiative cooling at
+the surface during the winter nights often result in foggy con-
+ditions and a shallow inversion layer that traps aerosols near
+the surface.
+Figure 6a shows the monthly average PM2.5 abundances
+for the min-to-max range of the individual stations (gray
+shading) and their median (black line) over the 6-month pe-
+riod. Also shown is the median of modeled PM2.5 for AM4-
+CMIP5 dry (blue), AM4-CMIP6 dry (red), and AM4-CMIP6
+wet (green). The maximum PM2.5 abundances in the obser-
+vations occur over a broad peak from November–January,
+with a mean of ∼200 µg m−3 and individual sites ranging
+from ∼125–300 µg m−3. Both AM4 simulations reproduce
+month-to-month variations well, but the AM4-CMIP5, al-
+though biased very low, matches the January peak that the
+AM4-CMIP6 misses.
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+www.atmos-chem-phys.net/18/10157/2018/
+
+=== PAGE 11 ===
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+10167
+r = 0.29
+r = 0.35
+r = 0.30
+(f)
+ 
+ 
+0
+100
+200
+300
+400
+PM2.5 (ug m−3)
+OBS
+AM4−CMIP5 (dry)
+AM4−CMIP6 (dry)
+AM4−CMIP6 (wet)
+0
+20
+40
+60
+80
+Relative humidity (%)
+(g)
+0
+1000
+2000
+3000
+Boundary layer height (m)
+(h)
+−20
+−10
+0
+10
+T850 − T2m (K)
+(i)
+0
+3
+6
+9
+12
+15
+18
+21
+24
+1
+1.5
+2
+2.5
+3
+10-m wind speed (m s
+)
+−1
+Hour
+(j)
+0
+100
+200
+300
+400
+r = 0.95
+r = 0.98
+r = 0.98
+PM2.5 (ug m−3)
+(a)
+20
+30
+40
+50
+60
+Relative humidity (%)
+(b)
+0
+500
+1000
+1500
+Boundary layer height (m)
+(c)
+−10
+−5
+0
+5
+T850 − T2m (K)
+(d)
+Oct
+Nov
+Dec
+Jan
+Feb
+Mar
+1
+1.5
+2
+2.5
+3
+10-m wind speed (m s
+)
+−1
+Month
+(e)
+Figure 6. (a–e) Monthly (October–March) and (f–j) diurnal cycles of (a, f) PM2.5, (b, g) relative humidity, (c, h) boundary layer height, (d,
+i) INV, and (e, j) 10 m wind speed. The min-to-max range of the observations is shown in gray with the median in black. The median of grid
+cells containing the sites for the AM4-CMIP5 dry, AM4-CMIP6 dry, and AM4-CMIP6 wet are shown in blue, red, and green, respectively.
+Model-measurement correlations for the PM2.5 cycles are also shown.
+Figure 6b–e show the 6-month cycle for RH, BLH, INV,
+and 10 m wind speeds, respectively. As expected from the
+correlations shown in Fig. 5g–l, the cycles of these vari-
+ables align, such that meteorology is most conducive to for-
+mation and accumulation during the months with maximum
+PM2.5: e.g., low BLH and strong INV trap pollution near
+the surface and low wind speeds decrease ventilation. High
+RH also increases ambient observed PM2.5 due to hygro-
+scopic growth, but the connection here is probably due to
+the relationship between RH and a stable boundary layer.
+The model reproduces the shape of these cycles well, but
+is biased slightly low in RH (∼5 % from November to Jan-
+uary), low in BLH (∼200 m for all months), high in INV
+(∼2◦for most months), and low in surface wind speed (0.5
+to 1 m s−1). There is some evidence for aerosol feedback
+onto meteorology seen by comparing the curves of AM4-
+CMIP5 (blue) to AM4-CMIP6 (green), namely a stabiliza-
+tion effect on the boundary layer. The much higher aerosol
+abundances in AM4-CMIP6 seem to have caused higher rela-
+tive humidity, decreases in boundary layer height and surface
+wind speeds, as well as a stronger inversion.
+The skill of the model in reproducing the seasonal cycle
+of PM2.5 and related meteorology provides conﬁdence in the
+seasonality of emissions and the ability of the model to simu-
+www.atmos-chem-phys.net/18/10157/2018/
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+
+=== PAGE 12 ===
+10168
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+Figure 7. Composite of anomalies of PM2.5 relative to monthly mean on days when ASI components (a) 10 m wind speed, (b) 500 mb wind
+speed, (c) precipitation, and (d) total ASI are met minus days when they are not during the period 1 October 2015–31 March 2016.
+late the large-scale PM2.5-meteorology relationships. A more
+stringent test is to compare the diurnal cycles from observa-
+tions and the model. Like the seasonal cycle, the diurnal cy-
+cle of PM2.5 is controlled by a combination of emissions and
+meteorology. However, as the model lacks a diurnal cycle
+of emissions, it may not be capable of accurately reproduc-
+ing the observed diurnal cycle of PM2.5. If the model were
+to simulate the observed diurnal cycle well, even without a
+diurnal cycle of emissions, this would provide conﬁdence
+in the model’s ability to simulate high-frequency PM2.5–
+meteorological relationships.
+Figure 6f shows the diurnal cycle of PM2.5 for the min-
+to-max range of the individual stations (gray) and their aver-
+age (black) over the 6-month period. The AM4-CMIP5 (dry),
+AM4-CMIP6 (dry), and AM4-CMIP6 (wet) values are also
+shown in blue, red, and green, respectively. We also show
+the diurnal cycle of each major PM2.5 component for AM4-
+CMIP6 (dry) (in addition to a sensitivity experiment, see be-
+low) in Fig. S10 of the Supplement. The minimum PM2.5
+abundance in the observations occurs at ∼15:00 LT, align-
+ing with the lowest RH, deepest boundary layer, and highest
+wind speeds. As evening approaches, wind speeds decrease
+and the boundary layer collapses, trapping the PM2.5 emit-
+ted and produced over the day at the surface. These features,
+together with an evening pulse in trafﬁc and biofuel emis-
+sions for heating and cooking (Rehman et al., 2011), cause
+PM2.5 abundances to reach their maximum at around 21:00
+LT. PM2.5 abundances decrease through the night, likely due
+to a drop off in emissions as all other meteorological vari-
+ables would suggest further PM2.5 increases. Abundances
+begin to increase about an hour before the ∼07:00 sun-
+rise and a short-lived secondary maximum occurs at around
+09:00 LT. Part of this increase may be driven by emissions
+(e.g., cold engine starts and morning trafﬁc); however, Nair
+et al. (2007) attribute the rise mostly to fumigation (Stull,
+1988; Fochesatto et al., 2001), i.e., thermals that break up
+the nighttime inversion layer and mix aerosols trapped in the
+residual layer down to the surface.
+The PM2.5 concentrations simulated by AM4 are biased
+low during all hours of the day, with the largest bias at the
+time of the evening maximum. AM4 reproduces a slightly
+delayed morning maximum, closely following the rise in BC
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+www.atmos-chem-phys.net/18/10157/2018/
+
+=== PAGE 13 ===
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+10169
+and OM/SOA (Fig. S10b, c). AM4 largely misses the evening
+rise in PM2.5 abundances despite simulating the changes in
+meteorology, which would otherwise increase PM2.5 abun-
+dances. Thus, the lack of a diurnal emission cycle in the AM4
+likely explains why it misses the evening peak in PM2.5.
+Indeed, Ram and Sarin (2011) ﬁnd that, for a site in Kan-
+pur, boundary layer dynamics are not the only cause for the
+evening rise PM2.5 but rather an increase in source emis-
+sions and enhanced secondary aerosol formation. Addition-
+ally, Ram and Sarin (2011) ﬁnd that particulate NO−
+3 was
+a factor of four higher during nighttime, attributable to sec-
+ondary formation via the hydrolysis of N2O5 under high hu-
+midity conditions. However, AM4 shows the reverse, with
+a peak in NO−
+3 during midday. Overall, NH+
+4 , NO−
+3 , and
+SO2−
+4
+in AM4 (Fig. S10d–f) act to increase midday PM2.5
+and cause a relative decrease in morning and early evening
+PM2.5, thereby decreasing the overall amplitude of the PM2.5
+diurnal cycle.
+We test if the seemingly aberrant NO−
+3 diurnal cycle is a
+result of our choice of the value for the N2O5 heterogenous
+uptake coefﬁcient (0.1), which is signiﬁcantly higher than
+those reported by previous studies (e.g., Davis et al., 2008;
+Chang et al., 2016), by performing an additional simulation
+with a N2O5 uptake coefﬁcient of 0.01 over period of the
+Ram et al. (2012a) observations. The effect of the updated
+value is to reduce NO−
+3 by ∼15 µg m3, NH+
+4 by ∼5 µg m−3,
+and SO2−
+4
+by ∼1 µg m−3, all with the largest changes at night
+(Fig. S10d–f in the Supplement). However, the diurnal cycle
+of NO−
+3 (as with NH+
+4 and SO2−
+4 ) is qualitatively unchanged
+from the base simulation, with a relative maximum still oc-
+curring at midday. So, while we have reduced nitrate abun-
+dances (and total PM2.5), the midday NO−
+3 peak is still evi-
+dent even with the updated gamma. One possible explanation
+is that the model prescribes monthly average deposition rates
+for NH4NO3 (i.e., no diurnal cycle); however, determining
+the cause of this midday peak will require additional experi-
+mentation beyond the scope of this paper.
+3.4
+Air stagnation
+The Air Stagnation Index (ASI) is a metric commonly used to
+identify days when meteorology is conducive to the buildup
+of pollutants, viz. light winds at the surface and upper levels
+and no precipitation (Wang and Angell, 1999). Meteorologi-
+cally, light winds at the surface hinder dilution of pollutants,
+no precipitation prevents pollutant washout and implies no
+convection and thus less dilution, and light upper level winds
+are related to slow moving synoptic systems. The index was
+developed over the United States, but it has been used in
+relation to air quality in other regions (e.g., Horton et al.,
+2012, 2014; Huang et al., 2017). Figure S11 in the Supple-
+ment shows the frequency of each of the stagnation crite-
+ria over the 6-month period. Stagnation with respect to 10 m
+wind speeds and precipitation occurs on nearly 100 % of the
+days over large portions of Northern India. The 500 mb wind
+speed criteria is the limiting factor for total ASI, both oc-
+curring on ∼35 % of the days. These patterns of stagnation
+frequency are nearly identical from year to year over the pe-
+riod of the simulations, with only a few grid cells (most over
+the ocean and the Himalayas) showing signiﬁcant trends in
+any of the stagnation criteria (not shown).
+The large negative correlations between PM2.5 and 10 m
+wind speed shown in Fig. 5j clearly imply that days with low
+surface wind speeds have higher PM2.5 abundances. Precipi-
+tation is weakly correlated with PM2.5 (not shown), but it is
+relatively rare during winter months. However, the positive
+correlation of PM2.5 with 500 mb wind speeds – the third
+component of the ASI – suggests that the ASI may not ac-
+curately describe conditions susceptible to pollution buildup
+over India.
+We test the ability of the ASI to predict extreme pollu-
+tion days by comparing the composite average PM2.5 on days
+when any individual or all stagnation criteria are met with the
+average on days that they are not met. We calculate the com-
+posite using anomalies relative to the monthly mean to re-
+move the inﬂuence of seasonality. Notably, as nearly 100 %
+of the days are considered stagnant with respect to 10 m wind
+speeds and precipitation, the composites are not a completely
+fair comparison. However, the 500 mb and total ASI crite-
+ria are achieved as often (Fig. S11 in the Supplement). Fig-
+ure 7a–d show the results for observations and AM4-CMIP6
+over the October 2015–March 2016 time frame. The gray re-
+gions in Fig. 7a and d are grid cells where a composite cannot
+be constructed as 100 % of the days are considered stagnant
+for the respective criterion. Both the observations and AM4-
+CMIP6 have large positive composites (∼30 µg m−3 ASI mi-
+nus non-ASI, relative to the monthly mean) in the IGP on
+days when the 10-m wind ASI criterion is met. The results
+for the precipitation criterion are mixed, with the observa-
+tions showing positive composite anomalies for most sites,
+but the model only showing positive composites for areas in
+the far eastern edge of the IGP. The composites for the 500
+mb component and total ASI agree very well, but are also
+mixed between the observations and model. For the obser-
+vations, most composites are slightly positive (0–10 µg m−3)
+with the model showing similar magnitudes but opposite in
+sign. Examining the composites on a monthly basis shows
+that the positive composites for 500 mb and total ASI in the
+observations occur mostly outside of December–January, the
+months when the highest PM2.5 abundances typically occur.
+Indeed, plots of the composites using the raw data (i.e., not
+relative to the monthly mean) (Fig. S12 in the Supplement)
+shows that nearly all observations and all model grid cells
+have large negative composites for the 500 mb wind speed
+and total ASI.
+We test if these composites are representative of a broader
+time period by calculating the composites for seven 5-
+year intervals over the 1981–2015 period in AM4-CMIP6
+(Fig. S13). The spatial patterns of the 10 m wind and pre-
+cipitation composites are extremely similar across the 5-year
+www.atmos-chem-phys.net/18/10157/2018/
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+
+=== PAGE 14 ===
+10170
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+Wind run
+Wind rec
+Figure 8. Composite of the 10 days with the highest PM2.5 abundance minus the 10 days with the lowest from October 2015–March 2016
+for daily averages of (a) PM2.5 (wet, µg m−3), (b) relative humidity (%), (c) boundary layer height (m), (d) temperature inversion strength
+(K), (e) wind run (km), and (f) wind recirculation (unitless) for the observations (circles) and the AM4-CMIP6-wet (background).
+intervals, although the magnitude increases with time. Inter-
+estingly, the results for the 500 mb and total ASI compos-
+ites in the earlier decades are different from those in the last
+decade. In the ﬁrst two decades the composites are near zero
+or slightly positive for most of northern India except in the
+far eastern edge. However, the last decade shows negative
+composites over most of the domain. Unfortunately there are
+no observations to conﬁrm these results, but it nevertheless
+suggests a regime change in the relationship between win-
+tertime PM2.5 and synoptic meteorology, possibly resulting
+from a combination of changing climate and emissions.
+These results suggest that atmospheric conditions at the
+surface are decoupled with those in the upper atmosphere
+over Northern India. This disconnect is frequently observed
+in mountainous topography, such as the western US (e.g.,
+Wolyn and Mckee, 1989; Holmes et al., 2015; Chachere and
+Pu, 2016) where cold air pools form at the surface, such that
+a temperature inversion and/or deep stable boundary layer
+traps pollution close to the surface (Whiteman et al., 2001),
+leaving light surface winds despite relatively strong winds
+aloft (Wolyn and Mckee, 1989). A complete decoupling be-
+tween the lower and upper atmosphere would presumably
+yield a near zero or insigniﬁcant correlation between surface
+PM2.5 and 500 mb wind speeds; however, signiﬁcant corre-
+lations greater than +0.35 are found over the entirety of the
+IGP – and greater than +0.60 over the far eastern edge bor-
+dering Bangladesh. It remains unclear what – if any – mech-
+anism is responsible for the positive relationship between
+PM2.5 and 500 mb wind speeds.
+3.5
+What meteorological conditions consistently result
+in degraded air quality?
+The future of air quality over Northern India will largely be
+determined by emission changes. However, even with drastic
+emission reductions, pollutant levels may still exceed recom-
+mended levels due to the size of the population and the so-
+cioeconomics in the region. Meteorological changes due to a
+warming climate will also play a role, especially for the days
+with the highest pollution levels. It is thus important to iden-
+tify meteorological conditions that have consistent effects on
+air quality, at least from a model standpoint, in order to pro-
+vide conﬁdence in how air quality may respond to changes
+in those variables.
+In Fig. 8, we show PM2.5 and meteorological compos-
+ites for the 10 days with the highest PM2.5 abundance for
+each observations site and each grid cell in AM4-CMIP6-
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+www.atmos-chem-phys.net/18/10157/2018/
+
+=== PAGE 15 ===
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+10171
+wet (∼95th percentile over October 2015–March 2016)
+minus the 10 days with the lowest abundances (i.e., the
+∼5th percentile). For PM2.5 (Fig. 8a), abundances are up to
+200 µg m−3 higher on the most polluted days compared to the
+cleanest days in both the model and observations. The pattern
+is matched extremely well by the model despite being biased
+low for PM2.5 at most locations and times. Compared to the
+cleanest days, the most polluted days in most locations have
+higher RH (Fig. 8b, +5 to +15 %), lower BLH (Fig. 8c, −50
+to −200 m), and stronger temperature inversions (Fig. 8d, +1
+to +3 K). We also perform the composites for two other stag-
+nation metrics, the wind run and recirculation factor (Allwine
+and Whiteman, 1994). The wind run (i.e., a similar measure
+to daily average wind speed) is much lower over the IGP
+(about −100 km), but over the western side of Northern India
+it is higher in the model (about +50 km) and lower in the ob-
+servations (about –50 km). As this area has higher dust and
+sea salt fractions (Fig. S9 in the Supplement), which are both
+parameterized as function of wind speed, and the model does
+not seem to be biased high in wind speed (Fig. 5d), this may
+indicate the dust emission source is too large or too sensitive
+to wind speed. For wind recirculation, most sites have posi-
+tive composite values (i.e., increased recirculation), with the
+model showing positive composites along the length of the
+IGP and largest near the far eastern edge of the IGP bordering
+Bangladesh where the surface winds are variable (Fig. 5d).
+We extend this analysis for seven 5-year intervals to test
+if these relationships have changed over the recent decades
+and plot the results in Fig. S14 in the Supplement. Here
+we use the 50 most polluted and cleanest days over 5 years
+(still ∼95th percentile minus the ∼5th percentile). Notably,
+the composite values for PM2.5 have increased substantially
+(∼40 to > 200 µg m−3) over the period due to massive in-
+crease in emissions. However, overall the results are ex-
+tremely similar to Fig. 8, but the patterns are more pro-
+nounced than those using only one winter and 10 days. Based
+on the consistent results over the time period, we suggest us-
+ing these variables (or possibly others unexplored here) to
+gauge potential future changes in poor air quality days due
+to changing meteorology.
+4
+Conclusions and discussion
+We have investigated the ability of a developmental version
+of the new-generation NOAA Geophysical Fluid Dynamics
+Laboratory Atmospheric Model, version 4 (GFDL AM4) to
+reproduce observed PM2.5 and its relationship to meteorol-
+ogy over Northern India during October–March 2015–2016.
+We ﬁnd the new emission dataset developed for phase 6 of
+the Coupled Model Intercomparison Project (CMIP6) vastly
+reduces the low bias of the AM4 results, nearly doubling the
+amount of PM2.5 simulated over the time period. In both the
+observations and the model, the highest PM2.5 abundances
+are found in the Indo-Gangetic Plain (IGP), speciﬁcally in
+the eastern states of Uttar Pradesh and Bihar. This area is
+also most sensitive to meteorological variables that describe
+the stability of the lower atmosphere including: relative hu-
+midity, boundary layer height, and strength of temperature
+inversion, and low level wind speed.
+In the AM4, NO−
+3 and OM are the dominant components
+of total PM2.5 over most of Northern India, and they are
+also the most sensitive components to meteorology. OM and
+BC are most strongly correlated with total observed PM2.5,
+likely reﬂecting the stronger inﬂuence of meteorology com-
+pared to chemistry. Future development of AM4 to improve
+its ability to reproduce observed PM2.5 over India should fo-
+cus on improving its simulation of NO−
+3 , the most abundant
+PM2.5 component in the model, which is largely overesti-
+mated compared to limited observations. AM4 correctly sim-
+ulates large-scale percentile patterns of PM2.5 as well as the
+seasonal (October–March) cycle. The diurnal cycle is also
+simulated well, but AM4 misses the early evening rise and
+secondary peak found in the observations, possibly because
+it lacks a diurnal emission cycle.
+We additionally ﬁnd that the air stagnation index (ASI),
+a commonly used indicator of poor air quality, is generally
+not able to predict high pollution days in the present decade
+over the most polluted regions of Northern India. Results are
+somewhat mixed for previous decades, suggesting that the
+success of a particular stagnation index in indicating high
+pollution levels in one climate regime does not imply it will
+continue to be effective in different climate regimes, even
+on relatively short (30 years) time scales. Instead we ﬁnd
+that poor air quality days can be better predicted using other
+meteorological variables describing only the stability of the
+lower atmosphere (i.e., surface wind speed, boundary layer
+height, strength of temperature inversion), relationships that
+have not changed in the recent past.
+This analysis is largely based on a single winter of obser-
+vations over Northern India. While the results have provided
+valuable insight into the meteorological and chemical con-
+trols on air quality, it is imperative that long-term, reliable
+pollutant and meteorological measurements are maintained
+in the region in order to better assess the future of air quality
+in response to changing emissions and climate.
+Data availability. All of the observed data and model output data
+related to this paper can be provided upon request to the correspond-
+ing author.
+The Supplement related to this article is available
+online at https://doi.org/10.5194/acp-18-10157-2018-
+supplement.
+Author contributions. JLS and VN designed the experiments. JLS
+ran the experiments. JLS and VN performed the data analysis. JLS
+led the writing of the paper with signiﬁcant input from VN and all
+www.atmos-chem-phys.net/18/10157/2018/
+Atmos. Chem. Phys., 18, 10157–10175, 2018
+
+=== PAGE 16 ===
+10172
+J. L. Schnell et al. : Exploring the relationship between surface PM2.5 and meteorology
+authors making contributions. All authors provided comments and
+feedback throughout the entirety of the analysis and project.
+Competing interests. The authors declare that they have no conﬂict
+of interest.
+Acknowledgements. Kirpa Ram thanks the Department of Science
+and Technology, Govt. of India for providing ﬁnancial support
+under the INSPIRE faculty scheme (No. DST/INSPIRE Faculty
+Award/2012; IFA-AES-02). The authors thank Bing Pu and Meiyun
+Lin for their helpful comments.
+Edited by: Bernhard Vogel
+Reviewed by: two anonymous referees

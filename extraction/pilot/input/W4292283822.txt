@@ -1,0 +1,1778 @@
+=== PAGE 1 ===
+Prediction of PM2.5 concentrations using soft
+computing techniques for the megacity Delhi, India
+Adil Masood  (  adil169375@st.jmi.ac.in )
+Jamia Millia Islamia Central University: Jamia Millia Islamia https://orcid.org/0000-0001-7017-1604
+Kafeel Ahmad 
+Jamia Millia Islamia Central University: Jamia Millia Islamia
+Research Article
+Keywords: PM2.5, Roughness coe¨cient, GRNN, MLFFNN
+Posted Date: May 12th, 2022
+DOI: https://doi.org/10.21203/rs.3.rs-1625424/v1
+License:   This work is licensed under a Creative Commons Attribution 4.0 International License.  
+Read Full License
+
+=== PAGE 2 ===
+1 
+ 
+Prediction of PM2.5 concentrations using soft computing techniques for the megacity Delhi, 
+1 
+India 
+2 
+Adil Masood1, Kafeel Ahmad1 
+3 
+1Department of Civil Engineering, Jamia Millia Islamia University, New Delhi, 110025, India 
+4 
+  
+5 
+*Correspondence: adil169375@st.jmi.ac.in 
+6 
+ 
+7 
+Abstract 
+8 
+Over the past few years, the concentration of fine particulate matter (PM2.5) in Delhi’s 
+9 
+atmosphere has progressively increased, resulting in smog episodes and affecting people’s 
+10 
+health. Therefore, accurate and reliable forecasting of PM2.5 concentration is essential to guide 
+11 
+effective precautions before and during extreme pollution events. In this work, soft computing 
+12 
+techniques, including Artificial Neural Network (ANN) and Gaussian Process Regression (GPR) 
+13 
+are employed to predict PM2.5 concentrations in Delhi. Four models, namely, multi-layer feed-
+14 
+forward neural network (MLFFNN), General regression neural network (GRNN), Gaussian 
+15 
+progression regression with ARD squared exponential kernel(GPARD_sqexp) and Gaussian 
+16 
+progression regression with ARD rational quadratic kernel (GPARD_rat_quad)  are built using 
+17 
+meteorological and air quality data corresponding to a two-year period (2015-2016). The results 
+18 
+of the study suggested that MLFFNN showed the best prediction performance among the four 
+19 
+models, with testing correlation coefficient (R) 0.949, Root mean square error (RMSE) 30.193, 
+20 
+Nash-Sutcliffe efficiency index (NSE) 0.892 and Mean absolute error (MAE) 18.388. Moreover, 
+21 
+sensitivity analysis performed to understand the importance of different input variables reported 
+22 
+that PM10, wind speed, AQI and Z0 are the most critical parameters influencing MLFFNN model 
+23 
+forecasts. On the whole, the work has demonstrated that the artificial neural network model is 
+24 
+more capable of dealing with PM2.5 forecasting in Delhi urban area than the Gaussian process 
+25 
+regression model. 
+26 
+Keywords: PM2.5; Roughness coefficient; GRNN; MLFFNN 
+27 
+ 
+28 
+1 Introduction 
+29 
+Fine particulate matter (PM2.5) is a heterogeneous mixture of organic chemicals, reactive metals 
+30 
+and other inorganic elements (Wang et al. 2018). It is regarded as a major contributor to the 
+31 
+growing phenomenon of acute air pollution episodes in developing economies. In recent years, 
+32 
+the high concentration of PM2.5 has become a critical environmental, economic and health 
+33
+
+=== PAGE 3 ===
+2 
+ 
+problem in Delhi due to the city’s fast-paced economic and industrial development and 
+34 
+unprecedented growth in the number of motor vehicles. From 2013 to 2019, the average annual 
+35 
+PM2.5 concentrations in the city ranged from about 100 µg/m3  to 150 µg/m3 (Li et al. 2021), 
+36 
+which is almost three times more than the national ambient air quality standards (60 µg/m3) 
+37 
+prescribed by the Central Pollution Control Board (CPCB 2009). A study reported that an 
+38 
+estimated 14,844 premature deaths occurred in Delhi in 2015 due to high levels of PM2.5         
+39 
+(Maji et al. 2017). In addition to this, PM2.5 also induces oxidative stress in some plant species, 
+40 
+which results in their abnormal growth and development (Bench 2004). High PM2.5 
+41 
+concentrations can result in extreme air pollution episodes that cause disruption in aircraft and 
+42 
+road traffic and trigger respiratory illnesses (Guo et al. 2019). Starting from 2012, Delhi 
+43 
+experienced multiple prolonged and extreme smog episodes characterized by remarkably high 
+44 
+PM2.5 levels (>700 µg/m3), which forced the closure of schools and offices and led to an increase 
+45 
+in the number of hospital admissions. Under such circumstances, predicting the PM2.5 
+46 
+concentration has become a huge talking point in the field of air pollution forecasting due to a 
+47 
+number of factors, especially for Delhi. Thus, accurate forecasting of PM2.5 concentration is vital 
+48 
+to provide scientific support to decision-makers and stakeholders in taking necessary action 
+49 
+against the pollution hexes (Masood and Ahmad 2020). Forecasting techniques can be 
+50 
+categorized into three primary clusters, i.e., numerical methods, statistical methods and machine 
+51 
+learning (ML)- based methods. A number of researchers have applied these methods in PM2.5 
+52 
+forecasting (Frohn et al. 2002; Lei et al. 2019; Akhtar et al. 2018). However, it has been 
+53 
+observed that the ML-based methods are more efficient in handling the underlying non-linear 
+54 
+relationships that exist between the variables as compared to other techniques. 
+55 
+More recently, with the advent of quantum computing, researchers have successfully developed 
+56 
+and used various machine learning techniques, such as artificial neural network (ANN), Gaussian 
+57 
+progression regression (GPR), and other techniques to perform short- and long-term forecasting 
+58 
+studies. For instance, Wang and Wang (2019) applied an ANN model based on a 
+59 
+backpropagation algorithm (BP) for providing real-time PM2.5 concentrations in China. The 
+60 
+simulation results indicated that the proposed ANN model incorporating genetic algorithm (GA) 
+61 
+produced better estimates with less absolute error, and its forecasting accuracy can further be 
+62 
+fine-tuned by improving the data quality. Similarly, Dai et al. (2019) evaluated the performance 
+63 
+of an MLFFNN model using multi-scale meteorological data to predict PM2.5 concentrations in 
+64 
+China. Their forecasting results revealed that the BP algorithm-based MLFFNN model 
+65 
+successfully simulated the PM2.5 concentration levels with improved accuracy. Suleiman et al. 
+66 
+(2019) evaluated the ability of ANN, SVM and BRT models to forecast PM2.5 concentrations in 
+67 
+London on the inputs of pollutant concentration, wind speed, wind direction, relative humidity, 
+68 
+solar radiation, ambient temperature and traffic parameters. The modeling results showed that the 
+69 
+ANN model with K-fold cross-validation technique provided the best performance with regard to 
+70 
+prediction ability. In another study, Jang et al. (2020) created GPR models based on Periodic, 
+71 
+RBF and Matern kernels for the estimation of PM2.5 concentrations in Seoul. The GPR models 
+72 
+were designed on the inputs of topographical, meteorological, and traffic air quality parameters. 
+73 
+Results showed that the models were capable of reproducing accurate PM2.5 concentrations with 
+74 
+less average prediction error. Zhu et al. (2018) developed a novel hybrid forecasting model 
+75 
+involving GRNN, SVR, CEEMD and PSOGSA techniques for the daily prediction of PM2.5 in 
+76
+
+=== PAGE 4 ===
+3 
+ 
+three different cities in China. Their results demonstrated that the hybrid model yielded a good 
+77 
+prediction performance in terms of R, MAE, MAPE and RMSE and was able to represent the 
+78 
+static non-linearities. A number of studies have been carried out in different cities and climate 
+79 
+zones to investigate the performance of machine learning models in the field of PM2.5 forecasting 
+80 
+(Kang et al. 2018). However, based on relevant literature, the study of machine learning in PM2.5 
+81 
+forecasting has been limited in Delhi, though some studies were conducted to estimate the 
+82 
+concentration of PM2.5 (Agarwal et al. 2020). Additionally, to the best of the authors’ knowledge 
+83 
+some state-of-the-art machine learning models (such as GPR and GRNN) have not been used to 
+84 
+predict PM2.5 concentrations in Delhi. Besides, in most of the forecasting studies, researchers 
+85 
+have applied only classical meteorological parameters such as wind speed, wind direction, 
+86 
+relative humidity, solar radiation, vertical wind speed etc., to predict PM2.5 concentrations. 
+87 
+Parameters such as aerodynamic roughness coefficient (Z0), precipitation, evaporation, 
+88 
+maximum and minimum temperature have not been used, even though they are known to 
+89 
+influence the behavior of PM2.5 in the atmosphere (Srivastava et al. 2018; Ashworth et al. 2016). 
+90 
+Therefore, considering these observations, the present study has been conducted for achieving 
+91 
+the following objectives: 
+92 
+ To design and develop four machine learning models, i.e., MLFFNN, GRNN, GPARD_sqexp and 
+93 
+GPARD_rat_quad, for forecasting PM2.5 concentrations in Delhi. 
+94 
+ To compare the forecasting performance of these machine learning models under the context of 
+95 
+PM2.5 prediction. 
+96 
+ To perform sensitivity analysis and determine the most critical input parameters influencing 
+97 
+PM2.5 forecasting. 
+98 
+ 
+99 
+2 Materials and Methods 
+100 
+2.1 Study area and data 
+101 
+Delhi city is located in the northern part of India, at 28°42'N latitude, 77°18' E longitude, and an 
+102 
+altitude of 216m above mean sea level (Kumar and Tewary 2021). The region has a subtropical 
+103 
+steppe climate, characterized by hot, humid summers and cold winters. The annual mean 
+104 
+temperature varies from 12.9°C to 34.8°C, the annual relative humidity is about 60%, and the 
+105 
+annual mean precipitation varies from 600-800 mm (Ramachandran 2007). Being landlocked, 
+106 
+the city experiences high-level invasion of PM2.5 throughout the year, causing severe 
+107 
+environmental and health problems. The study area, along with the air quality monitoring (R K 
+108 
+Puram) and meteorological (Safdarjung airport) stations monitored by the Delhi Pollution 
+109 
+Control Committee (DPCC) and Indian Meteorological Department (IMD), is shown in Fig. 1. 
+110 
+In this study, the daily averaged data of eleven pollutants (CO, Ozone, PM10, PM2.5, NO, NO2, 
+111 
+NOx, NH3, SO2, Benzene, and Toluene) was collected from the DPCC monitoring station at R K 
+112 
+Puram. Besides, daily measurements of eight meteorological parameters, including Tempmax, 
+113 
+Tempmin, WSavg, WD, rainfall, Evaporation, Humidity, and atmospheric pressure, were procured 
+114 
+from the IMD meteorological station at Safdarjung airport. Moreover, the air quality index and 
+115 
+aerodynamic roughness coefficient are considered additional variables. A total of 731 
+116 
+observations corresponding to a period of two years (i.e., 2015-2016) were utilized for model 
+117 
+development and validation. The entire dataset was divided randomly into training (70%) and 
+118
+
+=== PAGE 5 ===
+4 
+ 
+testing subsets (30%). The characteristics of both the training and testing data sets have been 
+119 
+shown in Table 1. This data for the input and output parameters were normalized through the 
+120 
+Min-Max normalization technique in the numerical range of [-1, 1] using the following equation 
+121 
+(1): 
+122 
+ 𝑉𝑖=
+𝑦𝑖−min (𝑦)
+max (𝑦)−min (𝑦) 
+ 
+ 
+ 
+ 
+ 
+       (1) 
+123 
+Where, 
+124 
+Vi = ith normalized value 
+125 
+yi =  ith observed value for the variable y 
+126 
+min(y) = minimum value in the dataset 
+127 
+max(y) = maximum value in the dataset 
+128 
+ 
+129 
+.                       
+ 
+130 
+        Fig.1 Map of the study area showing the air quality monitoring and meteorological stations 
+131
+
+=== PAGE 6 ===
+5 
+ 
+          Table 1  Characteristics of the dataset used in the study 
+132 
+Parameters 
+Units 
+Minimum 
+ 
+Maximum 
+ 
+Mean 
+ 
+Standard 
+Deviation 
+ 
+ 
+ 
+Training 
+Testing 
+Training 
+Testing Training Testing 
+Training 
+Testing 
+PM10 
+µg/m3 
+36.05 
+39.38 
+874.64 
+650.12 
+265.47 
+259.78 
+139.67 
+140.19 
+NO 
+µg/m3 
+1.02 
+1.95 
+400.12 
+247.46 
+61.62 
+62.55 
+59.97 
+58.98 
+NO2 
+µg/m3 
+22.44 
+25.74 
+151.56 
+147.78 
+72.97 
+72.91 
+26.07 
+26.53 
+NOx 
+ppb 
+25.06 
+26.81 
+311.53 
+289.55 
+122.56 
+127.54 
+56.81 
+64.55 
+NH3 
+µg/m3 
+7.69 
+5.50 
+142.95 
+103.69 
+39.65 
+41.15 
+20.99 
+18.62 
+CO 
+mg/m3 
+0.50 
+0.56 
+11.35 
+20.54 
+2.28 
+2.43 
+1.44 
+1.96 
+SO2 
+µg/m3 
+1.96 
+3.42 
+113.30 
+108.60 
+25.87 
+24.50 
+16.80 
+15.08 
+Ozone 
+µg/m3 
+15.14 
+20.08 
+85.44 
+86.66 
+54.04 
+56.64 
+14.83 
+14.10 
+Benzene 
+µg/m3 
+0.16 
+0.29 
+30.31 
+27.03 
+6.68 
+6.96 
+5.73 
+5.99 
+Toluene 
+µg/m3 
+0.22 
+1.15 
+68.06 
+60.22 
+17.11 
+17.57 
+12.25 
+13.05 
+PM2.5 
+µg/m3 
+17.89 
+20.35 
+714.71 
+460.5 
+132.40 
+131.39 
+93.25 
+86.69 
+Temp.(max.) 
+°C 
+13.10 
+13.20 
+45.50 
+43.40 
+32.14 
+31.38 
+6.51 
+7.09 
+Temp.(min.) 
+°C 
+4.60 
+4.00 
+31.90 
+31.60 
+19.76 
+19.36 
+7.39 
+7.61 
+WS(avg.) 
+m/s 
+1.27 
+1.11 
+8.86 
+8.77 
+5.49 
+5.38 
+2.05 
+2.11 
+WD 
+Degree 
+0 
+0 
+99 
+80 
+18.45 
+18.41 
+14.96 
+15.75 
+Rainfall 
+mm 
+0 
+0 
+68.60 
+93.80 
+1.21 
+2.83 
+5.30 
+10.56 
+Evaporation 
+mm 
+0.90 
+0 
+8.50 
+7.80 
+4.58 
+4.38 
+1.30 
+1.42 
+DOR 
+hours 
+0 
+0 
+12 
+12 
+0.13 
+0.47 
+0.69 
+2.61 
+Humidity 
+g/m3 
+13.42 
+21.76 
+94.75 
+98 
+59.28 
+61.95 
+16.19 
+15.94 
+Atm. 
+Pressure 
+millibar 
+12.04 
+310.43 
+7679.33 
+1352.61 1018.84 1008.02 
+298.74 
+58.36 
+Z0 
+meter 
+0.000442 
+0.003646 
+10 
+10 
+2.80 
+3.35 
+2.18 
+2.47 
+AQI 
+- 
+93 
+93 
+716 
+550 
+299.61 
+297.67 
+105.22 
+103.16 
+ 
+133 
+ 
+134 
+2.2 Aerodynamic roughness coefficient (Z0) 
+135 
+The aerodynamic roughness coefficient is usually defined as the height in meters above the 
+136 
+ground surface where the wind profile attains a zero value (theoretically). It is an important 
+137 
+aerodynamic property that is linked with the exchange of momentum, energy, and trace gases 
+138 
+between the atmosphere and land surfaces. High-precision estimation of aerodynamic roughness 
+139 
+(Z0) in urban areas plays a crucial role in air quality forecasting and identifying potential 
+140 
+ventilation paths. Overall, a number of methods have been proposed in the literature for the 
+141 
+parameterization of Z0 in urban areas (Verkaik 2000; Davenport 1960; Wieringa 1992). Out of 
+142 
+these methods, the two most prevalent have been the micrometeorological and morphometric 
+143 
+approaches. 
+144 
+In this study, the local value of Z0 under near neural conditions has been evaluated micro- 
+145 
+meteorologically using the logarithmic wind profile equation: 
+146
+
+=== PAGE 7 ===
+6 
+ 
+ 
+147 
+𝑈(𝑍) = 
+𝑈∗
+𝐾ln (
+𝑍
+𝑍0)       
+ 
+ 
+ 
+ 
+ 
+     (2) 
+148 
+ 
+149 
+ 
+150 
+Where U(Z) is the wind speed at height Z, U∗ is the friction velocity, Z is the observation 
+151 
+height(m), K is the Karman constant (0.4) and Z0 is the aerodynamic roughness coefficient. The 
+152 
+friction velocity can be inferred using the following equation:   
+153 
+ 
+154 
+ 
+155 
+𝑈∗ = 0.27 × σh         
+ 
+ 
+ 
+ 
+  
+       (3) 
+156 
+ 
+157 
+ 
+158 
+Where, σh is a parameter defining horizontal turbulence which can be calculated using the 
+159 
+following relation (Weber 1999). 
+160 
+  𝜎ℎ= √(𝜎𝑢2 + 𝜎𝑣2)  
+          
+ 
+ 
+ 
+       (4) 
+161 
+                                        
+162 
+ 
+163 
+where σu and σv are the standard deviations of horizontal wind components in an orthogonal 
+164 
+coordinate system. 
+165 
+ 
+166 
+Finally, from equation (2), Z0 has been computed as  
+167 
+ 
+168 
+𝑍0 = (
+𝑍×𝑈∗
+𝑘 × exp(U(Z))) 
+      
+ 
+ 
+ 
+ 
+       (5) 
+169 
+ 
+170 
+ 
+ 
+171 
+ 
+172
+
+=== PAGE 8 ===
+7 
+ 
+3. Applied Machine learning techniques 
+173 
+3.1 General regression neural network (GRNN) 
+174 
+GRNN is one of the most powerful non-parametric regression-based techniques with dynamic 
+175 
+architecture that displays strong non-linear forecasting ability in atmospheric sciences. This 
+176 
+technique is a variation of the radial basis function (RBF) network, which is based on the one-
+177 
+pass learning approach and does not require an iterative training procedure (Goodband et al. 
+178 
+2008). It approximates any arbitrary function between the input and output vectors by deducing 
+179 
+the function estimate directly from the training data. The GRNN model consists of four layers: 
+180 
+input, pattern, summation, and output, as shown in Fig.2. The first layer, i.e., the input layer, 
+181 
+receives and collects the input signals and transfers them to the pattern layer. The pattern layer 
+182 
+non-linearly transforms the input information in a manner as to memorize the relationship 
+183 
+between the input and the proper output of the pattern layer. The summation layer incorporates 
+184 
+two summation neurons, namely S1 and S2. The summation S1 generates the arithmetic sum of 
+185 
+the pattern layer output, and S2 produces the weighted sum of the pattern layer output. Finally, 
+186 
+the output layer divides the outcome of S1 by that of S2 and produces the final outcome of the 
+187 
+network.      
+188 
+                               
+189 
+                     
+ 
+190 
+ 
+191 
+  
+ 
+ 
+Fig.2 Typical architecture of GRNN  
+192 
+ 
+193
+
+=== PAGE 9 ===
+8 
+ 
+3.2 Gaussian process regression (GPR) 
+194 
+Gaussian process regression is a state-of-the-art kernel-based machine learning technique that 
+195 
+chooses different combinations of kernel functions to infinitely approximate real data. The 
+196 
+technique is nonparametric, meaning that the complexity of the model grows as more data points 
+197 
+are incorporated. It can capture a wide variety of relations between inputs and outputs by using a 
+198 
+theoretically infinite number of parameters and letting the data describe the level of complexity 
+199 
+with the help of Bayesian inference (Chu et al. 2005). One of the most significant attributes of 
+200 
+the Gaussian process is the variety of Kernel functions, which leads to the generation of 
+201 
+functions with different degrees or different types of continuous structures. Moreover, this 
+202 
+technique provides a natural measure of prediction uncertainty arising from model input data. 
+203 
+Due to its simplicity and desirable prediction performance, GPR has been extensively used in the 
+204 
+field of air pollution forecasting. 
+205 
+ 
+206 
+3.3 Multilayer Feed forward neural network (MLFFNN) 
+207 
+MLFFNN is an interconnection of perceptrons where the input signal only propagates in the 
+208 
+forward direction, first through input nodes, then through hidden nodes, and finally through 
+209 
+output nodes (no back-loops). These nodes are connected through weighted linkages and are 
+210 
+arranged in a sequence of three different layers, namely an input layer, a hidden layer, and an 
+211 
+output layer (Fig.3). Moreover, the networks have one or more than one hidden layer in their 
+212 
+configuration, allowing them to have more flexible frameworks for performing non-linear 
+213 
+function estimation tasks like air pollution forecasting (Masood and Ahmad 2021).   
+214 
+     
+ 
+215 
+                                   Fig.3 The MLFFNN architecture with a single hidden layer 
+216
+
+=== PAGE 10 ===
+9 
+ 
+3.4 Model evaluation metrics 
+217 
+In this study, four most popular statistical parameters, such as Nash-Sutcliffe efficiency index 
+218 
+(NSE), root mean square error (RMSE), Mean absolute error (MAE), and Correlation coefficient 
+219 
+(R), have been implemented to assess the performance of the developed PM2.5 forecasting 
+220 
+models. These metrics have been expressed mathematically as follows:   
+221 
+1. Nash-Sutcliffe efficiency index 
+222 
+  
+ 
+223 
+ 
+                       NSE = 1 − (
+∑
+(𝐼𝑝−𝐼𝑜)
+2
+𝑁
+𝑖=1
+∑
+(𝐼𝑜−𝐼)
+2
+𝑁
+𝑖=1
+)  
+ 
+ 
+ 
+ 
+ 
+    (6) 
+224 
+ 
+225 
+2. Root mean square error (RMSE) 
+226 
+ 
+227 
+                                     RMSE = √∑
+(𝐼𝑝−𝐼𝑜)
+2
+𝑁
+𝑖=1
+𝑁
+  
+ 
+ 
+ 
+ 
+ 
+    (7) 
+228 
+ 
+229 
+3. Mean absolute error (MAE)  
+230 
+  
+231 
+                                   MAE = 
+1
+N ∑
+(|Io −Ip|)
+N
+i=1
+     
+ 
+ 
+ 
+ 
+ 
+      (8) 
+232 
+ 
+233 
+4. Correlation Coefficient (R) 
+234 
+  
+235 
+                                  R = 
+𝑁∑𝐼𝑜𝐼𝑝−(∑𝐼𝑜)(∑𝐼𝑝)
+√𝑁(∑𝐼𝑜2)−(∑𝐼𝑜)2    √𝑁(∑𝐼𝑝2)−(∑𝐼𝑝)2   
+   
+ 
+ 
+ 
+      (9) 
+236 
+ 
+237 
+where 𝐼𝑝𝑎𝑛𝑑 𝐼𝑜 represent the predicted and observed values and N is the number of observed 
+238 
+values.  
+239 
+ 
+240
+
+=== PAGE 11 ===
+10 
+ 
+4. Results and Discussion 
+241 
+4.1 Z0 estimation  
+242 
+The aerodynamic roughness coefficient (𝑍0) was determined micro-meteorologically using the 
+243 
+logarithmic wind profile equation (Eq. (2)). The Daily average wind speed data                       
+244 
+(731 observations) collected on a 10 m hub height were considered for the computation of Z0. 
+245 
+The temporal variation in the daily mean roughness coefficient values has been shown in Fig.4. 
+246 
+According to Fig. 4, the value of 𝑍0 varies from 2.31×10-4 to 8.894 m, with a long-term mean 
+247 
+(calculated over the entire two-year period) of 2.514 m. This computed value of 𝑍0 is found to be 
+248 
+consistent with the literature (2-3 m) (Slade 1969; Grimmond and Oke 1999). Furthermore, the 
+249 
+relationship of 𝑍0 with wind speed has been analyzed and plotted using the observed data       
+250 
+(Fig. 5). As shown in Fig. 5, for low wind speeds (0-0.5 m/s), a high-frequency distribution of 
+251 
+low 𝑍0 values (0.5-2.5 m) is observed. As the wind speed increases, a slightly less dense 
+252 
+scattering of  𝑍0 values is seen which leads to a drop in the value of 𝑍0. Overall, the  𝑍0 scores 
+253 
+were found to be less deviating in this region at low wind speed values (< 1m/s) in what are 
+254 
+likely stable atmospheric conditions forming during the night. 
+255 
+ 
+256 
+ 
+257 
+                  Fig.4 The temporal variation of 𝑍0 in Delhi computed from time series data for 2015-2016 
+258 
+ 
+259
+
+=== PAGE 12 ===
+11 
+ 
+                                        
+ 
+260 
+                              Fig.5 Marginal histogram showing the variation of 𝑍0with wind speed 
+261 
+ 
+262 
+ 
+263 
+4.2 Performance of the machine learning models  
+264 
+In this study, four machine learning-based models (MLFFNN, GPARD_sq_exp, GPARD_rat_quad and 
+265 
+GRNN) were utilized for the estimation of PM2.5. To assess the forecasting accuracy of the 
+266 
+developed ML models, four standard statistical indices, NSE, RMSE, MAE and R, were 
+267 
+estimated using the training and testing datasets. Finally, the most accurate technique has been 
+268 
+used for sensitivity analysis in order to determine the impact of input parameters on the 
+269 
+simulated PM2.5 concentration. 
+270 
+ 
+271 
+4.2.1 Performance of MLFFNN model  
+272 
+The MLFFNN model proposed for this work is a result of an iteration optimization approach. A 
+273 
+series of trials were carried out to determine the learning rate, momentum, number of hidden 
+274 
+layers and the number of neurons hidden in each layer; a classical Levenburg-Marquardt 
+275 
+algorithm with a learning rate of 0.1 for 2500 epochs was applied in training the model. As a 
+276 
+result, the MLFFNN 1-25-5-1 model seemed to be the best predictor for PM2.5 in this study, with 
+277 
+two hidden layers. Fig. 6 shows the forecasting performance of the MLFFNN model for both the 
+278 
+development and verification stages (training and testing). The agreement plot (Fig. 6) suggests 
+279 
+that all the forecasted values from the MLFFNN model were densely packed and in reasonable 
+280
+
+=== PAGE 13 ===
+12 
+ 
+agreement with the observed values. The details of the performance assessment parameters 
+281 
+(NSE, RMSE, MAE and R) obtained for the MLFFNN model in terms of the training and testing 
+282 
+data set is presented in table 2. As shown in the table, the NSE, RMSE, MAE and R values for 
+283 
+the MLFFNN model were 0.943, 21.714, 12.699 and 0.972 for the training phase and 0.892, 
+284 
+30.193, 18.388 and 0.949 for the testing phase. Overall, analyzing the results in table 2 and Fig.6 
+285 
+suggests that the accuracy of the MLFFNN model is acceptable for predicting PM2.5 
+286 
+concentrations. 
+287 
+ 
+288 
+       
+   Table 2 Model performance based on performance indicators for all stages 
+289 
+Models 
+Performance evaluation parameters 
+ 
+NSE 
+RMSE 
+MAE 
+R 
+Training 
+ 
+MLFFNN 
+0.943 
+21.714 
+12.699 
+0.972 
+GPARD_sq_exp 
+0.842 
+36.202 
+23.906 
+0.920 
+GPARD_rat_quad 
+0.881 
+31.446 
+21.406 
+0.939 
+GRNN 
+0.900 
+28.740 
+19.045 
+0.949 
+Testing 
+ 
+MLFFNN 
+0.892 
+30.193 
+18.388 
+0.949 
+GPARD_sq_exp 
+0.812 
+39.746 
+29.921 
+0.904 
+GPARD_rat_quad 
+0.842 
+36.411 
+21.612 
+0.927 
+GRNN 
+0.853 
+35.147 
+23.128 
+0.931 
+ 
+290 
+ 
+291 
+ 
+292 
+Fig.6 The prediction performance of the MLFFNN model in (a) Training (b) Testing 
+293 
+  
+294
+
+=== PAGE 14 ===
+13 
+ 
+4.2.2 Performance of GP model  
+295 
+The kernel-based GP model is constructed using a trial-and-error approach. Two kernel 
+296 
+functions, i.e., ARD squared exponential and ARD rational quadratic, were utilized to prepare 
+297 
+the model. A standard Gaussian noise value of 0.1 was set for both the kernels. The forecasting 
+298 
+performances for both the models GPARD_sq_exp and GPARD_rat_quad are presented in table 2. The 
+299 
+results highlight the outperformance of the GPARD_rat_quad model as compared to GPARD_sq_exp. The 
+300 
+performance metrics computed for the GPARD_rat_quad model for the simulation of PM2.5 are as 
+301 
+follows: 0.881 and 0.842(NSE), 31.446 and 36.411 (RMSE), 21.406 and 21.612 (MAE), and 
+302 
+0.939 and 0.927(R), respectively, for the training and testing phases. The agreement plots      
+303 
+(Fig. 7) for both these models suggest that the predicted values were in close agreement with the 
+304 
+observed PM2.5 values. Overall, it can be concluded that the results of the GPARD_sq_exp and 
+305 
+GPARD_rat_quad models were comparable in the training and the testing stages, indicating that these 
+306 
+models were also found to be suitable in the prediction of PM2.5. 
+307 
+ 
+308 
+ 
+309 
+Fig.7 The prediction performance during training and testing stage: a, b for GPARD_rat_quad; 
+310 
+and c, d for GPARD_sq_exp 
+311
+
+=== PAGE 15 ===
+14 
+ 
+4.2.3 Performance of GRNN model  
+312 
+Similar to MLFFNN and GP models, the GRNN model development is also based on an iterative 
+313 
+procedure that includes a certain amount of trial and error. The design of the GRNN model 
+314 
+involves setting up an optimal value for the user-defined parameter, i.e., spread(s). In this study, 
+315 
+a spread value of 0.35 was found to work well for the adopted GRNN model. The simulation 
+316 
+performance of the GRNN model for both the development and verification stages (training and 
+317 
+testing) is shown in Fig. 8. As observed in Fig. 8, there is a minor deviation of the forecasted 
+318 
+values from the agreement line or observed values. To evaluate the performance of this model, 
+319 
+the performance metrics for both the training and testing stages are presented in table 2. As 
+320 
+shown in the table, the values of NSE, RMSE, MAE and R for the GRNN model were 0.900, 
+321 
+28.740, 19.045 and 0.949 for the training phase and 0.853, 35.147, 23.128 and 0.931 for the 
+322 
+testing phase. It is clearly observed from the table 2 and Fig. 8 that the forecasting accuracy of 
+323 
+the GRNN is acceptable for the prediction of PM2.5 concentrations. 
+324 
+ 
+325 
+ 
+326 
+           Fig.8 The prediction performance of the GRNN model in (a) Training (b) Testing 
+327 
+ 
+328 
+4.3 Performance comparison of the models  
+329 
+In this section, the forecasting performances of the four developed  ML models in estimating 
+330 
+PM2.5 concentrations have been compared for both training and testing phases, respectively. This 
+331 
+comparison was performed using the standard performance metrics (NSE, RMSE MAE and R) 
+332 
+(table 2) and different statistical visualization methods (scatter plots, performance plots and 
+333 
+Taylor diagrams) (Fig. 6-8,9 and 10). The comparison of the training and testing results from 
+334 
+table 2 demonstrates that the MLFFNN model is the most precise modelling technique with 
+335
+
+=== PAGE 16 ===
+15 
+ 
+minimum RMSE and MAE values and maximum R and NSE values. The values of these 
+336 
+parameters in order are  21.714, 12.699, 0.972 and 0.943 for the training stage and 30.193, 
+337 
+18.388, 0.949 and 0.892, for the testing stage, respectively. The scatter and performance plots of 
+338 
+observed and forecasted values of PM2.5 using MLFFNN, GRNN, GPARD_sq_exp and GPARD_rat_quad   
+339 
+modeling techniques for both training, and testing phases are illustrated in Fig. (6-8, 9). It is 
+340 
+observed from the performance plot (Fig.9) that the MLFFNN model-based forecasts closely 
+341 
+mirror the observed values with minimum error for both training and testing stages. Moreover, 
+342 
+the scatter plots of the models (Fig.6-8) for both stages indicate that the forecasted PM2.5 values 
+343 
+generated from the MLFFNN model lie closer to the perfect fit line with minimum deviation. To 
+344 
+further compare the predictive competence of the ML models in forecasting PM2.5 
+345 
+concentrations, their performances were evaluated using a Taylor diagram (Taylor, 2001), as 
+346 
+presented in Fig. 10. This diagram combines the statistical measurements (RMSE and SD) with 
+347 
+the correlation coefficient and delineates the model performance on the basis of the distance 
+348 
+between the observed and the predicted results. As shown in Fig.10, the MLFFNN model 
+349 
+presents a higher correlation with a low RMSE value which indicates that this model 
+350 
+outperforms the other applied machine learning models in terms of forecasting capability and 
+351 
+accuracy. 
+352 
+ 
+353 
+ 
+354 
+         Fig.9. Performance plot of all models during training and testing stage 
+355 
+ 
+356
+
+=== PAGE 17 ===
+16 
+ 
+ 
+357 
+358 
+   Fig.10 Taylor diagram presenting a stastical comparison of all applied models for a Training b                        
+359 
+Testing 
+360 
+ 
+361 
+4.4 Sensitivity analysis 
+362 
+The sensitivity analysis was carried out to single out the most influential input parameters in 
+363 
+predicting PM2.5 concentrations using the best performing technique (MLFFNN model). For this 
+364 
+analysis, different combinations of the testing data set have been used to identify the critical 
+365 
+input parameters. The effect of each input parameter on the output parameter (PM2.5) was 
+366 
+represented in terms of RMSE and R. The results from the table 3 indicate that PM10(R =0.849, 
+367 
+RMSE = 39.542), WS(R =0.850, RMSE = 37.805), AQI (R =0.870, RMSE = 34.262) and Z0     
+368 
+(R =0.875, RMSE = 33.892) are the most important performance-influencing parameters for the 
+369 
+MLFFNN in PM2.5 forecasting. 
+370 
+ 
+371 
+ 
+372 
+ 
+373 
+ 
+374 
+ 
+375
+
+=== PAGE 18 ===
+17 
+ 
+Table 3 Sensitivity analysis for PM2.5 based on different input combinations using MLFFNN model with test dataset 
+ 
+Input combinations 
+MLFFN- 
+model 
+PM10 NO NO2 NOx NH3 CO SO2 O3 Benz. Tol. AQI Tmax Tmin. WS WD Rain Evap. DOR Hum. A.P. Z0 R 
+RMSE 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.949 30.193 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.849 39.542 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.940 28.123 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.942 29.204 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.946 28.335 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.913 33.135 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.944 29.223 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.930 28.106 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.920 30.952 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.890 32.900 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.922 30.256 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.870 34.262 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.950 27.000 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.955 26.820 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.850 37.805 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.930 29.982 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.915 32.175 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.940 26.458 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.942 25.021 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.892 29.212 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.937 26.955 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+0.875 33.892
+
+=== PAGE 19 ===
+18 
+ 
+5 Conclusion 
+376 
+Accurate forecasting of criteria air pollutants such as PM2.5 can help provide a decision-making 
+377 
+basis for air quality improvement measures. In this regard, this study evaluated the performance 
+378 
+of three soft computing-based techniques, namely, MLFFNN, GRNN and GP, in modeling PM2.5 
+379 
+concentrations for an urban airshed. The daily datasets of 21 air quality and meteorological 
+380 
+parameters belonging for two years (i.e. 2015-2016) were considered for the model development. 
+381 
+Moreover, the soft computing-based prediction models were coupled, for the first time, with the 
+382 
+aerodynamic roughness coefficient as an input variable for PM2.5 estimation. The results of the 
+383 
+comparative performance analysis highlighted that the MLFFNN approach outperformed the 
+384 
+other machine learning approaches with R values of 0.972 and 0.949, RMSE values of 21.714 
+385 
+and 30.193, and NSE values of 0.943 and 0.892 and MAE values as 12.699 and 18.388 for both 
+386 
+training and testing phases, respectively. Finally, the findings of the sensitivity analysis 
+387 
+concluded that PM10, WS, AQI and Z0 were the most influential variables affecting the PM2.5 
+388 
+forecasting using MLFFNN based approach. 
+389 
+ 
+390 
+Acknowledgment 
+391 
+We are thankful to Indian Meteorological department (IMD) and Delhi pollution control 
+392 
+committee (DPCC) for providing the meteorological and air quality data for this study. 
+393 
+Ethical Approval: Not applicable 
+394 
+Consent to Participate: Not applicable 
+395 
+Consent to Publish: Not applicable 
+396 
+Authors Contributions 
+397 
+Adil Masood: Project administration, Conceptualization, Writing- original draft, Software, 
+398 
+Formal analysis, Visualization. Adil Masood and Kafeel Ahmad: Formal analysis; Writing- 
+399 
+original draft, Visualization. Adil Masood and Kafeel Ahmad: Data curation, Writing, Review 
+400 
+and editing. Kafeel Ahmad: Supervision, Writing, Review, Editing 
+401 
+Funding: No external funding 
+402
+
+=== PAGE 20 ===
+19 
+ 
+Competing Interests: This manuscript has not been published or presented elsewhere in part or 
+403 
+in entirety and is not under consideration by another journal. There are no conflicts of interest to 
+404 
+declare. 
+405 
+Availability of data and materials: The data that support the findings of this study are available 
+406 
+from the corresponding author, upon reasonable request. 
+407

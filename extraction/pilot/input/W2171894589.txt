@@ -1,0 +1,1319 @@
+=== PAGE 1 ===
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+www.atmos-chem-phys.net/11/7253/2011/
+doi:10.5194/acp-11-7253-2011
+© Author(s) 2011. CC Attribution 3.0 License.
+Atmospheric
+Chemistry
+and Physics
+Impacts of global, regional, and sectoral black carbon emission
+reductions on surface air quality and human mortality
+S. C. Anenberg1,2, K. Talgo3, S. Arunachalam3, P. Dolwick1, C. Jang1, and J. J. West2
+1US Environmental Protection Agency, 109 TW Alexander Dr., Research Triangle Park, NC 27711, USA
+2Departmnt of Environmental Sciences and Engineering, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA
+3Institute for the Environment, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA
+Received: 20 March 2011 – Published in Atmos. Chem. Phys. Discuss.: 5 April 2011
+Revised: 12 July 2011 – Accepted: 14 July 2011 – Published: 25 July 2011
+Abstract. As a component of ﬁne particulate matter (PM2.5),
+black carbon (BC) is associated with premature human mor-
+tality. BC also affects climate by absorbing solar radiation
+and reducing planetary albedo. Several studies have exam-
+ined the climate impacts of BC emissions, but the associated
+health impacts have been studied less extensively. Here, we
+examine the surface PM2.5 and premature mortality impacts
+of halving anthropogenic BC emissions globally and individ-
+ually from eight world regions and three major economic sec-
+tors. We use a global chemical transport model, MOZART-4,
+to simulate PM2.5 concentrations and a health impact func-
+tion to calculate premature cardiopulmonary and lung can-
+cer deaths. We estimate that halving global anthropogenic
+BC emissions reduces outdoor population-weighted average
+PM2.5 by 542 ng m−3 (1.8 %) and avoids 157 000 (95 % con-
+ﬁdence interval, 120 000–194 000) annual premature deaths
+globally, with the vast majority occurring within the source
+region. Most of these avoided deaths can be achieved by
+halving emissions in East Asia (China; 54 %), followed by
+South Asia (India; 31 %), however South Asian emissions
+have 50 % greater mortality impacts per unit BC emitted than
+East Asian emissions. Globally, halving residential, indus-
+trial, and transportation emissions contributes 47 %, 35 %,
+and 15 % to the avoided deaths from halving all anthro-
+pogenic BC emissions. These contributions are 1.2, 1.2, and
+0.6 times each sector’s portion of global BC emissions, ow-
+ing to the degree of co-location with population globally. We
+ﬁnd that reducing BC emissions increases regional SO4 con-
+centrations by up to 28 % of the magnitude of the regional
+BC concentration reductions, due to reduced absorption of
+radiation that drives photochemistry. Impacts of residential
+BC emissions are likely underestimated since indoor PM2.5
+Correspondence to: J. J. West
+(jjwest@email.unc.edu)
+exposure is excluded. We estimate ∼8 times more avoided
+deaths when BC and organic carbon (OC) emissions are
+halved together, suggesting that these results greatly under-
+estimate the full air pollution-related mortality beneﬁts of BC
+mitigation strategies which generally decrease both BC and
+OC. The choice of concentration-response factor and health
+effect thresholds affects estimated global avoided deaths by
+as much as 56 % but does not strongly affect the regional
+distribution. Conﬁdence in our results would be strength-
+ened by reducing uncertainties in emissions, model param-
+eterization of aerosol processes, grid resolution, and PM2.5
+concentration-mortality relationships globally.
+1
+Introduction
+Black carbon (BC) is a component of ﬁne particulate mat-
+ter (PM2.5) produced by incomplete combustion of fuel
+and is mainly emitted by residential, transportation, and in-
+dustrial sources (Bond et al., 2004).
+PM2.5 is associated
+with negative health impacts, including premature mortal-
+ity (e.g. Krewski et al., 2009), and some evidence suggests
+that PM2.5 mixtures containing high BC fractions may have
+larger mortality effects than other mixtures (Smith et al.,
+2009). BC also warms the atmosphere by absorbing solar
+radiation (e.g. Horvath, 1993), indirectly impacts cloud life-
+time and reﬂectivity (Koch and Del Genio, 2010), and de-
+posits on snow and ice, reducing albedo and quickening melt-
+ing (e.g. Hansen and Nazarenko, 2004). Although the net ef-
+fects of BC on climate remain uncertain, mitigation of BC
+emissions offers an opportunity to address climate change
+and air pollution simultaneously (e.g. Jacobson, 2002; Bond
+and Sun, 2005; Ramanathan and Carmichael, 2008; Kopp
+and Mauzerall, 2010).
+Both climate and health beneﬁts
+should therefore be considered when evaluating mitigation
+strategies.
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+=== PAGE 2 ===
+7254
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+While several recent studies have examined the climate
+impacts of BC emissions (e.g. Koch et al., 2007; Reddy and
+Boucher, 2007; Levy et al., 2008; Shindell et al., 2008; Fu-
+glestvedt et al., 2010), the associated health impacts have
+been studied less extensively. In contrast with direct atmo-
+spheric warming by BC absorption of sunlight, which de-
+pends on total column BC concentrations, BC health impacts
+depend on population exposure at the surface, where humans
+breathe. In addition, the net climate impacts of BC emit-
+ting sources can be offset by co-emitted PM2.5 components
+that reﬂect radiation, such as organic carbon (OC) and sul-
+fate (SO4; Unger et al., 2010), but all PM2.5 components
+are thought to be damaging to health (e.g. Krewski et al.,
+2009). Since the drivers for climate and health impacts of
+BC emissions differ, mitigation strategies that achieve the
+greatest near-term climate beneﬁts may not yield the greatest
+co-beneﬁts for public health, and vice versa.
+Previous studies of the health impacts of outdoor air pollu-
+tion have found that the greatest burden of outdoor air pollu-
+tion on human health occurs in Asia, where large populations
+are exposed to high ozone and PM2.5 concentrations (Cohen
+et al., 2004; Anenberg et al., 2010), and that biofuel combus-
+tion causes eight times more premature deaths globally than
+fossil fuel emissions, largely because biofuel combustion oc-
+curs mainly in very populated regions of the world (Jacob-
+son, 2010). Surface BC concentrations, speciﬁcally, have
+also been found to be highest over East Asia, South Asia,
+and Southeast Asia (e.g. Koch et al., 2009). The co-location
+of high BC concentrations and large populations may trans-
+late into a substantial impact on global public health, and
+signiﬁcant potential beneﬁts of BC mitigation.
+Quantifying the health beneﬁts of BC emission reductions
+and their variation by source region and sector may inform
+strategies to mitigate near-term climate change and air pol-
+lution simultaneously.
+Here, we calculate the surface air
+quality and premature human mortality impacts of halving
+anthropogenic BC emissions globally, regionally, and from
+three major economic sectors. We also examine a scenario in
+which BC and OC emissions are reduced together, as they
+are co-emitted and likely to both be affected by BC miti-
+gation strategies. We simulate PM2.5 concentration changes
+with a global chemical transport model (CTM) and calculate
+mortality changes using a health impact function based on
+epidemiologically-derived concentration-response relation-
+ships.
+2
+Methods
+2.1
+Model setup
+We simulate a base case and several sensitivity cases using
+the global CTM MOZART-4 (Model of Ozone And Related
+Tracers, version 4; Emmons et al., 2010b). MOZART-4 has
+85 gas-phase species and 39 photolysis and 157 gas-phase
+reactions.
+The representation of tropospheric aerosols in-
+cludes sulfate (SO4; assumed here to exist as ammonium
+sulfate), BC, OC, secondary organic aerosol (SOA), ammo-
+nium nitrate (NO3), and sea salt (Emmons et al., 2010b).
+Here, MOZART-4 is conﬁgured with a horizontal resolution
+of 1.9◦×1.9◦, 28 vertical levels, and is driven with meteorol-
+ogy from the NCEP/NCAR reanalysis (6 h timestep; Kalnay
+et al., 1996; Kistler et al., 2001) for the year 2002 with six
+months of spinup starting in July 2001. An online photoly-
+sis scheme accounts for the impact of aerosols on photolysis
+rates, affecting production of photochemical oxidants (Tie et
+al., 2005; Emmons et al., 2010b), however, aerosol feedback
+on meteorology (including atmospheric circulation and inter-
+actions with clouds) is excluded. BC and OC are initially
+emitted as 80 % and 50 % hydrophobic and are converted
+to hydrophilic with a time constant of 1.6 days to simulate
+the gradual coating of hydrophobic particles with sulfate and
+other compounds (Emmons et al., 2010b). Dry deposition
+of BC and OC is set to 0.1 cm s−1 and wet deposition of hy-
+drophilic BC and OC is set to 20 % of the wet deposition rate
+of HNO3 (Tie et al., 2005; Emmons et al., 2010b).
+Anthropogenic BC and OC emissions for the year 2000
+are from the inventory developed for the Intergovernmen-
+tal Panel on Climate Change Fifth Assessment Report (IPCC
+AR5), based on Bond et al. (2007) and Junker and Liousse
+(2008) with updates described by Lamarque et al. (2010).
+Since this inventory includes only submicron particles, we
+multiply BC and OC emissions by 1.15 and 1.4 to include all
+particles up to 2.5 µm in diameter for these species (Cooke
+et al., 1999), as in Liu et al. (2009a). The IPCC AR5 in-
+ventory reports emissions from the residential, transporta-
+tion, and industrial sectors (includes non-road transporta-
+tion), and smaller sectors, such as waste treatment, agricul-
+tural waste burning, and shipping. The residential, indus-
+trial, and transportation sectors together comprise >90 %
+of the total anthropogenic BC inventory (Fig. 1). As BC
+and OC are generally co-emitted with CO (e.g. Dickerson
+et al., 2002), we vary these emissions monthly by scaling
+to the monthly proﬁle of CO from the RETRO emissions
+inventory (http://retro.enes.org/data emissions.shtml), which
+does not include BC and OC, in each grid cell and sector
+(Figs. S1–S2).
+Anthropogenic emissions of all other species are those
+used by Emmons et al. (2010b), which are from the POET
+(Precursors of Ozone and their Effects in the Troposphere;
+Olivier et al., 2003; Granier et al., 2005) inventory for the
+year 2000, with Asian emissions replaced by the annually
+varying Regional Emissions Inventory in Asia (REAS; Ohara
+et al., 2007) (Table S1). Biomass burning emissions for all
+species are from the Global Fire Emissions Database ver-
+sion 2 (GFED2; van der Werf et al., 2006) for the speciﬁc
+months in 2001 and 2002 modeled here. To account for emis-
+sion altitude and plume buoyancy, we distribute all biomass
+burning emissions vertically up to 6 km above the surface
+using the vertical proﬁle from Dentener et al. (2006). All
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+www.atmos-chem-phys.net/11/7253/2011/
+
+=== PAGE 3 ===
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+7255
+Fig. 1. Anthropogenic BC emissions by region and sector after the
+IPCC emissions are scaled by 1.15 to account for particles larger
+than 1 µm in diameter. World emissions are shown divided by 10 to
+ﬁt on the scale.
+other emissions are injected at the surface, including power
+generation (<1 % of global BC emissions) and industrial
+emissions, which include non-road transportation and small
+sources with no smokestacks.
+Relative to this base case, we calculate changes in PM2.5
+concentration and mortality for 12 sensitivity cases wherein
+anthropogenic BC emissions are halved globally, individu-
+ally in eight major world regions (North America, South
+America, Europe, the Former Soviet Union, Africa/Middle
+East, South Asia (India), East Asia (China), and Southeast
+Asia/Australia) and individually in three major economic
+sectors (residential, industrial, transportation). These regions
+are deﬁned in Table 1 and Fig. S3. The 50 % reductions
+are chosen to simulate realistic but ambitious policy targets,
+while producing changes in PM2.5 that are sufﬁciently large
+to be analyzed in all reduction scenarios. We also exam-
+ine a scenario in which global anthropogenic BC + OC emis-
+sions are halved together, since they are co-emitted.
+Be-
+cause each emissions source emits BC and OC in different
+ratios and each control measure may reduce them in differ-
+ent percentages, this experiment is meant to be illustrative
+of including OC reductions and does not represent the im-
+pacts of actual mitigation measures. Finally, to isolate the
+impact of emissions in the United States (US), we exam-
+ine a scenario in which BC emissions are halved in the US
+only and compare the results with the North American reduc-
+tion in the Supplement. We use simulated concentrations in
+the ﬁrst vertical level (height = ∼80 m) as surface concentra-
+tions. We multiply simulated hydrophobic and hydrophilic
+OC concentrations by 1.3 and 1.7 to account for associated
+species other than carbon (Ming et al., 2005) and add this to
+SOA to give total organic mass (OM). We estimate PM2.5 as
+BC + OM + SO4 + NO3, assuming that these species exist en-
+tirely as PM2.5 and ignoring other species (dust and sea salt)
+that are dominated by natural emissions and are unaffected
+by changing BC and OC emissions.
+Fig. 2. Simulated annual average concentration (µg m−3) of PM2.5
+components for the base case (2002) by geographic region.
+2.2
+Evaluation of base case surface concentrations
+Simulated annual average PM2.5 concentrations are highest
+in EA and IN, due to large anthropogenic and biomass burn-
+ing emissions (Table 1 and Figs. S4–S8). BC is 3–5 % of
+total PM2.5 among world regions and OM is 14–46 % (Fig. 2
+and Table S2). SO4 generally contributes the most to PM2.5,
+except for IN and EA, where OM and NO3 also contribute
+signiﬁcantly, and SE/AU, where OM is high due to wildﬁres.
+Population-weighted average concentrations of all species
+are 1.2–3.3 times larger than simple average concentrations,
+reﬂecting co-location of emissions and concentrations with
+population (Table S2).
+MOZART-4 has been evaluated extensively against satel-
+lite data and measurements at altitude and at the surface by
+Emmons et al. (2010b) and Tie et al. (2005), who compre-
+hensively evaluated the aerosol scheme speciﬁcally. Here
+we focus on changes in PM2.5 components at the surface,
+and therefore evaluate simulated BC, OC, and SO4 con-
+centrations in the ﬁrst vertical level. Since modeled con-
+centrations are volume averages over large grid cells, they
+are expected to represent concentrations in remote locations
+that are more homogenous better than in urban areas. We
+therefore compare simulated concentrations to surface ob-
+servations mainly in remote locations from the Interagency
+Monitoring of Protected Visual Environments (IMPROVE;
+http://vista.cira.colostate.edu/improve/) network for the US
+(134 monitors) and the European Monitoring and Evaluation
+Programme (EMEP; http://www.emep.int/) network for Eu-
+rope (13 monitors for BC and OC, 75 for SO4). Although
+we simulate 2002 for our base case, for the model evaluation
+only, we ran the base case through 2003 to leverage addi-
+tional observations from IMPROVE (available for both 2002
+and 2003) and EMEP (available for July 2002–June 2003).
+We also compare modeled BC and OC with observations at
+15 locations in China (Zhang et al., 2008) and eight in In-
+dia (Beegum et al., 2009) from 2006. All of these monitor-
+ing networks report elemental carbon (EC), which is mea-
+sured by optical rather than thermal-optical techniques and
+may be between 30 % and 100 % of BC; since the emissions
+www.atmos-chem-phys.net/11/7253/2011/
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+
+=== PAGE 4 ===
+7256
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+Table 1. Simple and population-weighted annual average PM2.5 (ng m−3) concentrations for the base case and PM2.5 reduction, avoided
+cardiopulmonary and lung cancer deaths (in thousands), and percent of these deaths from cardiopulmonary (CP) disease due to halving
+global anthropogenic BC emissions and BC + OC emissions. Conﬁdence intervals (95%, in parentheses) reﬂect uncertainty in the CRF only.
+Base Case PM2.5
+Global 50% BC Reduction
+Global 50% BC + OC Reduction
+Concentration (µg m−3)
+Simple
+Population-
+Simple
+Population-
+Population-
+Average
+weighted
+Avoided
+Average
+weighted
+Avoided
+Receptor
+Simple
+weighted
+1PM2.5
+1PM2.5
+Deaths
+%
+1PM2.5
+1PM2.5
+Deaths
+%
+region
+Average
+Average
+(ng m−3)
+(ng m−3)
+(×1000)
+CP
+(ng m−3)
+(ng m−3)
+(×1000)
+CP
+North America
+3.54
+8.28
+43
+150
+4
+87.3
+151
+655
+14
+87.8
+(NA)
+(3–5)
+(11–18)
+South America
+3.84
+6.02
+44
+130
+1
+94.9
+218
+735
+8
+95.1
+(SA)
+(1–2)
+(6–9)
+Europe
+9.77
+13.4
+147
+230
+8
+91.1
+772
+1116
+41
+92.1
+(EU)
+(6–10)
+(31–51)
+Former Soviet
+5.87
+12.29
+60
+177
+5
+96.1
+466
+1582
+45
+96.1
+Union (FSU)
+(4–6)
+(34–55)
+Africa/Middle
+5.32
+7.21
+64
+126
+5
+97.4
+454
+941
+36
+97.5
+East (AF/ME)
+(4–6)
+(28–43)
+South Asia
+19.28
+36.29
+420
+732
+48
+96.7
+3533
+6409
+399
+96.7
+(India; IN)
+(37–59)
+(312–482)
+East Asia
+27.98
+70.17
+453
+1201
+81
+92.8
+3483
+9938
+622
+93.0
+(China; EA)
+(61–100)
+(480–755)
+Southeast Asia/
+4.81
+9.55
+54
+247
+6
+94.2
+361
+1713
+40
+94.3
+Australia (SE/AU)
+(4–7)
+(31–49)
+World
+2.75
+29.7
+33
+542
+157
+94.1
+221
+4379
+1205
+94.4
+(120—194)
+(932–1463)
+inventory is more representative of EC than BC, comparing
+modeled concentrations with EC is most appropriate (Vignati
+et al., 2010). For OC, we compare observations with simu-
+lated concentrations prior to conversion to OM, and include
+SOA. We compare SO4 prior to mass conversion to ammo-
+nium sulfate. See the Supplement for comparisons of sim-
+ulated monthly concentrations with IMPROVE and EMEP
+observations (Figs. S9 and S10).
+Compared with observations from IMPROVE (average
+2002–2003) for the US (Figs. 3 and S11), BC is generally
+simulated within a factor of two (inside the dashed lines),
+with some simulated concentrations higher than observa-
+tions in the Northwest US, California, and Northeast US,
+and lower than observations in the South. Simulated OC is
+generally lower than observations, particularly in the South-
+east, likely due to unrealistically low simulated SOA concen-
+trations, consistent with previous studies using MOZART-4
+(Dunlea et al., 2009; Emmons et al., 2010a). However, sim-
+ulated OC is higher than observations in the Northwest US.
+Simulated SO4 generally matches observations in the East-
+ern US, but is higher than observations in the Western US
+(Fig. S12). Compared with observations from EMEP in Eu-
+rope (average July 2002 to July 2003), simulated BC concen-
+trations are lower than observations, particularly in Western
+Europe (Figs. 3 and S11). As for IMPROVE, simulated OC is
+lower than observations in Europe (Figs. 3 and S11) and sim-
+ulated SO4 is generally higher than observations (Fig. S12).
+For the few observations available from China and India,
+simulated concentrations are within a factor of two of obser-
+vations in remote locations, but are often lower than obser-
+vations in regional and urban locations (Figs. S13 and S14).
+Some of these discrepancies may be due to differences be-
+tween volume averaged modeled concentrations in large grid
+cells and point measurements (Swall and Foley, 2009; Gi-
+lardoni et al., 2011), or the mismatch between 2006 mea-
+surements in Asia and 2002 simulated concentrations. Mea-
+surement methods may also cause overestimation of ambi-
+ent EC concentrations (Fig. 3; Novakov et al., 2005), with
+the reﬂectance method for IMPROVE potentially measuring
+higher EC concentrations than the transmittance method used
+by EMEP (Chow et al., 2001).
+Simulated simple (population-weighted) regional aver-
+age surface NO3 concentrations range as high as 10.6
+(30.6) µg m−3 in EA and 6.3 (15.1) µg m−3 in IN (Fig. 2
+and Table S2). While a lack of global NO3 measurements
+limits our ability to evaluate simulated concentrations, these
+concentrations are consistent with those simulated by other
+global CTMs (e.g. Park et al., 2004). Any biases in sim-
+ulated NO3 concentrations would not signiﬁcantly affect
+our results, since NO3 varies little among the BC emission
+scenarios.
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+www.atmos-chem-phys.net/11/7253/2011/
+
+=== PAGE 5 ===
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+7257
+Fig. 3. Comparison of simulated annual average surface concentra-
+tions (µg m−3) with the IMPROVE surface monitoring network for
+remote locations in the United States (average of 2002 and 2003)
+for (a) BC and (b) OC (includes SOA), and with the EMEP sur-
+face monitoring network for Europe (average for July 2002 to June
+2003) for (c) BC and (d) OC (includes SOA). Dashed lines repre-
+sent the 1:2 and 2:1 lines indicating agreement within a factor of
+2.
+2.3
+Health impact function
+We calculate avoided premature deaths in each grid cell us-
+ing the change in simulated PM2.5 concentration between the
+base case and the emission reduction scenario and a health
+impact function (HIF). Global CTMs have been used pre-
+viously to estimate mortality due to total anthropogenic air
+pollution (Anenberg et al., 2010), long-range transport of air
+pollution (Duncan et al., 2008; Anenberg et al., 2009; Liu
+et al., 2009a; West et al., 2009), future changes in emissions
+(West et al., 2006, 2007; Selin et al., 2009), changes in one
+sector’s emissions (Corbett et al., 2007; Barrett et al., 2010),
+fossil fuel and biofuel emissions (Jacobson, 2010), and air
+pollution changes associated with carbon dioxide emissions
+(Jacobson, 2008).
+Here we use a log-linear relationship between long-term
+PM2.5 exposure and relative risk (RR), following Anen-
+berg et al. (2010).
+RR > 1 indicates that PM2.5 exposure
+increases risk of mortality.
+We use RR to calculate β,
+the concentration-response factor (CRF), and, as shown in
+Eq. (1), the attributable fraction (AF), the fraction of the
+disease burden attributable to the change in annual average
+PM2.5(1X). This HIF is applied in each grid cell by multi-
+plying the AF by the baseline mortality rate (y0) and exposed
+population (Pop), as shown in Eq. (2).
+AF = (RR−1)/RR = 1−exp−β1X
+(1)
+1Mort = y0(1−exp−β1X)Pop
+(2)
+Some evidence suggests that air pollution mixtures with high
+BC fractions, “black smoke,” “diesel PM2.5,” and “trafﬁc
+PM2.5,” have stronger associations with mortality than other
+mixtures (Cooke et al., 2007; Brunekreef et al., 2009). Some
+studies that use ambient BC concentrations as a marker for
+air pollution mixtures also ﬁnd stronger associations with
+mortality than those using total PM2.5 (Ostro et al., 2007,
+2008; Bell et al., 2009; Peng et al., 2009; Smith et al.,
+2009). However, these studies are subject to large measure-
+ment and exposure error since BC is very spatially hetero-
+geneous (Bell et al., 2011). Furthermore, many PM2.5 con-
+stituents are correlated, subjecting single-pollutant risk es-
+timates to confounding by co-pollutants and often prevent-
+ing deﬁnitive conclusions about their relative importance to
+risk (Smith et al., 2009). The body of evidence for differen-
+tial risk of PM2.5 components, including BC, is not as robust
+as for long-term PM2.5 (Smith et al., 2009; IEc, 2010). We
+therefore assume that all mixtures of PM2.5 are equally po-
+tent in causing premature mortality, and use the change in
+total PM2.5 in Eq. (2).
+We calculate CRFs using estimates of RR of chronic mor-
+tality due to total PM2.5. The impacts of chronic PM2.5 ex-
+posure on mortality are established by a large body of epi-
+demiology studies and include impacts of both short-term
+and long-term exposure. We use RR estimates from Krewski
+et al. (2009), the latest reanalysis of the American Can-
+cer Society PM2.5 studies (e.g. Pope et al., 2002) and the
+largest among long-term PM2.5 mortality studies (e.g. Laden
+et al., 2006). For a 10 µg m−3 increase in PM2.5, RR was
+1.06 (95 % CI, 1.04–1.08), 1.13 (95 % CI, 1.10–1.16), and
+1.14 (95 % CI, 1.06–1.23) for total, cardiopulmonary, and
+lung cancer mortality in adults age 30+. These RRs were
+determined for the observed range of concentrations, 5.8–
+22.2 µg m−3, and the linearity of the concentration-response
+relationship was also demonstrated up to 30 µg m−3 based
+on different years of PM2.5 data (1979–1983; Krewski et al.,
+2009). Causes of death differ globally from those in the US,
+and we estimate cardiopulmonary and lung cancer mortality,
+as they are more comparable around the world than all-cause
+mortality. We assume these CRFs apply globally, despite dif-
+ferences in health status, lifestyle, age structure, and medical
+care among global populations.
+We use baseline cardiopulmonary and lung cancer mortal-
+ity rates from the World Health Organization (WHO, 2004,
+2008), population from the LandScan database (Oak Ridge
+National Laboratory, 2008) from 2006 (Fig. S15), and the
+fraction of the population age 30+ (WHO, 2004) to be con-
+sistent with Krewski et al. (2009), as described by Anenberg
+et al. (2010; see Table S3).
+www.atmos-chem-phys.net/11/7253/2011/
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+
+=== PAGE 6 ===
+7258
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+Fig. 4. Reduction in annual average surface PM2.5 concentration (ng m−3) for the global, sectoral, and regional emission reductions relative
+to the base case.
+3
+Results
+3.1
+Global emission reductions
+Halving global anthropogenic BC emissions reduces the
+global annual average PM2.5 concentration by 33 ng m−3
+(1.2 %), ranging among regions from 43 ng m−3 in NA to
+453 ng m−3 in EA (Table 1 and Fig. 4). Population-weighted
+average PM2.5 concentrations decrease by 542 ng m−3
+(1.8 %) globally, ranging from 126 ng m−3 in AF/ME to
+1201 ng m−3 in EA. Regional BC concentrations decrease
+by 25–49 %, with smaller percentage reductions in regions
+with frequent wildﬁres (e.g. SA, AF/ME, SE/AU; Figs. 5a
+and S16). Wildﬁres are assumed to be natural and are there-
+fore excluded from the emission reduction.
+We estimate
+that these PM2.5 reductions would avoid ∼157 000 (95 % CI,
+120 000–194 000) annual premature deaths worldwide (Ta-
+ble 1), over 80 % of which occur in EA (81 000, 95 % CI,
+61 000–100 000) and IN (48 000, 95 % CI, 37 000–59 000;
+Fig. 6).
+These regions have large emissions and exposed
+populations, and IN also has high baseline cardiopulmonary
+mortality rates. In all regions except NA which has a rel-
+atively high baseline lung cancer mortality rate, >90 % of
+avoided deaths are from cardiopulmonary disease.
+Estimated reductions in PM2.5 concentrations are gener-
+ally smaller than reductions in BC concentrations due to in-
+creased SO4 production (Fig. 5a). Aerosols affect gas-phase
+chemistry by absorbing or scattering radiation that drives
+photochemistry (He and Carmichael, 1999; Liao et al., 1999;
+Castro et al., 2001). Previous studies using regional models
+(Jacobson, 1998; Li et al., 2005) and global models (Mar-
+tin et al., 2003), including using the aerosol scheme used in
+MOZART-4 speciﬁcally (Tie et al., 2005), ﬁnd that high BC
+concentrations lead to reduced photolysis rates for O3 and
+nitrogen dioxide and, therefore, reduced O3 concentrations.
+Here, we ﬁnd that reduced BC concentration increases pho-
+tolysis and leads to increased concentrations of O3, hydroxyl
+radical (OH), and hydrogen peroxide (H2O2), as shown in
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+www.atmos-chem-phys.net/11/7253/2011/
+
+=== PAGE 7 ===
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+7259
+Fig. 5. Reduction in global and regional annual average concentra-
+tions (ng m−3) of PM2.5 species for halving global anthropogenic
+(a) BC emissions and (b) BC + OC emissions, relative to the base
+case. Negative values indicate increases.
+Fig. S17. As described by Tie et al. (2001), gas-phase pro-
+duction of SO4 in MOZART-4 occurs via R1, while aqueous
+phase (in-cloud) production occurs via Reactions (R2) and
+(R3), where S(IV) is total dissolved sulfur (HSO3 and SO3).
+SO2 +OH →SO4
+(R1)
+S(IV)+O3 →SO4 +products
+(R2)
+S(IV)+H2O2 →SO4 +products
+(R3)
+Through these reactions, increased concentrations of OH
+(global annual mean increase of 0.34 %), O3 (0.03 %), and
+H2O2 (0.12 %) in response to BC emission reductions lead
+to enhanced SO4 production (0.13 %). The resulting SO4 in-
+creases are very small percentages of total PM2.5 (up to 0.7 %
+regional average in EA; Fig. S16) but since SO4 concentra-
+tions are much larger than BC concentrations, they can offset
+up to 28 % (in EA) of regional BC reductions (Fig. 5a). NO3
+and SOA concentrations are also formed in the atmosphere
+by reaction with photochemical oxidants. We ﬁnd changes in
+regional annual average NO3 concentrations up to 20 ng m−3
+(0.3 %) as a result of the BC emission reduction, but no ap-
+preciable change in SOA. We include changes to all PM2.5
+species in our mortality calculation, but do not include O3
+increases.
+Halving global anthropogenic BC and OC emissions to-
+gether reduces BC concentrations by the same amount
+as halving BC emissions alone, but OM is also reduced
+(Fig. 5b), such that annual average PM2.5 reductions are
+larger by a factor of four in NA to over eight in IN (Ta-
+ble 1).
+These PM2.5 reductions are associated with ∼8
+times more (1.2, 95 % CI, 0.9–1.5 million) global prema-
+ture deaths than is estimated for halving BC alone (Table 1).
+Here, changes in radiation absorption by BC and scattering
+by OM, which can increase the pathlength of solar radiation
+and accelerate photochemistry (e.g. Dickerson et al., 1997),
+have opposing effects on gas-phase chemistry. We ﬁnd in-
+creases in OH (global annual mean increase of 0.81 %) and
+O3 (0.44 %) concentrations but decreases in H2O2 concentra-
+tions (−0.34 %), resulting in mixed effects on SO4 (−0.07 %
+globally; Fig. S18). We also ﬁnd mixed directional changes
+in NO3 (regional increase up to 200 ng m−3, 2.0 %) and SOA
+(up to 47 ng m−3, 55 %) that do not necessarily follow the
+directional change in SO4 (Fig. 5b).
+Estimated avoided deaths from halving anthropogenic BC
+and BC + OC are consistent with estimates by Anenberg et
+al. (2010) of the global burden of anthropogenic PM2.5 on
+mortality (∼3.7 million deaths) when multiplied by the frac-
+tion of PM2.5 that is BC (9 %, 300 000 deaths) and OM
+(46 %, 1.7 million deaths) in that study.
+The global bur-
+den estimate is twice our estimated deaths from halving BC,
+but only 1.6 times those from halving OC (1.2 million from
+halving BC + OC minus 0.2 million from halving BC alone).
+While both studies use the MOZART model, we use here an
+updated version, MOZART-4, which includes aerosol chem-
+istry and interactions with radiation. Our methodology also
+differs for BC and OC emissions, assumptions for converting
+OC to OM, and years of emissions and meteorology.
+3.2
+Regional BC emission reductions
+We now examine the surface PM2.5 and mortality impacts
+of halving anthropogenic emissions in eight world regions
+individually. EA contributes 32 % of global anthropogenic
+BC emissions, more than double the contribution from any
+other region (Fig. 1). AF/ME and IN follow, with 13 % and
+12 %.
+We ﬁnd the greatest reductions in population-weighted
+PM2.5
+occur
+within
+the
+EA
+(1262 ng m−3)
+and
+IN
+(733 ng m−3) source regions, due to high emissions (Ta-
+ble 2). For all regions, the contribution of BC emissions from
+other regions to surface PM2.5 concentrations is very small,
+although some transport occurs between FSU, AF/ME, and
+EU, which are close in proximity. For some regions, halving
+BC emissions leads to small increases in OH, O3, and H2O2
+in distant regions, which enhance SO4 production where SO2
+www.atmos-chem-phys.net/11/7253/2011/
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+
+=== PAGE 8 ===
+7260
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+Fig. 6. Avoided annual cardiopulmonary and lung cancer deaths per 1000 km2, for the global, sectoral, and regional emission reductions
+relative to the base case.
+emissions are high, such as in EA (Figs. S19 and S20). Since
+BC concentrations are not greatly impacted outside of the
+source region, small SO4 increases in distant regions can
+lead to overall PM2.5 increases (Table 2).
+For example,
+halving BC emissions in IN increases population-weighted
+average PM2.5 by 20 ng m−3 in EA. The limited inﬂuence
+of extra-regional BC emissions on regional surface PM2.5
+concentrations is consistent with other studies ﬁnding that
+BC comprises 0–3 % of background surface aerosol concen-
+trations (Liu et al., 2009b) and that foreign BC emissions
+contribute 0–5 % of regional surface BC concentrations (TF
+HTAP, 2010).
+Halving BC emissions in EA avoids 85 000 (95 % CI,
+64 000–105 000) annual premature deaths globally, more
+than any other region, followed by IN with 47 000 (95 % CI,
+36 000–58 000; Table 2). EA and IN contribute 53 % and
+31 % to all avoided deaths from halving global BC emissions,
+1.6 and 2.5 times greater than their contributions to global
+anthropogenic BC emissions, owing to large populations in
+both regions and high cardiopulmonary mortality rates in IN
+(Table S3). The small SO4 increases in distant regions result-
+ing from some regional BC emission reductions have very lit-
+tle impact on mortality. To compare mortality impacts of BC
+emissions across regions, we calculate the mortality impacts
+per unit BC emissions reduced (Fig. 7). Per unit emission,
+the mortality impact of BC emissions is largest for IN (136
+premature deaths avoided per Gg BC emitted), followed by
+EA (90). Reducing BC emissions in IN is more effective at
+reducing within-region PM2.5 (2.1 ng m−3 PM2.5 reduction
+per unit BC emission reduced in IN versus 1.3 in EA; Fig. 1
+and Table 2). IN also has higher baseline cardiopulmonary
+mortality rates (Table S3).
+3.3
+Sectoral BC emission reductions
+We next examine the impacts of halving global BC emis-
+sions from each major economic sector individually. Glob-
+ally, 93 % of anthropogenic BC emissions are estimated to
+be from three sectors: residential (38 %), industrial (includes
+non-road transportation; 29 %), and transportation (on-road
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+www.atmos-chem-phys.net/11/7253/2011/
+
+=== PAGE 9 ===
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+7261
+Table 2. Reduction in population-weighted average PM2.5 concentration (ﬁrst row for each receptor region, ng m−3) and annual avoided
+premature cardiopulmonary and lung cancer deaths (second row, thousands) in each receptor region after halving anthropogenic BC emissions
+in each source region. Conﬁdence intervals (95%, in parentheses) reﬂect uncertainty in the CRF only.
+Source Region
+Receptor
+NA
+SA
+EU
+FSU
+AF/ME
+IN
+EA
+SE/AU
+Region
+NA
+151
+−1
+−1
+−1
+−1
+−1
+−2
+−1
+4 (3–5)
+0
+0
+0
+0
+0
+0
+0
+SA
+0
+129
+0
+0
+0
+0
+0
+0
+0
+1 (1–2)
+0
+0
+0
+0
+0
+0
+EU
+0
+0
+225
+5
+9
+−1
+−3
+10
+0
+0
+8 (6–10)
+0
+0
+0
+0
+0
+FSU
+−1
+0
+39
+135
+23
+−1
+1
+0
+0
+0
+1 (1–1)
+4 (3–5)
+0
+0
+0
+0
+AF/ME
+0
+0
+7
+5
+116
+1
+0
+0
+0
+0
+0
+0
+4 (3–5)
+0
+0
+0
+IN
+−1
+−1
+−1
+−1
+0
+733
+4
+0
+0
+0
+0
+0
+0
+49 (37–59)
+0
+0
+EA
+−4
+0
+−9
+−3
+−6
+−20
+1262
+−9
+0
+0
+−1 (−1– −1)
+0
+−1 (0– −1)
+−2 (−1– −2)
+85 (64–105)
+−1 (−1– −1)
+SE/AU
+0
+0
+0
+0
+1
+8
+9
+230
+0
+0
+0
+0
+0
+0
+0
+5 (4–7)
+Fig. 7. Global annual avoided premature cardiopulmonary and lung
+cancer deaths (thousands; blue bars) and avoided premature deaths
+per Gg BC emissions reduced (red diamonds), for halving anthro-
+pogenic BC emissions in each source region relative to the base
+case. Conﬁdence intervals (95 %) reﬂect uncertainty in the CRF
+only.
+only; 26 %) (Fig. 1). Each sector’s contribution to total an-
+thropogenic BC emissions differs considerably by region,
+with transportation emissions estimated to contribute most in
+developed regions (55 % in NA and 53 % in EU), and the res-
+idential sector contributing most in developing regions (62 %
+in IN and 56 % in both AF/ME and FSU). In EA, 50 % and
+35 % are from the industrial and residential sectors.
+Globally,
+halving residential BC emissions impacts
+population-weighted average PM2.5 and mortality most, with
+250 ng m−3 PM2.5 reduced and 74 000 (95 % CI, 57 000–
+91 000) annual avoided deaths (Table 3).
+Avoided deaths
+are likely underestimated for the residential sector since we
+exclude changes in indoor exposure.
+The global mortal-
+ity impacts of reducing industrial BC emissions are also
+large, while those from reducing transportation emissions
+are fewer. Halving residential, industrial, and transportation
+emissions contributes 47 %, 35 %, and 15 % to the avoided
+deaths from halving all anthropogenic BC emissions. These
+contributions are 1.2, 1.2, and 0.6 times each sector’s portion
+of global BC emissions, owing to the degree of co-location
+with population globally. As for BC emissions, the relative
+magnitude of each sector’s impact differs substantially in de-
+veloped versus developing regions. For example, in IN, res-
+idential, industrial, and transportation emissions contribute
+66 %, 18 %, and 14 % of the PM2.5 decrease, while in NA
+these sectors contribute 15 %, 20 %, and 60 %. Of the total
+avoided deaths from halving global anthropogenic BC emis-
+sions, 26 % occur in EA from the industrial sector, and 20 %
+occur in each of IN and EA from the residential sector.
+The mortality impact per unit BC emitted (“mitigation ef-
+ﬁciency”) in each region is similar regardless of the sector
+from which emissions were reduced (Fig. 8) and follows the
+same ranking as for the regional reductions (Fig. 7). How-
+ever, reducing BC emissions from the transportation sector
+in EA has a smaller per unit impact on mortality relative
+to the residential and industrial sectors. While the indus-
+trial and residential sectors in EA have the greatest BC emis-
+sions (“mitigation potential”), all three sectors in IN have the
+greatest overall mitigation efﬁciency. Outside of IN and EA,
+www.atmos-chem-phys.net/11/7253/2011/
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+
+=== PAGE 10 ===
+7262
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+Table 3. Population-weighted reduction in annual average PM2.5 (ng m−3) and annual avoided premature cardiopulmonary and lung cancer
+deaths (in thousands) for halving global BC emissions from each sector, relative to the base case. Conﬁdence intervals (95%, in parentheses)
+reﬂect uncertainty in the CRF only.
+Residential
+Industrial
+Transportation
+Population-
+Population-
+Population-
+weighted
+Avoided
+weighted
+Avoided
+weighted
+Avoided
+Receptor
+1PM2.5
+deaths
+1PM2.5
+deaths
+1PM2.5
+deaths
+region
+(ng m−3)
+×1000
+(ng m−3)
+×1000
+(ng m−3)
+×1000
+NA
+22
+1 (0–1)
+29
+1 (1–1)
+88
+2 (2–3)
+SA
+28
+0 (0–0)
+30
+0 (0–0)
+65
+1 (0–1)
+EU
+50
+2 (1–2)
+42
+1 (1–2)
+124
+4 (3–5)
+FSU
+99
+3 (2–3)
+32
+1 (1–1)
+33
+1 (1–1)
+AF/ME
+65
+2 (2–3)
+21
+1 (1–1)
+31
+1 (1–1)
+IN
+480
+32 (25–39)
+135
+9 (7–11)
+105
+7 (5–9)
+EA
+461
+32 (24–39)
+602
+41 (31–50)
+89
+5 (4–7)
+SE/AU
+115
+3 (2–3)
+50
+1 (1–1)
+71
+2 (1–2)
+World
+250
+74 (57–91)
+191
+55 (42–68)
+80
+23 (17–28)
+imitigation efﬁciency is greatest for FSU, SE/AU, and EU,
+while mitigation potential is greatest for the residential sec-
+tor in AF/ME and the transportation sector in EU and NA.
+4
+Sensitivity of results to concentration-response
+factors
+For the results presented above, we assume that the CRFs
+estimated for the US apply globally, although simulated con-
+centrations in some grid cells in Asia are much higher than
+the range included in the ACS study (Table S3). Current ev-
+idence does not support the existence of low or high thresh-
+olds beyond which changes in PM2.5 concentration have no
+impact on mortality (Krewski et al., 2009). However, while
+no long-term epidemiology studies have examined the rela-
+tionship between PM2.5 concentration and mortality at higher
+concentrations, the per-unit impact of PM2.5 on mortality
+may be smaller at higher concentrations (Pope et al., 2009;
+Smith and Peel, 2010). Without quantitative evidence de-
+scribing the concentration-response relationship at a wide
+range of concentrations, we examine the effect of low and
+high health effect thresholds on estimated deaths.
+For the case where BC emissions are halved globally, ap-
+plying a high-concentration threshold of 50 µg m−3 (an as-
+sumption consistent with previous studies, e.g. Cohen et al.,
+2004) reduces global avoided deaths by 56 % compared to no
+threshold. Over 99 % of the difference in estimated deaths
+occurs in EA and IN (Fig. 9) where concentrations most fre-
+quently exceed the threshold, but the majority (60 %) of esti-
+mated avoided deaths still occur in these regions. Applying a
+low-concentration threshold of 5.8 µg m−3, the lowest mea-
+sured level in Krewski et al. (2009), reduces global avoided
+deaths by 2.1 %, 33 % and 22 % of which occur in AF/ME
+and SE/AU.
+Fig. 8. Annual avoided premature cardiopulmonary and lung can-
+cer deaths per unit BC emissions reduced vs. total BC emissions
+(Gg) for particular source sectors within each region.
+Avoided
+deaths are estimated in the three simulations where global emis-
+sions in each sector are halved, and shown for each receptor region;
+these deaths are compared with emissions from each region, as-
+suming that deaths from inter-regional transport are negligible (Ta-
+ble 2). Uncertainty in the mortality estimates is a factor of 0.23 from
+the central estimate, which includes uncertainties in the cardiopul-
+monary and lung cancer CRFs only. Uncertainty in BC emissions
+is assumed to be a factor of 2 from the central estimate (Bond et al.,
+2004, 2007). Since these uncertainties are factor differences from
+the central estimate, they are identical for each data point.
+We also examine the effect of applying the signiﬁcantly
+higher CRFs from the latest reanalaysis of the Harvard Six
+Cities cohort study (Laden et al., 2006) which found that
+for a 10 µg m−3 increase in PM2.5, RRs of cardiovascular
+and lung cancer mortality were 1.28 (95 % CI, 1.13–1.44)
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+www.atmos-chem-phys.net/11/7253/2011/
+
+=== PAGE 11 ===
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+7263
+Fig. 9.
+Sensitivity of estimated avoided annual premature car-
+diopulmonary and lung cancer deaths from halving global anthro-
+pogenic BC emissions to a high concentration threshold (HCT) of
+50 µg m−3, a low-concentration threshold (LCT) of 30 µg m−3, and
+relative risk estimates from Laden et al. (2006; cardiovascular and
+lung cancer mortality only). Conﬁdence intervals (95 %) reﬂect un-
+certainty in the CRF only.
+and 1.27 (95 % CI, 0.96–1.69). Consistent with the relative
+magnitudes of the RR estimates, using the RRs from Laden
+et al. (2006) increases estimated global avoided deaths by
+45.1 %, which is distributed around the world.
+5
+Uncertainties
+While we quantify uncertainty for mortality impacts from
+statistical error in the CRF, we are unable to quantify sev-
+eral other important uncertainties. Uncertainty in global BC
+emission inventories is estimated to be about a factor of 2,
+and could be comparatively larger for the residential and in-
+dustrial sectors in developing regions, where emissions are
+more difﬁcult to estimate (Bond et al., 2004, 2007). Global
+anthropogenic BC emissions are also generally allocated to
+grid cells according to population, an assumption that may be
+more accurate for some regions and sectors than others. Sim-
+ulated BC concentrations vary widely among global CTMs
+due to differing assumptions for emissions and parameteri-
+zation of aerosol processes, such as aging and wet and dry
+deposition rates (Koch et al., 2009; Vignati et al., 2010). Un-
+derestimation of deposition ﬂuxes would cause overestima-
+tion of PM2.5 concentration and mortality impacts, and vice
+versa. While we include feedback of aerosols on photoly-
+sis rates, we exclude the impacts of aerosols on meteorology,
+including on the atmospheric lapse rate, which would affect
+circulation, and cloud condensation nuclei, which would af-
+fect aerosol wet deposition rates. These model variations
+may affect estimated mortality impacts more than uncer-
+tainty in the CRF, as has been shown for ozone (Anenberg
+et al., 2009). The coarse grid resolution of the global CTM
+also contributes to uncertainty, since it does not capture ﬁne
+spatial gradients of concentrations, particularly around ur-
+ban areas. As BC and the primary component of OM are
+directly emitted, this uncertainty may be particularly impor-
+tant for this study. We found that BC and OC concentrations
+are generally lower than observations in the US and Europe
+and for the few available observations in China and India,
+likely causing our calculated impacts of halving emissions to
+be underestimates.
+Several uncertainties are also associated with health im-
+pact function parameters. We assume that all PM2.5 mixtures
+are equally toxic, despite substantial compositional variation
+around the world and some evidence suggesting that BC-
+containing mixtures may be more toxic than the average.
+Additional research is needed to identify differential toxi-
+city of air pollutant mixtures (e.g. Smith et al., 2009; Do-
+minici et al., 2010; Vedal and Kaufman, 2011). We also as-
+sume that CRFs found in the US apply globally, despite dif-
+ferences in concentration levels, populations, lifestyle, age
+structure, and medical care. This assumption is supported
+by evidence suggesting that PM2.5-mortality associations are
+similar among different sub-populations in the US (Pope et
+al., 2009), though different sub-populations around the world
+likely have larger differences than those in the US, and by
+similar ﬁndings among short-term PM2.5 mortality studies
+around the world (HEI, 2010; Atkinson et al., 2011). We
+emphasize cause-speciﬁc mortality which may be more com-
+parable around the world than all-cause mortality, but may
+result in underestimates of the total mortality impacts since
+other causes of death are likely also associated with PM2.5.
+6
+Conclusions
+We have estimated the impacts of global, regional, and sec-
+toral BC emission reductions on surface air quality and
+human mortality using a global chemical transport model
+(CTM) to simulate PM2.5 concentrations and a health impact
+function to calculate mortality changes. We ﬁnd that halv-
+ing global anthropogenic BC emissions would reduce global
+population-weighted average PM2.5 by 542 ng m−3 (1.8 %)
+and avoid 157 000 (95 % conﬁdence interval, 120 000–
+194 000) annual premature deaths worldwide, corresponding
+to 4 % of PM2.5-related deaths (Anenberg et al., 2010) and
+0.3 % of all deaths. Since the chemical and physical pro-
+cesses governing BC concentrations in MOZART-4 and our
+health impact function are approximately linear, these results
+can be scaled to estimate the surface air quality and health
+impacts of larger or smaller changes in BC emissions. We
+exclude the likely substantial morbidity beneﬁts of reducing
+BC due to lack of data on baseline morbidity rates. Mor-
+bidity impacts may not be directly proportional to mortality
+impacts because of differences in hospitalization rates and
+medical care around the world.
+www.atmos-chem-phys.net/11/7253/2011/
+Atmos. Chem. Phys., 11, 7253–7267, 2011
+
+=== PAGE 12 ===
+7264
+S. C. Anenberg et al.: Health impacts of global, regional, and sectoral black carbon emission reductions
+The vast majority of surface PM2.5 and health beneﬁts
+from BC emission reductions occur within the source region.
+Some inter-regional transport occurs between FSU, AF/ME,
+and EU, which are close in proximity. Regional deﬁnitions
+used here are very broad, encompassing many countries,
+which obscures smaller-scale transport of pollution across
+political boundaries. While most of the avoided deaths from
+halving global anthropogenic BC can be achieved by halving
+EA emissions (54 %), followed by IN emissions (31 %), IN
+emissions have 50 % greater mortality impacts per unit BC
+emitted than EA emissions.
+Globally, the contribution of residential, industrial, and
+transportation BC emissions to PM2.5-related mortality is
+1.2, 1.2, and 0.6 times each sector’s contribution to anthro-
+pogenic BC emissions, owing to the degree of co-location be-
+tween that sector’s emissions and global population. Within
+each region, mortality per unit emission varies little by
+source sector; however, impacts of residential BC emissions
+are underestimates since impacts due to indoor PM2.5 expo-
+sure are excluded. The underestimation is likely most pro-
+nounced in areas of South Asia, East Asia, and Africa that
+rely on solid fuel combustion for cooking and heating (Smith
+et al., 2004). In addition, the coarse grid resolution used here
+does not capture the spatial scale at which actual exposure
+to emissions from these sectors occurs (e.g. near roadways
+for the transportation sector). These results should be further
+studied at ﬁner resolutions to better simulate actual exposure.
+We ﬁnd that reducing BC emissions increases regional
+SO4 concentrations up to 28 % of regional BC concentration
+reductions due to reduced absorption of radiation that drives
+photochemistry. The SO4 increase lessens the health ben-
+eﬁts of BC reductions, which are calculated based on total
+PM2.5 concentrations, but may enhance the climate beneﬁt
+since SO4 scatters radiation. We estimate ∼8 times more
+avoided deaths when BC and OC emissions are halved to-
+gether, suggesting that these results greatly underestimate the
+full air pollution-related mortality beneﬁts of BC mitigation,
+which would affect emissions of multiple species simultane-
+ously. Several studies have examined the net climate impacts
+of the total emission mixture from individual economic sec-
+tors, ﬁnding that for some sectors, cooling agents such as
+SO4 and OM offset the warming impacts of BC (e.g. Koch
+et al., 2007; Unger et al., 2010). Since no pollutant is beneﬁ-
+cial for health, future studies should assess the health impacts
+of individual economic sectors and mitigation measures, ac-
+counting for the full mixture of emissions and both outdoor
+and indoor exposure. Conﬁdence in our results would also
+be strengthened by reducing uncertainties from emissions,
+model parameterization of aerosol processes, grid resolution,
+and PM2.5 concentration-mortality relationships over a range
+of concentrations, component mixtures, and populations.
+Supplementary material related to this
+article is available online at:
+http://www.atmos-chem-phys.net/11/7253/2011/
+acp-11-7253-2011-supplement.pdf.
+Acknowledgements. The opinions expressed in this article are the
+authors’ and do not necessarily represent those of the US EPA.
+This work was supported in part by the EPA Ofﬁce of Air Quality
+Planning and Standards and a grant from the National Institute
+of Environmental Health Sciences (P30ES10126).
+We thank
+L. Emmons, S. Walters, S. Liu, and Z. Adelman for assistance with
+MOZART-4, J. Liu for assistance with the model evaluation, and
+N. Frank, T. Rao, E. Sasser, B. Hubbell, D. Leith, W. Vizuete, and
+K. Yeatts for valuable insights. We also thank the entire NCAR
+MOZART-4 development team for their efforts.
+Edited by: M. Kopacz

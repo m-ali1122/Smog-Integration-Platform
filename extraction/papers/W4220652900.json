@@ -1,0 +1,392 @@
+{
+ "openalex_id": "W4220652900",
+ "doi": "10.1007/s41324-022-00441-w",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "AirNow DOS US Embassy Dhaka hourly PM2.5",
+   "provider": "US Department of State (AirNow DOS)",
+   "variables": [
+    "PM2.5",
+    "AQI"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Dhaka",
+   "temporal": {
+    "from": "2019",
+    "to": "2021-07",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The United States (US) Embassy in Dhaka, Bangladesh, has regularly collected real-time atmospheric data monitoring from the rooftop and shared those data publicly on the AirNow Department of State (AirNow DOS)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "NASA POWER meteorological data",
+   "provider": "NASA",
+   "variables": [
+    "rainfall",
+    "temperature",
+    "humidity",
+    "wind speed"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "Dhaka",
+   "temporal": {
+    "from": "2019",
+    "to": "2021",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The data were collected from NASA Prediction Of Worldwide Energy Resources—The POWER Project."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "SEDAC annual PM2.5 surface (MODIS/MISR/SeaWiFS AOD with GWR)",
+   "provider": "NASA SEDAC",
+   "variables": [
+    "annual PM2.5"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Bangladesh",
+   "temporal": {
+    "from": "1998",
+    "to": "2016",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The PM2.5 satellite data and related services were provided by the Socioeconomic Data and Applications Center (SEDAC) that is managed by the NASA Earth Science Data and Information System (ESDIS) project [20]."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4220652900#c1",
+   "cause": {
+    "label": "rainfall",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.62,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "The Pearson correlation coefficient (r) between the PM2.5 and meteorological variables were inverse with rainfall (- 0.62), temperature (- 0.73), humidity (- 0.82), but positive with wind (0.09).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220652900#c2",
+   "cause": {
+    "label": "temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.73,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "The Pearson correlation coefficient (r) between the PM2.5 and meteorological variables were inverse with rainfall (- 0.62), temperature (- 0.73), humidity (- 0.82), but positive with wind (0.09).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220652900#c3",
+   "cause": {
+    "label": "humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.82,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "The Pearson correlation coefficient (r) between the PM2.5 and meteorological variables were inverse with rainfall (- 0.62), temperature (- 0.73), humidity (- 0.82), but positive with wind (0.09).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220652900#c4",
+   "cause": {
+    "label": "wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.09,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "The Pearson correlation coefficient (r) between the PM2.5 and meteorological variables were inverse with rainfall (- 0.62), temperature (- 0.73), humidity (- 0.82), but positive with wind (0.09).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220652900#c5",
+   "cause": {
+    "label": "rainfall (wet deposition)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM concentrations in the rainy season",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "rainy season",
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 6,
+   "quote": "The wet deposition of PM due to frequent rain in the rainy season may decrease the PM concentrations in the air during the rainy season.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W4220652900#c6",
+   "cause": {
+    "label": "COVID-19 strict lockdown (reduced transport and industrial activity)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "daily average PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 35.76,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "strict lockdown 26 March to 12 April 2020",
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2020-03-26",
+    "to": "2020-04-12"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "During the strict lockdown, daily average concentrations were reduced to 67.99 lg/m3 (reduced by 35.76%) in Dhaka City, due to the reduction of transport activities, and industrial activities.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220652900#c7",
+   "cause": {
+    "label": "COVID-19 partial lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "daily average PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 57.46,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "partial lockdown 13 April to 30 May 2020",
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2020-04-13",
+    "to": "2020-05-30"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "The PM2.5 concentrations continued to decrease during the partial lockdown from April 13 to May 30, 2020 and reached 45.02 lg/m3 (decreased by 57.46%).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220652900#c8",
+   "cause": {
+    "label": "night-time operation of trucks and long-distance buses",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "night-time PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "night 10 p.m. to 8 a.m.",
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 5,
+   "quote": "The trucks and long-distance buses are permitted to operate from 10 p.m. to 8 a.m. inside of the city. That is why the emission levels and concentration of PM2.5 remain higher during this time.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

@@ -1,0 +1,365 @@
+{
+ "openalex_id": "W4313533277",
+ "doi": "10.5194/acp-23-61-2023",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "HiVol PM2.5 filter samples, UHPLC-MS2",
+   "provider": null,
+   "variables": [
+    "PM2.5 organosulfates and nitrooxy-organosulfates"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Central Delhi (IGDTUW)",
+   "temporal": {
+    "from": "2018-05-28",
+    "to": "2018-11-06",
+    "resolution": "filter samples"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Samples were collected using a HiVol sampler (Ecotech 3000, Victoria Australia) with a selective PM2.5 inlet at a flow rate of 1.33 m3 min−1."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "HR-AMS",
+   "provider": null,
+   "variables": [
+    "PM1 sulfate",
+    "organics"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Central Delhi",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "measurements of PM1 non-refractory aerosol chemical components with a high-resolution aerosol mass spectrometer (HR-AMS)"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GC-FID / GCxGC-FID VOC measurements",
+   "provider": null,
+   "variables": [
+    "isoprene",
+    "monoterpenes",
+    "CO",
+    "NOx"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Central Delhi",
+   "temporal": {
+    "from": "2018-05-28",
+    "to": "2018-11-06",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Isoprene was measured hourly using gas chromatography with flame ionization detection (GC-FID) across the two campaigns (Nelson et al., 2021), with the time series shown in Fig. 2."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "NOAA Integrated Surface Database (worldmet)",
+   "provider": "NOAA",
+   "variables": [
+    "temperature",
+    "RH",
+    "wind speed"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Indira Gandhi International Airport",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Meteorology data were downloaded from the NOAA Integrated Surface Database via the worldmet R package for the Indira Gandhi International Airport (code: 421810-99999) (Carslaw, 2021)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "ECMWF ERA5 PBLH",
+   "provider": "ECMWF",
+   "variables": [
+    "planetary boundary layer height"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "0.25 degree",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "1 h"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The planetary boundary layer height (PBLH) was obtained from the ERA5 (ECMWF Reanalysis 5) data product at 0.25◦resolution in 1 h time steps at the position lat. 28.625◦, long. 77.25◦."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4313533277#c1",
+   "cause": {
+    "label": "anthropogenic combustion (CO tracer)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "nocturnal isoprene mixing ratio",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 0.81,
+    "unit": "R2",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "night, post-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "Isoprene correlated strongly with CO during the night across both campaigns (pre-monsoon: R2 = 0.69; post-monsoon: R2 = 0.81), but no correlation was observed during the day (R2 < 0.1).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": "carbon monoxide",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4313533277#c2",
+   "cause": {
+    "label": "anthropogenic combustion (CO tracer)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "monoterpene (alpha-pinene, limonene) mixing ratio",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 0.9,
+    "unit": "R2 (limonene, day)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "post-monsoon, daytime",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 8,
+   "quote": "During the post-monsoon, α-pinene and limonene correlated strongly with CO during the day (α-pinene: R2 = 0.82; limonene: R2 = 0.90) and moderately at night (α-pinene: R2 = 0.49; limonene: R2 = 0.56), as shown in Fig. 5, suggesting anthropogenic sources.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": "carbon monoxide",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4313533277#c3",
+   "cause": {
+    "label": "ventilation coefficient (wind speed x PBLH)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "accumulation of nocturnal emissions and reaction products",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-monsoon vs pre-monsoon; stagnant = low ventilation coefficient",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 4,
+   "quote": "The more stagnant conditions during the post-monsoon campaign likely trap nocturnal emissions and their reaction products close to the surface, allowing for a significant build-up of concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4313533277#c4",
+   "cause": {
+    "label": "shallow nocturnal boundary layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "monoterpene mixing ratio",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "direction: deeper PBLH gives lower monoterpene; post-monsoon night",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 7,
+   "quote": "The boundary layer effect however is much stronger during the post-monsoon, with a shallower nocturnal boundary layer; as such the post-monsoon period has a more pronounced diurnal.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d5"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4313533277#c5",
+   "cause": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "organic aerosol (PM1) diurnal cycle",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 5,
+   "quote": "During the post-monsoon, a much more prominent diurnal is observed, with a midday minimum and high night-time concentrations. This diurnal is likely driven by boundary layer conditions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d5"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4313533277#c6",
+   "cause": {
+    "label": "particulate inorganic sulfate",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "isoprene organosulfate (OSi) concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 11,
+   "quote": "However, a clear relationship between OSi tracers and inorganic sulfate can be seen in Fig. 8 across both campaigns, where the highest OSi concentrations occurred under the highest particulate sulfate concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4313533277#c7",
+   "cause": {
+    "label": "nocturnal NO (nitrate radical quenching)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "nitrooxy-organosulfates from isoprene (NOSi)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-monsoon, night-time",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 12,
+   "quote": "This is likely due to extremely high night-time NO concentrations during the post-monsoon quenching NO3 radicals, limiting the isoprene–NO3 pathway.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

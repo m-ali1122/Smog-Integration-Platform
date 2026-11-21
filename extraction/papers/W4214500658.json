@@ -1,0 +1,345 @@
+{
+ "openalex_id": "W4214500658",
+ "doi": "10.5194/acp-21-11655-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Aerosol mass spectrometers (ACSM, cToF-AMS, HR-ToF-AMS) at two Delhi sites",
+   "provider": "Aerodyne Research",
+   "variables": [
+    "NR-PM1 (OA, nitrate, sulfate, ammonium, chloride)",
+    "PMF OA factors"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "New Delhi and Old Delhi",
+   "temporal": {
+    "from": "2018-02",
+    "to": "2018-11",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Four Aerodyne aerosol mass spectrometers were deployed across the different seasons in 2018 (Table 1)"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "NOAA NCDC meteorological data",
+   "provider": "NOAA NCDC",
+   "variables": [
+    "temperature",
+    "wind speed",
+    "relative humidity"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Delhi",
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": "1 h"
+   },
+   "url_or_doi": "https://ncdc.noaa.gov/",
+   "page": 4,
+   "quote": "Meteorology data, apart from planetary boundary layer height (PBLH), were downloaded from https://ncdc.noaa.gov/ (last access: 5 January 2019) at 1-hourly resolution."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "ECMWF ERA5 PBLH",
+   "provider": "ECMWF",
+   "variables": [
+    "planetary boundary layer height"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "0.25 degree",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "1 h"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "PBLH data were sourced from ECMWF ERA5 0.25◦results at a 1 h resolution."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "Aethalometers AE31/AE33 and MAAP",
+   "provider": null,
+   "variables": [
+    "black carbon",
+    "absorption coefficient"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Delhi",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Other instruments used along with the mass spectrometers include two Aethalometers (Magee Scientific, one model AE31 and one model AE33) and one multi-angle absorption photometer (MAAP; Thermo Fisher Scientific) (Petzold et al., 2002)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4214500658#c1",
+   "cause": {
+    "label": "low wind speed and shallow boundary layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "hydrocarbon-like organic aerosol (HOA) concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "direction: higher wind speed gives lower HOA",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "Moreover, HOAs showed their highest concentrations during periods of low wind speeds (Fig. S19) and shallow boundary layers, highlighting the importance of HOA as a primary local source: even a small local source emitting into a shallow nocturnal boundary-layer can result in significant accumulation of concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4214500658#c2",
+   "cause": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "chloride and oPOA concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "Winter, New Delhi, diurnal cycle",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "Both Cl− and oPOAs peak at around 09:00, at the time when RH shows its highest value, and their concentrations start decreasing when the PBLH starts increasing at around 10:00.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4214500658#c3",
+   "cause": {
+    "label": "air temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "particulate chloride",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "Winter, morning",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "This decrease in Cl− and oPOA concentrations is perhaps due to mixing with fresh air masses from the break-up of the boundary layer; moreover, it is likely that the Cl− reduction is due to some repartitioning into the gas phase as temperature increases.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4214500658#c4",
+   "cause": {
+    "label": "wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "early pre-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 5,
+   "quote": "In the early pre-monsoon season, an average temperature of 35 ◦C with wind speeds of 3.5 m s−1 facilitated greater aerosol dispersion.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4214500658#c5",
+   "cause": {
+    "label": "low air temperature (winter and post-monsoon)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter and post-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "This work allowed the study of NR-PM1 seasonal variability, which showed strong variations through the seasons (Fig. 2), where a seasonal cycle was observed with high aerosol concentrations post-monsoon and in winter with low temperatures.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4214500658#c6",
+   "cause": {
+    "label": "traffic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "organic aerosol and black carbon",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "Traffic has been shown to be the main primary aerosol source for both OAs and BC, as seen with the PMF analysis (HOA) and Aethalometer model analysis (babs_950ff).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4214500658#c7",
+   "cause": {
+    "label": "primary emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "organic aerosol",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 50,
+    "unit": "% of OA",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "Primary organic aerosols (POAs) made a relatively constant contribution at the different sites and seasons with a relative contribution of around 50 % to OAs.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

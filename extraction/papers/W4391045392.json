@@ -1,0 +1,285 @@
+{
+ "openalex_id": "W4391045392",
+ "doi": "10.5194/acp-24-789-2024",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Sentinel-5P TROPOMI tropospheric column NO2",
+   "provider": "ESA/Copernicus",
+   "variables": [
+    "tropospheric column NO2"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Delhi and Indo-Gangetic Plain",
+   "temporal": {
+    "from": "2018",
+    "to": "2020",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "high-resolution satellite measurement based tropospheric column NO2 (TCNO2) data, from S5P aboard TROPOMI,"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ROTRAJ back-trajectory model",
+   "provider": null,
+   "variables": [
+    "back trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "Delhi",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "alongside a back-trajectory model (ROTRAJ) to investigate the balance of local and external sources influencing air pollution changes in Delhi"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "EDGAR-HTAP2 emission inventory",
+   "provider": null,
+   "variables": [
+    "NOx emissions by sector"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "global",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "monthly/annual"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "EDGAR-HTAP2 is a global, gridded air pollution emission inventory compiled"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4391045392#c1",
+   "cause": {
+    "label": "westerly, north-westerly and northerly flow",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "accumulated NOx emissions along trajectories to Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon and post-monsoon seasons",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Our analysis shows that accumulated emissions (i.e. integrated along the trajectory path, allowing for chemical loss) are highest under westerly, north-westerly and northerly flow during pre-monsoon (February–May) and post-monsoon (October–February) seasons.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W4391045392#c2",
+   "cause": {
+    "label": "transport and industry sectors",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "accumulated NOx emissions reaching Delhi (pre-monsoon)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 80,
+    "unit": "% (lower bound)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "pre-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The accumulated NOx emission trajectories indicate that the transport and industry sectors together account for more than 80 % of the total accumulated emissions, which are dominated by local sources (> 70 %) under easterly winds and north-westerly winds.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4391045392#c3",
+   "cause": {
+    "label": "long-range transport of agricultural burning emissions from Punjab and Haryana",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "tropospheric column NO2 advected to Delhi (post-monsoon)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 1,
+   "quote": "During the post-monsoon season the highest accumulated satellite TCNO2 trajectories are advected from Punjab and Haryana, where satellite TCNO2 is elevated, indicating the potential for the long-range transport of agricultural burning emissions to Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W4391045392#c4",
+   "cause": {
+    "label": "local transport-sector NOx emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "accumulated NOx in Delhi (post-monsoon)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 70,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "Overall, we find that in the post-monsoon season, there is substantial accumulation of high local NOx emissions from the transport sector (70 % of total emissions, 70 % local), alongside the import of NOx pollution into Delhi (30 % non-local).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4391045392#c5",
+   "cause": {
+    "label": "shallow boundary layer and long NOx lifetime",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "build-up of emissions locally and along trajectory path",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 1,
+   "quote": "High local emissions, coupled with a relatively long NOx atmospheric lifetime and shallow boundary layer, aid the build-up of emissions locally and along the trajectory path.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4391045392#c6",
+   "cause": {
+    "label": "local sources",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "high NO2 pollution episodes in Delhi (>90th percentile)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 75,
+    "unit": "% (lower bound)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "Analysis of daily ground-based NO2 observations indicates that high-pollution episodes (> 90th percentile) occur predominantly in the post-monsoon season, and more than 75 % of high-pollution events are primarily caused by local sources.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "openalex_id": "W4206016079",
+ "doi": "10.1007/s10661-021-09723-6",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Sentinel-5P level-3 NO2 and CO",
+   "provider": "ESA via Google Earth Engine",
+   "variables": [
+    "NO2",
+    "CO"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "India",
+   "temporal": {
+    "from": "2019-03-04",
+    "to": "2020-05-17",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "NO2 and CO Sentinel-5P level-3 data available between March 4 and May 17 for the years 2019 and 2020 was accessed from the Google Earth Engine (GEE) platform and used in the analysis (Gorelick et al., 2017)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MODIS AOD (blue band)",
+   "provider": null,
+   "variables": [
+    "AOD blue band"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "India",
+   "temporal": {
+    "from": "2016-03-04",
+    "to": "2020-05-17",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "The data in blue band AOD available from the 4th of March to the 17th of May for the years 2016 to 2020 was used in the analysis."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "FIRMS fire detections",
+   "provider": "NASA",
+   "variables": [
+    "fire location and date"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab and Haryana",
+   "temporal": {
+    "from": "2019-03-04",
+    "to": "2020-05-17",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "To make the temporal comparison, data from the Fire Information for Resources Management System between March 4 and May 17 for the years 2019 and 2020 (FIRMS) was considered."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4206016079#c1",
+   "cause": {
+    "label": "wheat stubble burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "column NO2",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 22,
+    "unit": "%",
+    "ci_low": 22,
+    "ci_high": 80,
+    "metric": "percent"
+   },
+   "condition": "Lockdown 3.0",
+   "region": {
+    "label": "Punjab and Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-04",
+    "to": "2020-05-17"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 14,
+   "quote": "The study found that during the Lockdown 3.0, NO2 levels rose from 22 to 80%, this has a causal relationship with stubble burning (Fig. 10A).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W4206016079#c2",
+   "cause": {
+    "label": "change in burning events",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "percent increase in NO2",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.68,
+    "unit": "R2",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Punjab and Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-04",
+    "to": "2020-05-17"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 15,
+   "quote": "strong positive linear relationship (R2 = 0.68) between changes in burning events and an increase in NO2 levels are shown in Fig. 11A.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W4206016079#c3",
+   "cause": {
+    "label": "wheat stubble burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "column CO",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 7,
+    "unit": "%",
+    "ci_low": 7,
+    "ci_high": 25,
+    "metric": "percent"
+   },
+   "condition": "Lockdown 1.0 vs 3.0",
+   "region": {
+    "label": "Punjab and Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-04",
+    "to": "2020-05-17"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 15,
+   "quote": "A comparison of CO levels between Lockdown 1.0 and 3.0 reveals a 7 and 25% increase in CO levels, which can be linked to the burning of wheat stubble (Fig. 10B).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W4206016079#c4",
+   "cause": {
+    "label": "wheat stubble burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "column CO",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 2,
+    "unit": "%",
+    "ci_low": 2,
+    "ci_high": 15,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Punjab and Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-04",
+    "to": "2020-05-17"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 16,
+   "quote": "Furthermore, stubble burning was found to cause a 2 to 15% increase in CO levels.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W4206016079#c5",
+   "cause": {
+    "label": "change in burning events",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "AOD increase",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Punjab and Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-04",
+    "to": "2020-05-17"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 15,
+   "quote": "The increase in AOD levels vs. the change in burning occurrences from lockdown 1.0 to 3.0 were plotted; results showed no evidence of a substantial linear/non-linear relationship (Fig. 11C).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4206016079#c6",
+   "cause": {
+    "label": "dust outbreaks from westerly disturbances",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "AOD in northwest India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Punjab and Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-04",
+    "to": "2020-05-17"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 15,
+   "quote": "Dust outbreaks in the northwest region due to westerly disturbances may have contributed to the rise in AOD levels.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": "dust storm",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4206016079#c7",
+   "cause": {
+    "label": "COVID-19 lockdown (restricted vehicles, urban and industrial shutdown)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "NO2 across India",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "Lockdown 1.0",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-25",
+    "to": "2020-04-14"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 7,
+   "quote": "Overall moderate to significant decrease across the nation is mainly caused due to heavy restrictions on the movement of vehicles as well as the shutdown of urban and industrial activities.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W4206016079#c8",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 46,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "During the lockdown, there was a 46% reduction in particulate matter (PM) 2.5 and a 50% reduction in PM10.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

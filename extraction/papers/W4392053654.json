@@ -1,0 +1,281 @@
+{
+ "openalex_id": "W4392053654",
+ "doi": "10.5194/acp-24-2239-2024",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem v4.2.1",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "BC",
+    "AOD",
+    "meteorology"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "northern India",
+   "temporal": {
+    "from": "2016-09",
+    "to": "2016-11",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We use a state-of-the-art regional chemistry transport model (WRF-Chem v4.2.1) to simulate particulate air pollution over northern India during September–November 2016."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ERA5",
+   "provider": "ECMWF",
+   "variables": [
+    "meteorology"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The use of hourly fifth-generation European Centre for Medium-Range Weather Forecasts (ECMWF) reanalysis (ERA5) data to drive the model meteorology"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MERRA-2",
+   "provider": "NASA GMAO",
+   "variables": [
+    "meteorology",
+    "PM2.5",
+    "BC",
+    "AOD"
+   ],
+   "kind": "reanalysis",
+   "source_group": "aq_model",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "MERRA-2 reanalysis data are provided by NASA’s Global Modelling and Assimilation Office (GMAO)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CPCB PM2.5 via OpenAQ",
+   "provider": "CPCB",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "20 IGP stations",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "The measurements of surface PM2.5 used for model comparison are undertaken by the Central Pollution Control Board of India (CPCB), accessed via the OpenAQ platform (Table S1, Fig. 1b)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "MODIS AOD (Terra/Aqua)",
+   "provider": null,
+   "variables": [
+    "AOD 550 nm"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "WRF-Chem AOD at 550 nm is compared with satellite observations from the MODIS sensor on board the Terra and Aqua polar orbiting satellites."
+  },
+  {
+   "dataset_id": "d6",
+   "name": "AERONET v2 level 2.0",
+   "provider": null,
+   "variables": [
+    "AOD"
+   ],
+   "kind": "other",
+   "source_group": "satellite",
+   "spatial": "Jaipur, Kanpur, Gandhi College, Lahore",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "In addition, ground-based AERONET version 2 level 2.0 (quality-assured and cloud-screened) AOD is available at four locations (Fig. 1b) within the study domain and is used for comparison with modelled results."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4392053654#c1",
+   "cause": {
+    "label": "stagnant conditions, low temperature, shallow PBL, weak north-westerly winds, high RH, crop residue burning and fireworks",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "2016 Delhi/IGP haze episode",
+    "kind": "event"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "northern India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 20,
+   "quote": "Sawlani et al. (2019) and Kanawade et al. (2020) attribute the 2016 haze episode to a mix of coinciding factors: local emissions from fireworks, enhanced fire counts from agricultural crop residue burning in north-western states, stagnant conditions resulting from low temperatures, shallow PBL, weaker north-westerly winds and high ambient RH.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4392053654#c2",
+   "cause": {
+    "label": "overestimated surface wind speed (model bias)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "modelled PM2.5 during 2016 episode",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "northern India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 13,
+   "quote": "The corresponding modelled hourly concentrations at these locations and times underestimate PM2.5 by a factor of 2–3 (380–520 µg m−3), in part attributable to overestimated surface WS.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4392053654#c3",
+   "cause": {
+    "label": "overestimated winds from the Thar Desert (dust uplift)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "simulated PM2.5 loading in north-western India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "September",
+   "region": {
+    "label": "northern India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 14,
+   "quote": "The high simulated PM2.5 loading over some parts of north-western India during September is most likely due to erroneous dust uplift by overestimated winds from the Thar Desert in the west (Fig. S6), the major seasonal natural dust source region (Bali et al., 2021; M. Kumar et al., 2018).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4392053654#c4",
+   "cause": {
+    "label": "biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 39,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "October-November",
+   "region": {
+    "label": "northern India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 20,
+   "quote": "In their study, Singh et al. (2021) report the annual mean contribution of biomass burning to PM2.5 over India to be 8 % but with a strong seasonal dependence (up to 39 % in October–November in Delhi).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4392053654#c5",
+   "cause": {
+    "label": "post-harvest crop residue burning in north-western India",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "air quality locally and in downwind central and eastern IGP",
+    "kind": "other"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "northern India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 19,
+   "quote": "Significant post-harvest crop residue burning takes place in north-western states of India from late October to mid-November (Jethva et al., 2019), which impacts the air quality locally as well as in downwind regions of central and eastern IGP (Bhardwaj et al., 2016; Kanawade et al., 2020; Kulkarni et al., 2020; Singh et al., 2021; Mhawish et al., 2022; Govardhan et al., 2023a).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  }
+ ]
+}

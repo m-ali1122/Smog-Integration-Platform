@@ -1,0 +1,338 @@
+{
+ "openalex_id": "W4390533615",
+ "doi": "10.1038/s41598-023-47512-y",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Aeroqual Series 500 portable monitor measurements at 20 Faisalabad sites",
+   "provider": "authors' field campaign",
+   "variables": [
+    "PM0.5",
+    "PM1.0",
+    "PM2.5",
+    "CO",
+    "CO2",
+    "temperature",
+    "RH",
+    "sound intensity"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "20 locations in Faisalabad, Pakistan",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "one summer and one winter campaign"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Concentration of atmospheric pollutants were collected at 20 locations within the city during summer and winter seasons, respectively (Fig. 1B) using portable air quality monitor (Series 500, Aeroqual, Auckland, New Zealand)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4390533615#c1",
+   "cause": {
+    "label": "summer season",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 150,
+    "unit": "ug m-3",
+    "ci_low": 130,
+    "ci_high": 150,
+    "metric": "other"
+   },
+   "condition": "summer vs winter",
+   "region": {
+    "label": "Faisalabad",
+    "country_iso3": "PAK",
+    "lat": 31.4,
+    "lon": 73.07
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "The highest concentration of PM2.5 was recorded in the summer season which was between 130 and 150 µg m−3. During winter season concentration of PM2.5 ranged from 120 to 145 µg m−3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4390533615#c2",
+   "cause": {
+    "label": "low humidity in summer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "particulate matter moving freely in the atmosphere (PM0.5 highest in summer)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Faisalabad",
+    "country_iso3": "PAK",
+    "lat": 31.4,
+    "lon": 73.07
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 4,
+   "quote": "The humidity in the summer is quite low due to which the particulate matter freely moves in the atmosphere and dry surfaces.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4390533615#c3",
+   "cause": {
+    "label": "carbon monoxide",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "PM1.0 and PM2.5 (summer)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.94,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "summer",
+   "region": {
+    "label": "Faisalabad",
+    "country_iso3": "PAK",
+    "lat": 31.4,
+    "lon": 73.07
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "The results showed that concentration of carbon monoxide had a strong positive correlation (0.95 & 0.94) with PM1.0 and PM2.5.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "carbon monoxide",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4390533615#c4",
+   "cause": {
+    "label": "temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM1.0 (summer)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.95,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "summer",
+   "region": {
+    "label": "Faisalabad",
+    "country_iso3": "PAK",
+    "lat": 31.4,
+    "lon": 73.07
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "Whereas a highly negative correlation (− 0.95) was observed between PM1.0 on CO2 and temperature (Fig. 6A).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4390533615#c5",
+   "cause": {
+    "label": "traffic, diesel generators and coal/wood combustion",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM pollution in the study area",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Faisalabad",
+    "country_iso3": "PAK",
+    "lat": 31.4,
+    "lon": 73.07
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 8,
+   "quote": "Consequently, use of coal and wood for the combustion process and diesel fuel for running electric generators can be the main contributor to PM pollution in the study area63.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W4390533615#c6",
+   "cause": {
+    "label": "brick kilns",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "higher PM at non-vegetative sites",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Faisalabad",
+    "country_iso3": "PAK",
+    "lat": 31.4,
+    "lon": 73.07
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 8,
+   "quote": "Similarly, higher PM levels at non-vegetative sites were mainly due to the emissions from brick kilns located proximal distance to these sampling points.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "brick kiln",
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W4390533615#c7",
+   "cause": {
+    "label": "urban vegetation (low vegetation cover)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "PM, CO and CO2 concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Faisalabad",
+    "country_iso3": "PAK",
+    "lat": 31.4,
+    "lon": 73.07
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Overall, the average concentrations of PMs, CO and CO2 were found higher in commercial and non-vegetative areas compared to locations with less vegetation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W4390533615#c8",
+   "cause": {
+    "label": "meteorological variables (rainfall, humidity, wind direction, wind speed, temperature)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 and PM10 levels",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Faisalabad",
+    "country_iso3": "PAK",
+    "lat": 31.4,
+    "lon": 73.07
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Variables related to weather forecasting, such as rainfall, relative humidity, wind direction, wind speed, and temperature, affect the levels of PM2.5 and PM10, which are types of particulate matter30.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4390533615#c9",
+   "cause": {
+    "label": "wind speed and precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM10 concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Faisalabad",
+    "country_iso3": "PAK",
+    "lat": 31.4,
+    "lon": 73.07
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Negative correlations have been observed between PM10 concentrations and secondary pollutant ozone (O3), wind speed, and precipitation38.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "wind speed",
+   "effect_term": "PM10"
+  }
+ ]
+}

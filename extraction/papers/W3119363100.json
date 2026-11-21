@@ -1,0 +1,241 @@
+{
+ "openalex_id": "W3119363100",
+ "doi": "10.1007/s11356-020-11808-7",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "US Embassy and consulates BAM-1020 PM2.5 monitors (hourly)",
+   "provider": "US Embassy and consulates / AirNow",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "New Delhi, Chennai, Kolkata, Hyderabad, Mumbai",
+   "temporal": {
+    "from": "2016",
+    "to": "2020-08-31",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "https://www.airnow.gov/",
+   "page": 2,
+   "quote": "The current study examines the air pollution data (PM2.5) being collected by the US Embassy and consulates in India from the year 2016–2020."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Rainfall, relative humidity and temperature from ogimet.com",
+   "provider": "ogimet.com",
+   "variables": [
+    "rainfall",
+    "relative humidity",
+    "average temperature"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "five megacities",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Meteorological data of rainfall, relative humidity (RH), and average temperature (AT) were downloaded from www.ogimet.com."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3119363100#c1",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 in Kolkata",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 62,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "lockdown vs business-as-usual period (2016-2019)",
+   "region": {
+    "label": "Kolkata",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-25",
+    "to": "2020-05-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "The maximum reduction in PM2.5 level was observed in Kolkata (62%), followed by Mumbai (49%), Chennai (34%), and New Delhi (26%) during the lockdown period.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3119363100#c2",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 in New Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 26,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "lockdown vs business-as-usual period (2016-2019)",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-25",
+    "to": "2020-05-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "The maximum reduction in PM2.5 level was observed in Kolkata (62%), followed by Mumbai (49%), Chennai (34%), and New Delhi (26%) during the lockdown period.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3119363100#c3",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "peak-hour (07:00-11:00) PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 63.4,
+    "unit": "%",
+    "ci_low": 21.3,
+    "ci_high": 63.4,
+    "metric": "percent"
+   },
+   "condition": "peak hours, vs pre-lockdown",
+   "region": {
+    "label": "five Indian megacities",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-25",
+    "to": "2020-05-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "The average PM2.5 levels during the lockdown in the peak hour (i.e., 07:00−11:00 h) in New Delhi, Chennai, Kolkata, Mumbai, and Hyderabad decreased by 21.3%, 48.5%, 63.4%, 56.4%, and 23.8%, respectively, compared to those before lockdown period.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3119363100#c4",
+   "cause": {
+    "label": "monsoon rain",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 during unlocking period",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "unlocking period (monsoon)",
+   "region": {
+    "label": "four Indian megacities",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-06-01",
+    "to": "2020-08-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "During the unlocking period, except for Chennai, all megacities showed a reduction in average PM2.5 levels compared to concentrations in the lockdown period, but these reductions were mainly linked with monsoon rains in India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3119363100#c5",
+   "cause": {
+    "label": "rainfall amount",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "five Indian megacities",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-01",
+    "to": "2020-08-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 8,
+   "quote": "It can be inferred from the rainfall data that it has a significant impact on PM2.5 levels and its concentration decreased with the increasing amount of rainfall irrespective of anthropogenic air pollution.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "openalex_id": "W7127943605",
+ "doi": "10.5194/acp-26-1907-2026",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "GEOS-Chem v14.4.3 (global 2x2.5 and nested 0.25x0.3125)",
+   "provider": "GEOS-Chem User Community",
+   "variables": [
+    "PM10",
+    "surface ozone",
+    "aerosol surface area",
+    "HO2 uptake"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "India (nested)",
+   "temporal": {
+    "from": "2018",
+    "to": "2022",
+    "resolution": null
+   },
+   "url_or_doi": "10.5281/zenodo.13314490",
+   "page": 3,
+   "quote": "We have used GEOS-Chem version 14.4.3 in this study (https://doi.org/10.5281/zenodo.13314490, The Inter- national GEOS-Chem User Community, 2024)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CEDS anthropogenic emissions",
+   "provider": "CEDS",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Anthropogenic emissions are derived from the Community Emissions Data System (CEDS), which provides global coverage at a na- tive resolution of 0.1° × 0.1°, with data aggregated to the model resolution (Hoesly et al., 2018)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GFED4 biomass burning emissions",
+   "provider": "GFED",
+   "variables": [
+    "biomass burning emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Biomass burning emissions are sourced from the Global Fire Emis- sions Database version 4 (GFED4), which provides a global coverage at 0.25° latitude × 0.25° longitude (Giglio et al., 2013)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CPCB ground monitors (ozone, PM10)",
+   "provider": "CPCB",
+   "variables": [
+    "surface ozone",
+    "PM10"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Furthermore, we use ground-based measurements from Central Pollution Control Board (CPCB) monitoring sites situated in different regions of India, as shown in Figs. 1 and S3, reflecting a wide array of meteorological conditions."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7127943605#c1",
+   "cause": {
+    "label": "aerosol-induced HO2 uptake (higher aerosol surface area)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 5,
+    "unit": "ug m-3",
+    "ci_low": 5,
+    "ci_high": 10,
+    "metric": "other"
+   },
+   "condition": "winter and post-monsoon",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "As a result, aerosol- induced HO2 uptake during winter and post-monsoon suppress surface ozone by approximately 5–10 µgm−3 in 2022 when compared to that of 2018.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "ozone mass concentration"
+  },
+  {
+   "claim_id": "W7127943605#c2",
+   "cause": {
+    "label": "decrease in aerosol surface area (monsoon 2022 vs 2018)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 5,
+    "unit": "ug m-3",
+    "ci_low": 5,
+    "ci_high": 7.5,
+    "metric": "other"
+   },
+   "condition": "monsoon",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "In contrast, during monsoon in 2022, the decrease in aerosol surface area caused an ozone increase of 5–7.5 µgm−3 when compared to that of 2018.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "ozone mass concentration"
+  },
+  {
+   "claim_id": "W7127943605#c3",
+   "cause": {
+    "label": "reduction of anthropogenic NOx emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "aerosol-decrease-driven surface ozone increase",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 25,
+    "unit": "% NOx reduction needed",
+    "ci_low": 25,
+    "ci_high": 50,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "On average, this increase in surface ozone due to the decrease in aerosols can be mitigated by reducing anthropogenic NOx emissions by about 25 %–50 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone mass concentration"
+  },
+  {
+   "claim_id": "W7127943605#c4",
+   "cause": {
+    "label": "25% reduction of NOx emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 5,
+    "unit": "ug m-3",
+    "ci_low": 5,
+    "ci_high": 10,
+    "metric": "other"
+   },
+   "condition": "NOx scaled down 25%",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 14,
+   "quote": "Furthermore, scaling down the NOx emissions in the model simulations by 25 % and 50 % shows a spatial variability in the reduction of surface ozone, with decreases of about 5–10 and 10–15 µgm−3 across India, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone mass concentration"
+  },
+  {
+   "claim_id": "W7127943605#c5",
+   "cause": {
+    "label": "50% reduction of NOx emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 10,
+    "unit": "ug m-3",
+    "ci_low": 10,
+    "ci_high": 15,
+    "metric": "other"
+   },
+   "condition": "NOx scaled down 50%",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 14,
+   "quote": "Furthermore, scaling down the NOx emissions in the model simulations by 25 % and 50 % shows a spatial variability in the reduction of surface ozone, with decreases of about 5–10 and 10–15 µgm−3 across India, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone mass concentration"
+  },
+  {
+   "claim_id": "W7127943605#c6",
+   "cause": {
+    "label": "shift from aerosol-inhibited to NOx-limited regime due to lower aerosol pollution (2022 vs 2018)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "surface ozone in the IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "ug m-3",
+    "ci_low": 20,
+    "ci_high": 30,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 14,
+   "quote": "The shift from an aerosol-inhibited regime to a NOx-limited regime in 2022, due to lower aerosol pollution compared to 2018, resulted in an increase in ozone levels in several regions, especially in the IGP contributing to an increase in its levels by about 20– 30 µgm−3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "ozone mass concentration"
+  },
+  {
+   "claim_id": "W7127943605#c7",
+   "cause": {
+    "label": "stable inversion conditions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM10 in the IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter and post-monsoon",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 7,
+   "quote": "Seasonally, PM10 is highest in IGP during winter and post-monsoon (100–140 µgm−3) under stable, inversion conditions and intensified biomass and crop-residue burning (Mhawish et al., 2020; Paulot et al., 2022; Jayachandran and Rao, 2024; Payra et al., 2022; Mogno et al., 2021).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "temperature inversion",
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W7127943605#c8",
+   "cause": {
+    "label": "biomass and crop-residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM10 in the IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter and post-monsoon",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 7,
+   "quote": "Seasonally, PM10 is highest in IGP during winter and post-monsoon (100–140 µgm−3) under stable, inversion conditions and intensified biomass and crop-residue burning (Mhawish et al., 2020; Paulot et al., 2022; Jayachandran and Rao, 2024; Payra et al., 2022; Mogno et al., 2021).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W7127943605#c9",
+   "cause": {
+    "label": "stagnant meteorology (temperature inversions, elevated humidity, minimal wind speeds)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM buildup in the IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter and post-monsoon",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 8,
+   "quote": "The stagnant meteorological conditions associated with winter (DJF) and post-monsoon season (ON), including temperature inversions, elevated humidity, and minimal wind speeds, intensify PM buildup, particularly in IGP (Fig. S10), resulting in further reductions in ozone levels (Gopikrishnan and Kuttippurath, 2024).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "temperature inversion",
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W7127943605#c10",
+   "cause": {
+    "label": "changes in spatial distribution of precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "ug m-3",
+    "ci_low": 40,
+    "ci_high": 60,
+    "metric": "other"
+   },
+   "condition": "monsoon and post-monsoon, 2022 vs 2018",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "In the monsoon and post-monsoon seasons, PM concentrations drop by 40–60 µgm−3 in the north west, IGP and eastern central India, while reductions of 10–30 µgm−3 occur in other regions, due to changes in the spatial distribution of precipitation as shown in Figs. S6 and S7.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W7127943605#c11",
+   "cause": {
+    "label": "meteorology (2018 vs 2022)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ozone formation chemical regimes",
+    "kind": "other"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "When emissions are updated to 2022 levels but meteorology is fixed at 2018 (middle column), the chemical regimes remain almost similar, indicating that meteorology contributes substantially to the changing chemical regimes, as found in the 2022 meteorology and chemistry coupled simulations (third column).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

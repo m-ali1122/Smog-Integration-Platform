@@ -1,0 +1,293 @@
+{
+ "openalex_id": "W1990342289",
+ "doi": "10.5194/acp-13-7937-2013",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "GEOS-Chem driven by GISS GCM 3",
+   "provider": null,
+   "variables": [
+    "sulfate",
+    "nitrate",
+    "ammonium",
+    "BC",
+    "OC",
+    "PM2.5"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "China",
+   "temporal": {
+    "from": "2000",
+    "to": "2050",
+    "resolution": "seasonal"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We investigate projected 2000–2050 changes in concentrations of aerosols in China and the associated transboundary aerosol transport by using the chemical transport model GEOS-Chem driven by the Goddard Institute for Space Studies (GISS) general circulation model (GCM) 3 at 4◦× 5◦resolution."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "IPCC A1B emission scenario",
+   "provider": "IPCC",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "2000",
+    "to": "2050",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "As a basis for the present study, the IPCC emission scenario A1B (Nakicenovic and Swart, 2000) is adopted; this scenario represents a future world with rapid economic growth and introduction of new and more energy-efficient technologies."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W1990342289#c1",
+   "cause": {
+    "label": "2000-2050 climate change alone",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 levels in eastern China",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 10,
+    "unit": "%",
+    "ci_low": 10,
+    "ci_high": 20,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "eastern China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2050"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Accounting for sulfate, nitrate, ammonium, black carbon (BC), and organic carbon (OC) aerosols, concentrations of individual aerosol species change by −1.5 to +0.8 µg m−3, and PM2.5 levels are projected to change by about 10–20 % in eastern China as a result of 2000–2050 change in climate alone.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W1990342289#c2",
+   "cause": {
+    "label": "future anthropogenic emissions (assumed reductions)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "sulfate, BC and OC concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "eastern China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2050"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "With future changes in anthropogenic emissions alone, concentrations of sulfate, BC, and OC are simulated to decrease because of assumed reductions in emissions, and those of nitrate are predicted to increase because of higher NOx emissions combined with decreases in sulfate.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W1990342289#c3",
+   "cause": {
+    "label": "future anthropogenic emissions (higher NOx, lower sulfate)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "nitrate concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "eastern China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2050"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "With future changes in anthropogenic emissions alone, concentrations of sulfate, BC, and OC are simulated to decrease because of assumed reductions in emissions, and those of nitrate are predicted to increase because of higher NOx emissions combined with decreases in sulfate.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W1990342289#c4",
+   "cause": {
+    "label": "future changes in anthropogenic emissions and climate",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "seasonal mean PM2.5 in eastern China",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 1,
+    "unit": "ug m-3",
+    "ci_low": 1,
+    "ci_high": 8,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "eastern China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2050"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The net result is a predicted reduction of seasonal mean PM2.5 concentrations in eastern China by 1–8 µg m−3 (or 10–40 %) over 2000–2050.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W1990342289#c5",
+   "cause": {
+    "label": "climate change alone",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "annual PM2.5 outflow from eastern China to western Pacific",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -7.0,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "eastern China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2050"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The annual outflow of PM2.5 from eastern China to the western Pacific is estimated to change by −7.0 %, −0.7 %, and −9.0 % over 2000–2050 owing to climate change alone, changes in emissions alone, and changes in both climate and emissions, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W1990342289#c6",
+   "cause": {
+    "label": "changes in emissions alone",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual PM2.5 inflow from South and Southeast Asia to China",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 281,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "eastern China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2050"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The annual inflow of PM2.5 from South Asia and Southeast Asia to China is estimated to change by −8 %, +281 %, and +227 % over 2000–2050 owing to climate change alone, changes in emissions alone, and changes in both climate and emissions, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

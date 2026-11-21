@@ -1,0 +1,161 @@
+{
+ "openalex_id": "W2512257117",
+ "doi": "10.5194/acp-16-11001-2016",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "UNC outdoor smog chamber experiments (alkane photooxidation)",
+   "provider": "University of North Carolina",
+   "variables": [
+    "SOA organosulfates",
+    "RH",
+    "O3",
+    "NOx"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Pittsboro, NC, USA",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Eighteen experiments were performed at the University of North Carolina (UNC) outdoor smog chamber facility located at Pittsboro, NC."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "PM2.5 filters, Lahore (Stone et al. 2010)",
+   "provider": null,
+   "variables": [
+    "organosulfates in PM2.5"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Lahore, Pakistan",
+   "temporal": {
+    "from": "2007-01",
+    "to": "2008-01",
+    "resolution": "5 filters"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Five filters collected in Lahore (Pakistan) between January 2007 and January 2008 (Stone et al., 2010) and eight filters collected in Pasadena, CA (USA), during the 2010 California Research at the Nexus of Air Quality and Climate Change (CalNex) field study from 15 May to 15 June 2010 (Hayes et al., 2013) were analyzed for the OSs identified in smog chamber experiments."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2512257117#c1",
+   "cause": {
+    "label": "acidic aerosol",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "organosulfate formation in alkane SOA",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "outdoor smog chamber; alkane photooxidation with acidified ammonium sulfate seed",
+   "region": null,
+   "period": null,
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 9,
+   "quote": "As shown in Fig. 5 and Tables S2–S4, the presence of acidic aerosols significantly increases OS formation in most cases, as previously observed for OSs in SOA generated from biogenic sources (Iinuma et al., 2007; Surratt et al., 2007; Chan et al., 2011).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2512257117#c2",
+   "cause": {
+    "label": "higher relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "organosulfate formation in alkane SOA",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "acidified ammonium sulfate seed",
+   "region": null,
+   "period": null,
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 9,
+   "quote": "When comparing experiments performed under dry vs. wet conditions with acidified ammonium sulfate aerosol, higher RH conditions significantly reduce OS formation, likely attributable to an increase in pH because of dilution by additional particle water.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2512257117#c3",
+   "cause": {
+    "label": "NOx",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "SOA formation from long-chain alkane oxidation",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Studies on the impact of NOx and O3 on SOA formation from oxidation of long-chain alkanes (Loza et al., 2014; Zhang et al., 2014) have shown that the presence of NOx tends to reduce SOA formation by reaction of peroxy radicals (RO2) with NO to yield alkoxy radicals (RO).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2512257117#c4",
+   "cause": {
+    "label": "alkane photooxidation (anthropogenic precursors)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "organosulfates in Lahore ambient PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.34
+   },
+   "period": {
+    "from": "2007-01",
+    "to": "2008-01"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 11,
+   "quote": "The high concentrations, especially at Lahore (Pakistan) of the OSs measured in the ambient aerosol samples support their use as tracers for SOA produced from the oxidation of alkanes in urban areas.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "openalex_id": "W2887510723",
+ "doi": "10.5194/acp-19-8209-2019",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem simulations for April 2015 (HTAP, +vehicle, +vehicle+brick kiln)",
+   "provider": null,
+   "variables": [
+    "EC",
+    "SO2",
+    "AOD",
+    "meteorology"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Kathmandu Valley, Nepal",
+   "temporal": {
+    "from": "2015-04",
+    "to": "2015-04",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Next, we simulated air quality using the Weather Research and Forecasting model coupled with Chemistry (WRF-Chem) for April 2015 based on three different emissions scenarios: HTAP only, HTAP with updated vehicle emissions, and HTAP with both updated vehicle and brick kilns emissions."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "NAMaSTE field campaign emission factors",
+   "provider": "NAMaSTE",
+   "variables": [
+    "brick kiln emission factors"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Kathmandu Valley, Nepal",
+   "temporal": {
+    "from": "2015-04",
+    "to": "2015-04",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We also identified the locations of the brick kilns in the Kathmandu Valley and developed an emissions inventory for these kilns using emissions factors measured during the Nepal Ambient Monitoring and Source Testing Experiment (NAMaSTE) field campaign in April 2015."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "HTAP_v2.2 global emissions inventory",
+   "provider": "EDGAR / JRC",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Our results indicate that the commonly used global emissions inventory, the Hemispheric Transport of Air Pollution (HTAP_v2.2), underestimates particulate matter emissions from vehicles in the Kathmandu Valley by a factor greater than 100."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "NCEP GFS final analysis",
+   "provider": "NCEP",
+   "variables": [
+    "meteorology"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The horizontal winds, temperature, and moisture at all vertical levels are nudged to the large-scale meteorological fields from the National Centers for Environmental Prediction (NCEP) Global Forecast System final gridded analysis datasets."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "MODIS Terra Level 2 C6 AOD",
+   "provider": "NASA MODIS",
+   "variables": [
+    "aerosol optical thickness"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "In this study, we used Level 2 and Collection 6 aerosol optical thickness at 550 nm."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2887510723#c1",
+   "cause": {
+    "label": "updated vehicle emissions estimate",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "model bias for elemental carbon",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2015-04",
+    "to": "2015-04"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "However, our updated estimates of vehicle emissions significantly reduced model bias for EC, while updated emissions from brick kilns improved model performance in simulating SO2.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W2887510723#c2",
+   "cause": {
+    "label": "model overestimation of surface wind",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "simulated air pollutant concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2015-04",
+    "to": "2015-04"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "We further find that model overestimation of surface wind leads to underestimated air pollutant concentrations in the Kathmandu Valley.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W2887510723#c3",
+   "cause": {
+    "label": "brick kilns",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "SO2 and PM emissions in the Kathmandu Valley",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 60,
+    "unit": "% (more than)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Pariyar et al. (2013) report that brick kilns contribute more than 60 % of total SO2 and PM emissions in the Kathmandu Valley.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "brick kiln",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2887510723#c4",
+   "cause": {
+    "label": "brick kilns",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "EC concentrations in the Kathmandu Valley (winter)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "winter",
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Using a source apportionment method, Kim et al. (2015) found that brick kilns contribute 40 % of EC concentrations in the Kathmandu Valley in winter.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "brick kiln",
+   "effect_term": "black carbon"
+  }
+ ]
+}

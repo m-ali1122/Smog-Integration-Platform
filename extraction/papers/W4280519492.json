@@ -1,0 +1,275 @@
+{
+ "openalex_id": "W4280519492",
+ "doi": "10.1016/j.apr.2022.101428",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Xact 625i Ambient Metal Monitors (IITMD and IITD)",
+   "provider": null,
+   "variables": [
+    "elemental PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "IIT Delhi and IITMD sites, Delhi",
+   "temporal": {
+    "from": "2019-10",
+    "to": "2019-11",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The study employs not one but two Xact 625i monitors located at different sites, around 15 km apart, in Delhi."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "AE33 aethalometer and HR-ToF-AMS (IITMD)",
+   "provider": null,
+   "variables": [
+    "black carbon",
+    "non-refractory PM2.5 organics and ions"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "IITMD, Delhi",
+   "temporal": {
+    "from": "2019-10",
+    "to": "2019-11",
+    "resolution": "1 min"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "From the PD to the FD phase, the Xact 625i at the IITMD site was supplemented with a multi-channel Aethalometer (Magee Scientific Model AE33, Berkeley, CA) for measuring black carbon at a one-minute time resolution"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4280519492#c1",
+   "cause": {
+    "label": "Diwali fireworks",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "total PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 408,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "Diwali day vs pre-Diwali",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2019-10",
+    "to": "2019-11"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "we note that the firework event results in a sharp rise in total PM2.5, with the average concentration in the DD phase (around 192 µg/m3) increasing by 408% compared to the PD phase",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4280519492#c2",
+   "cause": {
+    "label": "Diwali fireworks",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "elemental PM2.5 (fireworks source contribution)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 94,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "Diwali day, IITMD site",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2019-10",
+    "to": "2019-11"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 10,
+   "quote": "the average contribution of fireworks to PM2.5el was just 3% at IITMD and 6% at IITD in the ePD phase, it rose to 94% and 92% in the DD phase at IITMD and IITD respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4280519492#c3",
+   "cause": {
+    "label": "holiday-related reduced mobility",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "vehicular emissions",
+    "kind": "emission_source"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 95,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "Diwali holidays",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2019-10",
+    "to": "2019-11"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 9,
+   "quote": "we note that the vehicular emissions at both sites decrease by more than 95% on average during the DD phase as compared to the ePD phase and remain lower than the ePD values even in the FD phase. This decrease can be attributed to reduced mobility due to holidays in educational and most commercial establishments from the DD phase to the FD phase.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4280519492#c4",
+   "cause": {
+    "label": "biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "total, elemental and organic PM2.5 in the post-Diwali phase",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-Diwali (FD) phase",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2019-10",
+    "to": "2019-11"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 11,
+   "quote": "Again the rise of the Delta-C tracer and biomass burning fraction of elemental PM2.5 (figure S6(a)) in the FD phase, as discussed in section 3.2, indicates that the enhancement in total PM2.5, as well as the elemental and organic fractions in the FD phase, is primarily caused by the biomass burning related emission",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4280519492#c5",
+   "cause": {
+    "label": "lower night-time temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "particulate NH4Cl",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "night-time",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2019-10",
+    "to": "2019-11"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 11,
+   "quote": "Early morning peaks for NH4Cl stem from low saturation vapor pressure at lower temperatures at night, leading to condensation of NH4Cl in the particulate phase, followed by the consequent increase in saturation vapor pressure in the morning responsible for the sharp decline in concentration.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4280519492#c6",
+   "cause": {
+    "label": "Diwali",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "Ba, K, Sr and Na in PM10 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Sarkar et al., (2010) studied the effect of Diwali on the ambient air quality in Delhi and found Ba, K, Sr, and Na in PM10 to increase by a factor of 264, 18, 15, and 5, respectively, based on 24-hr averages.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

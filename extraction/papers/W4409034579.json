@@ -1,0 +1,283 @@
+{
+ "openalex_id": "W4409034579",
+ "doi": "10.5194/acp-25-3765-2025",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Xact ambient metal monitor (PM2.5 elements)",
+   "provider": null,
+   "variables": [
+    "elemental PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "IIT Delhi (U-IGP1), U-IGP2, C-IGP1 (Kanpur/Lucknow region)",
+   "temporal": {
+    "from": "2019-10-01",
+    "to": "2021-04-30",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Elemental species were monitored at all three locations between 1 October 2019 and 30 April 2021."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MERRA-2 (PBLH, precipitation, T, RH)",
+   "provider": null,
+   "variables": [
+    "precipitation",
+    "PBLH",
+    "temperature",
+    "RH"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Other supplementary data of precipitation and planetary boundary layer height (PBLH) were extracted from the grid over Delhi and Lucknow for all three sites using the MERRA-2 satellite, while temperature (only at U-IGP1) and RH (at C-IGP1 only) were also used from the satellite data (Gelaro et al., 2017)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GFS model simulations",
+   "provider": null,
+   "variables": [
+    "wind speed",
+    "wind direction"
+   ],
+   "kind": "model_output",
+   "source_group": "weather",
+   "spatial": "U-IGP1",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Wind speed (WS) and wind direction (WD) data for U-IGP1 were acquired using GFS model simulations with a horizontal resolution of 25km × 25km."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CPCB station data (O3, SO2, solar radiation)",
+   "provider": "CPCB",
+   "variables": [
+    "O3",
+    "SO2",
+    "solar radiation"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Data for O3, SO2, and solar radiation (SR) at U-IGP1 were acquired from the nearest Central Pollution Control Board (CPCB) air quality monitoring site at R. K. Puram (Fig. 1)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4409034579#c1",
+   "cause": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM2.5 during warm-period episodes",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "warm period",
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "The elevation of PM2.5 during the warm-period pollution episodes (EP1 and EP2) as compared to the clean period C1 can be due to the change in meteorological parameters, such as a decrease in PBLH (465–657 m) during pollution episodes as compared to a warm clean period (C1 with PBLH 500–840 m). Higher PBLH reduced pollution concentrations on the surface by means of vertical dispersion of pollutants.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4409034579#c2",
+   "cause": {
+    "label": "low temperature, high RH, low wind speed, low PBLH",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "Cl-rich and S-rich PM2.5 elemental source contributions",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "cold season",
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 14,
+   "quote": "Low temperatures, high relative humidity, lower wind speeds, and reduced PBL height all contributed to an increase in Cl-rich and S-rich factors during cold seasons, highlighting the importance of pollution accumulation and secondary production processes.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4409034579#c3",
+   "cause": {
+    "label": "lower temperature, higher RH, lower PBLH, slower winds",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "accumulation of pollutants and aqueous-phase formation of secondary inorganic aerosols",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "cold phase pollution episodes EP3 and EP4",
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 14,
+   "quote": "Lower temperatures (average 9–24 °C), higher relative humidity (69 %–87 %), lower planetary boundary layer height (as low as 167–386 m), and slower wind velocities during the cold phase (EP3 and EP4) as compared to C2 establish conditions favorable for aqueous-phase formation of secondary inorganic aerosols and pollutant accumulation (Seinfeld and Pandis, 2006).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4409034579#c4",
+   "cause": {
+    "label": "reduced planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "pollutants near the surface",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 8,
+   "quote": "A reduced PBLH limits vertical mixing, trapping pollutants near the surface (Zhang et al., 2014), and decreased wind speed limits pollutant dispersion, leading to accumulation (Wang et al., 2014).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4409034579#c5",
+   "cause": {
+    "label": "higher relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "secondary aerosol formation",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 8,
+   "quote": "Higher RH promotes secondary aerosol formation through heterogeneous reactions (Seinfeld and Pandis, 2006), whereas lower temperatures increase particulate-phase partitioning of semi-volatile compounds (Pathak et al., 2011).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "relative humidity",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4409034579#c6",
+   "cause": {
+    "label": "SFC1 (crop residue burning)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "warm-period high-pollution events across the IGP",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "warm period",
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "During warm periods, high-pollution events occurred across the IGP with major contributions from SFC1 (crop residue burning), indicating that severe pollution events also depend on seasonal emission sources despite less favorable meteorological conditions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  }
+ ]
+}

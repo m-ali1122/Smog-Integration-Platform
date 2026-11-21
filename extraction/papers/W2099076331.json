@@ -1,0 +1,307 @@
+{
+ "openalex_id": "W2099076331",
+ "doi": "10.5194/acp-11-12841-2011",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "AERONET CIMEL sunphotometers (version 2)",
+   "provider": "AERONET / NASA",
+   "variables": [
+    "AOD",
+    "Angstrom exponent",
+    "SSA",
+    "water vapor"
+   ],
+   "kind": "other",
+   "source_group": "satellite",
+   "spatial": "Jaipur, Gual Pahari, Kanpur, Gandhi College, Nepal sites",
+   "temporal": {
+    "from": "2009-04",
+    "to": "2009-06",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We use version 2 retrievals (Dubovik et al., 2006; Holben et al., 2006) of aerosol optical properties derived from CIMEL sunphotometer measurements, as part of the AERONET, in this paper."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "RAJO-MEGHA field deployment (handheld sunphotometers, pyranometers)",
+   "provider": "JAMEX / RAJO-MEGHA",
+   "variables": [
+    "AOD",
+    "surface solar flux"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "northern India and Nepal",
+   "temporal": {
+    "from": "2009-04",
+    "to": "2009-06",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Figure 1 shows locations of the measurement sites over northern India and Nepal encompassing the near-dust source region, the IGP and the southern slopes of the Himalayas where radiometric measurements using handheld and automatic sunphotometers, and pyranometers were conducted during April–June 2009."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MODIS Collection 5.1 level-2 AOD",
+   "provider": "NASA",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "0.25 deg",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Both the level-2 MODIS AOD data were averaged for each pixel and were binned into a quarter degree uniform spatial grid in order to represent the composite aerosol loading over the Indian subcontinent for each month."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "MERRA reanalysis",
+   "provider": "NASA GMAO",
+   "variables": [
+    "winds",
+    "meteorology"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "The MERRA dataset is a new reanalysis product for the satellite era based on GEOS-5 climate model and data assimilation system, developed with a goal to improve the hydrological cycle (Rienecker et al., 2011)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2099076331#c1",
+   "cause": {
+    "label": "westerly wind-blown mineral dust influx",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "column aerosol loading over the IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "April to May 2009",
+   "region": {
+    "label": "Indo-Gangetic Plain and Himalayan slopes",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2009-04",
+    "to": "2009-06"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "Due to the influx of westerly wind-blown mineral dust, there is a nearly twofold increase in the net column aerosol loading over the IGP region from April (0.5–0.7) to May (0.7–1).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "dust",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W2099076331#c2",
+   "cause": {
+    "label": "enhanced dust transport from Southwest Asian arid regions",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "seasonal mean aerosol optical depth over IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "April-June",
+   "region": {
+    "label": "Indo-Gangetic Plain and Himalayan slopes",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2009-04",
+    "to": "2009-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Enhanced dust transport extending from the Southwest Asian arid regions into the IGP, results in seasonal mean (April–June) aerosol optical depths of over 0.6 – highest over Southern Asia.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "dust",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W2099076331#c3",
+   "cause": {
+    "label": "aerosols over NW India (source region)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "surface solar radiation flux",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 19,
+    "unit": "W m-2",
+    "ci_low": 19,
+    "ci_high": 23,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain and Himalayan slopes",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2009-04",
+    "to": "2009-06"
+   },
+   "study_design": "other",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "In terms of radiative impact of aerosols, over the source region of NW India, diurnal mean reduction in solar radiation fluxes was estimated to be 19–23 Wm−2 at surface (12–15 % of the surface solar insolation).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2099076331#c4",
+   "cause": {
+    "label": "prevailing boundary-layer westerly airmass (vs lack of prevailing flow and cyclonic circulation)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "association between aerosol loading and moisture inflow",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain and Himalayan slopes",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2009-04",
+    "to": "2009-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "We believe the contrasting association between aerosol loading and moisture influx over Northwestern India and eastern IGP/Nepal, across the west-east domain, is largely governed by the prevailing boundary level westerly airmass over the former, compared to the lack of a prevailing flow over the latter being influenced by a cyclonic-type circulation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W2099076331#c5",
+   "cause": {
+    "label": "aerosol humidification at low relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol loading increase over Jaipur",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Jaipur, northwestern India",
+    "country_iso3": "IND",
+    "lat": 26.9,
+    "lon": 75.8
+   },
+   "period": {
+    "from": "2009-04",
+    "to": "2009-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "In fact, aerosol humidification is not likely to play a major role due to the low relative humidity (RH) values over Jaipur as indicated in the surface-based meteorological data in April, May and June where the RH is less than 50 %",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W2099076331#c6",
+   "cause": {
+    "label": "boundary layer evolution, enhanced convection and upslope transport",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "afternoon aerosol concentrations in the Himalayan foothills and slopes",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "afternoon vs early morning",
+   "region": {
+    "label": "Nepal transect (Hetauda, Dhulikhel, Langtang)",
+    "country_iso3": "NPL",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2009-04",
+    "to": "2009-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "The noted patterns suggest strong boundary layer evolution leading to high aerosol concentrations during afternoon associated with enhanced convection and increased ventilation/upslope transport of pollutants in the higher levels of free troposphere, relative to low (or background) aerosol concentrations during the early morning stable environment.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "aerosol"
+  }
+ ]
+}

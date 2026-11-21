@@ -1,0 +1,733 @@
+{
+ "openalex_id": "W7171028025",
+ "doi": "10.1038/s41598-026-63281-w",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "US Embassy/Consulate PM2.5 (Delhi, Lahore)",
+   "provider": "US Department of State via AirNow",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi, Lahore",
+   "temporal": {
+    "from": "2019",
+    "to": "2024-11",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 19,
+   "quote": "The PM2.5 datasets analyzed in this study are based on ground-based air quality observatories located at US consulates in the urban centers of Delhi and Lahore."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CPCB continuous ambient air quality monitors (Delhi)",
+   "provider": "Central Pollution Control Board, India",
+   "variables": [
+    "PM2.5",
+    "PM10",
+    "CO",
+    "NO2",
+    "SO2",
+    "O3",
+    "temperature",
+    "RH",
+    "wind"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi (36 stations)",
+   "temporal": {
+    "from": "2019",
+    "to": "2024-11",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 19,
+   "quote": "We obtained the hourly concentration data from the Central Pollution Control Board (CPCB) database."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MODIS MAIAC AOD, TROPOMI UVAI/NO2/CO via Google Earth Engine",
+   "provider": "NASA / ESA via Google Earth Engine",
+   "variables": [
+    "AOD",
+    "UV aerosol index",
+    "tropospheric NO2 column",
+    "CO column"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "South Asia (1 km)",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 19,
+   "quote": "We used the quality-assured Level-3 (gridded) Moderate Resolution Imaging Spectroradiometer (MODIS) Multi-Angle Implementation of Atmospheric Correction (MAIAC) aerosol optical depth (AOD), Tropospheric Monitoring Instrument (TROPOMI) UV aerosol index (AI), tropospheric NO2 column, and CO column data at the spatial resolution of 1 km from the Google Earth Engine (GEE) data portal."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "MODIS and VIIRS active fire counts and FRP",
+   "provider": "NASA",
+   "variables": [
+    "fire counts",
+    "fire radiative power"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab, Haryana (India), Punjab (Pakistan)",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 19,
+   "quote": "We used MODIS and VIIRS fire counts and fire radiative power (FRP) to study the progression of open fires in the study domain."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "GEO-KOMPSAT-2A AMI geostationary fire products",
+   "provider": "KMA",
+   "variables": [
+    "hourly fire detections"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab and Haryana, India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 19,
+   "quote": "Similarly, we used fire products for the Punjab and Haryana states of India based on the Advanced Meteorological Imager (AMI) sensor onboard the GEO-KOMSAT-2 A geostationary satellite (GK2-AMI)100."
+  },
+  {
+   "dataset_id": "d6",
+   "name": "University of Wyoming radiosonde archive",
+   "provider": "University of Wyoming",
+   "variables": [
+    "pressure",
+    "temperature",
+    "humidity",
+    "wind profiles",
+    "PBLH"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Delhi and Jammu stations",
+   "temporal": {
+    "from": "2024-11",
+    "to": "2024-11",
+    "resolution": "0000 and 1200 UTC"
+   },
+   "url_or_doi": null,
+   "page": 19,
+   "quote": "Radiosonde data utilized in this study were obtained from the University of Wyoming’s upper-air archive."
+  },
+  {
+   "dataset_id": "d7",
+   "name": "ERA5 reanalysis",
+   "provider": "ECMWF",
+   "variables": [
+    "geopotential height",
+    "wind",
+    "850 hPa winds"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "South Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Furthermore, we use Weather Research and Forecasting (WRF) model simulations and the European Centre for Medium-Range Weather Forecasts Reanalysis v5 (ERA5) datasets to explore the changes in the synoptic meteorology that favored haze formation."
+  },
+  {
+   "dataset_id": "d8",
+   "name": "WRF model simulations (HYSPLIT meteorological input)",
+   "provider": null,
+   "variables": [
+    "wind at 850 hPa",
+    "mean sea level pressure",
+    "back trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "Delhi, Lahore (12 km)",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Furthermore, we use Weather Research and Forecasting (WRF) model simulations and the European Centre for Medium-Range Weather Forecasts Reanalysis v5 (ERA5) datasets to explore the changes in the synoptic meteorology that favored haze formation."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7171028025#c1",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.77,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.35
+   },
+   "period": {
+    "from": "2024-11-08",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "PM2.5 and relative humidity (RH) showed significant positive correlations (r = 0.46 and 0.77 for Delhi and Lahore, respectively) in both cities.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c2",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.46,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2024-11-08",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "PM2.5 and relative humidity (RH) showed significant positive correlations (r = 0.46 and 0.77 for Delhi and Lahore, respectively) in both cities.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c3",
+   "cause": {
+    "label": "lower tropospheric stability",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.54,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2024-11-08",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "Similarly, the lower tropospheric stability (LTS) had a significant positive correlation with PM2.5 in Delhi (r = 0.54) and Lahore (r = 0.40), which suggests that LTS played an important role in the development of haze in both cities,",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d6"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c4",
+   "cause": {
+    "label": "lower tropospheric stability",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.4,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.35
+   },
+   "period": {
+    "from": "2024-11-08",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "Similarly, the lower tropospheric stability (LTS) had a significant positive correlation with PM2.5 in Delhi (r = 0.54) and Lahore (r = 0.40), which suggests that LTS played an important role in the development of haze in both cities,",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d6"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c5",
+   "cause": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.39,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2024-11-08",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "The radiosonde-derived planetary boundary layer height (PBLH) at 12Z (5:30 PM local time) had a significant negative correlation in Delhi (r = -0.39) but a low correlation in Lahore (r = -0.12),",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d6"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c6",
+   "cause": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.12,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "low correlation",
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.35
+   },
+   "period": {
+    "from": "2024-11-08",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "The radiosonde-derived planetary boundary layer height (PBLH) at 12Z (5:30 PM local time) had a significant negative correlation in Delhi (r = -0.39) but a low correlation in Lahore (r = -0.12),",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d6"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c7",
+   "cause": {
+    "label": "fire radiative power in the stubble-burning region",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "daily PM2.5 in Lahore",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": {
+    "value": 0.02,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.35
+   },
+   "period": {
+    "from": "2024-11-08",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "However, daily PM2.5 in Lahore and the MODIS-derived FRP in the stubble-burning area were not correlated, with a small Pearson correlation coefficient (r = 0.02),",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c8",
+   "cause": {
+    "label": "fire radiative power in the stubble-burning region",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "daily PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2024-11-08",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "Similarly, daily PM2.5 in Delhi had a greater positive correlation with MODIS-derived fire radiative power (FRP) than the meteorological variables in the area where stubble burning occurs (represented by the black box in Fig. 1 (a, b) and pink box in Fig. S1),",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d4"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c9",
+   "cause": {
+    "label": "air temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.48,
+    "unit": "r",
+    "ci_low": -0.48,
+    "ci_high": -0.17,
+    "metric": "r"
+   },
+   "condition": "CPCB stations, hourly",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2024-11-08",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "Temperature typically exhibited a negative relationship with PM2.5 (r = -0.17 to r = -0.48) and PM10 (r = -0.11 to r = -0.55),",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c10",
+   "cause": {
+    "label": "high-pressure, low-wind-speed system",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "high PM2.5 episode",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi and Lahore (IGP)",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2024-11-08",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 12,
+   "quote": "These results demonstrate that a high-pressure, low-wind-speed system influenced the high PM2.5 episode in November 2024.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d7",
+    "d8",
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c11",
+   "cause": {
+    "label": "subsidence inversion under surface high pressure",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "peak daily PM2.5 in Lahore",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.35
+   },
+   "period": {
+    "from": "2024-11-14",
+    "to": "2024-11-14"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 12,
+   "quote": "By November 14, the surface high-pressure over Lahore intensified and the subsidence inversion trapped pollutants near the surface, resulting in a peak daily PM2.5 concentration of 621 µg/m3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d8",
+    "d7"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171028025#c12",
+   "cause": {
+    "label": "capping temperature inversion above the boundary layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "pollutant accumulation in the lower troposphere",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2024-11-17",
+    "to": "2024-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "Thus, acting as a “lid”, this inversion effectively suppressed vertical turbulent mixing and decreased the PBLH, trapping pollutants in the lower troposphere.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d6"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7171028025#c13",
+   "cause": {
+    "label": "evening-hour stubble-burning fire activity",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "elevated air pollution under stagnant conditions",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "stagnant conditions",
+   "region": {
+    "label": "Delhi and Lahore (IGP)",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2024-11",
+    "to": "2024-11"
+   },
+   "study_design": "other",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 18,
+   "quote": "We qualitatively concluded that the increased fire activity in the evening hours, observed by GK2-AMI, played a crucial role in the elevated air pollution concentrations during stagnant conditions, based on HYSLIT back-trajectory plots, but we do not report the relative contribution of evening versus afternoon fires.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d5",
+    "d8"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7171028025#c14",
+   "cause": {
+    "label": "stable atmospheric boundary layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "pollutant concentrations near the ground",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Stable atmospheric boundary layers, common during winter months, trap pollutants near the ground, leading to increased concentrations33.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7171028025#c15",
+   "cause": {
+    "label": "high relative humidity and low surface temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "haze formation in Lahore",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.35
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Pervaiz et al.35 investigated the roles of aerosols and meteorological conditions contributing to the recurring haze episodes in Lahore and found that high relative humidity and low surface temperatures are associated with haze formation.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "relative humidity",
+   "effect_term": "haze"
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "openalex_id": "W3040876431",
+ "doi": "10.1007/s11869-020-00863-1",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_5)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "US Embassy PM2.5 and AQI (EPA AirNow)",
+   "provider": "US EPA AirNow / US Embassies",
+   "variables": [
+    "PM2.5",
+    "AQI"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi, Mumbai, Hyderabad, Kolkata, Chennai",
+   "temporal": {
+    "from": "2019-03",
+    "to": "2020-03",
+    "resolution": null
+   },
+   "url_or_doi": "https://www.airnow.gov",
+   "page": 2,
+   "quote": "We have studied two primary air quality parameters (PM2.5 particulate matter with a particle size of 2.5-micron diameter and Air Quality Index-AQI) which are monitored by each respective US embassies at five locations."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "OMI tropospheric NO2 (v3)",
+   "provider": "NASA",
+   "variables": [
+    "tropospheric NO2"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "1x1 deg boxes over five cities; 0.25 deg product",
+   "temporal": {
+    "from": "2019-03",
+    "to": "2020-04",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "We have considered tropospheric NO2 data from the Ozone Monitoring Instrument (OMI)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "NOAA HYSPLIT back trajectories",
+   "provider": "NOAA ARL",
+   "variables": [
+    "back trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "five Indian cities",
+   "temporal": {
+    "from": "2019-03",
+    "to": "2020-03",
+    "resolution": "6 h"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "We have carried out the trajectory analysis over Delhi, Mumbai, Hyderabad, Chennai, and Kolkata using the NOAA HYSPLIT model (https://ready.arl.noaa.gov/ HYSPLIT.php) to study the sources of air mass reaching at five locations."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3040876431#c1",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 in Kolkata",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 34.52,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "22-31 March 2020 vs March 2019",
+   "region": {
+    "label": "Kolkata",
+    "country_iso3": "IND",
+    "lat": 22.54,
+    "lon": 88.35
+   },
+   "period": {
+    "from": "2020-03-22",
+    "to": "2020-03-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "The PM2.5 concentration in Kolkata is reduced by 34.52%, and 27.57% in Delhi, capital of India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3040876431#c2",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 27.57,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "22-31 March 2020 vs March 2019",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.59,
+    "lon": 77.18
+   },
+   "period": {
+    "from": "2020-03-22",
+    "to": "2020-03-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "The PM2.5 concentration in Kolkata is reduced by 34.52%, and 27.57% in Delhi, capital of India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3040876431#c3",
+   "cause": {
+    "label": "fossil fuel use and other anthropogenic activities",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "tropospheric NO2 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "lockdown, 22-31 March 2020",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-22",
+    "to": "2020-03-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "Such results clearly show that tropospheric NO2 concentrations are directly related to decline in fossil fuel use and other anthropogenic activities due to complete lockdown in India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W3040876431#c4",
+   "cause": {
+    "label": "westerly air mass carrying dust",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "PM2.5 and AQI in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.59,
+    "lon": 77.18
+   },
+   "period": {
+    "from": "2020-03-22",
+    "to": "2020-03-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "The westerly air mass brings dust that affect the air quality (PM2.5 and AQI) of Delhi",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "dust",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3040876431#c5",
+   "cause": {
+    "label": "long-range transport of air pollutants",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "PM2.5 in Chennai",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Chennai",
+    "country_iso3": "IND",
+    "lat": 13.05,
+    "lon": 80.25
+   },
+   "period": {
+    "from": "2020-03-22",
+    "to": "2020-03-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "The long-range transport of the air pollutants influences PM2.5 concentrations in Chennai during 2020; thus, a high value of PM2.5 was observed during March 2020.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

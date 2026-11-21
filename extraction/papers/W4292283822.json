@@ -1,0 +1,109 @@
+{
+ "openalex_id": "W4292283822",
+ "doi": "10.1007/s00477-022-02291-2",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "DPCC R K Puram air quality monitoring",
+   "provider": "Delhi Pollution Control Committee",
+   "variables": [
+    "CO",
+    "ozone",
+    "PM10",
+    "PM2.5",
+    "NO",
+    "NO2",
+    "NOx",
+    "NH3",
+    "SO2",
+    "benzene",
+    "toluene"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "R K Puram, Delhi",
+   "temporal": {
+    "from": "2015",
+    "to": "2016",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "In this study, the daily averaged data of eleven pollutants (CO, Ozone, PM10, PM2.5, NO, NO2, NOx, NH3, SO2, Benzene, and Toluene) was collected from the DPCC monitoring station at R K Puram."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4292283822#c1",
+   "cause": {
+    "label": "PM10, wind speed, AQI and aerodynamic roughness coefficient (Z0)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "PM2.5 forecast by MLFFNN",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2015",
+    "to": "2016"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 19,
+   "quote": "Finally, the findings of the sensitivity analysis concluded that PM10, WS, AQI and Z0 were the most influential variables affecting the PM2.5 forecasting using MLFFNN based approach.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4292283822#c2",
+   "cause": {
+    "label": "wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 forecast by MLFFNN",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2015",
+    "to": "2016"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "Moreover, sensitivity analysis performed to understand the importance of different input variables reported that PM10, wind speed, AQI and Z0 are the most critical parameters influencing MLFFNN model forecasts.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

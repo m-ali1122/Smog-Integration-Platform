@@ -1,0 +1,190 @@
+{
+ "openalex_id": "W4282826252",
+ "doi": "10.1021/acs.estlett.2c00312",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Delhi PM10 filter samples (n=44)",
+   "provider": null,
+   "variables": [
+    "PM10",
+    "water-soluble ions",
+    "metals",
+    "Δ33S",
+    "δ34S"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Anand Vihar, Delhi",
+   "temporal": {
+    "from": "2021-04",
+    "to": "2021-05",
+    "resolution": "24 h"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Aerosol PM10 samples (n=44) were collected using an Envirotech Air Pollution Monitoring 550 aerosol sampler, operated at 1 m3 hr−1 with a sampling duration of 24 hours"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "HYSPLIT back trajectories",
+   "provider": null,
+   "variables": [
+    "air mass back trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "Delhi",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "However, HYSPLIT model-based back trajectories do not show air masses arriving from the upper"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4282826252#c1",
+   "cause": {
+    "label": "mineral dust (Fe-to-Al tracer)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "aerosol sulfate loadings",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 0.84,
+    "unit": "R2",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "summer 2021",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2021-04",
+    "to": "2021-05"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 3,
+   "quote": "The Fe-to-Al tracer showed significant correlations with sulfate loadings (R2=0.84) and Δ33S signatures (R2=0.77).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "dust",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4282826252#c2",
+   "cause": {
+    "label": "influx of mineral dust from Thar desert",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "formation of aerosol sulfate",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "summer",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2021-04",
+    "to": "2021-05"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 10,
+   "quote": "This implies that influx of mineral dust from nearby desert region in W India modulated the formation of aerosol sulfate and thereby the observed high Δ33S values (as desert dust carries no S-MIF)16 as the summer progressed.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "dust",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4282826252#c3",
+   "cause": {
+    "label": "coal combustion",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "aerosol sulfate",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2021-04",
+    "to": "2021-05"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 8,
+   "quote": "Coal combustion was found to be a large source of aerosol sulfate in Delhi based on source-apportionment using δ34S (see SI Note S2),",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4282826252#c4",
+   "cause": {
+    "label": "weak winds combined with a shallow boundary layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "fine mode resuspended road dust",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "haze episodes",
+   "region": {
+    "label": "East Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 10,
+   "quote": "Weak winds combined with a shallow boundary layer can lead to the contribution of high fine mode resuspended road dust (whose composition remains unknown). This has been observed in E Asia during the haze episodes30.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

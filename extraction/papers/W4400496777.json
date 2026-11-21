@@ -1,0 +1,321 @@
+{
+ "openalex_id": "W4400496777",
+ "doi": "10.1016/j.envpol.2024.124515",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CNEMC hourly ground-level ozone",
+   "provider": "China National Environmental Monitoring Centre",
+   "variables": [
+    "MDA8 O3"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "eastern China",
+   "temporal": {
+    "from": "2015",
+    "to": "2022",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "https://quotsoft.net/air/",
+   "page": 7,
+   "quote": "The China National Environmental Monitoring Centre (CNEMC, https://quotsoft.net/air/) provides nationwide ground-level hourly ozone concentration data since 2013 (Gao et al., 2020; Ye et al., 2024)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "GEOS-Chem 13.4.1 nested simulations",
+   "provider": null,
+   "variables": [
+    "MDA8 O3",
+    "process budgets"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "China, 0.5 x 0.625 deg",
+   "temporal": {
+    "from": "2015",
+    "to": "2022",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "The ozone concentrations are simulated in this study using a nested global atmospheric chemistry model GEOS-Chem Version 13.4.1, which has been applied to a variety of air pollution-related scientific fields (Colombi et al., 2022; David et al., 2019; Li et al., 2019)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "NCEP/NCAR reanalysis (WPSH indices)",
+   "provider": "NOAA PSL",
+   "variables": [
+    "500 hPa geopotential height"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": "https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html",
+   "page": 9,
+   "quote": "This study employs the geopotential height at 500 hPa to quantify fluctuations in the WPSH based on NCEP/NCAR reanalysis, available for download at https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.html."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "MERRA-2 reanalysis meteorological parameters",
+   "provider": "NASA GMAO",
+   "variables": [
+    "SLP",
+    "winds",
+    "PBLH",
+    "temperature",
+    "RH"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 13,
+   "quote": "Figure 6 demonstrates the composite differences in meteorological parameters that mainly affect the horizontal and vertical transport of ozone between the strong and weak WPSH days in 2022 from MERRA-2 reanalysis."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4400496777#c1",
+   "cause": {
+    "label": "Western Pacific subtropical high intensity",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "MDA8 ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.44,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "July-August 2022",
+   "region": {
+    "label": "southern China (20-32N, 107.5-120E)",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022-07",
+    "to": "2022-08"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "During July-August 2022, a significant positive relationship existed between the intensity of the WPSH and MDA8 O3 over southern China, with a correlation coefficient of +0.44, but the correlation is negative (–0.40) in northern China.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4400496777#c2",
+   "cause": {
+    "label": "Western Pacific subtropical high intensity",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "MDA8 ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.4,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "July-August 2022",
+   "region": {
+    "label": "northern China (32-44N, 107.5-120E)",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022-07",
+    "to": "2022-08"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "During July-August 2022, a significant positive relationship existed between the intensity of the WPSH and MDA8 O3 over southern China, with a correlation coefficient of +0.44, but the correlation is negative (–0.40) in northern China.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4400496777#c3",
+   "cause": {
+    "label": "strong WPSH days (vs weak days)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "MDA8 ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 16.5,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "July-August 2022",
+   "region": {
+    "label": "southern China (20-32N, 107.5-120E)",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022-07",
+    "to": "2022-08"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "The regional average of observed MDA8 O3 concentration increases by 16.5 µg·m-3 (16.4% relative to the July-August mean) in southern China and decreases by 19.0 µg·m-3 (14.5%) in northern China during the strong WPSH days, compared to the weak WPSH days.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4400496777#c4",
+   "cause": {
+    "label": "strong WPSH days (vs weak days)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "MDA8 ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 19.0,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "July-August 2022",
+   "region": {
+    "label": "northern China (32-44N, 107.5-120E)",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022-07",
+    "to": "2022-08"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "The regional average of observed MDA8 O3 concentration increases by 16.5 µg·m-3 (16.4% relative to the July-August mean) in southern China and decreases by 19.0 µg·m-3 (14.5%) in northern China during the strong WPSH days, compared to the weak WPSH days.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4400496777#c5",
+   "cause": {
+    "label": "decreased relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ozone formation",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "July-August 2022",
+   "region": {
+    "label": "southern China (20-32N, 107.5-120E)",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022-07",
+    "to": "2022-08"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "Due to the westward-extended position, relative humidity decreases in eastern China during strong WPSH days compared to weak WPSH days (Fig. 8d), which can enhance ozone formation (Yu, 2019) and lead to an increase in ozone concentrations over",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4400496777#c6",
+   "cause": {
+    "label": "net chemical production of ozone",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "ozone concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "July-August 2022",
+   "region": {
+    "label": "southern China (20-32N, 107.5-120E)",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022-07",
+    "to": "2022-08"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "The net chemical production of ozone below 850 hPa over southern China is 6.0 Gg d-1 higher during strong WPSH days compared to weak days, contributing to the increases in ozone concentrations there.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

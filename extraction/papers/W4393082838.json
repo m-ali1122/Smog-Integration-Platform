@@ -1,0 +1,219 @@
+{
+ "openalex_id": "W4393082838",
+ "doi": "10.5194/acp-24-3627-2024",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "HTDMA size-resolved hygroscopic growth factors (Delhi Aerosol Supersite)",
+   "provider": "TROPOS / IIT Delhi",
+   "variables": [
+    "hygroscopic growth factor",
+    "kappa"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "IIT Delhi",
+   "temporal": {
+    "from": "2020-02-01",
+    "to": "2020-03-20",
+    "resolution": "60 min"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The hygroscopic growth of size-resolved particles at 90 % RH was investigated using the HTDMA system in this study."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ACSM NR-PM1 composition",
+   "provider": "Aerodyne Research",
+   "variables": [
+    "OA",
+    "NH4",
+    "SO4",
+    "NO3",
+    "Cl"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "IIT Delhi",
+   "temporal": {
+    "from": "2020-02-01",
+    "to": "2020-03-20",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The ACSM is utilized to quantify mass concentrations of organic aerosol (OA), ammonium (NH4), sulfate (SO4), nitrate (NO3), and chloride (Cl) in non-refractory particulate matter of less than 1 µm (NR-PM1)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CPCB R K Puram gas data",
+   "provider": "CPCB / DPCC",
+   "variables": [
+    "NOx",
+    "CO",
+    "SO2"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "R K Puram, Delhi",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "R K Puram is situated 3.5 km northwest of IIT Delhi."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "IIT Delhi automatic weather station",
+   "provider": null,
+   "variables": [
+    "wind speed",
+    "wind direction",
+    "temperature",
+    "relative humidity"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "IIT Delhi",
+   "temporal": {
+    "from": "2020-02-01",
+    "to": "2020-03-20",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The automatic weather station (WatchDog 2000 series) continuously measured wind speed (WS), wind direction (WD), temperature (T ), and relative humidity (RH)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4393082838#c1",
+   "cause": {
+    "label": "high chloride (ammonium chloride) emission episodes",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "aerosol hygroscopicity (kappa)",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter, 200 nm particles",
+   "region": {
+    "label": "Delhi, India",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-02-01",
+    "to": "2020-03-20"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Surprisingly, our findings demonstrate that the period with H-Cl emissions displays notably greater hygroscopicity (0.35 ± 0.06) in comparison to spans marked by high biomass burning (0.18 ± 0.04) and high hydrocarbon-like organic aerosol (0.17 ± 0.05) and relatively cleaner periods (0.27 ± 0.07).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4393082838#c2",
+   "cause": {
+    "label": "ammonium chloride",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "haze/fog development",
+    "kind": "event"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi, India",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-02-01",
+    "to": "2020-03-20"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "The finding emphasizes ammonium chloride’s role in aerosol–water interaction and related haze/fog development.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "haze"
+  },
+  {
+   "claim_id": "W4393082838#c3",
+   "cause": {
+    "label": "high chloride levels",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "aerosol liquid water content and haze/poor visibility",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "elevated humidity, winter",
+   "region": {
+    "label": "Delhi, India",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "A recent study conducted in Delhi revealed that frequent events of high chloride promote high levels of aerosol liquid water content under elevated humid conditions. This leads to haze and poor visibility in the city (Chen et al., 2022).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "haze"
+  },
+  {
+   "claim_id": "W4393082838#c4",
+   "cause": {
+    "label": "aerosol loading",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "aerosol hygroscopicity",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Conversely, aerosol loading has an inverse effect on aerosol hygroscopicity (Mandariya et al., 2020).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "aerosol",
+   "effect_term": null
+  }
+ ]
+}

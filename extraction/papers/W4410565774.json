@@ -1,0 +1,431 @@
+{
+ "openalex_id": "W4410565774",
+ "doi": "10.1038/s44407-025-00012-x",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MODIS active fire data (NASA FIRMS)",
+   "provider": "NASA FIRMS",
+   "variables": [
+    "active fire count"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab and Haryana",
+   "temporal": {
+    "from": "2001",
+    "to": "2021",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Moderate Resolution Imaging Spectroradiometer (MODIS) active fire data from NASA’s Fire Information for Resource Management System (FIRMS) has been utilized to analyse fire activity over Punjab and Haryana from 2001 to 2021."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Delhi PM2.5 monitoring stations (CPCB, DPCC, IITM)",
+   "provider": "CPCB/DPCC/IITM",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi NCR",
+   "temporal": {
+    "from": "2017",
+    "to": "2021",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "The near real-time, quality-controlled PM2.5 observations for Delhi are sourced from 38 air quality monitoring stations within the Delhi NCR region, managed by the Central Pollution Control Board (CPCB), Delhi Pollution Control Committee (DPCC), and the Indian Institute of Tropical Meteorology (IITM)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "WRF-Chem 3.9.1 (Delhi, 10 km)",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "PBL height",
+    "wind"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Delhi NCR",
+   "temporal": {
+    "from": "2017",
+    "to": "2021",
+    "resolution": "Sep 24-Nov 30 each year"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "We employed the WRF-Chem model (version 3.9.1), centred at Delhi, with a horizontal grid resolution of 10 km."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "ERA5",
+   "provider": "ECMWF",
+   "variables": [
+    "meteorological initial and boundary conditions"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "regional",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Meteorological initial and boundary conditions are derived from the ERA5 reanalysis data, provided by the European Centre for Medium-Range Weather Forecasting (ECMWF) at a spatial resolution of 0.25° × 0.25°, with hourly updates."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "NCAR FINNv1.5 fire emissions",
+   "provider": "NCAR",
+   "variables": [
+    "fire emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "satellite",
+   "spatial": "1 km",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Fire emissions at a 1 km × 1 km resolution are incorporated using the NCAR FINNv1.5 inventory33 with plume rise parameterization."
+  },
+  {
+   "dataset_id": "d6",
+   "name": "EDGAR-HTAP v2 anthropogenic inventory",
+   "provider": "EDGAR",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "0.1 deg",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "while anthropogenic emissions are integrated from the EDGAR-HTAP v2 inventory (0.1° × 0.1° resolution)32."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4410565774#c1",
+   "cause": {
+    "label": "shift of peak stubble burning later by about 15 days (Groundwater Conservation Policy)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "daily mean PM2.5 over Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 36,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon burning season",
+   "region": {
+    "label": "Delhi NCR",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2021"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "Thus, the introduction of the GWCP has resulted in a ~36% increase in daily mean PM2.5 concentrations over Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d1",
+    "d5",
+    "d2",
+    "d4",
+    "d6"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4410565774#c2",
+   "cause": {
+    "label": "aerosol-radiation feedback",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "PM2.5 near the surface in Delhi NCR",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 76,
+    "unit": "ug/m3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "peak stubble burning season",
+   "region": {
+    "label": "Delhi NCR",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2021"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 4,
+   "quote": "The aerosol-radiation interactions reduce the mean PBL height by approximately 20–230 m, resulting in an increase in mean PM2.5 concentrations of up to 76 μg/m³ in Delhi NCR.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d4",
+    "d6",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4410565774#c3",
+   "cause": {
+    "label": "aerosol-radiation feedback",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 152,
+    "unit": "m",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "peak burning season",
+   "region": {
+    "label": "Delhi NCR",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2021"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 4,
+   "quote": "During this period of elevated pollution, the average daily reduction in PBL height due to aerosol-radiation feedback in Delhi NCR was approximately 152 m, with a maximum decrease of up to 225 m.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d4",
+    "d6",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "planetary boundary layer height"
+  },
+  {
+   "claim_id": "W4410565774#c4",
+   "cause": {
+    "label": "aerosol-radiation feedback",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "frequency of severe AQI hours",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 92,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi NCR",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2021"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 4,
+   "quote": "The effect was particularly significant in the “severe” AQI category, where positive aerosol-radiation feedback increased the frequency of severe AQI hours by 92%.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4410565774#c5",
+   "cause": {
+    "label": "decline in planetary boundary layer height and wind speed (monsoon to post-monsoon)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ventilation index",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "early October to late November",
+   "region": {
+    "label": "Delhi NCR",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2021"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 3,
+   "quote": "This steady weakening of wind speed, combined with the drop in PBLH, reduces the ventilation index by a factor of three, significantly limiting vertical dispersion and promoting a slow, steady horizontal flow toward the northeastern IGP.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4410565774#c6",
+   "cause": {
+    "label": "north-westerly winds",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "transport of stubble-burning pollutants to Delhi NCR",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "October-November",
+   "region": {
+    "label": "Delhi NCR",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2021"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 3,
+   "quote": "Given Delhi’s position downwind of Punjab and Haryana, the combination of northwesterly winds and the valley-like geography of the IGP facilitates the transport of pollutants from stubble burning in these states to the Delhi NCR region (Fig. 1b).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d2"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4410565774#c7",
+   "cause": {
+    "label": "post-harvest stubble burning in Punjab and Haryana",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi air quality degradation (Oct-Dec)",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi NCR",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "The declining air quality is primarily attributed to recurring post-harvest stubble-burning practices in the states of Punjab and Haryana1–4.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4410565774#c8",
+   "cause": {
+    "label": "stubble burning with stable meteorological conditions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in NCR",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "%",
+    "ci_low": 20,
+    "ci_high": 60,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi NCR",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "The synergistic effect of these factors culminates in a marked increase in PM2.5 in NCR by about 20–60% on a different temporal scale8–11 thereby necessitating urgent and comprehensive mitigation strategies to safeguard air quality and public health.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

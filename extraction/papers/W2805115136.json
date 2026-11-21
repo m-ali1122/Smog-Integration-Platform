@@ -1,0 +1,202 @@
+{
+ "openalex_id": "W2805115136",
+ "doi": "10.5194/gmd-11-2067-2018",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF and WRF-Chem v3.5.1 simulations",
+   "provider": null,
+   "variables": [
+    "meteorology",
+    "black carbon"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "south Asia / Nepal, 3x3 km Kathmandu Valley",
+   "temporal": {
+    "from": "2013-01",
+    "to": "2013-06",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "The same model setup is then used for simulations with WRF including chemistry and aerosols (WRF-Chem)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "EDGAR HTAP v2.2 emissions",
+   "provider": "JRC / TF HTAP",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "A WRF-Chem simulation has been performed using the state-of-the-art emission database, EDGAR HTAP v2.2, which is the Emission Database for Global Atmospheric Research of the Joint Research Centre (JRC) of the European Commission, in cooperation with the Task Force on Hemispheric Transport of Air Pollution (TF HTAP) organized by the United Nations Economic Commission for Europe, along with a sensitivity simulation using observation-based black carbon emission fluxes for the Kathmandu Valley."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Bode aethalometer black carbon",
+   "provider": "SusKat-ABC",
+   "variables": [
+    "black carbon"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Bode, Kathmandu Valley",
+   "temporal": {
+    "from": "2013-01",
+    "to": "2013-06",
+    "resolution": "1 min"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "The black carbon concentrations were measured with a dual-spot aethalometer (Aethalometer AE33, Magee Scientific, USA) (Drinovec et al., 2015) with a time resolution of 1 min."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "ERA-Interim reanalysis",
+   "provider": "ECMWF",
+   "variables": [
+    "wind",
+    "temperature"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "ERA-Interim is a reanalysis data set compiled by the European Centre for Medium-Range Weather Forecasts (Dee et al., 2011)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "TRMM 3B42 precipitation",
+   "provider": "NASA/JAXA",
+   "variables": [
+    "precipitation"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "0.25 deg",
+   "temporal": {
+    "from": "2013",
+    "to": "2013",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "For the analysis in this study, daily precipitation rates with a spatial resolution of 0.25◦× 0.25◦were used (TRMM product 3B-42)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2805115136#c1",
+   "cause": {
+    "label": "low wind speeds (vs higher wind speeds)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "accumulation of pollutants close to sources",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2013-02",
+    "to": "2013-05"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 11,
+   "quote": "For example, low wind speeds favor an accumulation of pollutants close to their sources, whereas higher wind speeds lead to the transport of pollutants away from their source.",
+   "is_own_finding": true,
+   "dataset_ids": [],
+   "cause_term": "wind speed",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2805115136#c2",
+   "cause": {
+    "label": "mixing layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "dispersion or accumulation of ground-level pollutants",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2013-02",
+    "to": "2013-05"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 14,
+   "quote": "Thus, the mixing layer has an important impact on the dispersion or accumulation of pollutants at the ground level.",
+   "is_own_finding": true,
+   "dataset_ids": [],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2805115136#c3",
+   "cause": {
+    "label": "biases in modeled dispersion (horizontal and vertical)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "underestimation of observed black carbon levels",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2013-02",
+    "to": "2013-05"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 19,
+   "quote": "This suggests that biases in the modeled dispersion (horizontal and vertical) alone are unlikely to be able to explain the large differences in modeled and observed black carbon levels.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon mass concentration"
+  }
+ ]
+}

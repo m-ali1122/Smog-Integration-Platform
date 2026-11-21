@@ -1,0 +1,177 @@
+{
+ "openalex_id": "W4404540415",
+ "doi": "10.1007/s43621-024-00464-3",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Multan household survey with indoor PM2.5 air quality meter readings",
+   "provider": null,
+   "variables": [
+    "indoor PM2.5",
+    "household socioeconomic variables"
+   ],
+   "kind": "survey",
+   "source_group": "other",
+   "spatial": "Multan District, Pakistan (400 households)",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Indoor air pollution has been measured with the help of an air quality meter using PM2.5 readings to describe indoor pollutant levels."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4404540415#c1",
+   "cause": {
+    "label": "number of cooking hours",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "indoor air pollution (PM2.5 above 35)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1.29,
+    "unit": "logit coefficient",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "beta"
+   },
+   "condition": "indoor (household) air",
+   "region": {
+    "label": "Multan District",
+    "country_iso3": "PAK",
+    "lat": 30.2,
+    "lon": 71.47
+   },
+   "period": null,
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "The variable number of cooking hours in a day shows a positive and significant (β = 1.290; P-value = 0.022) relationship with indoor air pollution. The odds ratio shows that if CH increases by one hour, the odds of IAP will increase by 3.634 units.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4404540415#c2",
+   "cause": {
+    "label": "presence of ventilation",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "indoor air pollution (PM2.5 above 35)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -1.231,
+    "unit": "logit coefficient",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "beta"
+   },
+   "condition": "indoor (household) air",
+   "region": {
+    "label": "Multan District",
+    "country_iso3": "PAK",
+    "lat": 30.2,
+    "lon": 71.47
+   },
+   "period": null,
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "It has been found that the presence of ventilation shows a negative and significant (β = − 1.231; P-value = 0.070) relationship with indoor air pollution.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4404540415#c3",
+   "cause": {
+    "label": "smokers in the household",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "indoor air pollution (PM2.5 above 35)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1.331,
+    "unit": "logit coefficient",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "beta"
+   },
+   "condition": "indoor (household) air",
+   "region": {
+    "label": "Multan District",
+    "country_iso3": "PAK",
+    "lat": 30.2,
+    "lon": 71.47
+   },
+   "period": null,
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "It has been found that SM shows a positive and significant (β = 1.331; P-value = 0.088) relationship with indoor air pollution.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4404540415#c4",
+   "cause": {
+    "label": "use of unclean (biomass) cooking fuel",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "indoor PM2.5 mean",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "indoor (household) air",
+   "region": {
+    "label": "Multan District",
+    "country_iso3": "PAK",
+    "lat": 30.2,
+    "lon": 71.47
+   },
+   "period": null,
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "The use of unclean Fuel for cooking has a mean PM2.5 (Mean = 96.48; S.D. = 69.606) greater than the use of clean Fuel for cooking (Mean = 55.59; S.D. = 52.834), so it implies that clean use of Fuel for cooking lead to decline the PM2.5 scores in a house.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5",
+   "levels": {
+    "before": 55.59,
+    "after": 96.48,
+    "unit": "ug/m3"
+   }
+  }
+ ]
+}

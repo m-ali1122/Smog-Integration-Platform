@@ -1,0 +1,123 @@
+{
+ "openalex_id": "W2960781711",
+ "doi": "10.5194/acp-19-13827-2019",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "SSP harmonized emission scenarios (SSP1-1.9, SSP2-4.5, SSP3-7.0)",
+   "provider": null,
+   "variables": [
+    "aerosol and precursor emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "global, regional",
+   "temporal": {
+    "from": "2015",
+    "to": "2100",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Using the most recent generation of harmonized emission scenarios, the Shared Socioeconomic Pathways (SSPs) as input to a global chemistry transport and radiative transfer model, we provide estimates of the projected future global and regional burdens and radiative forcing of anthropogenic aerosols under three contrasting pathways for air pollution levels: SSP1-1.9, SSP2-4.5 and SSP3-7.0."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "OsloCTM3 driven by ECMWF OpenIFS",
+   "provider": null,
+   "variables": [
+    "aerosol burdens",
+    "surface concentrations"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The OsloCTM3 is a global, offline chemistry–transport model driven by meteorological forecast data from the European Centre for Medium-Range Weather Forecast (ECMWF) OpenIFS model."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2960781711#c1",
+   "cause": {
+    "label": "anthropogenic aerosol and precursor emissions under SSP3-7.0 (weak air pollution control)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "average surface concentration of anthropogenic aerosols in South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 17,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "SSP3-7.0",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2100"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "In the present study, we estimate an increase in the average surface concentration of anthropogenic aerosols (i.e., BC, POA, sulfate and fine-mode nitrate) of 17 % and 25 % by 2100 under SSP3-7.0 in South Asia and North Africa plus the Middle East, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W2960781711#c2",
+   "cause": {
+    "label": "slow progress on mitigating air pollution",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "atmospheric aerosol levels",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia and Africa",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2100"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "While rapid weakening of the negative aerosol forcing following effective air quality policies will unmask more of the greenhouse-gas-induced global warming, slow progress on mitigating air pollution will significantly enhance the atmospheric aerosol levels and risk to human health in these regions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol"
+  }
+ ]
+}

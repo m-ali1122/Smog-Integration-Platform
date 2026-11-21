@@ -1,0 +1,189 @@
+{
+ "openalex_id": "W4384928029",
+ "doi": "10.1038/s43247-023-00932-0",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Nankai University Tianjin online observations (VOCs, NOx, O3, PM2.5, meteorology)",
+   "provider": "Nankai University",
+   "variables": [
+    "VOCs",
+    "NOx",
+    "O3",
+    "PM2.5",
+    "T",
+    "RH",
+    "WS",
+    "WD",
+    "SR"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Nankai University campus, Jinnan district, Tianjin",
+   "temporal": {
+    "from": "2017-10",
+    "to": "2020-07",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "Hourly concentrations of VOCs, NOx, O3, and PM2.5 were measured at 5 m above ground level by multiple instruments."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4384928029#c1",
+   "cause": {
+    "label": "isoprene",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 21.09,
+    "unit": "% variable importance",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "random forest importance, daytime",
+   "region": {
+    "label": "Tianjin",
+    "country_iso3": "CHN",
+    "lat": 38.98,
+    "lon": 117.32
+   },
+   "period": {
+    "from": "2017-10",
+    "to": "2020-07"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "Isoprene, as the dominant species of biogenic volatile organic compounds (BVOCs), has the highest impact (21.09%), likely due to its high kinetic reactivity among alkene species.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4384928029#c2",
+   "cause": {
+    "label": "air temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 20.42,
+    "unit": "% variable importance",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Tianjin",
+    "country_iso3": "CHN",
+    "lat": 38.98,
+    "lon": 117.32
+   },
+   "period": {
+    "from": "2017-10",
+    "to": "2020-07"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "As for meteorological factors, the most important driver was T (20.42%).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4384928029#c3",
+   "cause": {
+    "label": "nitrogen oxides",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "VOC-limited regime",
+   "region": {
+    "label": "Tianjin",
+    "country_iso3": "CHN",
+    "lat": 38.98,
+    "lon": 117.32
+   },
+   "period": {
+    "from": "2017-10",
+    "to": "2020-07"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "Interestingly, as the concentrations of NOx increased, O3 decreased, indicating a N effect of NOx.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "nitrogen dioxide",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4384928029#c4",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Tianjin",
+    "country_iso3": "CHN",
+    "lat": 38.98,
+    "lon": 117.32
+   },
+   "period": {
+    "from": "2017-10",
+    "to": "2020-07"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "In addition to precursors, among significant meteorological conditions, T shows obvious P effect, while RH posed a N effect.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "ozone"
+  }
+ ]
+}

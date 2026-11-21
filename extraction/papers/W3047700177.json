@@ -1,0 +1,385 @@
+{
+ "openalex_id": "W3047700177",
+ "doi": "10.1038/s41598-020-70179-8",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CUPI (Compact and Useful PM2.5 Instrument), Dwarka",
+   "provider": "Panasonic sensor (authors)",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Dwarka sector 4, Delhi",
+   "temporal": {
+    "from": "2020-04-01",
+    "to": "2020-04-14",
+    "resolution": "< 2 min"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Observations of PM2.5 were carried out using Compact and Useful PM2.5 Instrument (CUPI); this is a compact size smart Panasonic sensor along with data logger (hereinafter called CUPI)17."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CPCB and DPCC monitoring stations (eight Delhi-NCR stations)",
+   "provider": "CPCB / DPCC",
+   "variables": [
+    "PM2.5",
+    "PM10",
+    "O3",
+    "NO2",
+    "SO2",
+    "CO",
+    "wind",
+    "temperature",
+    "relative humidity",
+    "solar radiation",
+    "pressure"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi-NCR (8 stations)",
+   "temporal": {
+    "from": "2020-03-01",
+    "to": "2020-04-14",
+    "resolution": "15 min"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Data collected at eight monitoring stations in the Delhi-NCR during 1 March to 14 April, 2020 have also been analyzed."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3047700177#c1",
+   "cause": {
+    "label": "COVID-19 lockdown (traffic, industry and construction shutdown)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": 70,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi-NCR",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-03-01",
+    "to": "2020-04-14"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Measurements revealed large reductions (by 40–70%) in PM2.5 during the first week of lockdown (25–31 March 2020) as compared to the pre-lockdown conditions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3047700177#c2",
+   "cause": {
+    "label": "rainfall (washout)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi-NCR",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-03-01",
+    "to": "2020-04-14"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "Rain washout effect led to decrease of less than 30 µg m−3 (~ 50 µg m−3) around 3–5 March (and 14 March).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3047700177#c3",
+   "cause": {
+    "label": "very low wind speed and low temperature (early morning, late night)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "pollutant dispersion / PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "early morning and late night",
+   "region": {
+    "label": "Delhi-NCR",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-03-01",
+    "to": "2020-04-14"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "It is worth noticing that during the early morning and late night, wind speed is very low (< 1 m s−1) and temperature remains around 20 °C or less, which are favorable conditions for non-dispersion of pollutants.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3047700177#c4",
+   "cause": {
+    "label": "decreased temperature, low wind and increased relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "night-time haze formation",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "night time",
+   "region": {
+    "label": "Delhi-NCR",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-04-01",
+    "to": "2020-04-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "Decreased temperature and low wind with increased relative humidity under these changed atmospheric conditions led to condensation and the haze formation in the night time hours.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "haze"
+  },
+  {
+   "claim_id": "W3047700177#c5",
+   "cause": {
+    "label": "air temperature close to dew point (15-17 C)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 and haze formation",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "early morning, 1-6 April 2020",
+   "region": {
+    "label": "Delhi-NCR",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-04-01",
+    "to": "2020-04-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "During early morning hours temperatures were within the range of ~ 15–17 °C, quite close to the dew point (1–6 April 2020), led the mechanism for haze formation which becomes conducive for consistent increase in PM2.5 concentration for next 3–4 h.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3047700177#c6",
+   "cause": {
+    "label": "post-sunrise convection and evaporation of surface moisture",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1.5,
+    "unit": "factor",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "morning after sunrise",
+   "region": {
+    "label": "Dwarka, Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-04-01",
+    "to": "2020-04-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "After sun rise, a new mechanism involving mild convection and evaporation of existing moisture operates and therefore concentration becomes higher by a factor of about 1.5 for a duration of about an hour.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3047700177#c7",
+   "cause": {
+    "label": "intensified solar radiation and increasing wind",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "2 April 2020 morning",
+   "region": {
+    "label": "Dwarka, Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-04-02",
+    "to": "2020-04-02"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "With the intensified solar radiation around 0930–1030 IST (from 200 to 500 W m−2) and wind increasing at ~ 2 m s−1, there is a sudden decrease in the PM2.5 within an hour up to 20 µg m−3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3047700177#c8",
+   "cause": {
+    "label": "local pressure variation (semi-diurnal)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "diurnal variability of PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "low wind",
+   "region": {
+    "label": "Dwarka, Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-04-01",
+    "to": "2020-04-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "In the low wind conditions, local pressure variation, under the given ideal circumstances during morning and late night, apparently controls diurnal variability of PM2.5 (Fig. 4b).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "surface air pressure",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3047700177#c9",
+   "cause": {
+    "label": "PM2.5 reduction",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi-NCR",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 6,
+   "quote": "A simultaneous reduction in PM2.5 would have also contributed to this increase in O3 attributed to the effects of aerosols on photolysis7,29,30.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "PM2.5",
+   "effect_term": "ozone"
+  }
+ ]
+}

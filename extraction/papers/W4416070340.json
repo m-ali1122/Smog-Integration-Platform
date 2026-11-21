@@ -1,0 +1,132 @@
+{
+ "openalex_id": "W4416070340",
+ "doi": "10.1186/s12889-025-25182-x",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_5)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "AirGradient low-cost indoor sensors",
+   "provider": "AirGradient",
+   "variables": [
+    "PM1",
+    "PM2.5",
+    "PM10",
+    "temperature",
+    "relative humidity",
+    "CO2",
+    "TVOC"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "321 homes, Bradford UK",
+   "temporal": null,
+   "url_or_doi": "https://www.airgradient.com/",
+   "page": 3,
+   "quote": "The sensors deployed in this study were commercial Air Gradient sensor platforms (https://www.airgradient.com/) integrating multiple low-cost sensors (see Supplemental Materials for further information)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4416070340#c1",
+   "cause": {
+    "label": "household smoking",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "indoor PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "indoor, homes",
+   "region": {
+    "label": "Bradford",
+    "country_iso3": "GBR",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "Homes with smokers had higher daily average indoor PM2.5 concentration than non-smokers (M indoor PM2.5 = 27.0 µg/m3 versus M indoor PM2.5 = 16.0 µg/m3, respectively).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5",
+   "levels": {
+    "before": 16.0,
+    "after": 27.0,
+    "unit": "ug/m3"
+   }
+  },
+  {
+   "claim_id": "W4416070340#c2",
+   "cause": {
+    "label": "gas cooking appliances",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "indoor PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "indoor, homes",
+   "region": {
+    "label": "Bradford",
+    "country_iso3": "GBR",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "Descriptive analyses of PM2.5 by home and building characteristics indicated houses constructed between 1965 and 1990, those with gas cooking appliances, and those with smokers had higher PM2.5 than other categories.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4416070340#c3",
+   "cause": {
+    "label": "outdoor PM2.5 and occupant activities",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "indoor PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "indoor, homes",
+   "region": {
+    "label": "Bradford",
+    "country_iso3": "GBR",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "Although indoor PM2.5 also includes particles derived from outdoors, our data combined with broader results from the INGENIOUS study [34] suggested occupant activities dominated indoor PM2.5, which requires further investigation.",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

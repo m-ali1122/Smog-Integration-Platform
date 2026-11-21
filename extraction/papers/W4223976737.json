@@ -1,0 +1,197 @@
+{
+ "openalex_id": "W4223976737",
+ "doi": "10.1016/j.envpol.2022.119294",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "AirSpeck personal PM2.5 sensors (DAPHNE study)",
+   "provider": "DAPHNE study",
+   "variables": [
+    "personal PM2.5",
+    "temperature",
+    "relative humidity"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Delhi NCR",
+   "temporal": {
+    "from": "2018-08",
+    "to": "2020-03",
+    "resolution": "1 min"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Each participant was given a personal AirSpeck particle sensor (Figure S1) and an Android phone with the AirRespeck app (Arvind et al., 2016, 2018a, b)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Sentinel-2 NDVI",
+   "provider": "ESA Copernicus",
+   "variables": [
+    "NDVI"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Delhi",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "5 days"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "NDVI values were calculated using Sentinel-2 satellite images available from the Copernicus Open Access Hub at 10 m spatial and five-day temporal resolutions (European Space Agency, 2015)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4223976737#c1",
+   "cause": {
+    "label": "greenspace (NDVI, tree cover)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "personal PM2.5 exposure during walking trips",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "spring/summer/monsoon season",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.62,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "The within-trip analysis showed weak inverse associations between greenspace markers and PM2.5 concentrations only in the spring/summer/monsoon season, with statistically significant associations for TC at the 25 and 50 m buffers in adjusted models.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4223976737#c2",
+   "cause": {
+    "label": "greenspace (green land use, parks or forests)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "personal PM2.5 exposure between trips",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "spring/summer/monsoon season",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.62,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Between-trip analysis also indicated inverse associations for NDVI and TC, but suggested positive associations for GLU and PF in the spring/summer/monsoon season; no overall patterns of association were evident in the autumn/winter season.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4223976737#c3",
+   "cause": {
+    "label": "biomass and crop residue burning (non-local fires)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "ambient PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "autumn/early winter",
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Ambient PM2.5 concentrations are typically highest during autumn/early winter, in part due to biomass and agricultural crop residue burning: 20% of PM2.5 concentrations is attributable to non-local fires during this period, a figure that can reach as high as 75% during air pollution episodes (Kulkarni et al., 2020).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4223976737#c4",
+   "cause": {
+    "label": "wet deposition during monsoon",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ambient PM2.5 concentrations in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "monsoon",
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "By contrast, lower concentrations occur during the monsoon season assisted by wet deposition.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4223976737#c5",
+   "cause": {
+    "label": "rains scavenging ambient particles (July-September)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ambient PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "July-September vs October-January",
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 8,
+   "quote": "Ambient PM2.5 concentrations in Delhi demonstrate strong seasonal trends, with much higher concentrations in October–January, when biomass burning is an important contributor, than during July–September, when rains scavenge ambient particles (Jain et al., 2020).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "openalex_id": "W3194567299",
+ "doi": "10.5194/acp-21-16349-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "GEOS-Chem nested-grid ozone simulation driven by MERRA-2",
+   "provider": "Harvard / NASA GMAO",
+   "variables": [
+    "surface O3",
+    "chemical and physical process terms"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "China 0.5 x 0.625 deg",
+   "temporal": {
+    "from": "1980",
+    "to": "2019",
+    "resolution": "daily/summer mean"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The model was driven by MERRA-2 assimilated meteorological data (Gelaro et al., 2017)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "China hourly surface ozone observations",
+   "provider": "China national monitoring network (via quotsoft.net)",
+   "variables": [
+    "O3"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "China",
+   "temporal": {
+    "from": "2015",
+    "to": "2019",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "https://quotsoft.net/air/",
+   "page": 2,
+   "quote": "Hourly ozone concentration observations from 2015 to 2019 are publicly available at https://quotsoft.net/air/ (last access: 23 September 2020)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CESM large ensemble (CESM-LE)",
+   "provider": "NCAR",
+   "variables": [
+    "circulation",
+    "SST",
+    "sea ice"
+   ],
+   "kind": "model_output",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "1980",
+    "to": "2019",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The 40-member ensemble of CESM-LE simulations over the period 1980–2019 includes a historical simulation (1980–2005) and a Representative Concentration Pathway (RCP) 8.5 forcing simulation (2006–2019)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3194567299#c1",
+   "cause": {
+    "label": "sea ice anomalies near Franz Josef Land (May)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "south-north dipole pattern of summer ozone (DP-O3)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "East China (North China and Pearl River Delta)",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1980",
+    "to": "2019"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "The meridional O3 dipole pattern in the east of China was positively correlated with SI anomalies near Franz Josef Land (SIFJL).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W3194567299#c2",
+   "cause": {
+    "label": "southern Indian Ocean dipole (SIOD) index",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "south-north dipole pattern of summer ozone (DP-O3)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.44,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "East China (North China and Pearl River Delta)",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1980",
+    "to": "2019"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "The linear correlation coefficient between the SIOD index and the time series of DP-O3 from 1980 to 2019 was 0.44 (significant at the 99 % confidence level).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W3194567299#c3",
+   "cause": {
+    "label": "combined climate index SEI (Franz Josef Land sea ice and SIOD)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "south-north dipole pattern of summer ozone (DP-O3)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.62,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "East China (North China and Pearl River Delta)",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1980",
+    "to": "2019"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "The correlation coefficient between SEI and DP-O3 was 0.62 (Fig. 2, exceeding the 99 % confidence level).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W3194567299#c4",
+   "cause": {
+    "label": "positive geopotential height anomalies in North China",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "surface air temperature, cloud cover and sunshine in North China",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "North China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1980",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 4,
+   "quote": "On the other hand, the positive anomalies of geopotential height in NC increased surface air temperature (Fig. 3a), resulting in a dry environment with decreased cloud cover and sunny weather (Fig. 3b and c).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "air temperature"
+  },
+  {
+   "claim_id": "W3194567299#c5",
+   "cause": {
+    "label": "increased low and medium cloud cover (Pearl River Delta)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "solar radiation and photochemical reactions",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Pearl River Delta",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1980",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 4,
+   "quote": "Furthermore, low and medium cloud covers were significantly increased, which led to weak solar radiation and reduced photochemical reactions (Fig. 3b).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3194567299#c6",
+   "cause": {
+    "label": "strong solar radiation and high temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "chemical O3 production in North China",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 12.3,
+    "unit": "t d-1",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "positive DP-O3 phase, summer",
+   "region": {
+    "label": "East China (North China and Pearl River Delta)",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1980",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "The chemical reactions increased 12.3 t d−1 in NC compared to those in the PRD (Fig. 4d), indicating that the strong solar radiation and high-temperature conditions actually enhanced the chemical reactions in the atmosphere to produce more O3 in NC.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

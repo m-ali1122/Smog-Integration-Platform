@@ -1,0 +1,150 @@
+{
+ "openalex_id": "W2741465559",
+ "doi": "10.1038/nclimate3354",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "ACCMIP chemistry-climate model ensemble (RCP8.5 climate-only simulations)",
+   "provider": "ACCMIP",
+   "variables": [
+    "surface ozone",
+    "PM2.5 species"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global",
+   "temporal": {
+    "from": "2000",
+    "to": "2100",
+    "resolution": "time slices 2000, 2030, 2100"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "The Atmospheric Chemistry and Climate Model Intercomparison Project (ACCMIP) ensemble (Supplementary Table 1) simulated air quality in 2000, and in 2030, 2050 and 2100 for the four global Representative Concentration Pathway scenarios (RCPs)22."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2741465559#c1",
+   "cause": {
+    "label": "RCP8.5 climate change (with year-2000 emissions)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "PM2.5 concentrations in 2100",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Global",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2100"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "There is considerable agreement among models regarding the increase in PM2.5 concentrations in many locations in 2100, including most polluted regions, due to RCP8.5 climate change (Supplementary Figure 4b).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2741465559#c2",
+   "cause": {
+    "label": "decrease in large-scale precipitation (wet deposition)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "global average surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Global",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 9,
+   "quote": "They attributed this increase in PM2.5 mainly to a decrease in wet deposition associated with less large-scale precipitation over land.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2741465559#c3",
+   "cause": {
+    "label": "increased precipitation (Africa)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 near the equator",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Africa",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 9,
+   "quote": "In Africa, the decrease in PM2.5 near the equator is likely caused by increased precipitation, whereas PM2.5 increases are associated with precipitation decreases in Southern Africa26.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2741465559#c4",
+   "cause": {
+    "label": "climate change",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "ozone in polluted regions (warm season)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "warm season, polluted regions (decrease in remote regions)",
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 4,
+   "quote": "Overall, changes in these processes are expected to increase ozone in polluted regions during the warm season, especially in urban areas and during pollution episodes, but decrease ozone in remote regions due to greater water vapour concentrations leading to greater ozone destruction.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

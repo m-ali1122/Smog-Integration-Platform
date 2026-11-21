@@ -1,0 +1,150 @@
+{
+ "openalex_id": "W4386390424",
+ "doi": "10.1038/s41467-023-41086-z",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Satellite-derived global PM2.5 V5.GL.03 (van Donkelaar et al.)",
+   "provider": "Washington University in St. Louis (van Donkelaar, Martin)",
+   "variables": [
+    "PM2.5 (hybrid satellite AOD + GEOS-Chem + ground)"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "global, 0.01 deg",
+   "temporal": {
+    "from": "1998",
+    "to": "2019",
+    "resolution": "monthly and annual"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "We use global satellite-derived PM2.5 estimates (V5.GL.03) available at monthly and annual temporal resolution over 1998-2019 and 0.01° × 0.01° (~1 × 1 km2) spatial resolution as described by van Donkelaar et al.28."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Ground-based PM2.5 monitors (>11,000 sites)",
+   "provider": null,
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "global",
+   "temporal": {
+    "from": "1998",
+    "to": "2019",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "To further improve the representation and fidelity of the PM2.5 estimates, ground-based observations of PM2.5 were collected and compiled from over 11,000 sites worldwide (e.g., Fig. 1a)28."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4386390424#c1",
+   "cause": {
+    "label": "China air pollution control measures",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "population-weighted PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 15,
+    "unit": "ug/m3 within 8 years",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "Since the early 2010s, China implemented increasingly rigorous measures to alleviate its severe air pollution25–27, resulting in substantial population-weighted (PW) PM2.5 reductions (in excess of 15 μg/m3 within 8 years) as determined by nationwide ground monitoring, satellite-derived estimates and air quality modeling25,28,29.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4386390424#c2",
+   "cause": {
+    "label": "local air quality management policies",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "regional population-weighted PM2.5 trends",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Global",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1998",
+    "to": "2019"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "The regional trends are largely connected with local air quality management policies in each region (Supplementary Section S2).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4386390424#c3",
+   "cause": {
+    "label": "climate-change-driven aerosols (wildfire and dust)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "future PM2.5 mitigation difficulty",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Global",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 7,
+   "quote": "However, future mitigation of PM2.5 air pollution at lower PM2.5 concentrations will be increasingly challenging, due to growing importance of aerosols arising from climate change (e.g., wildfire and dust)32,36,48, and as more readily mitigable anthropogenic sources are reduced49,50.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "wildfire",
+   "effect_term": null
+  }
+ ]
+}

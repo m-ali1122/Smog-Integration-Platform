@@ -1,0 +1,226 @@
+{
+ "openalex_id": "W2147323222",
+ "doi": "10.5194/acp-11-9563-2011",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "ECMWF ERA-40 re-analysis and operational analyses",
+   "provider": "ECMWF",
+   "variables": [
+    "meteorology"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": {
+    "from": "1980",
+    "to": "2005",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Meteorology was taken from the ECMWF ERA-40 re-analysis (Uppala et al., 2005) until 2000 and from operational analyses (IFS cycle-32r2) for the remaining period (2001–2005)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "RETRO emission inventory",
+   "provider": "RETRO project",
+   "variables": [
+    "CO",
+    "NOx",
+    "VOC emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "1980",
+    "to": "2000",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The anthropogenic emissions of CO, NOx, and VOCs for the period 1980–2000 are taken from the RETRO inventory (http://retro.enes.org/) (Schultz et al., 2007; Endresen et al., 2003; Schultz et al., 2008) which provides monthly average emission fields interpolated to the model resolution of 2.8◦× 2.8◦."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "ECHAM5-HAMMOZ simulations",
+   "provider": null,
+   "variables": [
+    "O3",
+    "sulfate",
+    "AOD"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": null,
+   "temporal": {
+    "from": "1980",
+    "to": "2005",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We performed coupled photochemistry and aerosol microphysics simulations for the period 1980–2005 using the aerosol-chemistry-climate model ECHAM5-HAMMOZ, to assess our understanding of long-term changes and inter-annual variability of the chemical composition of the troposphere, and in particular of ozone and sulfate concentrations, for which long-term surface observations are available."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "EMEP, CASTNET and WDCGG surface O3 networks",
+   "provider": null,
+   "variables": [
+    "surface O3"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Europe, North America, East Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 24,
+   "quote": "O3 measures are available starting from the year 1990 for EMEP, and at a few stations back to 1987 in the CASTNET and WDCGG networks."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2147323222#c1",
+   "cause": {
+    "label": "anthropogenic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "global average surface O3",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.055,
+    "unit": "ppbv yr-1",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "1980",
+    "to": "2005"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Our model analysis indicates an increase of ca. 1 ppbv (0.055 ± 0.002 ppbv yr−1) in global average surface O3 concentrations due to anthropogenic emissions, but this trend is largely masked by the larger O3 anomalies due to the variability of meteorology and natural emissions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2147323222#c2",
+   "cause": {
+    "label": "natural variations (especially the 1997-1998 ENSO event)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "inter-annual variability of global monthly surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 75,
+    "unit": "% of variability",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "1980",
+    "to": "2005"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "The inter-annual monthly surface ozone concentrations varied by up to ± 2.17 ppbv (1σ = 0.83 ppbv), of which 75 % (0.63 ppbv in SFIX) was related to natural variations- especially the 1997–1998 ENSO event.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2147323222#c3",
+   "cause": {
+    "label": "anthropogenic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "global average sulfate surface concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "1980",
+    "to": "2005"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Global average sulfate surface concentrations are largely controlled by anthropogenic emissions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2147323222#c4",
+   "cause": {
+    "label": "natural emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "aerosol optical depth variations",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "1980",
+    "to": "2005"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Globally natural emissions are an important driver determining AOD variations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol optical depth"
+  }
+ ]
+}

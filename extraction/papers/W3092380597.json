@@ -1,0 +1,399 @@
+{
+ "openalex_id": "W3092380597",
+ "doi": "10.5194/acp-21-4025-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CMAQ v5.0.2 (SAPRC-11, AERO6) simulations over India",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "MDA8 O3",
+    "NO2",
+    "SO2"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "India, 36 km",
+   "temporal": {
+    "from": "2020-02-21",
+    "to": "2020-04-24",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "This study applied CMAQ (Byun and Schere, 2006) version 5.0.2 with an updated SAPRC-11 photochemical mechanism (Carter, 2011; Hu et al., 2016) and aerosol module (AERO6) (Binkowski and Roselle, 2003) to simulate air pollution across India with a horizontal resolution of 36 km × 36 km (117 × 117 grid cells)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "EDGAR v4.3 anthropogenic emissions",
+   "provider": "EC JRC",
+   "variables": [
+    "anthropogenic emissions by sector"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Anthropogenic emissions were from the monthly data from the Emissions Database for Global Atmospheric Research (EDGAR) version 4.3 (http://edgar.jrc.ec.europa.eu/ overview.php?v=431, last access: 20 September 2020)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CPCB hourly PM2.5, O3, CO, NO2 observations",
+   "provider": "CPCB",
+   "variables": [
+    "PM2.5",
+    "O3",
+    "CO",
+    "NO2"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Indian cities",
+   "temporal": {
+    "from": "2020-02-21",
+    "to": "2020-04-24",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "We used observed hourly PM2.5, O3, carbon monoxide (CO), and nitrogen dioxide (NO2) data from 21 February to 24 April 2020 from the CPCB online database"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3092380597#c1",
+   "cause": {
+    "label": "COVID-19 lockdown emission reductions",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -26,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-02-21",
+    "to": "2020-04-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "From pre-lockdown to lockdown periods, improved air quality is observed in India, indicated by the lower key pollutant levels such as PM2.5 (−26 %), maximum daily 8 h average ozone (MDA8 O3) (−11 %), NO2 (−50 %), and SO2 (−14 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3092380597#c2",
+   "cause": {
+    "label": "COVID-19 lockdown emission reductions",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "MDA8 ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -11,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-02-21",
+    "to": "2020-04-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "From pre-lockdown to lockdown periods, improved air quality is observed in India, indicated by the lower key pollutant levels such as PM2.5 (−26 %), maximum daily 8 h average ozone (MDA8 O3) (−11 %), NO2 (−50 %), and SO2 (−14 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone mass concentration"
+  },
+  {
+   "claim_id": "W3092380597#c3",
+   "cause": {
+    "label": "COVID-19 lockdown emission reductions",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "NO2",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -50,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-02-21",
+    "to": "2020-04-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "From pre-lockdown to lockdown periods, improved air quality is observed in India, indicated by the lower key pollutant levels such as PM2.5 (−26 %), maximum daily 8 h average ozone (MDA8 O3) (−11 %), NO2 (−50 %), and SO2 (−14 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "NO2 mass concentration"
+  },
+  {
+   "claim_id": "W3092380597#c4",
+   "cause": {
+    "label": "COVID-19 lockdown emission reductions",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "SO2",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -14,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-02-21",
+    "to": "2020-04-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "From pre-lockdown to lockdown periods, improved air quality is observed in India, indicated by the lower key pollutant levels such as PM2.5 (−26 %), maximum daily 8 h average ozone (MDA8 O3) (−11 %), NO2 (−50 %), and SO2 (−14 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "SO2 mass concentration"
+  },
+  {
+   "claim_id": "W3092380597#c5",
+   "cause": {
+    "label": "reduction of NOx emissions (vehicles)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "nitrate (NO3-) concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 77,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-02-21",
+    "to": "2020-04-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "On average, NO− 3 shares the largest reduction of 77 % mainly driven by the decrease in its gaseous precursor NOx (71 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3092380597#c6",
+   "cause": {
+    "label": "reduction of NOx and VOC emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "MDA8 ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 15,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-02-21",
+    "to": "2020-04-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 9,
+   "quote": "During the lockdown, the decrease in MDA8 O3 (averaged 15 %) occurs in most regions in India, which is attributed to the lower emissions of NOx (48 %) and VOCs (6 %) that are precursors of O3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone mass concentration"
+  },
+  {
+   "claim_id": "W3092380597#c7",
+   "cause": {
+    "label": "larger reduction of NOx than VOCs (VOC-limited urban locations)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "MDA8 ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "VOC-limited urban locations",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-02-21",
+    "to": "2020-04-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "On average, the MDA8 O3 also decreases 15 % during the lockdown period although it increases slightly in some VOC-limited urban locations, which is mainly due to the more significant reduction of NOx than VOCs.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone mass concentration"
+  },
+  {
+   "claim_id": "W3092380597#c8",
+   "cause": {
+    "label": "primary PM2.5 emission reduction",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "primary PM2.5 concentration in Hyderabad",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 43,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Hyderabad",
+    "country_iso3": "IND",
+    "lat": 17.39,
+    "lon": 78.49
+   },
+   "period": {
+    "from": "2020-03-24",
+    "to": "2020-04-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "In particular, a 7 % reduction in emission of PPM caused a 43 % decline in its concentration in Hyderabad.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

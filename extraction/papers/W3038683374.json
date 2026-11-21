@@ -1,0 +1,457 @@
+{
+ "openalex_id": "W3038683374",
+ "doi": "10.5194/acp-20-14457-2020",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "RegCM4 with chemistry (CORDEX South Asia)",
+   "provider": "ICTP",
+   "variables": [
+    "AOD",
+    "PM2.5",
+    "T",
+    "RH",
+    "PBL height"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "South Asia, 50 km",
+   "temporal": {
+    "from": "2014-12",
+    "to": "2017-02",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "For our study, we use the regional climate model version 4 (RegCM4) coupled with an atmospheric chemistry and aerosol module."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ERA-Interim boundary conditions",
+   "provider": "ECMWF",
+   "variables": [
+    "meteorological boundary conditions"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": {
+    "from": "2014-11",
+    "to": "2017-03",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The meteorological initial and lateral boundary conditions for our simulations are provided by the ERA-Interim reanalysis (Dee et al., 2011) for the three winter seasons (December to February) from November 2014 to March 2017"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "IIASA emissions",
+   "provider": "IIASA",
+   "variables": [
+    "aerosol and trace gas emission fluxes"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The aerosol and trace gas emission fluxes are adopted from the IIASA dataset, and chemical boundary conditions are from the global model MOZART (Model for Ozone and Related chemical Tracers)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "AERONET AOD (Jaipur, Kanpur, Gandhi College, Delhi)",
+   "provider": "NASA AERONET",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "other",
+   "source_group": "satellite",
+   "spatial": "Jaipur, Kanpur, Gandhi College, Delhi",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The measurements of columnar aerosol optical depth are taken from AERONET (Aerosol Robotic Network) radiometer observations at Jaipur, Kanpur, Gandhi College and Delhi."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "CPCB PM2.5",
+   "provider": "Central Pollution Control Board, India",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "PM2.5 data are taken from the Central Pollution Control Board (CPCB), India."
+  },
+  {
+   "dataset_id": "d6",
+   "name": "IGRA radiosondes",
+   "provider": "NOAA NCEI",
+   "variables": [
+    "boundary layer height"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "A comparison with IGRA (Integrated Global Radiosonde Archive) radiosonde data indicates that the UW scheme is able to simulate the boundary layer height over the region reasonably well"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3038683374#c1",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "AOD variability over the IGP",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014-12",
+    "to": "2017-02"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "Our study shows that the large day-to-day and spatial variability in AOD over the IGP is mostly contributed by relative humidity (Fig. 3), with lower contributions from changes in source characteristics and synoptic-scale circulation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W3038683374#c2",
+   "cause": {
+    "label": "aerosol hygroscopic growth",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "regional mean AOD",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.23,
+    "unit": "AOD",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014-12",
+    "to": "2017-02"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 9,
+   "quote": "A regional mean AOD increase of ∼0.23 is contributed by the hygroscopic growth of aerosols (Fig. 3)",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W3038683374#c3",
+   "cause": {
+    "label": "aerosol hygroscopic growth",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "surface air temperature",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.5,
+    "unit": "degC",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014-12",
+    "to": "2017-02"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Fig. 5a–c, which shows a surface cooling of about 0.5 ◦C and a 3 % increase in relative humidity over the IGP during winter.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "air temperature"
+  },
+  {
+   "claim_id": "W3038683374#c4",
+   "cause": {
+    "label": "suppression of boundary layer height by aerosol-radiation meteorological feedback",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "near-surface aerosol and PM2.5 mass loading",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014-12",
+    "to": "2017-02"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "As shown in Fig. 10, there also exists an enhancement in near-surface aerosol mass loading (carbonaceous, inorganics and PM2.5) due to the suppression of the boundary layer height induced by the meteorological feedbacks from the aerosol–radiation interaction.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d6"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3038683374#c5",
+   "cause": {
+    "label": "aerosol hygroscopic growth",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "visibility",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 60,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014-12",
+    "to": "2017-02"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "Compared to the dry aerosols, there is a 60 % reduction in visibility because of the aerosol hygroscopic growth (Fig. S7).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "visibility"
+  },
+  {
+   "claim_id": "W3038683374#c6",
+   "cause": {
+    "label": "aerosol-boundary layer positive feedback (humidity)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "wintertime fog and poor air quality",
+    "kind": "event"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014-12",
+    "to": "2017-02"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "This positive feedback mechanism plays an important role in the prevalence of wintertime fog and poor air quality conditions over South Asia, where water vapour contributes more than half of the aerosol optical depth.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3038683374#c7",
+   "cause": {
+    "label": "ambient relative humidity with meteorological feedback",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "AOD relative to dry AOD",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014-12",
+    "to": "2017-02"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "The no-feedback simulation shows a mean ratio of 1.72, which increases to 2.3 at ambient humidity with meteorological feedbacks.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "aerosol optical depth",
+   "levels": {
+    "before": 1.72,
+    "after": 2.3,
+    "unit": "ratio ambient/dry AOD"
+   }
+  },
+  {
+   "claim_id": "W3038683374#c8",
+   "cause": {
+    "label": "low temperatures, shallow boundary layer and low wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "accumulation of pollutants within the boundary layer",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "In addition to the emission sources, low temperatures, a shallow boundary layer and low-wind-speed conditions hinder the vertical and horizontal mixing (ventilation) of aerosols, which favours the accumulation of pollutants within the boundary layer (Bharali et al., 2019; Nair et al., 2007).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3038683374#c9",
+   "cause": {
+    "label": "stubble burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "haze formation at the beginning of winter",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "beginning of winter",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "The extensive burning of stubble in agricultural fields has been reported to be a major contributor to the formation of haze at the beginning of winter.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "haze"
+  }
+ ]
+}

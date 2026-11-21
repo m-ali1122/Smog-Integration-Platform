@@ -1,0 +1,271 @@
+{
+ "openalex_id": "W4396808376",
+ "doi": "10.1007/s10661-024-12662-7",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "NCEI GSOD and ISD surface observations",
+   "provider": "NOAA NCEI",
+   "variables": [
+    "visibility",
+    "max/min temperature",
+    "wind speed",
+    "dew point (RH derived)"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "7 IGP cities",
+   "temporal": {
+    "from": "1990",
+    "to": "2023",
+    "resolution": "daily/hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "These meteorological data of winter months (December, January and February), of the past three decades (1990–2013) were acquired from the Global Summary of the Day (GSOD) data collection which provided the daily mean and for Identification of Foggy Days Integrated Surface Database (ISD) which gives hourly and sub–hourly data, provided by National Centers for Environmental Information (NCEI)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CPCB daily pollutant data",
+   "provider": "CPCB",
+   "variables": [
+    "PM2.5",
+    "PM10",
+    "NO",
+    "NO2",
+    "NOx",
+    "NH3",
+    "SO2",
+    "CO",
+    "O3",
+    "C6H6",
+    "toluene"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "7 IGP cities",
+   "temporal": {
+    "from": "2015",
+    "to": "2023",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The daily mean pollution data was acquired by the Central Pollution Control Board (CPCB) portal where the collected data from the monitoring station network is archived and provided to them by the respective State Pollution Control Board (SPCB) which is monitored by the many Live Monitoring Stations located in the cities."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4396808376#c1",
+   "cause": {
+    "label": "relative humidity and PM10",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "fog (visibility) formation",
+    "kind": "event"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain cities, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1990",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "Relative Humidity and PM10 has the most influence in formation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "visibility"
+  },
+  {
+   "claim_id": "W4396808376#c2",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "visibility reduction (fog)",
+    "kind": "other"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain cities, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1990",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "From the set of independent variables relative humidity was the leading factor, followed by PM2.5.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "visibility"
+  },
+  {
+   "claim_id": "W4396808376#c3",
+   "cause": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "visibility reduction (fog)",
+    "kind": "other"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain cities, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1990",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "From the set of independent variables relative humidity was the leading factor, followed by PM2.5.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "PM2.5",
+   "effect_term": "visibility"
+  },
+  {
+   "claim_id": "W4396808376#c4",
+   "cause": {
+    "label": "air pollutant levels added to meteorological factors",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "explained variance of fog occurrence (visibility)",
+    "kind": "other"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain cities, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1990",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "The multiple regression analysis reveals relatively low associations between fog occurrences and meteorological factors (30–59%) although the association was stronger when air pollution levels were taken into account (60–91%).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "visibility"
+  },
+  {
+   "claim_id": "W4396808376#c5",
+   "cause": {
+    "label": "surface ozone",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "visibility reduction (smog)",
+    "kind": "other"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (DJF)",
+   "region": {
+    "label": "Indo-Gangetic Plain cities, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1990",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "From the current studies it was identified that apart from PM2.5, surface O3 has been involved majorly in visibility reduction indicating the issue of smog.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "ozone",
+   "effect_term": "visibility"
+  },
+  {
+   "claim_id": "W4396808376#c6",
+   "cause": {
+    "label": "crop residue burning aerosols in Punjab and Haryana",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "dense fog development",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Punjab and Haryana, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "the aerosols coming from anthropogenic sources and especially from the crop residue burning in the states of Punjab and Haryana alongside worsening the air quality also leads to the development of dense fog (Sawlani et al., 2019; Chauhan et al., 2017).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "fog"
+  }
+ ]
+}

@@ -1,0 +1,459 @@
+{
+ "openalex_id": "W3085552878",
+ "doi": "10.5194/acp-21-2837-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem (MOZART/MOSAIC-4bin)",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "ozone",
+    "AOD"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Indo-Gangetic Plain",
+   "temporal": {
+    "from": "2017-11-01",
+    "to": "2017-11-30",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The MOZART gas-phase chemistry mechanism and the four-bin Model for Simulating Aerosol Interactions and Chemistry (MOSAIC-4bin) were used for modeling atmospheric chemistry and aerosol properties as suggested in previous studies over India (Kumar et al., 2015a)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "FINNv1.5 and MEGAN v2.0.4 inventories",
+   "provider": "NCAR",
+   "variables": [
+    "biomass burning emissions",
+    "biogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The Fire INventory from NCAR, version 1.5 (FINNv1.5), and Model of Emissions of Gases and Aerosols from Nature (MEGAN v 2.0.4) were used as biomass burning emission and biogenic emission inventories, respectively (Guenther et al., 2006; Wiedinmyer et al., 2011)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CPCB stations and US Embassy PM2.5",
+   "provider": "CPCB; US EPA",
+   "variables": [
+    "PM2.5",
+    "ozone"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi, Rajasthan, Haryana, Punjab",
+   "temporal": {
+    "from": "2017-11-01",
+    "to": "2017-11-30",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "https://cpcb.nic.in",
+   "page": 5,
+   "quote": "PM2.5 data measured by a US EPA instrument at the US Embassy in Delhi were used as the reference station data."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "VIIRS Level-2 AOD and active fire points",
+   "provider": "NASA/NOAA",
+   "variables": [
+    "AOD",
+    "active fire points"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "375 m fire pixels",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Level-2 VIIRS remote sensing instrument data on board the Suomi National Polar-orbiting Partnership (S-NPP) were used for comparing the spatial pattern of AOD and fire counts over the domain."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3085552878#c1",
+   "cause": {
+    "label": "agricultural fire emissions from Punjab",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017-11",
+    "to": "2017-11"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 19,
+   "quote": "Back trajectories showed a shift in trajectories from east to north on 7 November. As a result, agricultural fire emissions were transported from Punjab to Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3085552878#c2",
+   "cause": {
+    "label": "shifting wind direction (northerly flow)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "extremely high PM2.5 concentrations in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "7 November 2017",
+   "region": {
+    "label": "Delhi / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017-11",
+    "to": "2017-11"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 12,
+   "quote": "Due to shifting winds on 7 November (as shown in Fig. 2), the smoke upwind of Delhi blew over Delhi and led to extremely high concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3085552878#c3",
+   "cause": {
+    "label": "biomass burning emissions (FINN inventory increase)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "model sensitivity experiment",
+   "region": {
+    "label": "Delhi / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017-11",
+    "to": "2017-11"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 15,
+   "quote": "Increasing the emissions in the FINN inventory significantly increased PM2.5 concentrations both vertically and temporally.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3085552878#c4",
+   "cause": {
+    "label": "absorbing aerosols from fire emissions",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "model with aerosol feedbacks",
+   "region": {
+    "label": "Delhi / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017-11",
+    "to": "2017-11"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "model configuration included feedbacks, absorbing aerosols in the atmosphere (products of fire emissions) decreased the surface solar radiation budget, changed the dynamics of the atmosphere, reduced the PBL height (PBLH), and increased aerosol concentrations. In other words, a higher PBLH leads to lower concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "biomass burning aerosol",
+   "effect_term": "planetary boundary layer height"
+  },
+  {
+   "claim_id": "W3085552878#c5",
+   "cause": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017-11",
+    "to": "2017-11"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "model configuration included feedbacks, absorbing aerosols in the atmosphere (products of fire emissions) decreased the surface solar radiation budget, changed the dynamics of the atmosphere, reduced the PBL height (PBLH), and increased aerosol concentrations. In other words, a higher PBLH leads to lower concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W3085552878#c6",
+   "cause": {
+    "label": "biomass burning emissions (FINN scaled by a factor of 7)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 50,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "6 November 2017",
+   "region": {
+    "label": "Delhi / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017-11",
+    "to": "2017-11"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "By increasing the FINN inventory by a factor of 7, the PBL height decreased by ∼50 % on 6 November, (compare FINN_VIIRS_7Xperiod2 and FINN_MERRA-2 panels in Fig. 12).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "planetary boundary layer height"
+  },
+  {
+   "claim_id": "W3085552878#c7",
+   "cause": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 14,
+    "unit": "ug m-3 per 100 m PBLH",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 16,
+   "quote": "For example, Murthy et al. (2020) found that PM2.5 concentration decreased by up to 14 µgm−3 for a 100 m increase in the PBLH.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3085552878#c8",
+   "cause": {
+    "label": "long-range transported and in-boundary dust",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "air quality in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": "very low contribution",
+   "region": {
+    "label": "Delhi / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017-11",
+    "to": "2017-11"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "Our sensitivity tests suggest that dust had a very low contribution to air quality in Delhi during November 2017.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "dust",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3085552878#c9",
+   "cause": {
+    "label": "modified (increased) aerosol emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "ozone concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 27,
+    "unit": "ppb",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "removing aerosol emission modifications lowers ozone",
+   "region": {
+    "label": "Delhi / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017-11",
+    "to": "2017-11"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 18,
+   "quote": "Averaged ozone concentration over the domain throughout November 2017 was 77 ppb using the base scenario. Ozone concentrations decreased by up to 27 ppb when using a scenario without any modifications to aerosol emissions (Fig. S17).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W3085552878#c10",
+   "cause": {
+    "label": "secondary aerosols (SOA and SIA)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "total PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 57,
+    "unit": "% of PM2.5",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017-11",
+    "to": "2017-11"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 17,
+   "quote": "Secondary aerosols (secondary organic aerosols (SOAs) and secondary inorganic aerosols (SIAs) consisting of ammonium (NH4), nitrate (NO3), and sulfate (SO4)) comprised 57 % of the total averaged PM2.5 concentration while primary aerosols (BC, organic carbon (OC), and OIN) constituted the rest.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

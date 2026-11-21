@@ -1,0 +1,333 @@
+{
+ "openalex_id": "W4402893555",
+ "doi": "10.5194/acp-24-10849-2024",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "DEHM (Danish Eulerian Hemispheric Model) with WRF",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "oxidative potential"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "China",
+   "temporal": {
+    "from": "2014",
+    "to": "2014",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "we estimated PM2.5 and OP over China using the Danish Eulerian Hemispheric Model (DEHM) system with meteorological input from the Weather Research and Forecasting (WRF) model."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ERA5 and CESM 2.1.1 meteorological inputs",
+   "provider": "ECMWF / NCAR",
+   "variables": [
+    "meteorological fields"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "China",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Therefore, scenarios C1 and C2 used ERA5 as input to WRF."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "EDGAR-HTAP and ECLIPSE V6 emission inventories",
+   "provider": "EC-JRC / IIASA",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "China, 0.1 deg (EDGAR-HTAP)",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Scenarios C2 and C3 employed the Eclipse V6 emissions inventory, while scenario C1 used the EDGAR-HTAP inventory."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "MEE hourly PM2.5 observations",
+   "provider": "Ministry of Ecology and Environment of China",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "China",
+   "temporal": {
+    "from": "2014",
+    "to": "2014",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "The hourly observation data were obtained from the Ministry of Ecology and Environment of China (MEE, 2014)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4402893555#c1",
+   "cause": {
+    "label": "meteorological conditions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration variability",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 45.6,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "According to the normalization process using Eqs. (4) and (5), meteorological conditions contributed approximately 45.6 % to the variations in PM2.5 and approximately 65.0 % to the variations in OP.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4402893555#c2",
+   "cause": {
+    "label": "anthropogenic emission inventories",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration variability",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 54.4,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "Meanwhile, emission inventories contributed approximately 54.4 % to the variations in PM2.5 and approximately 35.0 % to the variations in OP.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4402893555#c3",
+   "cause": {
+    "label": "secondary aerosol formation",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 48,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "Secondary aerosol formation, biomass burning, industrial, coal combustion for residential heating, and transportation sources contributed 48 %, 21 %, 21 %, 6 %, and 4 % to PM2.5, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4402893555#c4",
+   "cause": {
+    "label": "biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 21,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "Secondary aerosol formation, biomass burning, industrial, coal combustion for residential heating, and transportation sources contributed 48 %, 21 %, 21 %, 6 %, and 4 % to PM2.5, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4402893555#c5",
+   "cause": {
+    "label": "coal combustion for residential heating",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 6,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "Secondary aerosol formation, biomass burning, industrial, coal combustion for residential heating, and transportation sources contributed 48 %, 21 %, 21 %, 6 %, and 4 % to PM2.5, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4402893555#c6",
+   "cause": {
+    "label": "secondary aerosol formation",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "oxidative potential (OP)",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 58,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "Secondary aerosol formation, biomass burning, coal combustion for residential heating, industrial sources, and transportation sources contributed 58 %, 21 %, 11 %, 9 %, and 1 % to OP, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

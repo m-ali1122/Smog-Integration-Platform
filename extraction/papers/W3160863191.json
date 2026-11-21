@@ -1,0 +1,228 @@
+{
+ "openalex_id": "W3160863191",
+ "doi": "10.5194/acp-21-7671-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CHIMERE (2014b) chemical transport model",
+   "provider": null,
+   "variables": [
+    "BC concentration",
+    "BC-AOD"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "IGP, 0.1 x 0.1 deg",
+   "temporal": {
+    "from": "winter",
+    "to": "winter",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Here we examine the wintertime direct radiative perturbation due to BC with an efficiently modelled BC distribution over the IGP in a high-resolution (0.1◦× 0.1◦) chemical transport model, CHIMERE, implementing new BC emission inventories."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "WRF V3.7 meteorology driven by NCEP-FNL",
+   "provider": "NCEP",
+   "variables": [
+    "meteorological fields"
+   ],
+   "kind": "model_output",
+   "source_group": "weather",
+   "spatial": "IGP",
+   "temporal": null,
+   "url_or_doi": "http://rda.ucar.edu/datasets/ds083.2/",
+   "page": 4,
+   "quote": "The initial and boundary meteorological conditions for WRF simulations are obtained from Global Forecast System (GFS) National Center for Environmental Prediction FINAL operational global analysis data (NCEP-FNL, http://rda.ucar.edu/datasets/ds083.2/, last access: 15 June 2019) at a spatial resolution of 1◦× 1◦."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "BC emission inventories (Constrainedemiss, Smog-India, CMIP6, EDGAR-V4, PKU)",
+   "provider": null,
+   "variables": [
+    "BC emission flux"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "India/IGP",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "These simulations respectively implement the recently estimated India-based observationally constrained BC emissions (Constrainedemiss) and the latest bottom-up BC emissions (India-based: Smog-India; global: Coupled Model Intercomparison Project phase 6 – CMIP6, Emission Database for Global Atmospheric Research-V4 – EDGAR-V4, and Peking University BC Inventory – PKU)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "Ground-based BC surface concentrations from literature",
+   "provider": null,
+   "variables": [
+    "BC surface concentration"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "IGP stations",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "To compare the simulated BC surface concentration with observations, the measured BC surface concentration is obtained at stations over the IGP from available studies (refer to Table 2 and references therein)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "AERONET level 2 AAOD",
+   "provider": "AERONET",
+   "variables": [
+    "AAOD"
+   ],
+   "kind": "station",
+   "source_group": "satellite",
+   "spatial": "Kanpur, New Delhi, Gandhi College, Kolkata",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Further, the BC-AOD estimated in the present study (refer to Sect. 2.3) is compared with aerosol absorption optical depth (AAOD) from Aerosol Robotic Network (AERONET; level: 2) measurements over the IGP (Giles et al., 2012; Holben et al., 1998) at stations in Kanpur, at New Delhi IMD, at Gandhi College (25.87◦N, 84.12◦E), and at the IIT Kharagpur extension in Kolkata."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3160863191#c1",
+   "cause": {
+    "label": "BC emission strength (and transport over Delhi)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "simulated BC concentration and BC-AOD",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The simulated BC concentration and BC-AOD were inferred to be primarily sensitive to the change in BC emission strength over most of the IGP (including the megacity of Kolkata), but also to the transport of BC aerosols over megacity Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "black carbon",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W3160863191#c2",
+   "cause": {
+    "label": "increased megacity emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "accumulation of BC pollutants",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "late evening to morning hours, winter",
+   "region": {
+    "label": "Delhi and Kolkata",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 18,
+   "quote": "Analysis of multi-simulations of BC transport in CHIMERE indicated that increased emissions in the megacities potentially amplify the accumulation of BC pollutants, specifically during the late evening to morning hours, raising concern for megacity commuters.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W3160863191#c3",
+   "cause": {
+    "label": "wintertime shallow planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface BC concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter vs summer",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 3,
+   "quote": "In addition to the surface BC concentration, which is observed to be large during winter compared to summer (Pani and Verma, 2014) potentially owing to a wintertime shallow planetary boundary layer height (PBLH) (also discussed in Sect. 3.1), it is also necessary to evaluate the wintertime columnar BC loading (Chen et al., 2020), which has implications for BC radiative perturbations.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W3160863191#c4",
+   "cause": {
+    "label": "wintertime BC aerosol",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "atmospheric radiative warming",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 2,
+    "unit": "times",
+    "ci_low": null,
+    "ci_high": 3,
+    "metric": "other"
+   },
+   "condition": "winter",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 18,
+   "quote": "Analysis of direct radiative perturbations due to BC aerosols showed that wintertime BC aerosol over the IGP enhances atmospheric warming by 2–3 times more and reduces surface cooling by 10 %–20 % less than considering atmosphere-eliminating BC aerosols.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "black carbon",
+   "effect_term": null
+  }
+ ]
+}

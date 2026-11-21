@@ -1,0 +1,265 @@
+{
+ "openalex_id": "W3127364011",
+ "doi": "10.1007/s42398-020-00154-6",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_5)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "World Air Quality Index (aqicn)",
+   "provider": "World Air Quality Index Project",
+   "variables": [
+    "PM2.5",
+    "PM10",
+    "NO2",
+    "SO2",
+    "CO",
+    "O3",
+    "temperature",
+    "humidity"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "South Asian countries",
+   "temporal": {
+    "from": "2019-01",
+    "to": "2020-06-08",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "The datasets for components of air, i.e., gases (NO2, SO2, CO, and O3) and particulate content (PM10 and PM2.5) were collected from the World Air Quality Index, WHO, Aura-OMI and various pollution control boards."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Aura-OMI satellite trace gas data",
+   "provider": "NASA",
+   "variables": [
+    "NO2",
+    "SO2"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "South Asia",
+   "temporal": {
+    "from": "2019",
+    "to": "2020",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "The datasets for components of air, i.e., gases (NO2, SO2, CO, and O3) and particulate content (PM10 and PM2.5) were collected from the World Air Quality Index, WHO, Aura-OMI and various pollution control boards."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3127364011#c1",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "NO2 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 30,
+    "unit": "%",
+    "ci_low": 30,
+    "ci_high": 60,
+    "metric": "percent"
+   },
+   "condition": "COVID-19 lockdown vs 2019",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "From Fig. 3, it is clear that the concentration of NO2 considerably decreased (~ 30–60%) over the maximum region of South Asia.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W3127364011#c2",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "SO2 concentration in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "COVID-19 lockdown vs 2019",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "A similar kind of trend was observed in Delhi, India where the value of SO2 was found 6.0 µg/m3 in COVID-19 lockdown as compared to 9.90 µg/m3 before lockdown.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "sulfur dioxide",
+   "levels": {
+    "before": 9.9,
+    "after": 6.0,
+    "unit": "ug/m3"
+   }
+  },
+  {
+   "claim_id": "W3127364011#c3",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "ozone concentration in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 17,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "COVID-19 lockdown vs 2019",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "From Fig. 5, it can be observed that before the lockdown and after the lockdown levels of Ozone in Delhi, there is a sharp increment in the concentration of ozone during COVID 19 lockdown (~ 17%) (NASA 2020), the daytime average was in the range of 15–40 μg/m3.",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W3127364011#c4",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "COVID-19 lockdown vs 2019",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "According to a study comparing to the last year, Delhi observed a nearly 40% reduction in PM2.5 during the lockdown (Singh et al. 2020; Mahato et al. 2020).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3127364011#c5",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 in Colombo, Sri Lanka",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 75,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "COVID-19 lockdown vs 2019",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "The National Building Research Organization (NBRO), Colombo recorded about 75% drop in PM2.5, and a 65% drop in PM10 levels were recorded in Sri Lanka compared to the air quality of the past 20 years during COVID-19 lockdown.",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

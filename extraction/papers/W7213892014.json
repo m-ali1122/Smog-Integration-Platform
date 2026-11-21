@@ -1,0 +1,313 @@
+{
+ "openalex_id": "W7213892014",
+ "doi": "10.5194/acp-26-13227-2026",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "ToF-ACSM non-refractory PM2.5, Sonipat",
+   "provider": "IIT Delhi Sonipat campus",
+   "variables": [
+    "organic aerosol",
+    "sulfate",
+    "nitrate",
+    "ammonium",
+    "chloride"
+   ],
+   "kind": "station",
+   "source_group": "other",
+   "spatial": "Sonipat, India",
+   "temporal": {
+    "from": "2023-10-25",
+    "to": "2023-11-15",
+    "resolution": "40 s"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "To address this gap, we measured composition-based PM2.5, defined as non-refractory PM2.5 plus equivalent black carbon, at Sonipat from 25 October to 15 November 2023 using a Time-of-Flight Aerosol Chemical Speciation Monitor and a multi-wavelength Aethalometer."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Aethalometer AE31 black carbon, Sonipat",
+   "provider": "Magee Scientific",
+   "variables": [
+    "equivalent black carbon",
+    "absorption coefficients"
+   ],
+   "kind": "station",
+   "source_group": "other",
+   "spatial": "Sonipat, India",
+   "temporal": {
+    "from": "2023-10-25",
+    "to": "2023-11-15",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Black carbon (BC) mass concentrations were measured using a seven-wavelength Aethalometer (model AE31; Magee Scientific, Berkeley, California, USA),"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Automatic weather station, IIT Delhi Sonipat campus",
+   "provider": "Geonica",
+   "variables": [
+    "temperature",
+    "relative humidity",
+    "wind speed",
+    "wind direction"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Sonipat, India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Meteorological parameters, including temperature, relative humidity, wind speed, and wind direction, were obtained from an automatic weather station (AWS, manufactured by Geonica) installed at the rooftop I-TECH building of IIT Delhi Sonipat Campus."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7213892014#c1",
+   "cause": {
+    "label": "biomass- or solid-fuel combustion",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "equivalent black carbon (eBC)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 78,
+    "unit": "% of eBC burden",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Sonipat, Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2023-10-25",
+    "to": "2023-11-15"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Under the reference absorption Ångström exponent pair, biomass- or solid-fuel-related eBC accounted for approximately 78 % of the campaign-integrated eBC burden, although the quantitative source split was sensitive to the assumed exponents.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W7213892014#c2",
+   "cause": {
+    "label": "northwestern transport from Punjab and Haryana",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "carbonaceous aerosol (regional combustion influence) at Sonipat",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Sonipat, Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2023-10-25",
+    "to": "2023-11-15"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Northwestern transport signatures and co-variation of eBCbb with biomass-burning and solid-fuel organic aerosol indicate an important regional combustion influence.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7213892014#c3",
+   "cause": {
+    "label": "stagnant meteorology with multiphase processing",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "oxygenated organic aerosol",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Sonipat, Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2023-10-25",
+    "to": "2023-11-15"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 12,
+   "quote": "Combustion emissions provide the mass and precursors, while stagnant meteorology and multiphase processing sustain and amplify oxygenated aerosol.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7213892014#c4",
+   "cause": {
+    "label": "shallow boundary layers",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "nocturnal accumulation of traffic-related HOA and eBCff",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "haze episodes, night",
+   "region": {
+    "label": "Sonipat, Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2023-10-25",
+    "to": "2023-11-15"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 14,
+   "quote": "These patterns are evident under both haze and non-haze conditions; however, the amplitude of the nocturnal diurnal contrast is substantially stronger during haze episodes when shallow boundary layers suppress dilution and promote accumulation (Fig. S11).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7213892014#c5",
+   "cause": {
+    "label": "agricultural residue burning in Punjab and Haryana",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "post-monsoon haze over northern India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "northwestern IGP",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Post-monsoon haze events over northern India are strongly influenced by extensive agricultural residue burning in the northwestern IGP, particularly across Punjab and Haryana, and are further reinforced by unfavorable meteorological conditions (Sarkar et al., 2018).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "haze"
+  },
+  {
+   "claim_id": "W7213892014#c6",
+   "cause": {
+    "label": "shallow planetary boundary layers, weak ventilation, stagnant conditions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "pollutant accumulation near the surface",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "northwestern IGP",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "At the same time, shallow planetary boundary layers (PBLs), weak ventilation, and stagnant conditions limit dispersion and enhance pollutant accumulation near the surface (Nair et al., 2007).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7213892014#c7",
+   "cause": {
+    "label": "cold and dry northwesterly winds",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "transport of biomass-burning emissions toward Delhi-NCR",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi-NCR",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Cold and dry northwesterly winds coincide with the post-harvest agricultural cycle, transporting biomass-burning emissions toward Delhi-NCR.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "wind direction",
+   "effect_term": null
+  }
+ ]
+}

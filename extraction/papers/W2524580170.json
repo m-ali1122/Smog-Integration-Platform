@@ -1,0 +1,234 @@
+{
+ "openalex_id": "W2524580170",
+ "doi": "10.5194/acp-17-449-2017",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "HTP aerosol observation network (Ngari, QOMS, Nam Co, SET)",
+   "provider": "ITPCAS / IAP CAS",
+   "variables": [
+    "PM2.5",
+    "TSP",
+    "size-segregated aerosol mass",
+    "meteorology"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Himalayas and Tibetan Plateau, 4 stations",
+   "temporal": {
+    "from": "2011",
+    "to": "2013",
+    "resolution": "hourly / daily"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "To investigate the atmospheric aerosols of the Himalayas and Tibetan Plateau (HTP), an observation network was established within the region’s various ecosystems, including at the Ngari, Qomolangma (QOMS), Nam Co, and Southeastern Tibetan (SET) stations."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MISR AOD, MODIS fine-mode fraction",
+   "provider": "NASA MISR / MODIS",
+   "variables": [
+    "AOD 550 nm",
+    "fine-mode fraction"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": "2011",
+    "to": "2013",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 11,
+   "quote": "Mean MISR AOD (at 550 nm) for 2011–2013 as derived from monthly Level 3 datasets."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2524580170#c1",
+   "cause": {
+    "label": "land cover (barren, grassland, forest)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "surface aerosol mass concentration",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Himalayas and Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2013"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Mass concentrations of these surface atmospheric aerosols were relatively low and varied with land cover, showing a general tendency of Ngari and QOMS (barren sites) > Nam Co (grassland site) > SET (forest site).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2524580170#c2",
+   "cause": {
+    "label": "local geomorphology, mountain-valley breeze circulation and aerosol emissions",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "diurnal variation of fine-aerosol mass",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Himalayas and Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2013"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Diurnal variations in fine-aerosol masses generally displayed a bi-peak pattern at the QOMS, Nam Co and SET stations and a single-peak pattern at the Ngari station, controlled by the effects of local geomorphology, mountain-valley breeze circulation and aerosol emissions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2524580170#c3",
+   "cause": {
+    "label": "mountainous valleys",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "diffusion of local aerosol masses",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Himalayas and Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2013"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 9,
+   "quote": "Higher ratios were found in valleys around the QOMS and SET stations, suggesting a negative impact of mountainous valleys on the diffusion of local aerosol masses.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2524580170#c4",
+   "cause": {
+    "label": "dust",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.1 mass",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 29,
+    "unit": "% of PM2.1 mass",
+    "ci_low": 26,
+    "ci_high": 29,
+    "metric": "percent"
+   },
+   "condition": "Ngari 26%, QOMS 29%",
+   "region": {
+    "label": "Himalayas and Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2013"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Dust aerosol content in PM2.1 samples gave fractions of 26 % at the Ngari station and 29 % at the QOMS station, or ∼2–3 times that of reported results at human-influenced sites.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "dust",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2524580170#c5",
+   "cause": {
+    "label": "land cover change from barren to forest",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "TSP mass and MISR AOD",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Himalayas and Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2013"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 11,
+   "quote": "The integrated results of surface-atmospheric aerosol parameters and atmospheric-column aerosol optical properties yielded spatial distributions that suggested that TSP concentrations and MISR-AOD values decreased as land cover varied from barren land, through grassland, to forest (Fig. 11a).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

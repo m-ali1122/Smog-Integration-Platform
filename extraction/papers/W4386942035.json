@@ -1,0 +1,93 @@
+{
+ "openalex_id": "W4386942035",
+ "doi": "10.5194/acp-23-10439-2023",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MODIS Terra Level-3 AOD",
+   "provider": "NASA",
+   "variables": [
+    "AOD 550 nm"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Hindu Kush Himalaya, 1 deg",
+   "temporal": {
+    "from": "2001",
+    "to": "2020",
+    "resolution": "monthly"
+   },
+   "url_or_doi": "https://giovanni.gsfc.nasa.gov",
+   "page": 2,
+   "quote": "For aerosol information we used monthly mean satellite aerosol optical depth (AOD) at 1 × 1◦resolution from the MODIS Terra level-3 dark-target and deep-blue retrievals at 550 nm wavelength for 2001–2020 (https://giovanni.gsfc.nasa.gov, last access: 1 March 2022)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ECHAM6-HAMMOZ ensemble simulations (COVID vs control)",
+   "provider": null,
+   "variables": [
+    "AOD",
+    "BC in snow",
+    "snowmelt",
+    "meteorology"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Hindu Kush Himalaya and Tibetan Plateau",
+   "temporal": {
+    "from": "2020-03",
+    "to": "2020-05",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "We used global simulations with the chemistry–climate model ECHAM6-HAMMOZ (Schultz et al., 2018; Tegen et al., 2019), updated with an improved BC-in-snow parametrization (Huang, 2018), in order to contrast the 2020 COVID-19 (COVID) with the typical, unchanged (control, CTL) air pollution conditions."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4386942035#c1",
+   "cause": {
+    "label": "COVID-19 lockdown emission reductions",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "aerosol optical depth over the Hindu Kush Himalaya",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -18.8,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "May 2020 (April: -5.6 +/- 3.3 %)",
+   "region": {
+    "label": "Hindu Kush Himalaya",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-04",
+    "to": "2020-05"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "measurements, which also show a reduction in AOD in April (−5.6 ± 3.3 %) and May (−18.8 ± 7.2 %) 2020 compared to the mean over the last 20 years (Fig. 2a).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol optical depth"
+  }
+ ]
+}

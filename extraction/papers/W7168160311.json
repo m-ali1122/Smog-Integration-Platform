@@ -1,0 +1,353 @@
+{
+ "openalex_id": "W7168160311",
+ "doi": "10.1007/s10661-026-15679-2",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "AE33 Aethalometer BC measurements (STUB-BURN campaign)",
+   "provider": "Magee Scientific AE33",
+   "variables": [
+    "black carbon",
+    "absorption at 7 wavelengths"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Khera Village, Punjab (30.604312, 76.489195)",
+   "temporal": {
+    "from": "2023-10-27",
+    "to": "2023-11-18",
+    "resolution": "1 minute"
+   },
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "Black carbon (BC) measurements were conducted with a seven-wavelength Aethalometer (AE33; Magee Scientific®), which provides real-time data based on differential optical absorption."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Xact 625i ambient metals monitor",
+   "provider": "Cooper Environmental",
+   "variables": [
+    "PM2.5 elemental composition"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Khera Village, Punjab",
+   "temporal": {
+    "from": "2023-10-27",
+    "to": "2023-11-18",
+    "resolution": "30 min"
+   },
+   "url_or_doi": null,
+   "page": 10,
+   "quote": "The real-time elemental composition of PM2.5 was analysed using the Xact 625i ambient metals monitor (Cooper Environmental®), which provides high-resolution, time-resolved measurements."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "HYSPLIT forward trajectories with GDAS meteorology",
+   "provider": "NOAA ARL",
+   "variables": [
+    "72-h forward air-parcel trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "Punjab and Haryana to IGP",
+   "temporal": {
+    "from": "2023-10",
+    "to": "2023-11",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 14,
+   "quote": "The trajectories were computed at a height of 100 m above mean sea level (amsl) using the Hybrid Single-Particle Lagrangian Integrated Trajectory (HYSPLIT) model, developed by the National Oceanic and Atmospheric Administration (NOAA) Air Resources Laboratory (ARL), with Global Data Assimilation System (GDAS) meteorological data as input."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "NASA FIRMS active fire data",
+   "provider": "NASA FIRMS",
+   "variables": [
+    "active fires"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab and Haryana",
+   "temporal": {
+    "from": "2023-10",
+    "to": "2023-11",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "However, the NASA FIRMS data confirmed bb in other parts of Punjab and Haryana."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7168160311#c1",
+   "cause": {
+    "label": "biomass (crop residue) burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "black carbon (Aethalometer model share)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 48.5,
+    "unit": "% of BC",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Khera Village, Punjab",
+    "country_iso3": "IND",
+    "lat": 30.604312,
+    "lon": 76.489195
+   },
+   "period": {
+    "from": "2023-10-27",
+    "to": "2023-11-18"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 20,
+   "quote": "In spite of the sampling being done in the middle of the agricultural fields during the bb activities, the ff combustion contributed 51.5% and bb contributed 48.5% to the total BC.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W7168160311#c2",
+   "cause": {
+    "label": "biomass burning (PMF factor)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "black carbon (PMF share)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 47.7,
+    "unit": "% of BC",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Khera Village, Punjab",
+    "country_iso3": "IND",
+    "lat": 30.604312,
+    "lon": 76.489195
+   },
+   "period": {
+    "from": "2023-10-27",
+    "to": "2023-11-18"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 22,
+   "quote": "Biomass burning was identified as the predominant source of BC, contributing 47.7% of the total BC concentration.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W7168160311#c3",
+   "cause": {
+    "label": "intensity of biomass-burning events",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "black carbon concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 14.5,
+    "unit": "ug/m3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "phase 1 (Oct 27-Nov 9) vs phase 2",
+   "region": {
+    "label": "Khera Village, Punjab",
+    "country_iso3": "IND",
+    "lat": 30.604312,
+    "lon": 76.489195
+   },
+   "period": {
+    "from": "2023-10-27",
+    "to": "2023-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 16,
+   "quote": "During phase 1, bb events were notably intense at the sampling site in comparison to phase 2, resulting in very high BC concentration. Specifically, the BC concentration during phase 1 averaged at 14.5 µg/m³. In contrast, during phase 2, the intensity of bb events was very minimal, reflected in a decrease in BC concentration to an average of 9.7 µg/m³.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W7168160311#c4",
+   "cause": {
+    "label": "rainfall (wet deposition)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "black carbon concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Khera Village, Punjab",
+    "country_iso3": "IND",
+    "lat": 30.604312,
+    "lon": 76.489195
+   },
+   "period": {
+    "from": "2023-10-27",
+    "to": "2023-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 16,
+   "quote": "The 24-hour averaged BC concentration varied from 6.2 – 17.3 µg/m3, reaching its lowest level on November 10th. This decrease can be attributed to rainfall on that day, which facilitated wet deposition, effectively reducing BC levels in the region.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W7168160311#c5",
+   "cause": {
+    "label": "well-developed planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "biomass-burning black carbon (daytime)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "daytime",
+   "region": {
+    "label": "Khera Village, Punjab",
+    "country_iso3": "IND",
+    "lat": 30.604312,
+    "lon": 76.489195
+   },
+   "period": {
+    "from": "2023-10-27",
+    "to": "2023-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 25,
+   "quote": "This reduction during daytime is associated with a well-developed planetary boundary layer height (PBLH), which enhances vertical mixing and dispersion of pollutants.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W7168160311#c6",
+   "cause": {
+    "label": "decreasing PBLH and increased atmospheric stability",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "biomass-burning black carbon (evening)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "evening",
+   "region": {
+    "label": "Khera Village, Punjab",
+    "country_iso3": "IND",
+    "lat": 30.604312,
+    "lon": 76.489195
+   },
+   "period": {
+    "from": "2023-10-27",
+    "to": "2023-11-18"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 25,
+   "quote": "In the evening, as the PBLH decreases and atmospheric stability increases, BCBB concentrations rise, reaching a 12 µg/m3 peak at 20:00 hours.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W7168160311#c7",
+   "cause": {
+    "label": "northwesterly flow from Punjab/Haryana crop-residue burning regions",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "transport of smoke to IGP and Delhi",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain and Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2023-10",
+    "to": "2023-11"
+   },
+   "study_design": "other",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 15,
+   "quote": "The forward trajectories clearly indicate that air parcels originating over the crop-residue burning regions of Punjab and Haryana were frequently transported towards IGP and the Delhi megacity during the study period.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  }
+ ]
+}

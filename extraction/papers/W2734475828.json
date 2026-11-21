@@ -1,0 +1,437 @@
+{
+ "openalex_id": "W2734475828",
+ "doi": "10.5194/acp-18-11949-2018",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "SusKat-ABC in situ O3 and CO (Bode, Nainital, Pantnagar)",
+   "provider": "SusKat-ABC",
+   "variables": [
+    "O3",
+    "CO",
+    "temperature",
+    "RH",
+    "wind"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Bode (Nepal), Nainital, Pantnagar (India)",
+   "temporal": {
+    "from": "2012-12",
+    "to": "2013-06",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "This study provides information about the regional distribution of ozone and some precursor gases using simultaneous in situ measurements from a SusKat-ABC supersite at Bode, Nepal, and two Indian sites: a high-altitude site, Nainital, located in the central Himalayan region and a low-altitude site, Pantnagar, located in the Indo-Gangetic Plain (IGP)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MODIS MCD14ML fire product",
+   "provider": "NASA",
+   "variables": [
+    "fire counts"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "1 km",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The fire locations during the springtime biomass burning are used from monthly MODIS collection 6, level 2 (combined Aqua and Terra) global monthly fire product mcd14ml at 1 km resolution (Giglio, 2010)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GFED v4 biomass burning emissions",
+   "provider": "GFED",
+   "variables": [
+    "CO fire emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "0.25 deg",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The biomass burning emissions of CO were estimated using Global Fire Emissions Database (GFED) version 4 datasets."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "OMI OMNO2d tropospheric NO2",
+   "provider": "NASA",
+   "variables": [
+    "tropospheric NO2 column"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "In this study, the Ozone Monitoring Instrument (OMI) level 3 daily tropospheric column amount NO2 data product OMNO2d (cloud screened at 30 %) at 0.25◦× 0.25◦resolution is used to generate spatial maps during biomass burning periods."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "AIRS+AMSU AIRX3STD v006",
+   "provider": "NASA",
+   "variables": [
+    "O3",
+    "CO",
+    "RH profiles"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "In this study the vertical profiles of ozone, CO and relative humidity (RH) from the AIRS + AMSU joint data product (AIRX3STD v006) at 1◦spatial resolution are used to understand stratosphere–troposphere transport phenomena during January–May 2013."
+  },
+  {
+   "dataset_id": "d6",
+   "name": "MERRA-2 potential vorticity",
+   "provider": "NASA GMAO",
+   "variables": [
+    "Ertel potential vorticity"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "In this study Ertel potential vorticity data from this reanalysis are used and more details can be found in Gelaro et al. (2017)."
+  },
+  {
+   "dataset_id": "d7",
+   "name": "HYSPLIT with GDAS meteorology",
+   "provider": "NOAA",
+   "variables": [
+    "backward trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The high-resolution (0.5◦× 0.5◦) meteorological fields from the Global Data Assimilation System (GDAS) are used to generate 5-day backward trajectories over Bode."
+  },
+  {
+   "dataset_id": "d8",
+   "name": "WRF-Chem v3.5.1",
+   "provider": null,
+   "variables": [
+    "O3",
+    "CO",
+    "NOx",
+    "OH",
+    "boundary layer"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Nepal 3 km nested",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "WRF-Chem version 3.5.1 with two nested domains was used for this simulation."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2734475828#c1",
+   "cause": {
+    "label": "CO",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.82,
+    "unit": "r2",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter (January)",
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "The hourly mean ozone and CO levels showed a strong negative correlation during winter (r2 = 0.82 in January and r2 = 0.71 in February), but this negative correlation gradually becomes weaker, with the lowest value in May (r2 = 0.12).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "carbon monoxide",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2734475828#c2",
+   "cause": {
+    "label": "crop residue burning in northwestern IGP",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "ozone and CO at Bode and Nainital",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "first week of May 2013",
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "We show that regional pollution resulting from agricultural crop residue burning in northwestern IGP led to simultaneous increases in O3 and CO levels at Bode and Nainital during the first week of May 2013.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2734475828#c3",
+   "cause": {
+    "label": "regional transport",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "springtime ozone in Kathmandu Valley",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "spring",
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "The lower CO levels during spring suggest that regional transport also contributes appreciably to springtime ozone enhancement in the Kathmandu Valley on top of the local in situ ozone production.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2734475828#c4",
+   "cause": {
+    "label": "poor mixing and shallower boundary layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "winter CO levels",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-06"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 9,
+   "quote": "The higher values of CO during the winter season can be attributed to an increase in its emissions (domestic and garbage burning to keep warm in the winter season) and their inefficient dilution due to poor mixing and a shallower boundary layer (Mues et al., 2018).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W2734475828#c5",
+   "cause": {
+    "label": "westerly winds",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "daytime CO in the valley",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "afternoon",
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "During daytime the emissions are countered by the boundary layer evolution and dynamic processes such as flushing of CO and other pollutants by westerly winds (Figs. 1 and 3) blowing eastwards across the mountain passes in the valley throughout the afternoon.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W2734475828#c6",
+   "cause": {
+    "label": "higher wind speeds and advection before evening",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "evening CO mixing ratio",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 30,
+    "unit": "%",
+    "ci_low": 30,
+    "ci_high": 50,
+    "metric": "percent"
+   },
+   "condition": "19:00-20:00 vs morning",
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Due to relatively higher wind speeds and associated advection before the evening hours, the CO mixing ratios at 19:00–20:00 are about 30–50 % lower than for the morning hours.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W2734475828#c7",
+   "cause": {
+    "label": "increase in fire counts",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "ozone and CO mixing ratios at Bode",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "April and May 2013 fire events",
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "During both the periods a prior increase in fire counts was observed, which is followed by higher levels of ozone and CO mixing ratios.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2734475828#c8",
+   "cause": {
+    "label": "monsoon onset (arrival of cleaner oceanic air)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "noontime ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "June",
+   "region": {
+    "label": "Kathmandu Valley, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "The noontime ozone level comes down to about 46 ppbv in June, which is mainly due to the beginning of the monsoon season, which is characterized by the arrival of cleaner air from the oceanic regions of the Bay of Bengal, the Arabian Sea and the Indian Ocean.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

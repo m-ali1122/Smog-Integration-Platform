@@ -1,0 +1,406 @@
+{
+ "openalex_id": "W3194131981",
+ "doi": "10.1016/j.envint.2021.106818",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "In situ ground-based air quality stations (63 cities, 25 countries)",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "PM10",
+    "PMC",
+    "NO2",
+    "SO2",
+    "NOx",
+    "CO",
+    "O3"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "63 cities, 25 countries",
+   "temporal": {
+    "from": "2015",
+    "to": "2020-09",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The analysis is based on in situ ground-based air quality observations at over 540 traffic, background and rural stations, from 63 cities and covering 25 countries over seven geographical regions of the world."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ERA5 reanalysis",
+   "provider": "ECMWF",
+   "variables": [
+    "2-m temperature",
+    "precipitation rate",
+    "10-m wind speed"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": {
+    "from": "2015",
+    "to": "2020",
+    "resolution": "monthly anomalies"
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "We used ERA5 meteorological reanalyses (Hersbach et al., 2020) to examine the impact of meteorological conditions on the air quality by computing global monthly mean anomalies of meteorological variables between the 2020 lockdown periods and their corresponding means in 2015–2019 (BAU)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Mobility data (Apple, Google, Waze, Baidu)",
+   "provider": null,
+   "variables": [
+    "mobility change (%)"
+   ],
+   "kind": "survey",
+   "source_group": "other",
+   "spatial": "cities",
+   "temporal": {
+    "from": "2020-02-15",
+    "to": "2020-09",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "full lockdown period: Apple driving, Google retail, Waze and Baidu."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3194131981#c1",
+   "cause": {
+    "label": "people's mobility reductions (lockdown)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "NO2 and NOx concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "We observed a positive correlation between the reductions in NO2 and NOx concentrations and peoples’ mobility for most cities.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W3194131981#c2",
+   "cause": {
+    "label": "COVID-19 full lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "mean NO2",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 70,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2020",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "we observed decreases of up to about 70% in mean NO2 and between 30% and 40% in mean PM2.5 concentrations over 2020 full lockdown compared to the same period in 2015–2019.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W3194131981#c3",
+   "cause": {
+    "label": "COVID-19 full lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "mean PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 30,
+    "unit": "%",
+    "ci_low": 30,
+    "ci_high": 40,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2020",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "we observed decreases of up to about 70% in mean NO2 and between 30% and 40% in mean PM2.5 concentrations over 2020 full lockdown compared to the same period in 2015–2019.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3194131981#c4",
+   "cause": {
+    "label": "long-range transport of African dust and/or biomass burning",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 in Spanish cities during lockdown",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Spain",
+    "country_iso3": "ESP",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "However, PM2.5 exhibited complex signals, even within the same region, with increases in some Spanish cities, attributed mainly to the long-range transport of African dust and/or biomass burning (corroborated with the analysis of NO2/CO ratio).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3194131981#c5",
+   "cause": {
+    "label": "secondary PM formation",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "PM2.5 in Chinese cities during lockdown",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "Some Chinese cities showed similar increases in PM2.5 during the lockdown periods, but in this case, it was likely due to secondary PM formation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3194131981#c6",
+   "cause": {
+    "label": "COVID-19 full lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "mean PM10 in South Asia (India)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 42,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia (India)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 17,
+   "quote": "On a regional basis South Asia (India) showed the largest decrease in mean PM10 concentrations (42%) during 2020 full lockdown period compared to the same period mean for 2015–2019.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W3194131981#c7",
+   "cause": {
+    "label": "biomass burning events",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "CO concentration (even during lockdown)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2020",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 22,
+   "quote": "However, when examining biomass burning events (e.g., forests, solid fuel and waste), our analysis shows that CO concentration —even during lockdown periods— can exhibit an increase, highlighting the importance of sources that are often neglected when considering air quality in urban areas.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W3194131981#c8",
+   "cause": {
+    "label": "surface-based reduction of vehicular traffic",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "NO2 (urban)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 22,
+   "quote": "Analysis of different station types revealed that while the changes in NO2 were driven mainly by reductions in on-road traffic, the urban background played a crucial role in the case of secondary species (PM2.5 and O3).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W3194131981#c9",
+   "cause": {
+    "label": "regional origin and meteorological conditions, NH3 and VOC precursor emissions",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "secondary pollutants (PM2.5 and O3) increase",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 22,
+   "quote": "Secondary air pollutants have a major regional origin and might increase due to specific meteorological conditions, high regional emissions of precursors, such as NH3 and VOCs, or changes in the VOCs/ NOx regimes and the oxidising atmospheric capacity.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3194131981#c10",
+   "cause": {
+    "label": "lockdown restrictions (traffic reduction)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM concentrations below WHO guidelines",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 22,
+   "quote": "This study also indicates that measures as implemented during the lockdown phases would not be effective on the short term or on their own to decrease PM concentrations below the WHO guidelines, especially for China, India, South Korea, South America and for some European hotspots.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

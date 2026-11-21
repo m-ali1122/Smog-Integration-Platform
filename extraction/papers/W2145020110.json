@@ -1,0 +1,257 @@
+{
+ "openalex_id": "W2145020110",
+ "doi": "10.5094/apr.2011.020",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Gent stacked filter sampler PM data (Dhaka, Mumbai, Islamabad, Colombo)",
+   "provider": "BAEC, BARC, PINSTECH, AEA with Clarkson University",
+   "variables": [
+    "fine/coarse PM mass",
+    "black carbon",
+    "elemental concentrations",
+    "soil",
+    "smoke"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Dhaka, Navi Mumbai, Nilore (Islamabad), Colombo",
+   "temporal": {
+    "from": "2002-01",
+    "to": "2007-12",
+    "resolution": "24-h samples at least weekly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "All the four countries collected samples use the Gent stacked filter sampler (Hopke et al., 1997), which is capable of collecting air particulate samples in coarse (2.5–10 μm) and fine (<2.5 μm) size fractions."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "NOAA HYSPLIT-4 back trajectories with archived reanalysis",
+   "provider": "NOAA ARL",
+   "variables": [
+    "air mass back trajectories (up to 240 h)"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "four receptor sites",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The NOAA Hybrid Single Particle Lagrangian Integrated Trajectory (HYSPLIT–4) (Draxler and Rolph, 2003) model was used to calculate the air mass backward trajectories for those days when fine particles were sampled."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2145020110#c1",
+   "cause": {
+    "label": "agricultural fires in northern India",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "peak smoke concentrations in Bangladesh (November 2003)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.73,
+    "lon": 90.4
+   },
+   "period": {
+    "from": "2003-11",
+    "to": "2003-11"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "It was also seen that the peak concentrations of smoke observed in Bangladesh during November 2003 is likely due to agricultural fires in northern India during that period",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "smoke"
+  },
+  {
+   "claim_id": "W2145020110#c2",
+   "cause": {
+    "label": "long-range transport of desert dust",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "high fine soil concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003-02",
+    "to": "2003-02"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "Therefore, it can be concluded that the high fine soil contribution is most likely due to long–range transport of the desert dust from these regions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "dust"
+  },
+  {
+   "claim_id": "W2145020110#c3",
+   "cause": {
+    "label": "western India sources",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "smoke signature at Islamabad",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Islamabad",
+    "country_iso3": "PAK",
+    "lat": 33.37,
+    "lon": 73.06
+   },
+   "period": {
+    "from": "2003-11",
+    "to": "2003-11"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "For Pakistan, the source regions of smoke signature are west part of India and Kagakhantan and travels about 800 km to 2 200 km to reach at Islamabad.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "smoke"
+  },
+  {
+   "claim_id": "W2145020110#c4",
+   "cause": {
+    "label": "meteorologically stable, cloud-free winter monsoon (dry season) conditions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "air quality problem (haze)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter monsoon, dry season",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2002",
+    "to": "2007"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "From this study, it was observed that the air quality problem is largest during the winter monsoon (the dry season) in meteorologically stable and cloud free atmospheric conditions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "haze"
+  },
+  {
+   "claim_id": "W2145020110#c5",
+   "cause": {
+    "label": "absence of rain in the winter monsoon",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "airborne pollutants",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter monsoon",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "other",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 5,
+   "quote": "The cloud is associated with the winter monsoon (November/December to April) during which there is no rain to wash pollutants from the air.",
+   "is_own_finding": true,
+   "dataset_ids": [],
+   "cause_term": "precipitation amount",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2145020110#c6",
+   "cause": {
+    "label": "soot (black carbon) loading increase",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "monsoon rainfall over South Asia",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 25,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "For South Asia, general circulation climate models (GCMs) simulations suggest that a two–to three–fold increase in soot loading is sufficient to substantially weaken the monsoon circulation, decrease rainfall by more than 25% and increase drought frequency significantly (Menon et al., 2002).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "black carbon",
+   "effect_term": "precipitation amount"
+  }
+ ]
+}

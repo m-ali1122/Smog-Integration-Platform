@@ -1,0 +1,156 @@
+{
+ "openalex_id": "W4416149245",
+ "doi": "10.1038/s41598-025-23307-1",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Oceansat-3 OCM AOD (SAER algorithm)",
+   "provider": "ISRO Space Applications Centre",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "South Asia, 770 m",
+   "temporal": {
+    "from": "2023-11-01",
+    "to": "2023-11-15",
+    "resolution": "alternate days"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "OCM retrievals, produced using the Space Applications Center AErosol Retrieval (SAER) algorithm, have a theoretical uncertainty of ±(0.06 + 0.26 × AOD) over land19."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "PM2.5 monitoring network (CPCB, IITM, AirNow)",
+   "provider": "CPCB / IITM / US Embassies AirNow",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "258 urban sites, India",
+   "temporal": {
+    "from": "2023-11-01",
+    "to": "2023-11-15",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "PM₂.₅ measurements from 258 monitoring sites, located in urban centers across India, are collected by the Central Pollution Control Board (CPCB), IITM, and the US Embassies’ AirNow program."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "FINN open biomass burning emissions",
+   "provider": null,
+   "variables": [
+    "open biomass burning PM2.5 emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "India",
+   "temporal": {
+    "from": "2023-11",
+    "to": "2023-11",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "For context, the spatial pattern of open-biomass-burning PM₂.₅ emissions used in the model (FINN) during the study period is shown in Supplementary Fig. S2 (PM₂.₅ emission flux from fires, averaged over 13 days)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "IITM-GFS meteorological analysis and forecasts",
+   "provider": "IITM",
+   "variables": [
+    "meteorological initial and boundary conditions"
+   ],
+   "kind": "model_output",
+   "source_group": "weather",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The meteorological initial and boundary conditions were derived from the analysis and forecast product of the Indian Institute of Tropical Meteorology-Global Forecasting System (IITM-GFS, T1534)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4416149245#c1",
+   "cause": {
+    "label": "unfavourable meteorology",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 pollution",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "Widespread PM₂.₅ pollution—linked to vehicular, industrial, and agricultural sources—is often exacerbated by unfavourable meteorology3–5 posing serious environmental and public health risks.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4416149245#c2",
+   "cause": {
+    "label": "OCM AOD data assimilation",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "PM2.5 forecast bias in WRF-Chem",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 30,
+    "unit": "%",
+    "ci_low": 30,
+    "ci_high": 70,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2023-11-01",
+    "to": "2023-11-15"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "AOD assimilation, evaluated over the period 01–15 November 2023, leads to substantial improvements in model accuracy, reducing PM₂.₅ biases by 30–70% and lowering root mean square error (RMSE) across critical regions such as Delhi, Punjab, Bihar, and West Bengal.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

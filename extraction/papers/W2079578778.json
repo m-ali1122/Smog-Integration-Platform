@@ -1,0 +1,191 @@
+{
+ "openalex_id": "W2079578778",
+ "doi": "10.5194/acp-15-363-2015",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem with VBS (WRF-FIRE and WRF-NOFIRE simulations)",
+   "provider": null,
+   "variables": [
+    "PM10",
+    "POA",
+    "SOA",
+    "CO",
+    "AOD"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Sumatra and Singapore",
+   "temporal": {
+    "from": "2006-07",
+    "to": "2006-10",
+    "resolution": "90 s timestep"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We modeled a large ﬁre-induced haze episode in 2006 stemming mostly from Indonesia using the Weather Research and Forecasting model coupled with chemistry (WRF-Chem)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "GFED3 biomass burning emissions",
+   "provider": "Global Fire Emissions Database",
+   "variables": [
+    "daily biomass burning emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "Sumatra",
+   "temporal": {
+    "from": "2006-07",
+    "to": "2006-10",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The daily biomass burning emissions were taken from Global Fire Emissions Database (GFED3) (van der Werf et al., 2010; Mu et al., 2011) and the emission factors for the volatile organic compounds (VOCs) as well as for the primary aerosol parti-"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Singapore NEA PM10 monitoring (five urban stations)",
+   "provider": "Singapore National Environment Agency",
+   "variables": [
+    "PM10"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Singapore",
+   "temporal": {
+    "from": "2006-07",
+    "to": "2006-10",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The PM10 observations were the av- eraged values of ﬁve urban ambient air quality stations lo- cated in different parts of Singapore and monitored by Sin- gapore’s National Environment Agency."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2079578778#c1",
+   "cause": {
+    "label": "biomass and peat burning in Sumatra",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "ambient PM10 in Singapore",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 21,
+    "unit": "% of PM10 mass",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Singapore",
+    "country_iso3": "SGP",
+    "lat": 1.35,
+    "lon": 103.82
+   },
+   "period": {
+    "from": "2006-07",
+    "to": "2006-10"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Our results show that about 21 % of the total mass loading of ambient PM10 during the July–October study period in Singapore was due to biomass and peat burning in Sumatra, but this contribution increased during high burning periods.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W2079578778#c2",
+   "cause": {
+    "label": "biomass burning in Sumatra",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "total aerosol concentration in Singapore",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 48,
+    "unit": "% of aerosol",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "2-week period in October, most intense smoke",
+   "region": {
+    "label": "Singapore",
+    "country_iso3": "SGP",
+    "lat": 1.35,
+    "lon": 103.82
+   },
+   "period": {
+    "from": "2006-07",
+    "to": "2006-10"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "We showed that 21 % of the total aerosol concentration was due to biomass burning occurring in Sumatra during the 4-month period of the simulation, and 48 % when focusing on a 2-week period in October when smoke reaching Singapore was most intense.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W2079578778#c3",
+   "cause": {
+    "label": "anthropogenic emissions and weak recirculating winds",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "aerosol concentration in Singapore",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "second half of October 2006",
+   "region": {
+    "label": "Singapore",
+    "country_iso3": "SGP",
+    "lat": 1.35,
+    "lon": 103.82
+   },
+   "period": {
+    "from": "2006-07",
+    "to": "2006-10"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "The high aerosol concentration during this period can be explained by the fact that from 13 October to the end of the simulation the wind regime showed quite low intensities and a recirculation of the wind pattern, resulting in an accumulation of anthropogenic pollution over Singapore.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "aerosol"
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "openalex_id": "W7220908535",
+ "doi": "10.1007/s11270-026-10037-x",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB ground PM2.5",
+   "provider": "Central Pollution Control Board",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Northwest India, 76 stations",
+   "temporal": {
+    "from": "2022",
+    "to": "2023",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 10,
+   "quote": "We have estimated PM2.5 for northwest India from 2022 to 2023 using ground observations from the CPCB archive."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MAIAC AOD (MCD19A2)",
+   "provider": "NASA",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "1 km",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 11,
+   "quote": "The MAIAC AOD is the total extinction of sunlight by aerosol suspended in the atmosphere, an important parameter in the MCD19A2 product."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "ERA5 reanalysis",
+   "provider": "ECMWF",
+   "variables": [
+    "2 m temperature",
+    "dew point",
+    "surface pressure",
+    "total precipitation",
+    "10 m wind",
+    "surface net solar radiation"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "Northwest India",
+   "temporal": null,
+   "url_or_doi": "https://cds.climate.copernicus.eu/",
+   "page": 12,
+   "quote": "These meteorological variables were downloaded from the European Center for Medium-Range Weather Forecasts (https://cds.climate.copernicus.eu/), ERA5 reanalysis data (Mandal et al., 2020; Muñoz-Sabater et al., 2021), by using the Google Earth Engine (GEE)"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7220908535#c1",
+   "cause": {
+    "label": "total precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.104,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Northwest India",
+    "country_iso3": "IND",
+    "lat": 27.0,
+    "lon": 75.0
+   },
+   "period": {
+    "from": "2022",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 18,
+   "quote": "Simultaneously, total precipitation was negatively correlated with AOD (r ≈ -0.221) and PM2.5 (r ≈ -0.104), implying that higher precipitation tends to reduce aerosol and particulate matter concentrations through wet deposition.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7220908535#c2",
+   "cause": {
+    "label": "total precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol optical depth",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.221,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Northwest India",
+    "country_iso3": "IND",
+    "lat": 27.0,
+    "lon": 75.0
+   },
+   "period": {
+    "from": "2022",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 18,
+   "quote": "Simultaneously, total precipitation was negatively correlated with AOD (r ≈ -0.221) and PM2.5 (r ≈ -0.104), implying that higher precipitation tends to reduce aerosol and particulate matter concentrations through wet deposition.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W7220908535#c3",
+   "cause": {
+    "label": "air temperature at 2 m",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.512,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Northwest India",
+    "country_iso3": "IND",
+    "lat": 27.0,
+    "lon": 75.0
+   },
+   "period": {
+    "from": "2022",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 18,
+   "quote": "The temperature at 2m, negatively correlated with PM2.5 (r ≈ -0.512), was also a key factor affecting aerosols' dispersion and atmospheric transformation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7220908535#c4",
+   "cause": {
+    "label": "aerosol optical depth",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.601,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Northwest India",
+    "country_iso3": "IND",
+    "lat": 27.0,
+    "lon": 75.0
+   },
+   "period": {
+    "from": "2022",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 18,
+   "quote": "A positive correlation between PM2.5 and AOD (r ≈ 0.601) indicated that AOD, a measure of aerosol load in the atmosphere, could be a relevant predictor for PM2.5 estimation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "aerosol optical depth",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7220908535#c5",
+   "cause": {
+    "label": "surface net solar radiation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "Random Forest feature importance (rank 1)",
+   "region": {
+    "label": "Northwest India",
+    "country_iso3": "IND",
+    "lat": 27.0,
+    "lon": 75.0
+   },
+   "period": {
+    "from": "2022",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 25,
+   "quote": "In Figure 8, within the RF model, surface net solar radiation (ranked 1st) was the most significant predictor that played a critical role in influencing atmospheric photochemical reactions that led to the formation of secondary pollutants, contributing to elevated PM2.5 levels.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

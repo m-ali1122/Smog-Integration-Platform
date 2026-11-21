@@ -1,0 +1,256 @@
+{
+ "openalex_id": "W4220663560",
+ "doi": "10.1007/s10661-022-09916-7",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Temtop Airing 1000 particle detector",
+   "provider": null,
+   "variables": [
+    "PM2.5 concentration",
+    "AQI"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Islamabad, Karachi, Lahore, Peshawar",
+   "temporal": {
+    "from": "2020-01-01",
+    "to": "2020-06-30",
+    "resolution": "daily (peak hours 08:00-18:00)"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The PM2.5 concentration levels were measured using a lightweight, portable and cost-effective “Temtop Airing 1000” particle detector with a measurement range of 0–999 μg⋅m−3 and a resolution of 0.1 µg⋅m−3."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MERRA-2 (AOD assimilation, PM2.5 surface mass)",
+   "provider": "NASA GMAO",
+   "variables": [
+    "AOD 550 nm",
+    "dust surface mass concentration PM2.5"
+   ],
+   "kind": "reanalysis",
+   "source_group": "aq_model",
+   "spatial": "Pakistan",
+   "temporal": {
+    "from": "2019-01-01",
+    "to": "2020-06-30",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "We assimilated AOD by MERRA-2 for PM2.5 estimation over the grid reference of Pakistan (Acker & Leptoukh, 2007)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4220663560#c1",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "AQI of PM2.5 in Islamabad, Karachi, Lahore, Peshawar",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "Islamabad, lockdown vs Jan-Feb 2020 (142 ± 55, 131 ± 53)",
+   "region": {
+    "label": "Islamabad",
+    "country_iso3": "PAK",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-21",
+    "to": "2020-05-15"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "Nevertheless, during the COVID-19 pandemic lockdown period (March 21, 2020 to May 15, 2020) in the next 3 months, the AQI levels were markedly reduced to 82 ± 34, 77 ± 32, and 81 ± 34, respectively, which are considerably low levels of AQI.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220663560#c2",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "AQI of PM2.5 in Lahore",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.34
+   },
+   "period": {
+    "from": "2020-03-21",
+    "to": "2020-05-15"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "During the COVID-19 pandemic lockdown period (March 21, 2020 to May 15, 2020), the city has been reported with 97 ± 40, 83 ± 35, and 103 ± 42 points of AQI.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220663560#c3",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 surface mass concentration (MERRA-2) over Pakistan",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 8.16,
+    "unit": "1e-9 kg m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "max of map scale, H1 2020 vs H1 2019",
+   "region": {
+    "label": "Pakistan",
+    "country_iso3": "PAK",
+    "lat": 30.4,
+    "lon": 69.3
+   },
+   "period": {
+    "from": "2020-01-01",
+    "to": "2020-06-30"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "Therefore, the maximum PM2.5 concentration was clearly reduced by 8.16 × 10−9 kg⋅m−3 in the first semester of 2020, which corresponds to the period of taking strong measures against COVID-19, compared to the same semester in 2019.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220663560#c4",
+   "cause": {
+    "label": "lifting of public transport ban and reopening of industries after lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "AQI of PM2.5 (post-lockdown rise)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Pakistan",
+    "country_iso3": "PAK",
+    "lat": 30.4,
+    "lon": 69.3
+   },
+   "period": {
+    "from": "2020-05-16",
+    "to": "2020-06-15"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 6,
+   "quote": "This noticeable increase is ascribed to the lifting of the ban on public transportation and the re-opening of all machinery and industries on the occasion of Eid-ul-Fitar (i.e., a religious ceremony of Muslims).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220663560#c5",
+   "cause": {
+    "label": "travel limits on public transportation",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "AQI of PM2.5 in Islamabad",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Islamabad",
+    "country_iso3": "PAK",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "In Islamabad, the lowest level (85 points) of PM2.5 was recorded in March 2020  (WAQIN, 2020), attributed to the travel limits imposed by the local authority on public transportation.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220663560#c6",
+   "cause": {
+    "label": "zero emissions from industries, vehicles, airplanes during restrictions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration in Pakistan cities",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Pakistan",
+    "country_iso3": "PAK",
+    "lat": 30.4,
+    "lon": 69.3
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Most cities of the country were observed with a reduced concentration of PM2.5 (i.e., the atmospheric particulate matter (PM), which has a diameter of less than 2.5 μm), due to the zero-emission factor of industries, vehicles, airplanes, and other machinery run on fossil fuels (WAQIN, 2020).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

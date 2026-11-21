@@ -1,0 +1,124 @@
+{
+ "openalex_id": "W7167260167",
+ "doi": "10.1007/s43621-026-04005-y",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "World Bank World Development Indicators (electricity consumption, renewable electricity, health indicators)",
+   "provider": "World Bank",
+   "variables": [
+    "electricity consumption per capita",
+    "renewable electricity output share",
+    "life expectancy",
+    "under-5 mortality"
+   ],
+   "kind": "other",
+   "source_group": "other",
+   "spatial": "8 South Asian countries",
+   "temporal": {
+    "from": "1990",
+    "to": "2022",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Electricity consumption (EC), measured in kilowatt-hours per capita, is sourced from the World Bank World Development Indicators (WDI) database."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "WHO Global Health Observatory PM2.5 exposure",
+   "provider": "WHO",
+   "variables": [
+    "annual mean PM2.5 exposure"
+   ],
+   "kind": "other",
+   "source_group": "other",
+   "spatial": "8 South Asian countries",
+   "temporal": {
+    "from": "1990",
+    "to": "2022",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "PM2.5 air pollution (AP), measured as the annual mean exposure to fine particulate matter (micrograms per cubic meter), is sourced from the World Health Organization (WHO) Global Health Observatory (GHO) database and supplemented by WDI where necessary."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7167260167#c1",
+   "cause": {
+    "label": "electricity consumption",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "PM2.5 air pollution",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "bootstrap panel Granger causality (Konya); sign not stated for unidirectional results",
+   "region": {
+    "label": "South Asia (8 countries)",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1990",
+    "to": "2022"
+   },
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "In Table 7a, the findings indicate significant negative bidirectional causality between air pollution and EC in Afghanistan and the Maldives, and unidirectional causality from EC to air pollution in Bangladesh, Bhutan, India, Nepal, and Sri Lanka.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7167260167#c2",
+   "cause": {
+    "label": "air pollution (PM2.5)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "renewable electricity consumption",
+    "kind": "other"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "bootstrap panel Granger causality; sign not stated",
+   "region": {
+    "label": "South Asia (8 countries)",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1990",
+    "to": "2022"
+   },
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "The results indicate unidirectional causality from air pollution to REC in Afghanistan, India, Nepal, and Sri Lanka.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "PM2.5",
+   "effect_term": null
+  }
+ ],
+ "note": "Energy-economics/health panel paper (B09, light extraction): health-outcome claims skipped by rule; only the two energy-PM2.5 causality statements kept."
+}

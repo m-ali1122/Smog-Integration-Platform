@@ -1,0 +1,338 @@
+{
+ "openalex_id": "W4404033615",
+ "doi": "10.1038/s43247-024-01792-y",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MODIS-Aqua Level 3 AOD550",
+   "provider": "NASA",
+   "variables": [
+    "AOD550"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "eastern Indo-Gangetic Plain",
+   "temporal": {
+    "from": "2006",
+    "to": "2021",
+    "resolution": "daily L3"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "utilizing a synergy of quality-assured satellite data (MODIS-Aqua29, CALIOP30, CERES31), and reanalysis data (MERRA-232; and ERA533) spanning the winter 2006-2021 over EIGP as summarized in Table 1."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MERRA-2 reanalysis (aerosol species extinction)",
+   "provider": "NASA GMAO",
+   "variables": [
+    "BC, OC, dust, sulfate, sea salt extinction"
+   ],
+   "kind": "reanalysis",
+   "source_group": "satellite",
+   "spatial": "eastern Indo-Gangetic Plain",
+   "temporal": {
+    "from": "2006",
+    "to": "2021",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "In this study, we have utilized the data from MERRA-2 reanalysis data32 to determine the contribution of various aerosol types to total column extinction."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CALIOP aerosol extinction profiles and CERES fluxes",
+   "provider": "NASA",
+   "variables": [
+    "aerosol extinction profile",
+    "TOA/surface fluxes"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "eastern Indo-Gangetic Plain",
+   "temporal": {
+    "from": "2006",
+    "to": "2021",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "utilizing a synergy of quality-assured satellite data (MODIS-Aqua29, CALIOP30, CERES31), and reanalysis data (MERRA-232; and ERA533) spanning the winter 2006-2021 over EIGP as summarized in Table 1."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4404033615#c1",
+   "cause": {
+    "label": "aerosol hygroscopic growth (high ambient humidity)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "severe haze episodes (AOD > 0.85)",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "eastern Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 26.0,
+    "lon": 84.0
+   },
+   "period": {
+    "from": "2006",
+    "to": "2021"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "About 31% of severe haze episodes (aerosol optical depth > 0.85) occurring under ambient humidity conditions decrease to below 5% for dry conditions, indicating the critical role of particle hygroscopic growth.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "haze",
+   "levels": {
+    "before": 31,
+    "after": 5,
+    "unit": "% of severe haze episodes"
+   }
+  },
+  {
+   "claim_id": "W4404033615#c2",
+   "cause": {
+    "label": "aerosol hygroscopic growth",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "ambient AOD relative to dry AOD (extinction enhancement)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1.8,
+    "unit": "ratio",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "eastern Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 26.0,
+    "lon": 84.0
+   },
+   "period": {
+    "from": "2006",
+    "to": "2021"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "The spatio-temporally averaged extinction enhancement factor (AODamb/AODdry) is ~1.8 (0.74/ 0.41), which indicates greater water intake capacity of aerosols over EIGP.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4404033615#c3",
+   "cause": {
+    "label": "moisture (atmospheric water vapour)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "AOD trend (haze amplification)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.012,
+    "unit": "AOD per yr",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "eastern Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 26.0,
+    "lon": 84.0
+   },
+   "period": {
+    "from": "2006",
+    "to": "2021"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "The AODamb trend of 0.012 yr-1 is about twice that of AODdry trend of 0.005 yr-1, indicating a considerable contribution to the AODamb trend mainly arising from haze amplification due to atmospheric moisture (Fig. 3a-c).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4404033615#c4",
+   "cause": {
+    "label": "western disturbances and atmospheric rivers (moisture transport)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "relative humidity over eastern IGP in winter",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "eastern Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 26.0,
+    "lon": 84.0
+   },
+   "period": {
+    "from": "2006",
+    "to": "2021"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 4,
+   "quote": "The increasing trend in RH over EIGP during winter is mostly attributed to the moisture transport by the western disturbances22,48 and atmospheric rivers18 as discussed in Introduction, along with a positive feedback arising due to aerosol-boundary layer interactions2,3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "relative humidity"
+  },
+  {
+   "claim_id": "W4404033615#c5",
+   "cause": {
+    "label": "hygroscopic growth of aerosols (ambient vs dry)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "aerosol radiative forcing at surface",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -9.6,
+    "unit": "W m-2",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "eastern Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 26.0,
+    "lon": 84.0
+   },
+   "period": {
+    "from": "2006",
+    "to": "2021"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "The mean aerosol radiative forcing at the surface (ΔFSFC = -38.1 ± 9.3 Wm-2) and in the atmosphere (ΔFATM = 24.2 ± 6.2 Wm-2) under ambient conditions varied by -9.6 Wm-2 (34%) and 6.8 Wm-2 (39%), compared to those in dry conditions (-28.5 ± 6.4 Wm-2 and 17.4 ± 3.9 Wm-2), respectively (Fig. 4c).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4404033615#c6",
+   "cause": {
+    "label": "shallow stable boundary layer, humid conditions and calm surface winds",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "accumulation of PM2.5 and winter fog/haze (IGP Dome)",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2006",
+    "to": "2021"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "So far, the occurrence of winter fog and haze over IGP, referred to as the “IGP Dome,” has been attributed to the accumulation of particulate matter of aerodynamic diameter ≤2.5 μm (PM2.5) compounded by highly humid conditions, shallow and stable boundary layer, and calm surface winds1–4.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4404033615#c7",
+   "cause": {
+    "label": "aqueous-phase chemistry and hygroscopic growth of inorganic aerosols (aerosol liquid water)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "fog and haze genesis and persistence over South Asia",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "eastern Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 26.0,
+    "lon": 84.0
+   },
+   "period": {
+    "from": "2006",
+    "to": "2021"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "In situ measurement and modeling studies have revealed that the hygroscopic growth of abundant inorganic aerosols through aqueous-phase reactions, i.e., condensed water accompanied by PM2.5, specifically aerosol liquid water content (ALWC), has been recognized as a key pathway for the genesis and persistence of ubiquitous fog and haze over South Asia8–12",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "haze"
+  }
+ ]
+}

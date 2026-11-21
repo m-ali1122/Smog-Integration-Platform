@@ -1,0 +1,405 @@
+{
+ "openalex_id": "W4401944660",
+ "doi": "10.1038/s41467-024-51462-y",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB CAAQM and US Embassy PM2.5 observations (116 stations)",
+   "provider": "CPCB; US State Department",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "India, 116 stations",
+   "temporal": {
+    "from": "2017-12",
+    "to": "2022-05",
+    "resolution": "hourly (daily used)"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "We obtain surface PM2.5 measurements from the Central Pollution Control Board (CPCB) Continuous Ambient Air Quality Monitoring network as well as the U.S."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ERA5 reanalysis",
+   "provider": "ECMWF",
+   "variables": [
+    "precipitation",
+    "10 m wind speed",
+    "T925hPa-T2m"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "India",
+   "temporal": {
+    "from": "2017-12",
+    "to": "2022-05",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "Furthermore, we use an hourly climate reanalysis dataset (ERA5) from the European Centre for Medium-Range Weather Forecasts (ECMWF), which provides data at a resolution of 0.25° × 0.25°."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Radiosonde data (Delhi, Kolkata)",
+   "provider": null,
+   "variables": [
+    "temperature profile"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Delhi, Kolkata",
+   "temporal": {
+    "from": "2017",
+    "to": "2022",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "In addition, we apply radiosonde data collected at Delhi and Kolkata from 2017 to 2022, which reveals a more consistent seasonal dependence of PM2.5 levels on T925hPa-T2m compared to T850hPa-T2m and BLH (Supplementary Fig. 13)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CMIP6 daily model output (SSP370, SSP585, SSP370_lowNTCF, CO2-warming)",
+   "provider": "CMIP6",
+   "variables": [
+    "precipitation",
+    "10 m wind speed",
+    "temperature inversion"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "India",
+   "temporal": {
+    "from": "1995",
+    "to": "2099",
+    "resolution": "daily"
+   },
+   "url_or_doi": "https://aims2.llnl.gov/search/cmip6/",
+   "page": 10,
+   "quote": "All model outputs are downloaded from the CMIP6 website (https://aims2.llnl.gov/search/cmip6/) and interpolated using a flux-conserved method to align with the 1° × 1° horizontal grid of PM2.5 observations and the ERA5 reanalysis."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4401944660#c1",
+   "cause": {
+    "label": "atmospheric stagnation (India-ASI)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 in IGP in winter",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 45,
+    "unit": "ug/m3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter, stagnation vs non-stagnation days",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2022"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "This effect is most evident during winter in the IGP, where PM2.5 concentrations increase by ~45 ± 20 μg/m3 (~45% ± 13%) during stagnation days.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4401944660#c2",
+   "cause": {
+    "label": "atmospheric stagnation (India-ASI)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "annual PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 27,
+    "unit": "ug/m3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2022"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "Nevertheless, on an annual basis, all analyzed areas experience PM2.5 increases on stagnation days compared to non-stagnation days: ~27 ± 10 μg/m3 (~34% ± 8%) in the IGP and ~10 ± 7 μg/m3 (~24% ± 13%) across other areas of India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4401944660#c3",
+   "cause": {
+    "label": "stagnation occurrences (India-ASI)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "monthly PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.63,
+    "unit": "R (minimum)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2022"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "In comparison, the India-ASI consistently shows positive correlations between monthly PM2.5 and stagnation occurrences across seasons (R ≥0.63, p ≤0.08).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4401944660#c4",
+   "cause": {
+    "label": "NOAA stagnation index",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "regional winter PM2.5 in IGP",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": {
+    "value": -0.14,
+    "unit": "R",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "winter, NOAA index",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2022"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "In addition, stagnation occurrences exhibit almost no correlation (e.g., R = −0.14, p = 0.67) with regional PM2.5 levels during winters in the IGP (Table 1 and Supplementary Fig. 5).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4401944660#c5",
+   "cause": {
+    "label": "climate warming (CO2) in winter",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "winter stagnation occurrence in IGP",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1,
+    "unit": "stagnation day per degC",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1995",
+    "to": "2099"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "In contrast, during winter, warming-induced changes in temperature inversions are minimal over most areas in India, while reductions in both precipitation days (more dry days) and surface wind speed (more weak dispersion days) are evident in the IGP, leading to ~1 ± 1 more winter stagnation day per 1 °C of global warming.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4401944660#c6",
+   "cause": {
+    "label": "elevated near-surface aerosol concentrations",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "lower tropospheric temperature inversions",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2054"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "Elevated near-surface aerosol concentrations significantly enhance lower tropospheric temperature inversions (Fig. 4d), leading to more favorable conditions for atmospheric stagnation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "temperature inversion"
+  },
+  {
+   "claim_id": "W4401944660#c7",
+   "cause": {
+    "label": "high-aerosol SSP370 scenario in winter",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "winter stagnation days in the IGP",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 7,
+    "unit": "stagnation days/winter",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter, SSP370",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2080",
+    "to": "2099"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Specifically, under the SSP370 scenario, the IGP’s sustained high aerosol levels are projected to intensify global warming-induced increases in winter stagnation, resulting in regional mean increases of ~5 ± 2 and ~7 ± 3 stagnation days/winter during 2040–2059 and 2080–2099, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4401944660#c8",
+   "cause": {
+    "label": "weak surface winds, lack of precipitation and limited vertical mixing (stagnation)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "buildup of pollution near the surface",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "Atmospheric stagnation, characterized by a lack of precipitation, weak surface winds, and limited vertical mixing, is particularly influential in driving the buildup of pollution near the surface17–20.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "wind speed",
+   "effect_term": null
+  }
+ ]
+}

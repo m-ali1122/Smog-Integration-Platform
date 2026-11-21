@@ -1,0 +1,335 @@
+{
+ "openalex_id": "W4385219924",
+ "doi": "10.5194/acp-23-8187-2023",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MODIS C6.1 Dark Target and Deep Blue AOD",
+   "provider": "NASA",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Asia, 0.1 deg regridded",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Two operational aerosol retrieval algorithms, namely Dark Target (DT) and Deep Blue (DB), have been applied to produce high-accuracy C6.1 Level-2 aerosol products, with spatial resolutions of 3 and 10 km (Hsu et al., 2019; Levy et al., 2013)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MISR V003 size-segregated AOD",
+   "provider": "NASA",
+   "variables": [
+    "small/medium/large-size AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "In addition to the retrieval of total columnar aerosol (Kahn et al., 2005), the multi-angle technology allows MISR to infer size-segregated AOD from the total observations"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MERRA-2 v5.12.4 aerosol species (M2TMNXAER)",
+   "provider": "NASA GMAO",
+   "variables": [
+    "BC AOD",
+    "dust AOD",
+    "sulfate AOD",
+    "OC AOD",
+    "sea salt AOD"
+   ],
+   "kind": "reanalysis",
+   "source_group": "aq_model",
+   "spatial": "Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The aerosol species data used in this study were obtained from MERRA-2 v5.12.4 products (M2TMNXAER), which defined the mass concentrate and optical depth of several aerosol components, including black carbon (BC), dust, sea salt (SS), sulfate, and organic carbon (OC)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "AERONET Version 3",
+   "provider": "NASA GSFC",
+   "variables": [
+    "AOD",
+    "size-segregated AOD"
+   ],
+   "kind": "other",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Version 3 AERONET aerosol products have a lot of improvements compared to version 2"
+  },
+  {
+   "dataset_id": "d5",
+   "name": "MODIS MCD14DL active fire counts",
+   "provider": "NASA FIRMS",
+   "variables": [
+    "active fire count"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "the active fire count data (confidence > 60 %) were from the MODIS Terra/Aqua Collection 6 fire products (MCD14DL; Giglio et al., 2016)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4385219924#c1",
+   "cause": {
+    "label": "large emissions of fine-mode aerosols (OC, sulfate)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "AOD trend over South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1.25,
+    "unit": "1e-3 AOD per year",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2020"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "In contrast, the aerosol concentrations in SA generally show a positive trend, with an increased value of AOD of 1.25 × 10−3 per year. This increase is mainly due to large emissions of fine-mode aerosols, such as OC and sulfate aerosol.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4385219924#c2",
+   "cause": {
+    "label": "decreases in OC, BC and dust aerosols",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "AOD trend over East Asia",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -5.28,
+    "unit": "1e-4 AOD per year",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "East Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2020"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "The AOD in EA showed the most significant negative trend, with a value of −5.28 × 10−4 per year, mainly owing to decreases in organic carbon (OC), black carbon (BC), and dust aerosols.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4385219924#c3",
+   "cause": {
+    "label": "sulfate, OC and BC aerosol",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "AOD trend over South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1.09,
+    "unit": "1e-3 AOD per year (sulfate component)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2020"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 14,
+   "quote": "It was found that the largely positive trend of AOD in SA was mainly from increasing sulfate (1.09 × 10−3 per year), OC (2.68 × 10−4 per year), and BC (5.38 × 10−5 per year).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": "black carbon",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4385219924#c4",
+   "cause": {
+    "label": "wildfires / biomass emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "AOD trend over North Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 4.29,
+    "unit": "1e-4 AOD per year",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "North Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2020"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 13,
+   "quote": "In contrast, the increasing trend of AOD found in NA (4.29 × 10−4 per year) was most probably due to biomass emissions, since wildfires are a major local source of aerosols.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d5"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4385219924#c5",
+   "cause": {
+    "label": "wildfire events in North Asia",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "summer increase in OC AOD",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 17.33,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "summer",
+   "region": {
+    "label": "North Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2020"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 18,
+   "quote": "The highest increase in OC was mainly from SEA in spring, NA in summer, and SA in winter, respectively, and the wildfire events in NA contribute ∼17.33 % to the total increase in the OC AOD in summer.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d5"
+   ],
+   "cause_term": "wildfire",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4385219924#c6",
+   "cause": {
+    "label": "summer southwestern monsoon",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "fine-particle AOD trend in South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "summer",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2020"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 13,
+   "quote": "The increased summer trend of AOD was the weakest in SA, and the main source of the contributions was SAOD. This can be attributed to the action of the southwestern monsoon in summer (Li et al., 2016), which brings dust and SS aerosols and takes away the increasing number of fine particles emitted by humans in the meantime.",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

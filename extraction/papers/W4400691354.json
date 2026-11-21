@@ -1,0 +1,230 @@
+{
+ "openalex_id": "W4400691354",
+ "doi": "10.1038/s41598-024-67199-z",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "ACAG surface PM2.5 V4.GL.03 (country-level)",
+   "provider": "ACAG, Washington University in St. Louis",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "SAARC countries, country level",
+   "temporal": {
+    "from": "1998",
+    "to": "2020",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Based upon the scattering properties and simulation of aerosol vertical profile54–56, this study used a single country-level panel data set or haze pollution proxied by particulate matter 2.5 concentrations and denoted as (PM2.5) (V4.GL.03) for the SAARC region from 1998 to 2020, with a spatial resolution of 10 km57."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "WorldClim temperature and precipitation",
+   "provider": null,
+   "variables": [
+    "temperature",
+    "precipitation"
+   ],
+   "kind": "other",
+   "source_group": "weather",
+   "spatial": "SAARC countries",
+   "temporal": {
+    "from": "1998",
+    "to": "2020",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Climate data such as temperature (TEMP) and precipitation (PREC) were extracted from the WorldClim database"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "World Development Indicators (consumption expenditure, forest area)",
+   "provider": "World Bank",
+   "variables": [
+    "final consumption expenditure",
+    "forest area"
+   ],
+   "kind": "survey",
+   "source_group": "other",
+   "spatial": "SAARC countries",
+   "temporal": {
+    "from": "1998",
+    "to": "2020",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "The World Development Indicators (WDI) (http://data.worldbank.org) data set provided the data for consumer expenditure and forest areas3."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4400691354#c1",
+   "cause": {
+    "label": "annual rainfall (PMG long-run elasticity)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "country-level PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.63,
+    "unit": "% change in PM2.5 per 1% change",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "elasticity"
+   },
+   "condition": null,
+   "region": {
+    "label": "SAARC countries (Bangladesh, Bhutan, India, Nepal, Pakistan, Sri Lanka)",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1998",
+    "to": "2020"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "In contrast, a 1% increase in LnCOEXP, LnPREC and LnTEMP results in a − 0.55% (− 0.50%), − 0.63% (− 0.015%) and − 0.19% (− 0.36%) decrease in PM2.5 pollution over the long-run (short-run).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4400691354#c2",
+   "cause": {
+    "label": "annual average temperature (PMG long-run elasticity)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "country-level PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.19,
+    "unit": "% change in PM2.5 per 1% change",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "elasticity"
+   },
+   "condition": null,
+   "region": {
+    "label": "SAARC countries (Bangladesh, Bhutan, India, Nepal, Pakistan, Sri Lanka)",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1998",
+    "to": "2020"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "In contrast, a 1% increase in LnCOEXP, LnPREC and LnTEMP results in a − 0.55% (− 0.50%), − 0.63% (− 0.015%) and − 0.19% (− 0.36%) decrease in PM2.5 pollution over the long-run (short-run).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4400691354#c3",
+   "cause": {
+    "label": "economic growth (GDP) (PMG long-run elasticity)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "country-level PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.48,
+    "unit": "% change in PM2.5 per 1% change",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "elasticity"
+   },
+   "condition": null,
+   "region": {
+    "label": "SAARC countries (Bangladesh, Bhutan, India, Nepal, Pakistan, Sri Lanka)",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1998",
+    "to": "2020"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "It is statistically estimated that a 1% increase in LnGDP and LnFA would result in an increase in PM2.5 pollution by 0.48% (− 0.00047%) and 0.12% (− 2.49%) over the long run (short-run), respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4400691354#c4",
+   "cause": {
+    "label": "temperature (bidirectional causality with economic growth)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "SAARC countries (Bangladesh, Bhutan, India, Nepal, Pakistan, Sri Lanka)",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1998",
+    "to": "2020"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Furthermore, a bidirectional causality is established between temperature and economic growth, both influencing PM2.5 concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

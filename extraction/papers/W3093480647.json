@@ -1,0 +1,314 @@
+{
+ "openalex_id": "W3093480647",
+ "doi": "10.5194/acp-21-10133-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "HR-TOF-AMS measurements at IGDTUW, Old Delhi",
+   "provider": "University of Birmingham / UKCEH",
+   "variables": [
+    "PM1 organic aerosol",
+    "sulfate",
+    "nitrate",
+    "ammonium",
+    "chloride",
+    "BC"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Old Delhi (IGDTUW)",
+   "temporal": {
+    "from": "2018-05-26",
+    "to": "2018-11",
+    "resolution": "5 min"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The measurements were made in three campaigns corresponding to three periods of the year in Delhi where the seasonal differences cause significant changes in meteorology."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "VIIRS S-NPP fire counts (NASA FIRMS)",
+   "provider": "NASA FIRMS",
+   "variables": [
+    "fire counts"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Haryana polygon excluding Delhi",
+   "temporal": null,
+   "url_or_doi": "https://earthdata.nasa.gov/earth-observation-data/near-real-time/firms",
+   "page": 17,
+   "quote": "In Fig. 12, the SVBBOA time series is compared with fire count data from the NASA Visible Infrared Imaging Radiometer Suite (VIIRS) sensor on the Suomi National Polar-orbiting Partnership (S-NPP) satellite (available at: https://earthdata.nasa.gov/earth-observation-data/near-real-time/firms, last access: 20 April 2021)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3093480647#c1",
+   "cause": {
+    "label": "regional crop residue burning (VIIRS fire counts, Haryana)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "SVBBOA organic aerosol in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.73,
+    "unit": "Pearson r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Old Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 17,
+   "quote": "The strong correlation of SVBBOA with fire counts (Pearson’s r = 0.73) suggests the source of this factor is mainly regional crop residue burning outside of Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3093480647#c2",
+   "cause": {
+    "label": "low wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM1 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Old Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "In Fig. 1, PM1 shows a large increase during periods of low wind speed and an exponential decay in PM1 concentration with increasing wind speed.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3093480647#c3",
+   "cause": {
+    "label": "low wind speed and low boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM1 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Old Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "This spread can be explained by a low wind speed and a low boundary layer height causing a significant increase in concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3093480647#c4",
+   "cause": {
+    "label": "crop residue burning (post-monsoon)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM1 mass increment over pre-monsoon",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 19,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon 2018",
+   "region": {
+    "label": "Old Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 17,
+   "quote": "Our measurements reveal that, despite this intervention, the burning of crop residues in the post-monsoon period still accounted for ∼19 % of the total PM1 increment over the pre-monsoon period.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3093480647#c5",
+   "cause": {
+    "label": "contraction of the boundary layer at night and early morning",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol concentrations in the post-monsoon period",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Old Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "This was mainly due to the contraction of the boundary layer during the night and early hours of the morning being more pronounced, which removes possible afternoon peaks from specific sources, e.g. lunch hour cooking activities (Nakoudi et al., 2019; Reyes-Villegas et al., 2020).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3093480647#c6",
+   "cause": {
+    "label": "increased rainfall and relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "cooking organic aerosol (COA) concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "monsoon period",
+   "region": {
+    "label": "Old Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 17,
+   "quote": "This is likely because of the increased rainfall and RH (monsoon average ∼76 %) causing increased rates of below-cloud scavenging or washout.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3093480647#c7",
+   "cause": {
+    "label": "crop residue burning and open waste burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "chloride concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 522,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Old Delhi",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "It is also found that a significant increase in chloride concentrations (522 %) from pre-monsoon to post-monsoon correlates well with SVBBOA and SFOA, suggesting that crop residue burning and open waste burning are responsible.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  }
+ ]
+}

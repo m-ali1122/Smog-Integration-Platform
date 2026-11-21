@@ -1,0 +1,332 @@
+{
+ "openalex_id": "W7140164311",
+ "doi": "10.5194/acp-26-4089-2026",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CMA L-band radiosonde network (GTS1)",
+   "provider": "China Meteorological Administration",
+   "variables": [
+    "temperature profiles",
+    "pressure",
+    "humidity",
+    "wind"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "75 stations in China",
+   "temporal": {
+    "from": "2016",
+    "to": "2021",
+    "resolution": "08:00 and 20:00 BJT"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We use L-band high-resolution sounding data from the operational network of the China Meteorological Administration (CMA)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CNEMC hourly PM2.5 monitoring",
+   "provider": "China National Environmental Monitoring Centre",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "stations within 10 km of radiosonde sites",
+   "temporal": {
+    "from": "2016",
+    "to": "2021",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "https://www.cnemc.cn/en/",
+   "page": 4,
+   "quote": "Hourly PM2.5 concentrations were obtained from the national air-quality monitoring network operated by the China National Environmental Monitoring Centre (CNEMC; real-time platform: https://www."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7140164311#c1",
+   "cause": {
+    "label": "temperature inversions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "probability of PM2.5 pollution events",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 52,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "winter",
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "TIs substantially amplify this seasonal contrast: relative to no-inversion conditions, the probability of a pollution event rises by +52 % in winter, +34 % in autumn, +10 % in spring, and is negligible in summer.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7140164311#c2",
+   "cause": {
+    "label": "temperature inversions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "probability of PM2.5 pollution events",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 34,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "autumn",
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "TIs substantially amplify this seasonal contrast: relative to no-inversion conditions, the probability of a pollution event rises by +52 % in winter, +34 % in autumn, +10 % in spring, and is negligible in summer.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7140164311#c3",
+   "cause": {
+    "label": "temperature inversions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "extreme PM2.5 events (Level 4) in winter",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "Figure 7b shows that TIs not only increase occurrence but also severity – especially in winter – doubling extreme events (Level 4: 2 % →4 %) and raising severe events (Level 3) by 3 percentage points (15 % →18 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": "PM2.5",
+   "levels": {
+    "before": 2,
+    "after": 4,
+    "unit": "% of events"
+   }
+  },
+  {
+   "claim_id": "W7140164311#c4",
+   "cause": {
+    "label": "surface-based inversion strength",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.9,
+    "unit": "R2",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "eastern/southern China",
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "In EC/SC, SBI intensity correlates positively with PM2.5 (R2 > 0.9), whereas EI intensity correlates negatively (R2 > 0.8); SBI strengths there seldom exceed 10 °C, far weaker than inland values.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "ground inversion",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7140164311#c5",
+   "cause": {
+    "label": "elevated inversion strength",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.8,
+    "unit": "R2",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "eastern and southern China",
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "In EC/SC, SBI intensity correlates positively with PM2.5 (R2 > 0.9), whereas EI intensity correlates negatively (R2 > 0.8); SBI strengths there seldom exceed 10 °C, far weaker than inland values.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7140164311#c6",
+   "cause": {
+    "label": "inversion strength",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "Nationwide, PM2.5 rises near-linearly with inversion strength for both SBIs and EIs (Fig. 9h): below 8 °C, SBIs exert the stronger effect; above 8 °C, EIs become more influential.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7140164311#c7",
+   "cause": {
+    "label": "inversion thickness",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2021"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "Together, these results establish inversion strength – not thickness – as the dominant predictor of PM2.5 accumulation (Fig. 9 vs. Fig. S14).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

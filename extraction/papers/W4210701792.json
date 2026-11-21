@@ -1,0 +1,297 @@
+{
+ "openalex_id": "W4210701792",
+ "doi": "10.1016/j.sasc.2022.200035",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Sentinel-5P TROPOMI tropospheric columns",
+   "provider": "ESA",
+   "variables": [
+    "SO2",
+    "O3",
+    "NO2",
+    "CO"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "New Delhi",
+   "temporal": {
+    "from": "2019-03",
+    "to": "2020-04",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "These concentrations were obtained from the tropospheric column of Sentinel-5P (an earth observation satellite of European Space Agency) data."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CPCB ITO station data",
+   "provider": "CPCB",
+   "variables": [
+    "PM2.5",
+    "NO2",
+    "SO2",
+    "CO",
+    "O3"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "ITO station, New Delhi",
+   "temporal": null,
+   "url_or_doi": "https://app.cpcbccr.com/ccr/",
+   "page": 5,
+   "quote": "In our study, the ground-based data was collected from ITO station of Central Pollution Control Board (CPCB)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4210701792#c1",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "tropospheric NO2 column over Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 36.6,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "janta curfew 22 March 2020",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-04"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "This presented a surprisingly great reduction in pollution levels, with AQI shifted to the moderate category clearly directed the effectiveness of lockdown with respect to drop in air pollution. Fig. 1 demonstrates that with complete closure of factories and vehicle movement near to zero, the environment saw a sudden drop of about 36.6% in the average nitrogen dioxide tropospheric column concentration in the atmosphere above Delhi on 22-Mar-2020.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W4210701792#c2",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "tropospheric SO2 column over Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 66,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "COVID-19 lockdown from 25 March 2020",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-04"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 10,
+   "quote": "The sulfur dioxide concentration for the month of Apr-2020 saw a drop of about 66% in comparison to Apr-2019 average concentration.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "sulfur dioxide"
+  },
+  {
+   "claim_id": "W4210701792#c3",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "total CO column over Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 10,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "COVID-19 lockdown from 25 March 2020",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-04"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 11,
+   "quote": "The first fortnight of Apr-2019 recorded concentration of 41.92 mmol/m2, and the first fortnight of Apr-2020 recorded 37.67 mmol/m2. This indicated a drop of 10% indicating that the lockdown showed significant impact in the reduction of concentration of CO in the first half of April.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W4210701792#c4",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "total ozone column over Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 7,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "COVID-19 lockdown from 25 March 2020",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-04"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 11,
+   "quote": "We observed from Fig. 2 that ozone concentration for Apr-2019 was 124.59 mmol/m2 whereas that increased by 7% to 134.14 mmol/m2 for the month of Apr-2020.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4210701792#c5",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "ground PM2.5 concentration in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 50,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "COVID-19 lockdown from 25 March 2020",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-04"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 12,
+   "quote": "However, after the lockdown period, the concentration clearly dropped by about 50% to the range of 25 µg/m3 to 60 µg/m3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4210701792#c6",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "ground CO concentration in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 88,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "COVID-19 lockdown from 25 March 2020",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-04"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 15,
+   "quote": "Ground based collected data showed that the concentration of CO dropped to 2.94 mg/m3 on 20-Mar-2020, and further dropped to 0.33 mg/m3 on 22-Mar-2020 (day of janta curfew) indicating a drop of approximately 88%.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "carbon monoxide"
+  }
+ ]
+}

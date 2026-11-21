@@ -1,0 +1,322 @@
+{
+ "openalex_id": "W7168155174",
+ "doi": "10.1007/s44274-026-00586-7",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB station data",
+   "provider": "Central Pollution Control Board",
+   "variables": [
+    "temperature",
+    "relative humidity",
+    "wind speed",
+    "wind direction",
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi",
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": null
+   },
+   "url_or_doi": "https://airquality.cpcb.gov.in/ccr/#/caaqm-dashboard-all/caaqm-landing",
+   "page": 4,
+   "quote": "The study used Central Pollution Control Board (CPCB) station data to access temperature,relative humidity, wind speed, wind direction and PM₂.₅ data for model validation available at https://airquality.cpcb.gov.in/ccr/#/caaqm-dashboard-all/caaqm-landing."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "NCEP FNL",
+   "provider": "NCEP",
+   "variables": [
+    "initial and boundary conditions"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "1 deg",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The initial and boundary conditions were derived from the National Centers for Environmental Prediction (NCEP) Final Operational Global Analysis (FNL) data available at a spatial resolution of 1°."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "EDGAR v5.0 anthropogenic emissions",
+   "provider": "EDGAR",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "0.1 deg",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Anthropogenic emissions were taken from the Emissions Database for Global Atmospheric Research (EDGAR)  version 5.0, with a grid resolution of 0.1° × 0.1°."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "WRF-Chem (MOZART/GOCART) emission zero-out experiments",
+   "provider": null,
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Delhi-NCT",
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": "episodes (Jun, Oct, Dec)"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "The study applied MOZART gas-phase chemistry and GOCART aerosols to the WRF-Chem model."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7168155174#c1",
+   "cause": {
+    "label": "regional transport of Thar Desert dust",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "Delhi PM2.5 during pre-monsoon dust storm",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 65,
+    "unit": "%",
+    "ci_low": 65,
+    "ci_high": 75,
+    "metric": "percent"
+   },
+   "condition": "June 2018 dust storm",
+   "region": {
+    "label": "Delhi-NCT",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "Quantitatively, the average contribution of regional transport during the dust storm is estimated to be 65–75% of total PM₂.₅, reaching up to about 85% during the peak phase on 11 June.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "dust storm",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7168155174#c2",
+   "cause": {
+    "label": "regional transport (primarily crop residue burning)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi PM2.5 burden during post-monsoon episode",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 42,
+    "unit": "%",
+    "ci_low": 42,
+    "ci_high": 59,
+    "metric": "percent"
+   },
+   "condition": "October 2018 post-monsoon episode",
+   "region": {
+    "label": "Delhi-NCT",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 18,
+   "quote": "Our sensitivity experiments (CTL, BC, RT) estimate that the mean contribution of regional transport (primarily CRB-related) to Delhi’s PM₂.₅ burden during this episode ranges from 42 to 59%, with peak daily contributions reaching ~ 64%.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7168155174#c3",
+   "cause": {
+    "label": "reduced PBL height, low wind speed and nocturnal inversions (winter stagnation)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "local accumulation of PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "December 2018 winter episode",
+   "region": {
+    "label": "Delhi-NCT",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 21,
+   "quote": "In other words, the winter peak is best explained by a stagnation–inversion mechanism: weak ventilation and shallow mixing intensify local accumulation, and humid conditions magnify particulate loading, yielding the predominantly local character inferred from the attribution diagnostics (Figs.  9c, 10b, c).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7168155174#c4",
+   "cause": {
+    "label": "winter stagnation (lower PBL height and wind speed, higher relative humidity)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "local contribution to PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "December 2018 winter episode",
+   "region": {
+    "label": "Delhi-NCT",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 20,
+   "quote": "This local dominance is mechanistically consistent with the concurrent meteorological evolution: the planetary boundary layer (PBL) height and wind speed decreased (by ~ 34%), while relative humidity increased by ~ 28–36% and reached a maximum of ~ 62%.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7168155174#c5",
+   "cause": {
+    "label": "high relative humidity and haze/fog",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "secondary aerosol production (nitrate)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "Delhi-NCT",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 21,
+   "quote": "In parallel, high relative humidity and frequent haze/fog promote aerosol water uptake and can enhance secondary aerosol production (for instance, nitrate formation under cool, humid conditions), further amplifying PM₂.₅ concentrations even without strong regional inflow.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7168155174#c6",
+   "cause": {
+    "label": "local emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi PM2.5 in winter episode",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "December 2018 winter episode",
+   "region": {
+    "label": "Delhi-NCT",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 20,
+   "quote": "Attribution diagnostics indicate that regional transport accounted for ~ 33–44% of the pollution during this event (Fig. 9c), implying that the episode was predominantly driven by local conditions and emissions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

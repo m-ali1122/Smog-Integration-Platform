@@ -1,0 +1,470 @@
+{
+ "openalex_id": "W2966174339",
+ "doi": "10.5194/acp-20-499-2020",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem (CBMZ-MOSAIC) with Gaussian process emulation",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "O3",
+    "NOx"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Delhi / NCR, 5 km nested",
+   "temporal": {
+    "from": "2015-05-02",
+    "to": "2015-05-15",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Here, we perform WRF-Chem simulation for the period of 2–15 May 2015 (with 2 additional days for spin-up), when Delhi was not significantly influenced by dust storms, according to MODIS observations"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "SAFAR Delhi emission inventory 2015",
+   "provider": "SAFAR / IITM",
+   "variables": [
+    "PM10",
+    "PM2.5",
+    "BC",
+    "OC",
+    "NOx",
+    "CO",
+    "SO2",
+    "NMVOC"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "Delhi",
+   "temporal": {
+    "from": "2015",
+    "to": "2015",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "by a high-resolution monthly inventory for 2015 developed under the System of Air Quality and Weather Forecasting and Research (SAFAR) project (Sahu et al., 2011, 2015)"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "EDGAR-HTAP v2.2",
+   "provider": null,
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "global, 0.1 deg",
+   "temporal": {
+    "from": "2010",
+    "to": "2010",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The global Emission Database for Global Atmospheric Research with Task Force on Hemispheric Transport of Air Pollution (EDGAR-HTAP; Janssens-Maenhout et al., 2015) version 2.2 (year 2010)"
+  },
+  {
+   "dataset_id": "d4",
+   "name": "FINN",
+   "provider": "NCAR",
+   "variables": [
+    "biomass burning emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The high-resolution Fire INventory from NCAR (FINN; Wiedinmyer et al., 2011) is adopted to provide biomass burning emissions."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "ERA-Interim",
+   "provider": "ECMWF",
+   "variables": [
+    "meteorology"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "0.75 deg",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "6 h"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The ECMWF reanalysis dataset (ERA-Interim) assimilates observations with a number of nearly 107 per day (Dee et al., 2011) and is used for grid nudging and as initial and boundary conditions for WRF-Chem"
+  },
+  {
+   "dataset_id": "d6",
+   "name": "SAFAR monitoring stations (PM2.5, O3, NOx)",
+   "provider": "SAFAR / IITM",
+   "variables": [
+    "PM2.5",
+    "O3",
+    "NOx"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "six stations in Delhi",
+   "temporal": {
+    "from": "2015-05",
+    "to": "2015-05",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Measurements of PM2.5, O3 and NOx during the May 2015 simulation period are available from six monitoring stations in Delhi"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2966174339#c1",
+   "cause": {
+    "label": "biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 10,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "pre-monsoon (May 2015)",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015-05-02",
+    "to": "2015-05-15"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "About 10% of PM2.5 in Delhi is derived from biomass burning during the simulation period.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5",
+    "d4"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2966174339#c2",
+   "cause": {
+    "label": "NCR regional emissions (transport)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 variation in Delhi at night",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 80,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "night (shallow PBL traps pollutants)",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015-05-02",
+    "to": "2015-05-15"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Regional transport contributes about 80% of the PM2.5 variation during the night.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2966174339#c3",
+   "cause": {
+    "label": "local traffic emissions in Delhi",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi PM2.5 loading",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 15,
+    "unit": "%",
+    "ci_low": 15,
+    "ci_high": 20,
+    "metric": "percent"
+   },
+   "condition": "effect of a 50% traffic emission cut; pre-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015-05-02",
+    "to": "2015-05-15"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "A reduction in local traffic emissions alone of 50 % could decrease Delhi PM2.5 loading by 15 %–20 %, but this would also increase O3 by 20 %–25 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2966174339#c4",
+   "cause": {
+    "label": "local traffic emissions in Delhi",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "%",
+    "ci_low": 20,
+    "ci_high": 25,
+    "metric": "percent"
+   },
+   "condition": "effect of a 50% traffic emission cut; VOC-limited regime",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015-05-02",
+    "to": "2015-05-15"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "A reduction in local traffic emissions alone of 50 % could decrease Delhi PM2.5 loading by 15 %–20 %, but this would also increase O3 by 20 %–25 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2966174339#c5",
+   "cause": {
+    "label": "NCR regional emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 5,
+    "unit": "%",
+    "ci_low": 5,
+    "ci_high": 10,
+    "metric": "percent"
+   },
+   "condition": "effect of a 25-30% NCR emission cut, on top of traffic cut",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015-05-02",
+    "to": "2015-05-15"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "However, we show that reducing NCR regional emissions by 25 %–30 % at the same time would further reduce PM2.5 by 5 %–10 % in Delhi and avoid the O3 increase.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2966174339#c6",
+   "cause": {
+    "label": "local traffic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "night-time ozone in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 80,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "night-time",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015-05-02",
+    "to": "2015-05-15"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 9,
+   "quote": "The variation in O3 in the Delhi city region is overwhelmingly dominated by local traffic emissions, with a sensitivity index higher than 80 % at night-time (Fig. 5b), when O3 and traffic emissions are anti-correlated.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2966174339#c7",
+   "cause": {
+    "label": "higher planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "concentration of freshly emitted pollutants",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "night (shallow PBL traps pollutants)",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015-05-02",
+    "to": "2015-05-15"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "In contrast, freshly emitted pollutants are trapped at night when the PBL is shallow, and concentrations are very sensitive to the emission flux so that the diurnal pattern of emissions is the dominant factor at night.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2966174339#c8",
+   "cause": {
+    "label": "regional transport from outside Delhi",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 60,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 10,
+   "quote": "This is consistent with a recent study showing that ∼60 % of PM2.5 in Delhi originates from outside (Amann et al., 2017).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

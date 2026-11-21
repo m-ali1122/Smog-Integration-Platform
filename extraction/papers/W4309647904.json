@@ -1,0 +1,105 @@
+{
+ "openalex_id": "W4309647904",
+ "doi": "10.1038/s41598-022-20885-2",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_5)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB monitoring station data (Haryana)",
+   "provider": "Central Pollution Control Board, India",
+   "variables": [
+    "PM10",
+    "PM2.5",
+    "O3",
+    "NOx",
+    "SO2",
+    "CO",
+    "AQI"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Haryana districts",
+   "temporal": {
+    "from": "2019-03",
+    "to": "2020-05",
+    "resolution": "hourly, averaged to daily/monthly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The monitoring station data used in this study were obtained from site CPCB (Central Pollution Control Board) and included six air, pollutants, namely, coarse particulate matter (PM10), fine particulate matter (PM2.5), ozone (O3), nitrous oxide (NOX), sulfur dioxide (SO2) and carbon monoxide (CO)20."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4309647904#c1",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "air quality index",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "lockdown 2020 vs same months 2019",
+   "region": {
+    "label": "Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-05"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "The result was showed that the air quality was very poor to satisfactory in 2019 and an improvement was observed from satisfactory to good in 2020 due to COVID-19 lockdown.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4309647904#c2",
+   "cause": {
+    "label": "automobile and industry emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "pollutant concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-05"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "On the basis of result, it will be concluded that automobile and industry are the major contributor in increase the pollutant concentration.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

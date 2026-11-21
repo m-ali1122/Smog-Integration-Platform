@@ -1,0 +1,414 @@
+{
+ "openalex_id": "W4394683686",
+ "doi": "10.5194/gmd-17-2617-2024",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem (GOCART) in DSS v1.0",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "source-tagged PM2.5 tracers"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Delhi NCR",
+   "temporal": {
+    "from": "2021",
+    "to": "2022",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The DSS holds the fully coupled regional chemistry transport model, Weather Research and Forecasting coupled with Chemistry (WRF-Chem)"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "FINN and VIIRS (Suomi NPP) active fire counts",
+   "provider": null,
+   "variables": [
+    "agricultural burning emissions",
+    "active fire count"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "Punjab, Haryana",
+   "temporal": {
+    "from": "2021",
+    "to": "2022",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "For the emissions from agricultural burning activities, we use a combination of the Fire INventory from NCAR (FINN) database (Wiedinmyer et al., 2011) and the active fire count data from the Visible Infrared Imaging Radiometer Suite (VIIRS) instrument (Schroeder et al., 2014) on-board the Suomi National Polar-Orbiting Partnership (Suomi NPP) satellite"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MODIS AOD (assimilated)",
+   "provider": null,
+   "variables": [
+    "AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Delhi NCR",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "H is the forward operator that calculates AOD from the WRF-Chem aerosol chemical composition, following Liu et al. (2011). y is the AOD retrieved by MODIS."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "Delhi air quality monitoring stations (via Sengupta et al. 2022)",
+   "provider": null,
+   "variables": [
+    "PM2.5 / AQI"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi",
+   "temporal": {
+    "from": "2021",
+    "to": "2022",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "The exact names and the locations of the stations can be found in the supplement (their Fig. 1) of Sengupta et al. (2022)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4394683686#c1",
+   "cause": {
+    "label": "biomass burning (stubble burning in Punjab and Haryana)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 load in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 7.3,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon seasonal mean",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2021",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "During the post-monsoon season (winter season), emissions from Delhi, the rest of the National Capital Region (NCR)’s districts, biomass-burning activities, and all other remaining regions on average contribute 34.4 % (33.4 %), 31 % (40.2 %), 7.3 % (0.1 %), and 27.3 % (26.4 %), respectively, to the PM2.5 load in Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4394683686#c2",
+   "cause": {
+    "label": "NCR districts surrounding Delhi (emissions)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 load in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 31,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon seasonal mean",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2021",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "During the post-monsoon season (winter season), emissions from Delhi, the rest of the National Capital Region (NCR)’s districts, biomass-burning activities, and all other remaining regions on average contribute 34.4 % (33.4 %), 31 % (40.2 %), 7.3 % (0.1 %), and 27.3 % (26.4 %), respectively, to the PM2.5 load in Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4394683686#c3",
+   "cause": {
+    "label": "biomass burning (stubble burning in Punjab and Haryana)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "daily PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 37,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "first week of November 2021",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2021",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 14,
+   "quote": "The daily mean biomass-burning contribution goes as high as 37 % in the first week of November when the biomass-burning activities in Punjab and Haryana are recorded to be at their peak (Govardhan et al., 2023).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4394683686#c4",
+   "cause": {
+    "label": "Delhi transport sector emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 17,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2021",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 14,
+   "quote": "Within Delhi, the major contribution comes from the transport sector, with a seasonal mean of 17 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4394683686#c5",
+   "cause": {
+    "label": "industrial emissions in and around Delhi (incl. peripheral brick kilns)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 9.5,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "winter",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2021",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 14,
+   "quote": "The industries in and around Delhi also contribute around 9.5 %. The increased contribution of the industries could be associated with the emissions coming from the brick kilns located on the periphery of the city.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "brick kiln",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4394683686#c6",
+   "cause": {
+    "label": "anthropogenic emissions across all NCR districts (20% reduction)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 12,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "effect of a 20% emission reduction; seasonal mean",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2021",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "According to DSS, a 20 % (40 %) reduction in anthropogenic emissions across all NCR districts would result in a 12 % (24 %) reduction in PM2.5 in Delhi on a seasonal mean basis.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4394683686#c7",
+   "cause": {
+    "label": "all-source emissions (20% reduction)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 13.8,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "winter; effect of a 20% emission reduction",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2021",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "For the winter season, the 20 % reduction scenarios result in a mean reduction of 13.8 % in PM2.5 in Delhi, of which 5.8 % come from Delhi’s sources, while the remaining 8 % come from the neighboring districts of NCR.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4394683686#c8",
+   "cause": {
+    "label": "non-biomass sources (20% reduction) during peak stubble burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 7,
+    "unit": "%",
+    "ci_low": 7,
+    "ci_high": 8,
+    "metric": "percent"
+   },
+   "condition": "6-7 Nov 2021, peak biomass burning; effect of a 20% reduction",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2021-11-06",
+    "to": "2021-11-07"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "During the period when biomass-burning activities are the highest (on 6 and 7 November 2021), the 20 % (40 %) reduction in other sources of PM2.5 reduces the PM2.5 in Delhi only by 7 %–8 % (14 %–16 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "openalex_id": "W3132503850",
+ "doi": "10.1007/s11356-021-14361-z",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "PM2.5 and PM10 filter samples (Bose Institute, Darjeeling)",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "PM10",
+    "OC",
+    "EC",
+    "WSOC",
+    "elements"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Darjeeling, eastern Himalaya (27.01N, 88.15E, 2200 m asl)",
+   "temporal": {
+    "from": "2018-08",
+    "to": "2019-07",
+    "resolution": "24 h"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "PM2.5 (n = 94) and PM10 (n = 102) samples were collected simultaneously on pre-combusted (at 550 °C) Pallflex tissue quartz filters (47mm for PM2.5 and 20×25 cm2 for PM10) using Fine Particle Sampler (flow rate: 1m3 h-1 ± 2 %) and Respirable Particle Sampler (flow rate:1.2 m3 min-1 ± 2 %), respectively for 24h from August 2018-July 2019 (PM2.5 sampling was not carried out in July 2019)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "HYSPLIT 5-day back trajectories",
+   "provider": "NOAA ARL",
+   "variables": [
+    "air-mass back trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "weather",
+   "spatial": "Darjeeling",
+   "temporal": {
+    "from": "2018-08",
+    "to": "2019-07",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 14,
+   "quote": "To investigate the transport pathway of fine (PM2.5) and coarse fractions (PM10) of aerosols at the observational site of Darjeeling, 5-days air-mass back trajectory was computed using the HYSPLIT model (Draxeler and Ralph. 2003) at an altitude of 100m, 500 m and 100m AGL for all the sampling day (Fig.6)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3132503850#c1",
+   "cause": {
+    "label": "stubble burning in northern states of India",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "WSOC in PM2.5 and PM10 (November maximum)",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "November, post-monsoon",
+   "region": {
+    "label": "Darjeeling, eastern Himalaya",
+    "country_iso3": "IND",
+    "lat": 27.01,
+    "lon": 88.15
+   },
+   "period": {
+    "from": "2018-08",
+    "to": "2019-07"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "Highest monthly average WSOC concentration in both PM2.5 (2.77 µg m-3) and PM10 (5.51 µg m-3) was recorded in November (post-monsoon) might be due to the influence of stubble burning in northern states of India (Punjab, Haryana and western Utter Pradesh of IGP).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3132503850#c2",
+   "cause": {
+    "label": "prevailing meteorology (temperature, RH, wind direction, wind speed)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "seasonal variation of PM2.5 and PM10 mass concentration",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Darjeeling, eastern Himalaya",
+    "country_iso3": "IND",
+    "lat": 27.01,
+    "lon": 88.15
+   },
+   "period": {
+    "from": "2018-08",
+    "to": "2019-07"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "It has been observed that the prevailing meteorology of the sampling site influenced the seasonal variation in mass concentrations of PM2.5 and PM10 at Darjeeling.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3132503850#c3",
+   "cause": {
+    "label": "tourism activities and long-range transport",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "higher summer pollutant concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "summer",
+   "region": {
+    "label": "Darjeeling, eastern Himalaya",
+    "country_iso3": "IND",
+    "lat": 27.01,
+    "lon": 88.15
+   },
+   "period": {
+    "from": "2018-08",
+    "to": "2019-07"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "However, the higher concentration of pollutants during the summer season at Darjeeling might be due to more influence of tourism activities (Gajananda et al. 2005; Chatterjee et al. 2021) as well as long-range transportation of pollutants at sampling site of the Darjeeling (Rai et al. 2020a).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3132503850#c4",
+   "cause": {
+    "label": "biomass burning + fossil fuel combustion",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 38.3,
+    "unit": "% of variance",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Darjeeling, eastern Himalaya",
+    "country_iso3": "IND",
+    "lat": 27.01,
+    "lon": 88.15
+   },
+   "period": {
+    "from": "2018-08",
+    "to": "2019-07"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "Factor 1: The first factor of PM2.5 represents the BB+FFC, characterized (38.3% of the variance) by highly loaded with OC, EC, WSOC, K, Cl and S.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3132503850#c5",
+   "cause": {
+    "label": "crustal/soil/road dust",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM10",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 36.7,
+    "unit": "% of variance",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Darjeeling, eastern Himalaya",
+    "country_iso3": "IND",
+    "lat": 27.01,
+    "lon": 88.15
+   },
+   "period": {
+    "from": "2018-08",
+    "to": "2019-07"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "The first factor of PM10 represented by high loading (36.7% of the variance) of crustal elements like, Al, Ti, Fe, Ca, Mg, K and Na which inferred the source as crustal/soil/road dust (Begam et al. 2011; Sharma et al. 2014a; Jain et al. 2020b).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "dust",
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W3132503850#c6",
+   "cause": {
+    "label": "crustal/soil dust",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 17.6,
+    "unit": "% of variance",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Darjeeling, eastern Himalaya",
+    "country_iso3": "IND",
+    "lat": 27.01,
+    "lon": 88.15
+   },
+   "period": {
+    "from": "2018-08",
+    "to": "2019-07"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "Factor 2: This factor of PM2.5 was resolved as crustal/soil dust by high loading of Al, Ti, Fe, Ca, Mg, K and Na (17.6% of the variance of factor loading) (Table 2).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "dust",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3132503850#c7",
+   "cause": {
+    "label": "air masses from Bhutan, Nepal, China, Arunachal Pradesh and IGP",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "pollutants arriving at Darjeeling",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Darjeeling, eastern Himalaya",
+    "country_iso3": "IND",
+    "lat": 27.01,
+    "lon": 88.15
+   },
+   "period": {
+    "from": "2018-08",
+    "to": "2019-07"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 14,
+   "quote": "In the present case, air parcels approaching to sampling site of Darjeeling is mainly from Bhutan, Nepal, China, Arunachal Pradesh, IGP (Punjab, Haryana, Uttar Pradesh, Bihar and West Bengal) and surrounding regions during all the seasons.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

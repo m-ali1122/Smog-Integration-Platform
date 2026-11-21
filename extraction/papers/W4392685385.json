@@ -1,0 +1,316 @@
+{
+ "openalex_id": "W4392685385",
+ "doi": "10.1021/acs.est.3c09122",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CNEMC hourly surface ozone (91 sites, 13 BTH cities)",
+   "provider": "National Environmental Monitoring Centre (China)",
+   "variables": [
+    "surface ozone"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Beijing-Tianjin-Hebei",
+   "temporal": {
+    "from": "2017-06",
+    "to": "2017-08",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "http://www.cnemc.cn",
+   "page": 4,
+   "quote": "We compared model results to hourly measurements of surface ozone concentrations at 91 sites in 13 cities in the BTH area during summer 2017."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "WRF-GC regional air quality model simulations (BASE, AVOC(T), BVOC(NT))",
+   "provider": null,
+   "variables": [
+    "MDA8 ozone"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Beijing-Tianjin-Hebei",
+   "temporal": {
+    "from": "2017-06",
+    "to": "2017-08",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We parametrized the temperature dependence of evaporative AVOC fluxes in a regional air quality model and evaluated the impacts on surface ozone in the Beijing−Tianjin−Hebei (BTH) area of China during the summer of 2017."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "OMI tropospheric NO2 and HCHO columns (FNR)",
+   "provider": "NASA",
+   "variables": [
+    "tropospheric NO2 column",
+    "HCHO total column"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "BTH",
+   "temporal": {
+    "from": "2017-06",
+    "to": "2017-08",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "from the Ozone Monitoring Instrument (OMI, nadir overpass time at approximately 13:45 local time) to calculate observed FNR over the BTH area in summer 2017."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4392685385#c1",
+   "cause": {
+    "label": "temperature-dependent evaporative anthropogenic VOC emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface ozone (ozone-temperature sensitivity)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1.0,
+    "unit": "ug m-3 K-1",
+    "ci_low": 1.0,
+    "ci_high": 1.8,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Beijing-Tianjin-Hebei",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2017-06",
+    "to": "2017-08"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The temperature dependency of AVOC emissions drove an enhanced simulated ozone-temperature sensitivity of 1.0 to 1.8 μg m−3 K−1, comparable to the simulated ozone-temperature sensitivity driven by the temperature dependency of biogenic VOC emissions (1.7 to 2.4 μg m−3 K−1).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4392685385#c2",
+   "cause": {
+    "label": "temperature-dependent biogenic VOC emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface ozone (ozone-temperature sensitivity)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1.7,
+    "unit": "ug m-3 K-1",
+    "ci_low": 1.7,
+    "ci_high": 2.4,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Beijing-Tianjin-Hebei",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2017-06",
+    "to": "2017-08"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The temperature dependency of AVOC emissions drove an enhanced simulated ozone-temperature sensitivity of 1.0 to 1.8 μg m−3 K−1, comparable to the simulated ozone-temperature sensitivity driven by the temperature dependency of biogenic VOC emissions (1.7 to 2.4 μg m−3 K−1).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4392685385#c3",
+   "cause": {
+    "label": "ambient temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "observed MDA8 ozone on exceedance days",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 9.8,
+    "unit": "ug m-3 K-1",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "ozone exceedance days (MDA8 > 160 ug m-3)",
+   "region": {
+    "label": "Beijing-Tianjin-Hebei",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2017-06",
+    "to": "2017-08"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "The observed surface ozone-temperature sensitivity over the BTH cities on ozone exceedance (MDA8 ozone > 160 μg m−3) days (9.8 ± 2 μg m−3 K−1, Figure S14) were larger than the sum of kA and kB",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4392685385#c4",
+   "cause": {
+    "label": "temperature-dependent AVOC emissions included in model",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "simulated ozone-temperature sensitivity on exceedance days",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 9.5,
+    "unit": "ug m-3 K-1",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Beijing-Tianjin-Hebei",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2017-06",
+    "to": "2017-08"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "the inclusion of the temperature-dependent AVOC emissions in our model improved the simulated ozone-temperature sensitivities (from 8.3 ± 1 μg m−3 K−1 in the BASE experiment to 9.5 ± 1 μg m−3 K−1 in the AVOC(T) experiment)",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4392685385#c5",
+   "cause": {
+    "label": "surface stagnation and boundary layer compression with subsidence and anticyclonic weather",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ozone-temperature coupling",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Beijing-Tianjin-Hebei",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2017-06",
+    "to": "2017-08"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 7,
+   "quote": "These other coupling mechanisms may include the actinic flux-dependency of BVOC emissions, the temperature-dependency of soil NOx emissions, surface stagnation and boundary layer compression associated with subsidence and anticyclonic weather, advection of ozone from other parts of Eastern China, and faster photochemical reactions and less ozone removal under warm and dry weather.",
+   "is_own_finding": true,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4392685385#c6",
+   "cause": {
+    "label": "warm and sunny conditions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "biogenic VOC emissions",
+    "kind": "emission_source"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "This is because the warm and sunny conditions that facilitate ozone photochemical production also enhance BVOC emissions.6",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4392685385#c7",
+   "cause": {
+    "label": "high ambient temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "fugitive evaporative anthropogenic VOC emissions",
+    "kind": "emission_source"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "Many studies have shown that high ambient temperatures substantially increased the fugitive evaporative emissions of AVOCs from petrochemical processing, vehicles, as well as the use of solvents",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "air temperature",
+   "effect_term": null
+  }
+ ]
+}

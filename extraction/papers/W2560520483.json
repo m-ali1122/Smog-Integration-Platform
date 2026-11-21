@@ -1,0 +1,182 @@
+{
+ "openalex_id": "W2560520483",
+ "doi": "10.5194/acp-17-14393-2017",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem (RADM2/MOZART) simulations",
+   "provider": null,
+   "variables": [
+    "surface ozone"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "south Asia",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "pre-monsoon season"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We evaluate numerical simulations of surface ozone mixing ratios over the south Asian region during the pre-monsoon season, employing three different emission inventories in the Weather Research and Forecasting model with Chemistry (WRF-Chem) with the second-generation Regional Acid Deposition Model (RADM2) chemical mechanism: the Emissions Database for Global Atmospheric Research – Hemispheric Transport of Air Pollution (EDGAR-HTAP), the Intercontinental Chemical Transport Experiment phase B (INTEX-B) and the Southeast Asia Composition, Cloud, Climate Coupling Regional Study (SEAC4RS)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "EDGAR-HTAP, INTEX-B and SEAC4RS emission inventories",
+   "provider": null,
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "south Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We evaluate numerical simulations of surface ozone mixing ratios over the south Asian region during the pre-monsoon season, employing three different emission inventories in the Weather Research and Forecasting model with Chemistry (WRF-Chem) with the second-generation Regional Acid Deposition Model (RADM2) chemical mechanism: the Emissions Database for Global Atmospheric Research – Hemispheric Transport of Air Pollution (EDGAR-HTAP), the Intercontinental Chemical Transport Experiment phase B (INTEX-B) and the Southeast Asia Composition, Cloud, Climate Coupling Regional Study (SEAC4RS)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "15 monitoring stations across south Asia (ozone)",
+   "provider": null,
+   "variables": [
+    "surface ozone"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "south Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Evaluation of diurnal variability in modelled ozone compared to observational data from 15 monitoring stations across south Asia shows the model ability to reproduce the clean, rural and polluted urban conditions over this region."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "ERA-Interim reanalysis",
+   "provider": "ECMWF",
+   "variables": [
+    "meteorology"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The ERA-Interim reanalysis dataset from ECMWF"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2560520483#c1",
+   "cause": {
+    "label": "EDGAR-HTAP emission inventory (vs SEAC4RS and INTEX-B)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "noontime surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 10,
+    "unit": "ppbv",
+    "ci_low": 10,
+    "ci_high": 30,
+    "metric": "other"
+   },
+   "condition": "pre-monsoon noontime (11:30-16:30 IST)",
+   "region": {
+    "label": "south Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "HTAP generally shows 10–30 ppbv higher noontime ozone mixing ratios than SEAC4RS and INTEX-B, especially over the north-west Indo-Gangetic Plain (IGP), central India and southern India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2560520483#c2",
+   "cause": {
+    "label": "MOZART chemical mechanism (vs RADM2)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "surface ozone mixing ratios",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "south Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The HTAP simulation repeated with the alternative Model for Ozone and Related Chemical Tracers (MOZART) chemical mechanism showed even more strongly enhanced surface ozone mixing ratios due to vertical mixing of enhanced ozone that has been produced aloft.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2560520483#c3",
+   "cause": {
+    "label": "vertical mixing with ozone-rich air from aloft",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "surface ozone in MOZART simulation",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "south Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "Analysis of the vertical mixing tendency revealed that higher surface ozone mixing ratios in the MOZART simulation are due to mixing with ozone-rich air from aloft.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

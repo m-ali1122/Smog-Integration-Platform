@@ -1,0 +1,437 @@
+{
+ "openalex_id": "W4225143053",
+ "doi": "10.1021/acs.est.2c00650",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Delhi Aerosol Supersite ACSM/AE33/SMPS observations",
+   "provider": "IIT Delhi Aerosol Supersite",
+   "variables": [
+    "PM1 nonrefractory composition",
+    "black carbon",
+    "particle number size distribution"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "IIT Delhi campus (28.546N, 77.191E)",
+   "temporal": {
+    "from": "2017-01",
+    "to": "2018-03",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Comprehensive, near-continuous in situ observations of ambient aerosol particles have been made at the Delhi Aerosol Supersite at the Indian Institute of Technology Delhi campus in South Delhi (77.191° E; 28.546° N) since January 2017."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "NOAA Integrated Surface Database, Indira Gandhi International Airport",
+   "provider": "NOAA NCEI",
+   "variables": [
+    "RH",
+    "temperature",
+    "visibility",
+    "wind speed",
+    "wind direction"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Delhi IGI airport",
+   "temporal": {
+    "from": "2017-01",
+    "to": "2018-03",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Hourly surface meteorological conditions, including RH, temperature, visibility, wind speed, and direction, at the Indira Gandhi International Airport which is 8 km from the Supersite, are taken from the National Oceanic and Atmospheric Administration Integrated Surface Database"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "ERA5 reanalysis (solar radiation, PBL height)",
+   "provider": "ECMWF",
+   "variables": [
+    "surface downward solar radiation",
+    "PBL height"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "Delhi, 0.25 deg",
+   "temporal": {
+    "from": "2017-01",
+    "to": "2018-03",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Hourly downward solar radiation at the surface and the height of the planetary boundary layer are obtained from the European Center for Medium-Range Weather Forecasts reanalysis data set"
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CPCB P K Puram SO2 and NO2",
+   "provider": "CPCB / DPCC",
+   "variables": [
+    "SO2",
+    "NO2"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "P K Puram, Delhi",
+   "temporal": {
+    "from": "2017-01",
+    "to": "2018-03",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Hourly surface concentrations of SO2 and NO2 at P K Puram (77.187o E; 28.563o N), which is only 5 km from the Supersite, are taken from the Indian Central Pollution Control Board database"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4225143053#c1",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol liquid water content",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.546,
+    "lon": 77.191
+   },
+   "period": {
+    "from": "2017-01",
+    "to": "2018-03"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "It is clear that ALWC increases with RH, dry PM1, and chloride mass fraction.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4225143053#c2",
+   "cause": {
+    "label": "ammonium chloride",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "aerosol liquid water content",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 41,
+    "unit": "% of ALWC",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "RH > 80%",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.546,
+    "lon": 77.191
+   },
+   "period": {
+    "from": "2017-01",
+    "to": "2018-03"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "Ammonium chloride is the largest contributor to ALWC, up to 41% when RH > 80%, and ALWC averages 274 μg/m3 at this high humidity (pie charts in Figure 3a).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4225143053#c3",
+   "cause": {
+    "label": "aerosol liquid water content",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "visibility reduction",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 70,
+    "unit": "% of visibility reduction",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "RH > 80%",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.546,
+    "lon": 77.191
+   },
+   "period": {
+    "from": "2017-01",
+    "to": "2018-03"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "We estimate that at high humidity (RH > 80%), ∼70% of visibility reduction is attributed to ALWC on average, 40% of which is associated with ammonium chloride.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "visibility"
+  },
+  {
+   "claim_id": "W4225143053#c4",
+   "cause": {
+    "label": "aerosol liquid water content",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "visibility",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.546,
+    "lon": 77.191
+   },
+   "period": {
+    "from": "2017-01",
+    "to": "2018-03"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "In general, the visibility is reduced to less than 1 km when ALWC exceeds 500 μg/m3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "visibility"
+  },
+  {
+   "claim_id": "W4225143053#c5",
+   "cause": {
+    "label": "aerosol liquid water content",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "heterogeneous formation of nitrate and sulfate",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1.6,
+    "unit": "factor",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "polluted period 12-16 Jan 2018",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.546,
+    "lon": 77.191
+   },
+   "period": {
+    "from": "2018-01-12",
+    "to": "2018-01-16"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "We find that ALWC greatly enhances the heterogeneous formation of nitrate and sulfate via increasing kN2O5 and kSO2 by a factor of 1.6 on average (Figures 4a and 4b).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4225143053#c6",
+   "cause": {
+    "label": "aerosol liquid water light scattering (reduced surface solar radiation)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 27,
+    "unit": "m",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter, 10:00 local",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.546,
+    "lon": 77.191
+   },
+   "period": {
+    "from": "2017-01",
+    "to": "2018-03"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "This reduction in surface solar radiation is estimated to suppress the PBL height by about 27 m (15%) in winter and 16 m (5%) in spring, following the parametrized response of PBL evolution to surface solar heating shown in Figures S7d and S7e.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "planetary boundary layer height"
+  },
+  {
+   "claim_id": "W4225143053#c7",
+   "cause": {
+    "label": "shallow early-morning PBL",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM1 and aerosol liquid water",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "early morning",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.546,
+    "lon": 77.191
+   },
+   "period": {
+    "from": "2017-01",
+    "to": "2018-03"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "Furthermore, the shallow PBL in the early morning (Figure 2c) suppresses the dispersal of pollutants and water vapor, leading to increases in PM1 and ALWC.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4225143053#c8",
+   "cause": {
+    "label": "low wind speed (stagnant conditions)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "dispersal of pollutants and ALWC",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter and spring",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.546,
+    "lon": 77.191
+   },
+   "period": {
+    "from": "2017-01",
+    "to": "2018-03"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "The high frequency of stagnant weather conditions in winter and spring, indicated by average wind speeds of less than 3 m/s (Figure 1), can inhibit the dispersal of pollutants and also increase ALWC.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4225143053#c9",
+   "cause": {
+    "label": "intensive wet deposition (monsoon)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM1",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "monsoon season",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.546,
+    "lon": 77.191
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 4,
+   "quote": "The mass loading of surface PM1 is lowest in the monsoon season (56 μg/m3 on average), partly due to the intensive wet deposition and stronger vertical transport;28,32,59,60 but high humidity in this season (RH = 75% on average) can promote the hygroscopic growth of particles, and the average mass-based growth factor is 0.68.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "precipitation amount",
+   "effect_term": null
+  }
+ ]
+}

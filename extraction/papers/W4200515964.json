@@ -1,0 +1,265 @@
+{
+ "openalex_id": "W4200515964",
+ "doi": "10.5194/gmd-14-7573-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "FINN v1 biomass burning emissions",
+   "provider": "NCAR",
+   "variables": [
+    "biomass burning emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "satellite",
+   "spatial": "global, 0.1 deg",
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Emissions from biomass burning are calculated from the Fire Inventory from NCAR (FINN v1) emissions from Wiedinmyer et al. (2011)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "NCEP FNL analysis",
+   "provider": "NCEP",
+   "variables": [
+    "meteorological driving data"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "global 0.5 deg",
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "In this study, the GWRF model is driven by National Centers for Environmental Prediction (NCEP) Final Analysis (FNL) data."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GNAQPMS-SM source-receptor simulation",
+   "provider": null,
+   "variables": [
+    "O3",
+    "BC",
+    "nss-sulfate",
+    "PM2.5"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global, 19 regions, 0.5 deg",
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "In this study, a global online air quality source–receptor model (GNAQPMS-SM) is designed to effectively compute the contributions of various regions to ambient pollutant concentrations."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4200515964#c1",
+   "cause": {
+    "label": "non-local source transport",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "surface O3 in East Asia, South Asia, Europe and North America",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 35,
+    "unit": "%",
+    "ci_low": 35,
+    "ci_high": 60,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Non-local source transport explains approximately 35 %–60 % of surface O3 in EA, South Asia (SAS), EUR, and NAM.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4200515964#c2",
+   "cause": {
+    "label": "long-range transport",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "nss-sulfate within the PBL",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 15,
+    "unit": "%",
+    "ci_low": 15,
+    "ci_high": 30,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "For nss-sulfate, contributions of long-range transport account for 15 %–30 % within the PBL in EA, SAS, EUR, and NAM.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4200515964#c3",
+   "cause": {
+    "label": "local emissions in South Asia",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface PM2.5 over South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 33.8,
+    "unit": "%",
+    "ci_low": 33.8,
+    "ci_high": 95.4,
+    "metric": "percent"
+   },
+   "condition": "peaks in DJF (winter)",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "As shown in Fig. 13a–d, local emissions from EA contribute approximately 59.9 %–93.9 % of the surface PM2.5 concentration over EA in all seasons, and local emissions from SAS contribute approximately 33.8 %–95.4 % over SAS, which peaks in DJF due to greatly increased biomass and fossil fuel burning for heating.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4200515964#c4",
+   "cause": {
+    "label": "South Asian exports of PM2.5 (westerly winds)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 over East Asia and Southeast Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.1,
+    "unit": "%",
+    "ci_low": 0.1,
+    "ci_high": 9.0,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "Similarly, exports from SAS contribute 0.1 %–9.0 % over EA and SEA in the four seasons due to westerly winds.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4200515964#c5",
+   "cause": {
+    "label": "South Asian monsoon",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "O3 transport from South Asia to East Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 8.9,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 21,
+   "quote": "Affected by the South Asian monsoon, O3 originating from SAS can be transported to EA (8.9 %) and across the Bay of Bengal to SEA (2.9 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

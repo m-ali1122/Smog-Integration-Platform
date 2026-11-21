@@ -1,0 +1,163 @@
+{
+ "openalex_id": "W4293154035",
+ "doi": "10.5194/acp-22-10319-2022",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Sentinel-5P TROPOMI trace gas columns",
+   "provider": "ESA Copernicus Sentinel-5P",
+   "variables": [
+    "NO2",
+    "SO2",
+    "CO",
+    "HCHO",
+    "CHOCHO columns"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": "2018",
+    "to": "2020",
+    "resolution": "daily/2-week"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "For this study, we present the observed changes in the atmospheric column amounts of five trace gases (NO2, SO2, CO, HCHO, and CHOCHO) detected by the Sentinel-5P TROPOMI instrument and driven by reductions in anthropogenic emissions due to COVID-19 lockdown measures in 2020."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "LOTOS-EUROS chemistry transport model (meteorological variability test)",
+   "provider": null,
+   "variables": [
+    "NO2 columns"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Europe",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "In order to estimate the impact of meteorological variability on TROPOMI-based NO2 observations, simulations were performed with the LOTOS-EUROS chemistry transport model over Europe at a resolution of 0.1◦× 0.1◦."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4293154035#c1",
+   "cause": {
+    "label": "COVID-19 lockdown measures (reduced anthropogenic emissions)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "tropospheric NO2 column amounts in megacities",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 14,
+    "unit": "%",
+    "ci_low": 14,
+    "ci_high": 63,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2020",
+    "to": "2020"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "For megacities, reductions in column amounts of tropospheric NO2 range between 14 % and 63 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W4293154035#c2",
+   "cause": {
+    "label": "COVID-19 lockdown in India (phase 1)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "NO2 over 40 largest Indian cities",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 42,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020",
+    "to": "2020"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 14,
+   "quote": "A sharp reduction of 42 % can be seen in the amount of NO2 over cities during the first phase of the lockdown period starting at the end of March, as compared to the same period in 2019.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W4293154035#c3",
+   "cause": {
+    "label": "meteorological variability",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "monthly mean city-averaged NO2 columns",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 13,
+    "unit": "% (1-sigma)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Europe",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "Using the same emissions for 2019 and 2020, the simulations show that meteorological variability is responsible for changes in the monthly mean, city-averaged NO2 columns with a 1-σ standard deviation of about 13 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  }
+ ]
+}

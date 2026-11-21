@@ -1,0 +1,331 @@
+{
+ "openalex_id": "W2068780477",
+ "doi": "10.5194/acp-14-5921-2014",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "IISER Mohali PTR-MS, air quality and meteorological station (May 2012)",
+   "provider": "IISER Mohali",
+   "variables": [
+    "VOCs",
+    "O3",
+    "NOx",
+    "SO2",
+    "CO",
+    "PM2.5",
+    "PM10",
+    "meteorology"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Mohali, Punjab (30.667N, 76.729E)",
+   "temporal": {
+    "from": "2012-05-01",
+    "to": "2012-05-31",
+    "resolution": "1 minute"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "A new atmospheric chemistry facility that combines India’s first high-sensitivity proton transfer reaction mass spectrometer, an ambient air quality station and a meteorological station, was used to quantify in situ levels of several VOCs and air pollutants in May 2012 at a suburban site in Mohali (north-west IGP)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2068780477#c1",
+   "cause": {
+    "label": "wheat residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "VOCs and primary pollutants",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 3,
+    "unit": "times baseline",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Mohali, north-west Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2012-05",
+    "to": "2012-05"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Wheat residue burning caused massive increases (> 3 times the baseline values) for all the measured VOCs and primary pollutants.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2068780477#c2",
+   "cause": {
+    "label": "nighttime biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "oxygenated VOCs and isoprene",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "nighttime",
+   "region": {
+    "label": "Mohali, north-west Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2012-05",
+    "to": "2012-05"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Other forms of biomass burning at night were also a significant source of oxygenated VOCs and isoprene (r2 with acetonitrile ≥0.5 for nighttime data), which is remarkable in terms of atmospheric chemistry implications.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2068780477#c3",
+   "cause": {
+    "label": "severe dust storm",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "daytime surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "dust event 17 May 2012",
+   "region": {
+    "label": "Mohali, north-west Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2012-05-17",
+    "to": "2012-05-18"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 11,
+   "quote": "Remarkably, the daytime ozone showed an average reduction of 40 % from 94 nmol mol−1 to 56 nmol mol−1 between 10:30 and 18:00 (see Fig. 7), relative to previous day’s levels.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "dust storm",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2068780477#c4",
+   "cause": {
+    "label": "severe dust storm",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "daytime solar radiation",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 65,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "17 May 2012",
+   "region": {
+    "label": "Mohali, north-west Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2012-05-17",
+    "to": "2012-05-17"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 11,
+   "quote": "Sharp decreases due to the dust storm occurred in the daytime solar radiation (average reduction 65 %), and ambient temperature (average reduction 16.5 % reduction) on 17 May.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "dust storm",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2068780477#c5",
+   "cause": {
+    "label": "dust surface area and suppressed photochemistry",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "ozone during dust storm",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "dust event; authors' interpretation",
+   "region": {
+    "label": "Mohali, north-west Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2012-05-17",
+    "to": "2012-05-18"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 11,
+   "quote": "Suppressed photochemistry and enhanced dry deposition of ozone and radicals on the incredibly large dust surface area likely caused the strong reduction in ozone.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2068780477#c6",
+   "cause": {
+    "label": "well-mixed boundary layer (dilution)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "daytime VOC mixing ratios",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "daytime",
+   "region": {
+    "label": "Mohali, north-west Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2012-05",
+    "to": "2012-05"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 17,
+   "quote": "The diel profiles of most volatile organic compounds exhibited a pronounced bimodal behavior, with the daytime minima driven by the dilution effect of a well-mixed boundary layer.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2068780477#c7",
+   "cause": {
+    "label": "NOx availability",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "peak ozone production",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "NOx-limited regime inferred",
+   "region": {
+    "label": "Mohali, north-west Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2012-05",
+    "to": "2012-05"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 17,
+   "quote": "As the peak ozone production currently appears to be limited by availability of NOx, future urbanization in the region and increase in vehicles will likely cause even higher surface ozone levels, unless adequate mitigation measures centred on proper urban planning are undertaken.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "nitrogen dioxide",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2068780477#c8",
+   "cause": {
+    "label": "nighttime NO titration in urban centers",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "monthly average ozone in Delhi, Ahmedabad and Kolkata (lower than Mohali)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "urban sites vs Mohali; authors' interpretation",
+   "region": {
+    "label": "Delhi, Ahmedabad, Kolkata",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "other",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 12,
+   "quote": "The generally lower monthly average ozone level in Delhi, Ahmedabad and Kolkatta when compared to Mohali is likely due to the stronger titration of O3 with NO at night in these urban sites.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

@@ -1,0 +1,537 @@
+{
+ "openalex_id": "W4309002014",
+ "doi": "10.1038/s41467-022-34093-z",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "GFEDv4.1s",
+   "provider": "Global Fire Emissions Database",
+   "variables": [
+    "open burning of crop residue emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "India",
+   "temporal": {
+    "from": "2003",
+    "to": "2019",
+    "resolution": "daily (adjoint) / monthly (forward 1997-2019)"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "We use the Global Fire Emissions Database v4.1s (GFEDv4.1s) to provide an estimate of emissions from open burning of crop residue"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "GEOS-Chem adjoint and GEOS-Chem Classic",
+   "provider": null,
+   "variables": [
+    "PM2.5 exposure sensitivity",
+    "BC",
+    "OC"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "India",
+   "temporal": {
+    "from": "2003",
+    "to": "2019",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "We then use a regional atmospheric chemistry and transport model (GEOS-Chem adjoint) to perform inverse (receptor-oriented) simulations"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MODIS satellite fire counts",
+   "provider": null,
+   "variables": [
+    "fire counts"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Diurnal cycles of emissions are based on MODIS satellite fire counts in the morning and afternoon (Supplementary Fig. 4)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4309002014#c1",
+   "cause": {
+    "label": "crop residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 exposure (population-weighted)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 6.7,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "From 2003 to 2019 we estimate that the annual mean population-weighted PM2.5 exposure due to burning activities in India averaged 6.7 μg m−3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4309002014#c2",
+   "cause": {
+    "label": "crop residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "premature deaths from PM2.5",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 69000,
+    "unit": "deaths",
+    "ci_low": 57000,
+    "ci_high": 80000,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 3,
+   "quote": "By applying the IER and India-specific population distribution, we estimate 69,000 (95% CI: 57,000–80,000) total premature mortalities on average across India resulting from ambient PM2.5 exposure due to crop residue burning (Supplementary Data 4).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4309002014#c3",
+   "cause": {
+    "label": "northwest states (Punjab, Haryana, Uttar Pradesh) agricultural fires",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "India-wide fire-related PM2.5 exposure",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 90,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "Geographically, more than 90% of the India-wide fire-related exposure increase is due to agricultural fire emissions from the northwest states, with 64% from Punjab, 11% from Haryana, and 5.7% from Uttar Pradesh.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4309002014#c4",
+   "cause": {
+    "label": "post-monsoon rice residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual mean burning-related PM2.5 exposure",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 64,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon (Oct-Nov)",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "Pre-monsoon and post-monsoon residue burning contribute 28% and 64% of this total, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4309002014#c5",
+   "cause": {
+    "label": "1% reduction in post-monsoon burning emissions in Punjab",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "India-wide burning-related air quality impacts",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.57,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon season",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 3,
+   "quote": "Specifically, during post-monsoon season, the efficacy of reducing burning is greatest in Punjab and Haryana, with a 0.57% and 0.065% reduction respectively in total India-wide impacts from crop residue burning per",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4309002014#c6",
+   "cause": {
+    "label": "burning 1-4 hours earlier in the day",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "India-wide air quality impacts of residue burning",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.5,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": 19,
+    "metric": "percent"
+   },
+   "condition": "peak burning shifted from 14:30 LT",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 4,
+   "quote": "Averaged over the period 2003–2019, burning earlier by one to four hours could reduce the total air quality impacts of crop residue burning by 0.5–19%, while burning too early or burning later could instead increase the impacts by 2−30%.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4309002014#c7",
+   "cause": {
+    "label": "higher planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol accumulation",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 4,
+   "quote": "It is a key meteorological parameter in pollutant dispersion34–36 because a higher PBLH favors dispersion and reduces aerosol accumulation34,36 (see Supplementary Information for a detailed discussion).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4309002014#c8",
+   "cause": {
+    "label": "aerosol loading",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 4,
+   "quote": "The PBLH decreases with increasing aerosol concentration, which enhances atmospheric stability and in turn favors even higher pollutant concentrations––a positive feedback loop35.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "aerosol",
+   "effect_term": "planetary boundary layer height"
+  },
+  {
+   "claim_id": "W4309002014#c9",
+   "cause": {
+    "label": "high relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "pollutant concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 5,
+   "quote": "Studies in India found higher pollutant concentrations with higher RH due to incomplete combustion, causing more secondary aerosol formation38.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "relative humidity",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4309002014#c10",
+   "cause": {
+    "label": "lower temperature and lower wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol trapped within the PBL",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 5,
+   "quote": "In addition, lower temperature and lower wind speed could trap more aerosols within the PBL34,38.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "wind speed",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4309002014#c11",
+   "cause": {
+    "label": "Indian crop residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 exposure in Pakistan",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 12,
+    "unit": "% of India exposure",
+    "ci_low": 0.24,
+    "ci_high": 12,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Pakistan",
+    "country_iso3": "PAK",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1997",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "Using data from 23 years of forward simulations we find that PM2.5 exposure in Bangladesh, Nepal and Pakistan resulting from Indian crop residue burning is 0.24–12% of that in India (Supplementary Figs. 9, 10).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4309002014#c12",
+   "cause": {
+    "label": "Indian crop residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 exposure in Pakistan",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 6.9,
+    "unit": "% of India exposure",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Pakistan",
+    "country_iso3": "PAK",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1997",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "Of these countries, impacts are lower in Bangladesh and Nepal (1.3–2.2%), whereas Pakistan’s PM2.5 enhancement averages 6.9% of that in India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4309002014#c13",
+   "cause": {
+    "label": "northwesterly winds",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "transport of crop-residue PM2.5 across South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "Recent studies at local, urban and regional scales have shown that PM2.5 emitted from crop residue burning affects air quality not only in India but also across South Asia, including Pakistan, Nepal and Bangladesh, due to the transport by the predominantly northwesterly winds7,9,11.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

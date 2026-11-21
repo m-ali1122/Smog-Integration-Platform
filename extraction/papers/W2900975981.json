@@ -1,0 +1,422 @@
+{
+ "openalex_id": "W2900975981",
+ "doi": "10.5194/acp-19-6843-2019",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Delhi Aerosol Supersite ACSM, aethalometer and SMPS",
+   "provider": "Delhi Aerosol Supersite (UT Austin / IIT Delhi)",
+   "variables": [
+    "NR-PM1 species",
+    "BC",
+    "particle size distribution"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Delhi (IIT Delhi campus)",
+   "temporal": {
+    "from": "2017-01",
+    "to": "2018",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The first sampling line (SL1) had the ACSM and the SMPS in parallel. The second sampling line (SL2) was for the aethalometer."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "IGIA hourly temperature and RH",
+   "provider": "Indira Gandhi International Airport",
+   "variables": [
+    "temperature",
+    "relative humidity"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Delhi",
+   "temporal": {
+    "from": "2017",
+    "to": "2018",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We retrieved the hourly temperature and relative humidity (RH) data from the Indira Gandhi International Airport (IGIA; 8 km from our site)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MERRA2 wind and PBLH",
+   "provider": "NASA GMAO",
+   "variables": [
+    "wind speed",
+    "wind direction",
+    "PBLH"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "0.5x0.625 deg",
+   "temporal": {
+    "from": "2017",
+    "to": "2018",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "To obtain mesoscale (regional) meteorological data for wind speed, direction (10 m from ground), and planetary boundary layer height (PBLH) in Delhi, we used a NASA meteorological reanalysis dataset, MERRA2 (Gelaro et al., 2017)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "ERA-Interim precipitation",
+   "provider": "ECMWF",
+   "variables": [
+    "precipitation"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "Delhi",
+   "temporal": {
+    "from": "2017",
+    "to": "2018",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We retrieved daily precipitation data for Delhi from the European Centre for Medium-Range Weather Forecasts’ reanalysis dataset, ERA-Interim (Dee et al., 2011)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2900975981#c1",
+   "cause": {
+    "label": "low planetary boundary layer height and low wind speeds (unfavorable meteorology)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM1 mass concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "The seasonal and diurnal variation in absolute mass loadings were generally consistent with changes in ventilation coefficients, with higher concentrations for periods with unfavorable meteorology – low planetary boundary layer height and low wind speeds.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2900975981#c2",
+   "cause": {
+    "label": "ventilation coefficient (PBLH x wind speed)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "NR-PM1 mass concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.79,
+    "unit": "R2",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter and spring, weekly averages",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "For the cooler winter and spring months, the R2 for the linear fit of the weekly averaged VC and NR-PM1 concentrations was 0.79.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2900975981#c3",
+   "cause": {
+    "label": "lowest ventilation coefficient week",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "NR-PM1 mass concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 6,
+    "unit": "fold",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "The week with the lowest VC was ∼6 times less ventilated than the most ventilated week and had ∼6 times higher NR-PM1 mass concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2900975981#c4",
+   "cause": {
+    "label": "monsoon rain",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "NR-PM1 mass concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "monsoon, rainy vs dry days",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "For the monsoon period, we observed that the average NR-PM1 mass concentration was almost half on days when it rained compared to the dry (no rain) days with no change in the composition of NR-PM1.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2900975981#c5",
+   "cause": {
+    "label": "air temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "chloride fraction of NR-PM1",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "ammonium chloride gas-particle partitioning",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "Furthermore, chloride constituted around 12 %–16 % of NR-PM1 for temperatures below 15 ◦C but dropped to less than 4 % of the NR-PM1 concentrations for temperatures above 25 ◦C (Fig. S5).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2900975981#c6",
+   "cause": {
+    "label": "northwesterly wind",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "highest-decile chloride concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter and spring",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Furthermore, the highest decile of chloride concentrations in the campaign were mostly observed when the wind was from the northwest (Fig. 8).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2900975981#c7",
+   "cause": {
+    "label": "Lohri bonfire festival",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "organic aerosol in C-PM1",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "Lohri night, 13 January 2018",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "The contribution of both organics and BC increased for this period, with organics concentrations as high as 300 µg m−3 during these bonfire nights, contributing to ∼60 %–70 % of the C-PM1.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2900975981#c8",
+   "cause": {
+    "label": "agricultural burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "autumn PM2.5 episodes in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "autumn",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2018"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 9,
+   "quote": "The PM2.5 concentrations in Delhi ramp up during the autumn, with some of the highest episodic concentrations observed during this period and often attributed to agricultural burning (Vijayakumar et al., 2016; Liu et al., 2018; Jethva et al., 2018).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2900975981#c9",
+   "cause": {
+    "label": "lower ventilation coefficient and north or northwest wind",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "autumn PM2.5 concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "autumn 2017",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2017",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "The highest PM concentrations within autumn were observed during the periods with a relatively lower VC and when the wind was from the north or the northwest (Fig. 2).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

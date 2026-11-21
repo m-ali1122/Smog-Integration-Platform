@@ -1,0 +1,239 @@
+{
+ "openalex_id": "W3132797441",
+ "doi": "10.1038/s41598-021-83467-8",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem 400 m operational forecast system (MOZCART)",
+   "provider": "IITM / NCAR",
+   "variables": [
+    "PM2.5",
+    "AOD"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Delhi NCR, 400 m inner grid",
+   "temporal": {
+    "from": "2019-10",
+    "to": "2020-02",
+    "resolution": "hourly, 72 h forecast"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The core of the forecasting system consists of the regional WRF-Chem Version 3.9.1 configured in a three domain set-up with the outer domain covering northern part of the Indian subcontinent at a horizontal grid-spacing of 10 km × 10 km, the second domain covering the NCR and neighboring states at 2 km × 2 km grid-spacing, and the innermost domain covering Delhi at 400 m × 400 m grid-spacing (Fig. S2)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MODIS AOD (near real-time)",
+   "provider": "NASA MODIS",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": "2019-10",
+    "to": "2020-02",
+    "resolution": "overpass 10:30/13:30 LT"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We assimilate the near-real time MODIS AOD retrievals in WRF-Chem that are available 3 h after the satellite overpass."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Delhi surface PM2.5 monitoring stations (37 stations)",
+   "provider": "CPCB / DPCC / IITM",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi, 37 stations",
+   "temporal": {
+    "from": "2019-10-21",
+    "to": "2020-02-02",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Quality controlled PM2.5 observations are obtained in near real-time from the 37 air quality monitoring stations operated by the Central Pollution Control Board (CPCB), Delhi Pollution Control Committee (DPCC), and the IITM."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "FINN fire emissions with MODIS-C6 active fire (FIRMS)",
+   "provider": "NCAR FINN; NASA FIRMS",
+   "variables": [
+    "fire emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "2002",
+    "to": "2018",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Here, we have developed a pre-processor based on the high-resolution Fire INventory from NCAR (FINN)20 to derive fire emissions for the forecast day instead of using the estimates from a previous day."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "EDGAR-HTAP and HrDEI emission inventories",
+   "provider": "EDGAR-HTAP; MoES SAFAR (HrDEI)",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "Delhi 400 m (HrDEI)",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The first version of our forecasting system used the EDGAR-HTAP emission inventory to represent anthropogenic emissions."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3132797441#c1",
+   "cause": {
+    "label": "post-monsoon biomass burning emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "air quality in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 3,
+   "quote": "Our recent study shows that post-monsoon biomass burning emission significantly affects the air quality in Delhi26.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "biomass burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3132797441#c2",
+   "cause": {
+    "label": "large-scale open biomass burning and wintertime synoptic-scale meteorological conditions combined with local anthropogenic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "temporal variation of observed PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter 2019-20",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2019-10-21",
+    "to": "2020-02-02"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 5,
+   "quote": "The temporal variation in observed PM2.5 over Delhi are driven mainly by the frequent large scale open biomass burning29 and wintertime synoptic-scale meteorological condition in combination with the large anthropogenic emissions in Delhi itself.",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3132797441#c3",
+   "cause": {
+    "label": "wintertime stable meteorological conditions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "build-up of PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "after mid-November",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2019-10-21",
+    "to": "2020-02-02"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "The air quality forecast verification period (21 October 2019 to 02 February 2020) selected here was dominated by the large-scale open biomass burning in October and first half of November followed by wintertime stable meteorological conditions which are conducive for build-up of PM2.5 pollution in Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3132797441#c4",
+   "cause": {
+    "label": "rush-hour emissions and boundary-layer processes",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "bi-modal diurnal PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2019-10-21",
+    "to": "2020-02-02"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 5,
+   "quote": "The model captures the bi-modal behavior of the observed PM2.5 mass concentration arising mainly from the interactions between increased emissions during rush-hours of the day and the atmospheric boundary-layer processes30.",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

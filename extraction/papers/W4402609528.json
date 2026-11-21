@@ -1,0 +1,568 @@
+{
+ "openalex_id": "W4402609528",
+ "doi": "10.5194/acp-24-10279-2024",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "PTR-TOF 10k VOC measurements, Delhi",
+   "provider": null,
+   "variables": [
+    "111 VOCs",
+    "PM2.5",
+    "PM10"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "IMD Lodhi Road, New Delhi (28.5896N, 77.2210E)",
+   "temporal": {
+    "from": "2022-08-15",
+    "to": "2022-11-26",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The dataset used for source apportionment in this study, which uses PMF modelling, includes the high-sensitivity (several ppt), high-mass-resolution (> 10 000) real-time acquisition of 111 speciated volatile organic compounds measured from 15 August 2022–26 November 2022 using the PTR-TOF 10k mass spectrometry instrument in Delhi, along with hourly averaged PM2.5 and PM10 measurements."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "VIIRS 375 m active fire counts (Suomi NPP, NOAA-20)",
+   "provider": "NASA/NOAA",
+   "variables": [
+    "fire counts"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "fetch region 21-32N, 72-88E",
+   "temporal": {
+    "from": "2022-08-15",
+    "to": "2022-11-26",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Fire counts were obtained using 375 m thermal anomalies and active fire product data from the Visible Infrared Imaging Radiometer Suite (VIIRS) sensor aboard the NASA/NOAA Suomi National Polar-orbiting Partnership (Suomi NPP) and NOAA-20 satellites, using high and normal confidence intervals only."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "ERA5 boundary layer height",
+   "provider": "ECMWF",
+   "variables": [
+    "boundary layer height"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Boundary layer height was taken from the ERA5 dataset (Hersbach et al., 2023), and the ventilation coefficient was calculated as the product of measured wind speed and boundary layer height."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "HYSPLIT back trajectories with GFSv1",
+   "provider": "NOAA ARL",
+   "variables": [
+    "air mass back trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The back trajectories in Fig. 1, showing the 5 d runs, were obtained using version 5.2.1 of the HYSPLIT desktop application (Stein et al., 2015; Rolph et al., 2017) with 0.25° resolution Global Forecast System (GFSv1) meteorological fields employed as input data."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "Campbell Scientific meteorological sensors, Delhi",
+   "provider": null,
+   "variables": [
+    "wind speed",
+    "wind direction",
+    "temperature",
+    "RH",
+    "PAR",
+    "rainfall"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Wind speed, wind direction, ambient temperature, relative humidity, and photosynthetically active radiation were measured using meteorological sensors (Campbell Scientific portable sensors equipped with a CS215 relative humidity and temperature sensor, a PQS1 PAR sensor, and a TE525-L 40 V rain gauge; Campbell Scientific, Inc.)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4402609528#c1",
+   "cause": {
+    "label": "paddy residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM10",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 25,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.5896,
+    "lon": 77.221
+   },
+   "period": {
+    "from": "2022-08-15",
+    "to": "2022-11-26"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Burning of fresh paddy residue, as well as residential heating and waste burning, contributed the most to observed PM10 levels (25 % and 23 %, respectively) and PM2.5 levels (23 % and 24 %, respectively), followed by heavy-duty vehicles fuelled by compressed natural gas (CNG), with a PM10 contribution of 15 % and a PM2.5 contribution of 11 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W4402609528#c2",
+   "cause": {
+    "label": "paddy residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 23,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.5896,
+    "lon": 77.221
+   },
+   "period": {
+    "from": "2022-08-15",
+    "to": "2022-11-26"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Burning of fresh paddy residue, as well as residential heating and waste burning, contributed the most to observed PM10 levels (25 % and 23 %, respectively) and PM2.5 levels (23 % and 24 %, respectively), followed by heavy-duty vehicles fuelled by compressed natural gas (CNG), with a PM10 contribution of 15 % and a PM2.5 contribution of 11 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4402609528#c3",
+   "cause": {
+    "label": "residential heating and waste burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM10",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 23,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.5896,
+    "lon": 77.221
+   },
+   "period": {
+    "from": "2022-08-15",
+    "to": "2022-11-26"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Burning of fresh paddy residue, as well as residential heating and waste burning, contributed the most to observed PM10 levels (25 % and 23 %, respectively) and PM2.5 levels (23 % and 24 %, respectively), followed by heavy-duty vehicles fuelled by compressed natural gas (CNG), with a PM10 contribution of 15 % and a PM2.5 contribution of 11 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W4402609528#c4",
+   "cause": {
+    "label": "residential heating and waste burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 24,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.5896,
+    "lon": 77.221
+   },
+   "period": {
+    "from": "2022-08-15",
+    "to": "2022-11-26"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Burning of fresh paddy residue, as well as residential heating and waste burning, contributed the most to observed PM10 levels (25 % and 23 %, respectively) and PM2.5 levels (23 % and 24 %, respectively), followed by heavy-duty vehicles fuelled by compressed natural gas (CNG), with a PM10 contribution of 15 % and a PM2.5 contribution of 11 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4402609528#c5",
+   "cause": {
+    "label": "heavy-duty CNG vehicles",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM10",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 15,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.5896,
+    "lon": 77.221
+   },
+   "period": {
+    "from": "2022-08-15",
+    "to": "2022-11-26"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Burning of fresh paddy residue, as well as residential heating and waste burning, contributed the most to observed PM10 levels (25 % and 23 %, respectively) and PM2.5 levels (23 % and 24 %, respectively), followed by heavy-duty vehicles fuelled by compressed natural gas (CNG), with a PM10 contribution of 15 % and a PM2.5 contribution of 11 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W4402609528#c6",
+   "cause": {
+    "label": "24 h averaged heating demand (per degree)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 13.9,
+    "unit": "ug m-3 per degree heating demand",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.5896,
+    "lon": 77.221
+   },
+   "period": {
+    "from": "2022-08-15",
+    "to": "2022-11-26"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "Figure S11 shows that the PM2.5 and PM10 mass loadings at the receptor site increase by 13.9 µgm−3 and 22.3 µgm−3, respectively, for each degree increase in the 24 h averaged heating demand.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4402609528#c7",
+   "cause": {
+    "label": "24 h averaged heating demand (per degree)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "PM10",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 22.3,
+    "unit": "ug m-3 per degree heating demand",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.5896,
+    "lon": 77.221
+   },
+   "period": {
+    "from": "2022-08-15",
+    "to": "2022-11-26"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "Figure S11 shows that the PM2.5 and PM10 mass loadings at the receptor site increase by 13.9 µgm−3 and 22.3 µgm−3, respectively, for each degree increase in the 24 h averaged heating demand.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W4402609528#c8",
+   "cause": {
+    "label": "air temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "residential heating and waste burning factor",
+    "kind": "emission_source"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.6,
+    "unit": "R",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "post-monsoon 2022",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.5896,
+    "lon": 77.221
+   },
+   "period": {
+    "from": "2022-08-15",
+    "to": "2022-11-26"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "The factor contribution time series is anti-correlated with temperature (R = −0.6) and has a strong correlation with the 24 h averaged heating demand (R = 0.8), indicating that this combustion activity is primarily triggered by the need to keep warm.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d5"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4402609528#c9",
+   "cause": {
+    "label": "drop in temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "persistent haze layer",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "late October-early November 2022",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.5896,
+    "lon": 77.221
+   },
+   "period": {
+    "from": "2022-08-15",
+    "to": "2022-11-26"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "During this period, a drop in temperature (Fig. 1g) and increased fire activity (Fig. 1f) resulted in the build-up of a persistent haze layer, leading to suppressed photosynthetically active radiation (Fig. 1e).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d5",
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "haze"
+  },
+  {
+   "claim_id": "W4402609528#c10",
+   "cause": {
+    "label": "increased paddy fire activity",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "persistent haze layer",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "late October-early November 2022",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.5896,
+    "lon": 77.221
+   },
+   "period": {
+    "from": "2022-08-15",
+    "to": "2022-11-26"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "During this period, a drop in temperature (Fig. 1g) and increased fire activity (Fig. 1f) resulted in the build-up of a persistent haze layer, leading to suppressed photosynthetically active radiation (Fig. 1e).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "haze"
+  },
+  {
+   "claim_id": "W4402609528#c11",
+   "cause": {
+    "label": "low wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "severe smog episode (2017, Punjab)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Punjab",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2017"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 16,
+   "quote": "This difference is likely due to the fact that the severe smog episode of 2017 was primarily driven by low wind speeds, a shallow boundary layer, and a regional-scale build-up of emissions over a prolonged period (Dekker et al., 2019; Roozitalab et al., 2021), whereas the post-monsoon season of 2022 experienced western disturbances and higher ventilation coefficients.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "wind speed",
+   "effect_term": "smog"
+  },
+  {
+   "claim_id": "W4402609528#c12",
+   "cause": {
+    "label": "shallow boundary layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "severe smog episode (2017, Punjab)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Punjab",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2017"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 16,
+   "quote": "This difference is likely due to the fact that the severe smog episode of 2017 was primarily driven by low wind speeds, a shallow boundary layer, and a regional-scale build-up of emissions over a prolonged period (Dekker et al., 2019; Roozitalab et al., 2021), whereas the post-monsoon season of 2022 experienced western disturbances and higher ventilation coefficients.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": "smog"
+  }
+ ]
+}

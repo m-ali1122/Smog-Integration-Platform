@@ -1,0 +1,100 @@
+{
+ "openalex_id": "W2171894589",
+ "doi": "10.5194/acp-11-7253-2011",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MOZART-4 global chemical transport model with NCEP/NCAR reanalysis meteorology",
+   "provider": "NCAR",
+   "variables": [
+    "PM2.5",
+    "BC",
+    "SO4",
+    "NO3",
+    "SOA"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We use a global chemical transport model, MOZART-4, to simulate PM2.5 concentrations and a health impact function to calculate premature cardiopulmonary and lung cancer deaths."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2171894589#c1",
+   "cause": {
+    "label": "halving global anthropogenic BC emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "outdoor population-weighted average PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 542,
+    "unit": "ng m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Global",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "We estimate that halving global anthropogenic BC emissions reduces outdoor population-weighted average PM2.5 by 542 ng m−3 (1.8 %) and avoids 157 000 (95 % confidence interval, 120 000–194 000) annual premature deaths globally, with the vast majority occurring within the source region.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "black carbon",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2171894589#c2",
+   "cause": {
+    "label": "reducing BC emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "regional SO4 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 28,
+    "unit": "% of BC reduction",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "We find that reducing BC emissions increases regional SO4 concentrations by up to 28 % of the magnitude of the regional BC concentration reductions, due to reduced absorption of radiation that drives photochemistry.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "black carbon",
+   "effect_term": null
+  }
+ ]
+}

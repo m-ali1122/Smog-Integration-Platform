@@ -1,0 +1,290 @@
+{
+ "openalex_id": "W7171514235",
+ "doi": "10.1088/1748-9326/ae916d",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "GEOS-Chem High Performance (GCHP) with regional NH3 inventory",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "NH3",
+    "SIA"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "South Asia",
+   "temporal": {
+    "from": "2018-05",
+    "to": "2019-04",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "We employed the GCHP model, an open-source three-dimensional CTM that simulates atmospheric advection, diffusion, chemistry, and deposition of gases and aerosols (Eastham et al 2018)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "GEOS-Forward Processing meteorology",
+   "provider": "NASA GMAO",
+   "variables": [
+    "meteorological inputs"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "0.25 x 0.3125 deg",
+   "temporal": {
+    "from": "2018-05",
+    "to": "2019-04",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Meteorological inputs were obtained from the GEOS-Forward Processing system at a horizontal resolution of 0.25◦× 0.3125◦."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Region-specific agricultural NH3 inventory (Ismaeel et al 2025)",
+   "provider": null,
+   "variables": [
+    "agricultural NH3 emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "South Asia, 250 m",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "To better capture the spatial and seasonal variability of agricultural emissions, we replaced the default NH3 emissions in GCHP over SA with a region-specific inventory developed by Ismaeel et al (2025)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CPCB CAAQM PM2.5 network (49 stations)",
+   "provider": "Central Pollution Control Board",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "based PM2.5 observations from the Continuous Ambient Air Quality Monitoring (CAAQM) network operated by the Central Pollution Control Board of India, with 49 stations used in this study (Ganguly et al 2020, Roychowdhury and Somvanshi 2020)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "US Embassy PM2.5 monitors (five sites)",
+   "provider": null,
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "South Asia",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Additional daily PM2.5 observations were obtained from five U.S. Embassy monitoring sites across SA."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7171514235#c1",
+   "cause": {
+    "label": "winter surge in NH3 under cold and stagnant meteorological conditions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 and secondary inorganic aerosol in winter",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter, cold and stagnant conditions",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-05",
+    "to": "2019-04"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "Notably, the wintertime surge in NH3 coincides with a sharp increase in PM2.5 and SIA, underscoring the critical role of NH3 emissions in PM2.5 formation under cold and stagnant meteorological conditions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171514235#c2",
+   "cause": {
+    "label": "atmospheric conditions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "secondary inorganic aerosol formation",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "July-August (summer)",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-05",
+    "to": "2019-04"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "This suggests that SIA formation is more sensitive to atmospheric conditions than to the mere abundance of precursor gases alone.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7171514235#c3",
+   "cause": {
+    "label": "reduction in post-harvest crop residue burning plus SIA precursors (GC-R-SIA+BB)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual PM2.5 in Punjab (India)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 97,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Punjab, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-05",
+    "to": "2019-04"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "The combined SIA and BB reduction scenario (GC-R-SIA + BB) produced synergistic effects, with Punjab (India) experiencing the largest annual reduction of 97 µg m−3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171514235#c4",
+   "cause": {
+    "label": "NH3-only emission reduction",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "ug m-3",
+    "ci_low": 4,
+    "ci_high": 40,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-05",
+    "to": "2019-04"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "Under the NH3-only reduction scenario (GC-R-NH3), annual reductions were modest, ranging from 4 µg m−3 in Balochistan to 40 µg m−3 in Bihar.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7171514235#c5",
+   "cause": {
+    "label": "NH3 emission reduction (NH3-rich regime)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 response",
+    "kind": "pollutant"
+   },
+   "direction": "nonlinear",
+   "lag": null,
+   "magnitude": {
+    "value": 70,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 11,
+   "quote": "Recent research shows that PM2.5 responds nonlinearly to NH3 emission reductions in this region, with concentrations declining sharply only when NH3 emissions are reduced by more than 70%.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

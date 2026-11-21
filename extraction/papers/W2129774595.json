@@ -1,0 +1,213 @@
+{
+ "openalex_id": "W2129774595",
+ "doi": "10.5194/acp-12-6915-2012",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "EMAC (ECHAM5/MESSy) global model",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "O3",
+    "CO",
+    "NO2",
+    "SO2"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global",
+   "temporal": {
+    "from": "2005",
+    "to": "2050",
+    "resolution": "annual means"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "In this work, the global EMAC (ECHAM5/MESSy, Atmospheric Chemistry) model is used to analyse the influence of anthropogenic emissions on air quality worldwide."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "EDGAR-CIRCE anthropogenic emission scenario",
+   "provider": "EC-JRC Ispra",
+   "variables": [
+    "NOx",
+    "SO2",
+    "CO",
+    "BC",
+    "POM"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "global",
+   "temporal": {
+    "from": "2005",
+    "to": "2050",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The global anthropogenic emission inventory (EDGAR- CIRCE) used in this study has been prepared in the framework of the CIRCE Project (Climate Change and Impact Research: the Mediterranean Environment) by the EDGAR group"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GFED3 climatological biomass burning",
+   "provider": "GFED",
+   "variables": [
+    "biomass burning emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "1997",
+    "to": "2009",
+    "resolution": "climatology"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The biomass burning contribution was added estimating the climatological emissions of the years 1997–2009 from the Global Fire Emissions Database (GFED version 3, van der Werf et al., 2010)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "EANET network",
+   "provider": null,
+   "variables": [
+    "surface pollutant concentrations"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "East Asia (28 stations)",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "In this work, data from 28 stations of the EANET network were used."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "NOAA ESRL GMD CO network",
+   "provider": null,
+   "variables": [
+    "CO"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "global background sites",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "To further investigate these discrepancies, an additional observational dataset has been used: the CO observations from the NOAA ESRL GMD (National Oceanic and Atmospheric Administration, Earth System Research Laboratory, Global Monitoring Division, Boulder, CO, USA) cooperative air sampling network"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2129774595#c1",
+   "cause": {
+    "label": "growth in aerosol and precursor emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 increase in East and South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "East and South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2025",
+    "to": "2050"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 12,
+   "quote": "In future scenarios (SC 2025 and SC 2050), the increase of PM2.5 is largest in East and South Asia, associated with the strong increase of aerosol and precursors emissions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2129774595#c2",
+   "cause": {
+    "label": "rapidly growing emissions in emerging economies (India, China)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "SO2 mixing ratios",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India and China",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2005",
+    "to": "2050"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 9,
+   "quote": "The large increases of SO2 mixing ratios are associated with the rapidly growing emissions in countries with emerging economies",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "sulfur dioxide"
+  },
+  {
+   "claim_id": "W2129774595#c3",
+   "cause": {
+    "label": "O3 titration in winter and lower OH from increased CO",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "ozone mixing ratios in China",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter titration",
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2005",
+    "to": "2050"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "Interestingly, China is not expected to be subjected to very high levels of ozone, but instead mean mixing ratios appear rather constant up to the year 2050, due to titration of O3 mainly during winter time (see Sect. 3.2.3), and lower concentrations of OH due to the large increase of CO.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

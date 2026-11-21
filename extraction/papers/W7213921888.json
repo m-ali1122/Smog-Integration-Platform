@@ -1,0 +1,302 @@
+{
+ "openalex_id": "W7213921888",
+ "doi": "10.5194/acp-26-13189-2026",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "AIRWISE (WRF-Chem based forecasting system)",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "SWDOWN",
+    "T2",
+    "wind speed",
+    "PBLH"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Delhi / northern India",
+   "temporal": {
+    "from": "2023-10",
+    "to": "2024-01",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "In this study, updated and more realistic RIs of aerosols over Delhi are implemented within the Air Quality Warning and Integrated Decision Support System for Emissions (AIRWISE) to quantify their radiative and meteorological impacts during the October 2023–January 2024 season."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ERA5 initial and boundary conditions",
+   "provider": "ECMWF",
+   "variables": [
+    "meteorology"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The 6-hourly meteorological datasets from the European Centre for Medium-Range Weather Forecast (ECMWF) reanalysis (ERA5) were utilized to generate the initial and boundary conditions for the domain d01."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "EDGAR-HTAP v2.2",
+   "provider": null,
+   "variables": [
+    "anthropogenic aerosol emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The monthly anthropogenic emissions of aerosols were derived from the Emission Database for Global Atmospheric Hemispheric Transport of Air Pollutants version 2.2 (EDGAR-HTAPv2.2), which provides datasets from 2010 at a horizontal resolution of 0.1° × 0.1° (Janssens-Maenhout et al., 2015)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CPCB/DPCC PM2.5 stations Delhi",
+   "provider": "CPCB, DPCC",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "40 Delhi stations",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "The ground-based hourly mass concentrations of PM2.5, collected by the Central Pollution Control Board (CPCB) and Delhi Pollution Control Committee (DPCC) at 40 monitoring stations across Delhi (Sengupta et al., 2022), were used"
+  },
+  {
+   "dataset_id": "d5",
+   "name": "WiFEX 2023-2024 surface radiation",
+   "provider": null,
+   "variables": [
+    "surface shortwave radiation"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "IGI Airport, Delhi",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Evaluation against surface radiation measurements from Winter Fog Experiment (WiFEX 2023–2024) at Indira Gandhi International Airport, Delhi shows substantial bias reduction in December 2023 (62 %) and January 2024 (35 %)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7213921888#c1",
+   "cause": {
+    "label": "aerosol radiative perturbation (more absorbing refractive indices)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "boundary layer height",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 200,
+    "unit": "m",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "severe post-monsoon episode",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2023",
+    "to": "2024"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "This radiative perturbation decreases surface temperature (∼0.2 °C), near-surface wind speed (∼0.4 ms−1), and boundary layer height (∼200 m), while increasing daytime humidity (3 %–4 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "planetary boundary layer height"
+  },
+  {
+   "claim_id": "W7213921888#c2",
+   "cause": {
+    "label": "aerosol radiative perturbation (more absorbing refractive indices)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "near-surface wind speed",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.4,
+    "unit": "m s-1",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "severe post-monsoon episode",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2023",
+    "to": "2024"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "This radiative perturbation decreases surface temperature (∼0.2 °C), near-surface wind speed (∼0.4 ms−1), and boundary layer height (∼200 m), while increasing daytime humidity (3 %–4 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "wind speed"
+  },
+  {
+   "claim_id": "W7213921888#c3",
+   "cause": {
+    "label": "aerosol radiative perturbation (more absorbing refractive indices)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "surface air temperature",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.2,
+    "unit": "degC",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "severe post-monsoon episode",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2023",
+    "to": "2024"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "This radiative perturbation decreases surface temperature (∼0.2 °C), near-surface wind speed (∼0.4 ms−1), and boundary layer height (∼200 m), while increasing daytime humidity (3 %–4 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "air temperature"
+  },
+  {
+   "claim_id": "W7213921888#c4",
+   "cause": {
+    "label": "shallower daytime mixed layer and weakened vertical transport (aerosol-induced)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "near-surface PM2.5 accumulation",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2023",
+    "to": "2024"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 13,
+   "quote": "Consequently, the daytime mixed layer becomes shallower, vertical transport is weakened, and pollutants are more efficiently confined within the lower atmosphere, favouring the accumulation of PM2.5 near the surface.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7213921888#c5",
+   "cause": {
+    "label": "revised aerosol optical properties (aerosol-boundary layer feedback)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "simulated near-surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 37,
+    "unit": "ug m-3",
+    "ci_low": 37,
+    "ci_high": 40,
+    "metric": "other"
+   },
+   "condition": "polluted episodes, afternoon",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2023",
+    "to": "2024"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 14,
+   "quote": "On average, the maximum changes during the polluted events are ∼37–40 µgm−3 for the November-event and ∼25 µgm−3 during the January-event.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4",
+    "d3"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

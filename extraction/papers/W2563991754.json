@@ -1,0 +1,170 @@
+{
+ "openalex_id": "W2563991754",
+ "doi": "10.5194/acp-17-6503-2017",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_5)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Near-roadway semicontinuous PM2.5, BC and PM2.5 filter samples",
+   "provider": "UMass Amherst / ICIMOD",
+   "variables": [
+    "PM2.5",
+    "BC",
+    "ions",
+    "EC",
+    "OC",
+    "elements"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "six road intersections, Kathmandu Valley",
+   "temporal": {
+    "from": "2014-02-16",
+    "to": "2014-08-22",
+    "resolution": "hourly / 24 h"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Semicontinuous PM2.5 and black carbon (BC) concentrations, and 24 h integrated PM2.5 filter samples were collected near roadways in the Kathmandu Valley, Nepal."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Davis automatic weather station, Bode, Bhaktapur",
+   "provider": null,
+   "variables": [
+    "temperature",
+    "relative humidity",
+    "precipitation"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Bode, Bhaktapur",
+   "temporal": {
+    "from": "2014",
+    "to": "2014",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "The average temperature and relative humidity (Davis automatic weather station) at a monitoring station at Bode, Bhaktapur, in the Kathmandu Valley were 14.8 ◦C and 73.2 %, respectively, during the dry season and 23.6 ◦C and 88.0 %, respectively, during the monsoon (rainy) season."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2563991754#c1",
+   "cause": {
+    "label": "summer monsoon season",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 57,
+    "unit": "%",
+    "ci_low": 57,
+    "ci_high": 74,
+    "metric": "percent"
+   },
+   "condition": "monsoon vs spring",
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014-02-16",
+    "to": "2014-08-22"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 5,
+   "quote": "Overall, there was 57–74 % reduction in PM2.5 concentrations (based on mean concentration) at four sites during the summer monsoon season compared to spring.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2563991754#c2",
+   "cause": {
+    "label": "strong nocturnal inversion layers and stagnant conditions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "morning and evening PM2.5 and BC peaks",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "spring",
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014-02-16",
+    "to": "2014-08-22"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 4,
+   "quote": "Such differences are likely due to strong nocturnal inversion layers and stagnant conditions during spring in the Kathmandu Valley (Panday and Prinn, 2009).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "temperature inversion",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2563991754#c3",
+   "cause": {
+    "label": "black carbon (co-emitted with PM2.5)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.65,
+    "unit": "r (spring)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2014-02-16",
+    "to": "2014-08-22"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "PM2.5 and BC were correlated with each other (Fig. 5) during both the spring (r = 0.65, p<0.001) and monsoon seasons (r = 0.70, p<0.001), suggesting that a large fraction of PM2.5 in the valley is co-emitted with BC directly from primary emission sources.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "black carbon",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

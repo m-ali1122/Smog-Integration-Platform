@@ -1,0 +1,325 @@
+{
+ "openalex_id": "W4416392036",
+ "doi": "10.5194/acp-26-10533-2026",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem 2022 simulation for India",
+   "provider": null,
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "India (57-103E, 4-39N)",
+   "temporal": {
+    "from": "2022",
+    "to": "2022",
+    "resolution": "one month per season"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Here we present the first WRF-Chem model evaluation and source attribution analysis for India for 2022, supported by updates in sectoral emission inventories and model schemes."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ERA5 reanalysis",
+   "provider": "ECMWF",
+   "variables": [
+    "meteorology"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "India",
+   "temporal": {
+    "from": "2022",
+    "to": "2022",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "For meteorological initial and lateral boundary conditions, we use the hourly ERA5 climate reanalysis dataset at 0.25°×0.25° resolution."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "FINN v2.5.1 fire emissions",
+   "provider": "NCAR",
+   "variables": [
+    "open burning emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": "2022",
+    "to": "2022",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "We use the satellite-derived daily Fire INventory from NCAR (FINN, version 2.5.1) to represent open burning emissions of agricultural and municipal waste, as well as smoke emissions from wildfires (Wiedinmyer et al., 2023)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CPCB and AirNow surface PM2.5 networks",
+   "provider": "CPCB India; US AirNow",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "South Asia",
+   "temporal": {
+    "from": "2022",
+    "to": "2022",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 10,
+   "quote": "To evaluate the model performance, we compare simulated PM2.5 dry mass concentrations with surface observations from the India Central Pollution Control Board (CPCB) continuous monitoring network and the US AirNow network in South Asia (Figure 1)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4416392036#c1",
+   "cause": {
+    "label": "residential sector emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "national population-weighted mean PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 15,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "We find that, compared to earlier studies, in 2022 India’s residential sector remained the dominant source of PM2.5 in the Indo-Gangetic Plain, but nationally ranked second in population-weighted (PW) mean PM2.5 concentrations contributing 15% (7.3 μg/m3).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4416392036#c2",
+   "cause": {
+    "label": "industrial emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "national population-weighted mean PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 18,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "Instead, industrial emissions emerged as the largest domestic contributor to national PW mean PM2.5 (18%, 8.6 μg/m3), with urban hotspots including Delhi and Mumbai.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4416392036#c3",
+   "cause": {
+    "label": "power sector emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "national population-weighted mean PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 13,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "The power sector contributions ranked third nationally (13%, 6.1 μg/m3) and was particularly influential in central India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4416392036#c4",
+   "cause": {
+    "label": "transboundary transport",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "national population-weighted mean PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 27,
+    "unit": "% contribution",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "Transboundary transport contributed more than any individual domestic source nationally (27%, 12.8 μg/m3).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4416392036#c5",
+   "cause": {
+    "label": "later agricultural burning into late fall (less favorable dispersion meteorology)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "impact of open burning on surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 23,
+   "quote": "As a result, burning has shifted later in the year, often extending into late fall, when meteorological conditions are less favorable for pollutant dispersion, thereby amplifying the impact of open burning on surface PM2.5 concentrations (Liu et al., 2022).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4416392036#c6",
+   "cause": {
+    "label": "aerosol-meteorology feedbacks (removal of agricultural emissions)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "primary dust PM2.5 concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2022",
+    "to": "2022"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 30,
+   "quote": "This counterintuitive result reflects the impact of aerosol–meteorology feedbacks: when agricultural emissions are removed, reductions in secondary PM2.5 improve ventilation conditions by weakening aerosol–radiation interactions (Zhou et al., 2019), thereby lowering primary PM2.5 concentrations, even though their emissions themselves are unaffected.",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

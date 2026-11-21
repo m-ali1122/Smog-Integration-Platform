@@ -1,0 +1,492 @@
+{
+ "openalex_id": "W3042695612",
+ "doi": "10.1088/1748-9326/aba714",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Aqua MODIS MYD14 active fire (FRP) and MYD09CMG vegetation indices",
+   "provider": "NASA MODIS",
+   "variables": [
+    "active fire",
+    "fire radiative power",
+    "EVI",
+    "LSWI"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "NW India",
+   "temporal": {
+    "from": "2003",
+    "to": "2018",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "We used the Aqua MODIS Collection 6 MYD14 1 km AF products (Giglio et al 2016) to calculate daily summed fire radiative power (FRP) at the same 0.05˚resolution as a measure of fire emissions magnitude (Wooster et al 2005, Kaiser et al 2012)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "VIIRS 375 m active fire data (Suomi NPP)",
+   "provider": "NASA/NOAA",
+   "variables": [
+    "active fire",
+    "FRP"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "NW India",
+   "temporal": {
+    "from": "2016",
+    "to": "2018",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Therefore we used higher spatial resolution 375 m AF data derived from observations made by the Visible Infrared Imaging Radiometer Suite (VIIRS) sensor operating onboard the Suomi NPP satellite, taking the matching FRP measurements from the companion 750 m VIIRS I-Band observations to avoid sensor saturation over more intensely burning fires (Zhang et al 2017)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "ERA-Interim reanalysis",
+   "provider": "ECMWF",
+   "variables": [
+    "meteorological fields"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "India",
+   "temporal": {
+    "from": "2016",
+    "to": "2018",
+    "resolution": "6-hourly"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Meteorological fields were extracted from Interim European Centre for Medium Range Weather Forecasting Re-Analysis (ERA-Interim) 6-hourly daily fields (Berrisford et al 2011)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "TERI 2018 emissions inventory (GAINS Asia)",
+   "provider": "TERI / IIASA",
+   "variables": [
+    "sectoral emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "India",
+   "temporal": {
+    "from": "2016",
+    "to": "2016",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The standard emissions inventory used in our study was developed by TERI (2018), in which emissions for 2016 were calculated using International Institute for Applied Systems Analysis (IIASA) Greenhouse Gas—Air Pollution Interactions and Synergies (GAINS) Asia model (Amann et al 2011)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "WRF-CMAQ simulations",
+   "provider": null,
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "To calculate CRB influences on ambient PM2.5 concentrations across northern India, we used a combination of the Weather Research and Forecasting model (WRF 3.9.1, Skamarock et al 2008) and the Community Multi-scale Air Quality model (CMAQ 5.0.2, Byun et al 2006), fed with standard all-source emissions inventories enhanced with our VIIRS-derived AF data"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3042695612#c1",
+   "cause": {
+    "label": "rice residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "During the 2016 air quality crisis for example, we find CRB to be responsible for more than 40% of the near-surface airborne PM2.5 in Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3042695612#c2",
+   "cause": {
+    "label": "10 d earlier peak of crop residue burning",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "Delhi PM2.5 peak",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Although a ∼20 µg m−3 reduction in peak PM2.5 concentration is observed, the timing shifts do not change the number of days [55 d] in which Delhi’s modelled PM2.5 concentration exceeds the national 24 h ambient air quality standard of 60 µg m−3, nor the time-integrated exposure of the population.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3042695612#c3",
+   "cause": {
+    "label": "10 d later peak of crop residue burning",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "Delhi PM2.5 peak",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 50,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "However, for Scenario C, the peak PM2.5 concentration could have been ∼50 µg m−3 higher, with the number of days of air quality threshold exceedance increased to 59 d, and a total integrated PM2.5 exposure increase by 36%.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3042695612#c4",
+   "cause": {
+    "label": "10 d later peak of crop residue burning",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 in Ludhiana",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 31,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Ludhiana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "In the case of later fires, increases in PM2.5, compared to the baseline, are observed (i.e. a positive ∆CAPM2.5) and some are very significant, particularly close to the CRB source region (up to 31%, Ludhiana) and downwind of Delhi (up to 21%, Lucknow).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3042695612#c5",
+   "cause": {
+    "label": "lower wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "same 2016 CRB emissions, 2017/2018 meteorology",
+   "region": {
+    "label": "Northwest India (Punjab, Haryana)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 9,
+   "quote": "Concentrations were higher in the E16M17 and E16M18 experiments that experienced lower wind speeds (i.e. less dispersive conditions, see figure S6) related to local meteorological stability, promoting the near-surface accumulation of air pollutants.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d5"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3042695612#c6",
+   "cause": {
+    "label": "41% reduction in crop residue burning emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 17.2,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "A CRB emissions reduction of 41% (‘E16’ vs. ‘E17’) generates a 17.2% reduction in PM2.5 over Delhi, a 22.1% reduction over Ludhiana and a 9.8% reduction over Kanpur.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3042695612#c7",
+   "cause": {
+    "label": "later timing of crop residue burning (2009 groundwater policy)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "post-monsoon air quality in northern India",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Northwest India (Punjab, Haryana)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "Compared to these effects, the impact of the later CRB timing induced by the 2009 SSWA legislation appears to be minimal, and indeed can sometimes decrease as well as increase air quality problems depending on the meteorological conditions of the time.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3042695612#c8",
+   "cause": {
+    "label": "low wind speed (<2 m s-1)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 for the same crop residue burning emissions",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Northwest India (Punjab, Haryana)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "In our model experiments for both 2017 and 2018, the increased occurrence of low wind speeds (<2 m s−1) limited the natural dispersion of pollutants and made PM2.5 typically higher for the same CRB emissions and timing in these years compared to 2016.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d5"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3042695612#c9",
+   "cause": {
+    "label": "increase in amount of residue burned",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "increasing severity of post-monsoon pollution episodes",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Northwest India (Punjab, Haryana)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "These results suggest that significant increases in CRB magnitude over the past 15 years (figure S2), which is corroborated by similarly increased crop production (Jethva et al 2019), are likely to be responsible for the increasing severity of post-monsoon air pollution episodes.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d5"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3042695612#c10",
+   "cause": {
+    "label": "reduced wind speed and lower planetary boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 enhancement from crop residue burning and local sources",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Northwest India (Punjab, Haryana)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 11,
+   "quote": "For example, Sawlani et al (2019) and Takigawa et al (2020) report how calmer meteorology (i.e. reduced wind speed and lower PBL height) induce enhancements in PM2.5 from CRB and local sources.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "openalex_id": "W1984767934",
+ "doi": "10.5194/acp-15-9501-2015",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "IISER Mohali Atmospheric Chemistry facility hourly PM and trace gases",
+   "provider": "IISER Mohali",
+   "variables": [
+    "PM2.5",
+    "PM10-2.5",
+    "CO",
+    "NO2",
+    "benzene",
+    "acetonitrile",
+    "wind speed",
+    "rainfall"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Mohali, NW-IGP (30.667N, 76.729E)",
+   "temporal": {
+    "from": "2011-08",
+    "to": "2013-06",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "We use 2 years (August 2011 till June 2013) of hourly data of fine (PM2.5) and coarse (PM10–2.5) particulate matter (PM) and gas-phase combustion tracers (CO, NO2, benzene and acetonitrile) measured at the Atmospheric Chemistry facility of the Indian Institute of Science Education and Research Mohali."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "HYSPLIT 72-h back trajectories with GDAS meteorology",
+   "provider": "NOAA ARL",
+   "variables": [
+    "back trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "arriving at Mohali, 20 m a.g.l.",
+   "temporal": {
+    "from": "2011-08",
+    "to": "2013-06",
+    "resolution": "twice daily"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "We computed 3-day (72 h) backward trajectories using the HYSPLIT_ 4 (HYbrid Single Particle Lagrangian Integrated Trajectory) model in ensemble mode using the National Oceanic and Atmospheric Administration’s Global Data Acquisition System (GDAS) meteorology (Draxler and Rolph, 2013; Draxler and Hess, 1998) as input."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W1984767934#c1",
+   "cause": {
+    "label": "long-range transport from the west",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "fine- and coarse-mode PM mass loadings",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Mohali, NW-IGP",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2011-08",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Long-range transport from the west leads to significant enhancements in the average fine- and coarse-mode PM mass loadings during all seasons.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W1984767934#c2",
+   "cause": {
+    "label": "long-range transport from the west and south-west (Arabia, Thar Desert, Middle East, Afghanistan)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "coarse-mode PM (PM10-2.5) mass",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 9,
+    "unit": "% of PM10-2.5",
+    "ci_low": null,
+    "ci_high": 57,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Mohali, NW-IGP",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2011-08",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "The contribution of long-range transport from the west and south-west (source regions: Arabia, Thar Desert, Middle East and Afghanistan) to coarse-mode PM varied between 9 and 57 % of the total PM10–2.5 mass.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W1984767934#c3",
+   "cause": {
+    "label": "fast westerly air-mass cluster",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "fine-mode PM",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "summer and post-monsoon (cleaner air in winter)",
+   "region": {
+    "label": "Mohali, NW-IGP",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2011-08",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 16,
+   "quote": "The fast westerly cluster is associated with a 20 % increase in fine-mode PM during the summer and post-monsoon seasons but cleaner air masses during the winter season.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W1984767934#c4",
+   "cause": {
+    "label": "low wind speed (local pollution episodes, < 1 m/s)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 mass loading",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter and summer (coarse mode: winter only)",
+   "region": {
+    "label": "Mohali, NW-IGP",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2011-08",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Local pollution episodes (wind speed < 1 m s−1) contributed to enhanced PM2.5 mass loadings during both the winter and summer seasons and to enhanced coarse-mode PM only during the winter season.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W1984767934#c5",
+   "cause": {
+    "label": "south-easterly air masses (eastern IGP)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "fine- and coarse-mode PM mass loadings",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Mohali, NW-IGP",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2011-08",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "South-easterly air masses (source region: eastern IGP) were associated with significantly lower fine- and coarse-mode PM mass loadings during all seasons.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W1984767934#c6",
+   "cause": {
+    "label": "long-range transport",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "fraction of PM exceedance days",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Mohali, NW-IGP",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2011-08",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 17,
+   "quote": "Whenever long-range transport increases the fraction of exceedance days, the increase varies between a few percent and at most 20 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W1984767934#c7",
+   "cause": {
+    "label": "combustion sources",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 mass loadings",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Mohali, NW-IGP",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2011-08",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 17,
+   "quote": "Fine-mode PM (PM2.5) contributes most to PM exceedance events at a regional level and PM2.5 mass loadings are largely controlled by combustion sources during all seasons.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W1984767934#c8",
+   "cause": {
+    "label": "high boundary layer (mid-day)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "fine-mode PM mass loading",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Mohali, NW-IGP",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2011-08",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "Fine-mode PM shows the lowest mass loadings during mid-day, when the boundary layer is highest, while coarse-mode PM shows the lowest mass loadings in the early morning hours.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W1984767934#c9",
+   "cause": {
+    "label": "active convection and high wind speeds (monsoon)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "influence of local sources on PM",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "monsoon",
+   "region": {
+    "label": "Mohali, NW-IGP",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2011-08",
+    "to": "2013-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "The bimodal behaviour is weakest during the monsoon season, when active convection and high wind speeds reduce the influence of local sources.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": null
+  }
+ ]
+}

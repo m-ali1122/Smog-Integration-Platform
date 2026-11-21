@@ -1,0 +1,360 @@
+{
+ "openalex_id": "W2791484400",
+ "doi": "10.5194/acp-18-10157-2018",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB hourly PM2.5 observations",
+   "provider": "Central Pollution Control Board",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Northern India",
+   "temporal": {
+    "from": "2015-10-01",
+    "to": "2016-03-31",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "http://www.cpcb.gov.in/CAAQM/mapPage/frmindiamap.aspx",
+   "page": 2,
+   "quote": "We use surface observations of hourly PM2.5 abundances (µg m−3) provided by India’s Central Pollution Control Board (CPCB; http://www.cpcb.gov.in/CAAQM/mapPage/ frmindiamap.aspx)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ECMWF ERA-Interim boundary layer height",
+   "provider": "ECMWF",
+   "variables": [
+    "boundary layer height"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "Northern India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We also use boundary layer height (BLH) reanalysis from ECMWF ERA-Interim (Dee et al., 2011) as NCEP/NCAR does not provide this variable; we note that there is uncertainty in BLH from reanalysis data."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GFDL AM4 nudged simulations (CMIP5 and CMIP6 emissions)",
+   "provider": "NOAA GFDL",
+   "variables": [
+    "PM2.5 components",
+    "meteorology"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Northern India",
+   "temporal": {
+    "from": "1980",
+    "to": "2016",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We use a developmental version of the new-generation NOAA Geophysical Fluid Dynamics Laboratory Atmospheric Model, version 4 (GFDL AM4) for our analysis (Zhao et al., 2018a, b)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2791484400#c1",
+   "cause": {
+    "label": "inversion strength and boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "daily PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (October 2015-March 2016)",
+   "region": {
+    "label": "Northern India (Indo-Gangetic Plain)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2016"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "As for the meteorological variables, INV and BLH generally show the strongest correlations (|r| > 0.6 in the eastern IGP).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2791484400#c2",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (October 2015-March 2016)",
+   "region": {
+    "label": "Northern India (Indo-Gangetic Plain)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "RH is positively correlated with PM2.5 over all of Northern India except for the western edge bordering the coast.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2791484400#c3",
+   "cause": {
+    "label": "high relative humidity (as indicator of stable boundary layer)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 accumulation",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (October 2015-March 2016)",
+   "region": {
+    "label": "Northern India (Indo-Gangetic Plain)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "Essentially, the positive correlation of PM2.5 with RH likely reflects that high RH is indicative of other meteorological conditions that allow PM2.5 to accumulate.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2791484400#c4",
+   "cause": {
+    "label": "low surface wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (October 2015-March 2016)",
+   "region": {
+    "label": "Northern India (Indo-Gangetic Plain)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "The large negative correlations between PM2.5 and 10 m wind speed shown in Fig. 5j clearly imply that days with low surface wind speeds have higher PM2.5 abundances.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2791484400#c5",
+   "cause": {
+    "label": "low boundary layer height and strong inversion",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 abundance on most polluted days",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (October 2015-March 2016)",
+   "region": {
+    "label": "Northern India (Indo-Gangetic Plain)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 15,
+   "quote": "Compared to the cleanest days, the most polluted days in most locations have higher RH (Fig. 8b, +5 to +15 %), lower BLH (Fig. 8c, −50 to −200 m), and stronger temperature inversions (Fig. 8d, +1 to +3 K).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2791484400#c6",
+   "cause": {
+    "label": "500 mb wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (October 2015-March 2016)",
+   "region": {
+    "label": "Northern India (Indo-Gangetic Plain)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "However, the positive correlation of PM2.5 with 500 mb wind speeds – the third component of the ASI – suggests that the ASI may not accurately describe conditions susceptible to pollution buildup over India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2791484400#c7",
+   "cause": {
+    "label": "meteorology",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "daily variability of PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.96,
+    "unit": "r between simulations (New Delhi)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Northern India (Indo-Gangetic Plain)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "The correlation coefficient (r) between the two simulations is 0.96 and 0.94 for New Delhi and Kanpur/Lucknow, respectively, highlighting the strong control of meteorology on daily variability.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2791484400#c8",
+   "cause": {
+    "label": "low BLH, strong inversion and low wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 seasonal maximum",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (October 2015-March 2016)",
+   "region": {
+    "label": "Northern India (Indo-Gangetic Plain)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "As expected from the correlations shown in Fig. 5g–l, the cycles of these variables align, such that meteorology is most conducive to formation and accumulation during the months with maximum PM2.5: e.g., low BLH and strong INV trap pollution near the surface and low wind speeds decrease ventilation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

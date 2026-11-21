@@ -1,0 +1,183 @@
+{
+ "openalex_id": "W2902198421",
+ "doi": "10.5194/acp-19-7719-2019",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-CMAQ with GEOS-Chem boundary conditions",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "O3",
+    "secondary organic aerosol"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "New Delhi and Palwal District (4 km)",
+   "temporal": {
+    "from": "2015-09",
+    "to": "2016-09",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Simulation of regional air quality was carried out using the US Environmental Protection Agency Community Multiscale Air Quality modeling system (CMAQ) in conjunction with the Weather Research and Forecasting modeling system (WRF) to simulate the meteorological inputs for CMAQ, and the global chemical transport model GEOS-Chem to generate concentrations on the boundary of the computational domain."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "India residential-sector emissions inventory",
+   "provider": null,
+   "variables": [
+    "residential emissions",
+    "PM2.5 speciation"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "The emissions inventory used in the present study was prepared based on a national inventory in India (Sharma et al., 2015, 2016), an updated residential sector inventory prepared at the University of Illinois, updated cookstove emissions factors from Fleming et al. (2018b), and PM2.5 speciation from cooking fires from Jayarathne et al. (2018)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CPCB gas data and SOMAARTH DDESS particle data",
+   "provider": "CPCB; SOMAARTH DDESS",
+   "variables": [
+    "O3",
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "New Delhi; Palwal District, Haryana",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 12,
+   "quote": "Gas-phase air quality data analyzed in the present study come from the Central Pollution Control Board (CPCB) of the Ministry of Environment, Forest & Climate Change of the Government of India at two sites in New Delhi (one in the west, and one in the south) (CPCB, 2019)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2902198421#c1",
+   "cause": {
+    "label": "residential (household) combustion emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "anthropogenic PM2.5 levels",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.27,
+    "unit": "fraction (rural max; 0.10 in New Delhi)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi and Palwal District",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "The predicted fractional impact of residential emissions on anthropogenic PM2.5 levels varies from about 0.27 in SOMAARTH HQ and Bajada Pahari to about 0.10 in New Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2902198421#c2",
+   "cause": {
+    "label": "residential sector emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "secondary organic PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 34,
+    "unit": "% (max)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi and Palwal District",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 19,
+   "quote": "We evaluated the fractional impact of the residential sector emissions on the formation of secondary organic aerosol, as a function of time of day, for New Delhi, SOMAARTH HQ, and Bajada Pahari. The predicted fractional contribution of residential sector emissions to secondary organic PM2.5 in Bajada Pahari and SOMAARTH HQ reaches values as high as 34 % and, moreover, displays a distinct diurnal profile, with maxima corresponding to the morning and evening mealtimes.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2902198421#c3",
+   "cause": {
+    "label": "secondary organic aerosol",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "total PM2.5 mass",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 55,
+    "unit": "% of PM2.5 mass (upper end of 10-55)",
+    "ci_low": 10,
+    "ci_high": 55,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi and Palwal District",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 19,
+   "quote": "Secondary organic matter accounts for 10 % to 55 % of total PM2.5 mass on average.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

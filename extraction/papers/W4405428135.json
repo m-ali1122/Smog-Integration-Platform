@@ -1,0 +1,403 @@
+{
+ "openalex_id": "W4405428135",
+ "doi": "10.1016/j.envint.2024.109207",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-EMEP MSC-W model",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "SIA",
+    "NH3"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "South Asia",
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Substantial observed data were collated and used to evaluate the performance of the WRF-EMEP model."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "EDGARv6.1 (2015) with updated South Asian agricultural NH3",
+   "provider": null,
+   "variables": [
+    "anthropogenic emissions",
+    "NH3"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "South Asia",
+   "temporal": {
+    "from": "2015",
+    "to": "2015",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The anthropogenic emissions used in the EMEP model are based upon the EDGARv6.1, for the year 2015"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "NCDC surface meteorological observations",
+   "provider": "NOAA NCDC",
+   "variables": [
+    "temperature",
+    "RH",
+    "wind speed"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "297 sites, South Asia",
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Meteorological observations at 297 sites across South Asia in 2018 were obtained from the National Climatic Data Centre"
+  },
+  {
+   "dataset_id": "d4",
+   "name": "US Embassy/consulate PM2.5 monitors (AirNow)",
+   "provider": "US Department of State / AirNow",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Nepal, Bangladesh, Sri Lanka",
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "As we did not find national observations in other South Asian countries, hourly observed PM2.5 data for Nepal, Bangladesh, and Sri Lanka were obtained from the US Embassies and consulates"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4405428135#c1",
+   "cause": {
+    "label": "NH3 emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual average PM2.5 across South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 11,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "We calculate that NH3 emissions are associated with 11 % of the annual average PM2.5 concentrations across South Asia.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4405428135#c2",
+   "cause": {
+    "label": "NH3 emissions (complete removal)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual PM2.5 across South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 11.0,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "effect of complete NH3 emission removal",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Overall PM2.5 and SIA concentrations decrease by 11.0 % and 32.3 % with NH3 emissions removal across the South Asian region, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4405428135#c3",
+   "cause": {
+    "label": "NH3 emissions (complete removal)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual PM2.5 in the Indo-Gangetic Plain",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 13.6,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "effect of complete NH3 emission removal",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "As one of the most polluted areas, PM2.5 and SIA decrease by 13.6 % (8.6 µg/m3) and 45.1 % (8.9 µg/m3) in the IGP.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4405428135#c4",
+   "cause": {
+    "label": "NH3 emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "secondary inorganic aerosol (SIA) in the IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "The most notable changes in absolute terms happen in the IGP, where annual average SIA concentrations decrease by more than 15 µg/m3 (40 %) when NH3 emissions are reduced.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4405428135#c5",
+   "cause": {
+    "label": "NH3 emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 species concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "nonlinear",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Most species follow a non-linear response to NH3 emissions reductions, except for chloride which demonstrates a nearly linear pattern.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4405428135#c6",
+   "cause": {
+    "label": "NH3 emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "sulfate concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "In contrast to nitrate and ammonium, sulfate concentrations were predicted to increase as NH3 emissions declined, with the largest relative increases in Nepal and Bhutan.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4405428135#c7",
+   "cause": {
+    "label": "increased wet deposition and reduced SO2, NOx and primary emissions (monsoon)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "monsoon season",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "Conversely, lower PM2.5 concentrations (10 – 70 µg/m3) were predicted for the monsoon season due to reduced SO2, NOx and primary emissions and increased wet deposition.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4405428135#c8",
+   "cause": {
+    "label": "agricultural emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 16,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "For example, recently study (Chatterjee et al., 2023) has attributed 9 % of South Asia’s PM2.5 burden to agri culture, while Pozzer et al., (2017) investigated that 16 % of PM2.5 in South Asia was attributable to agricultural emissions.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

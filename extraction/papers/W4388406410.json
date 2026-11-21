@@ -1,0 +1,391 @@
+{
+ "openalex_id": "W4388406410",
+ "doi": "10.1088/1748-9326/ad0a1b",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MODIS active fire MCD14ML",
+   "provider": "NASA",
+   "variables": [
+    "active fire counts",
+    "FRP"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Bihar, India",
+   "temporal": {
+    "from": "2002",
+    "to": "2020",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "MODIS data (MCD14ML) from 2002-2020 was used in this study."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "VIIRS 375 m active fire VNP14IMGTML",
+   "provider": "NASA/NOAA",
+   "variables": [
+    "active fire detections"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Bihar, India",
+   "temporal": {
+    "from": "2012",
+    "to": "2020",
+    "resolution": "approx. 12 h"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "VIIRS data (VNP14IMGTML) from 2012-2020 was used in this study."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "SAGE-IGP agricultural fire emissions",
+   "provider": "Liu et al. 2020",
+   "variables": [
+    "BC",
+    "OC",
+    "SOA precursors",
+    "SO2 from agricultural fires"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "Indo-Gangetic Plain, 0.25 deg",
+   "temporal": {
+    "from": "2003",
+    "to": "2018",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The SAGE-IGP (Survey Constraints on FRP-based Agricultural Fire Emissions in the Indo-Gangetic Plain) emission dataset (Liu, Mickley, Singh, Jain, Defries, & Marlier, 2020) was used to estimate fire emissions from the IGP from 2003 to 2018 (daily, 0.25° x 0.25° resolution)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "SAFAR PM2.5 stations around Patna",
+   "provider": "SAFAR (IITM)",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Patna, Gaya, Muzaffarpur",
+   "temporal": {
+    "from": "2015",
+    "to": "2017",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Daily averaged atmospheric concentrations of PM2.5 collected by the India System of Air Quality and Weather Forecasting and Research (SAFAR) at three ground observation stations in and around Patna: central Patna (IGSC Planetarium; 2015-2017), about 100 km south of Patna (Gaya; 2016-2017), and about 70 km north of Patna (Muzaffarpur, 2016-2017) were used for this study (Table S1)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "CESM2.1.0 simulations",
+   "provider": "NCAR",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Bihar / Patna",
+   "temporal": {
+    "from": "2012",
+    "to": "2052",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "This study used the Community Earth System Model version 2.1 (CESM2.1.0) (Danabasoglu et al., 2020) (see Text S3)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4388406410#c1",
+   "cause": {
+    "label": "Bihar rice residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in Patna (share of daily average)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 8.1,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "October-December",
+   "region": {
+    "label": "Patna, Bihar",
+    "country_iso3": "IND",
+    "lat": 25.61,
+    "lon": 85.14
+   },
+   "period": {
+    "from": "2013",
+    "to": "2017"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "In aggregate, currently rice residue fires contribute a small portion of Patna’s total PM2.5 emissions compared to other anthropogenic pollution sources, with the present day modeled daily average of 8.1% (October-December; 2013-2017), with 16.2 µg/m3 out of 200.3 µg/m3 derived from Bihar rice residue fires.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4388406410#c2",
+   "cause": {
+    "label": "Bihar rice residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 exposure on the most extreme day in Patna",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 62,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "most extreme day",
+   "region": {
+    "label": "Patna, Bihar",
+    "country_iso3": "IND",
+    "lat": 25.61,
+    "lon": 85.14
+   },
+   "period": {
+    "from": "2013",
+    "to": "2017"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "As such, our results indicate that Bihar-derived rice residue burning can contribute to as much as 62% of the PM2.5 exposure on the most extreme day.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4388406410#c3",
+   "cause": {
+    "label": "'business as usual' expansion of burned area by 2050 (+142%)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 due to burning relative to the future no-change scenario",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 142,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "October to December burning season",
+   "region": {
+    "label": "Patna, Bihar",
+    "country_iso3": "IND",
+    "lat": 25.61,
+    "lon": 85.14
+   },
+   "period": {
+    "from": "2047",
+    "to": "2052"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "Given the historical rising trend of burning, the ‘business as usual’ scenario had an expected 142% PM2.5 increase due to burning compared to the future no change scenario.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4388406410#c4",
+   "cause": {
+    "label": "Northwest IGP analogue burning extent and yield intensification (2050)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 due to fires only relative to the future no-change scenario",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 910,
+    "unit": "%",
+    "ci_low": 910,
+    "ci_high": 1084,
+    "metric": "percent"
+   },
+   "condition": "October to December burning season",
+   "region": {
+    "label": "Patna, Bihar",
+    "country_iso3": "IND",
+    "lat": 25.61,
+    "lon": 85.14
+   },
+   "period": {
+    "from": "2047",
+    "to": "2052"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "The NW analogue and the NW analogue plus intensification had a 910% and 1084% expected increase in PM2.5 due to fires only over the future no change scenario.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4388406410#c5",
+   "cause": {
+    "label": "rice residue burning (late fall)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 share in the Northwestern IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 42,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "late fall",
+   "region": {
+    "label": "Northwestern Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "In the late fall period when regional air quality is at its nadir, rice residue burning contributes to as much as 42% of the fine particulate matter (PM2.5) – the most damaging air pollutant to public health (Bikkina et al., 2019).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4388406410#c6",
+   "cause": {
+    "label": "fires (post-monsoon burning season)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "maximum observed PM2.5 enhancement in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 7.0,
+    "unit": "%",
+    "ci_low": 7.0,
+    "ci_high": 78,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon burning season",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Other estimates for Delhi, suggest that fires contribute a range, depending on the method, of 7.0%–78% of the maximum observed PM2.5 enhancements (i.e., pollution levels above an anthropogenic baseline) during the post-monsoon burning season (Cusworth et al., 2018).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4388406410#c7",
+   "cause": {
+    "label": "strong westerly winds",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "acute air pollution events in Patna from Northwest IGP PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Patna, Bihar",
+    "country_iso3": "IND",
+    "lat": 25.61,
+    "lon": 85.14
+   },
+   "period": null,
+   "study_design": "other",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 13,
+   "quote": "Secondly, in addition to air quality impacts of burning in Bihar, strong westerly winds could exacerbate acute air pollution events in Patna due to PM2.5 originating from the Northwest IGP region.",
+   "is_own_finding": true,
+   "dataset_ids": [],
+   "cause_term": "wind direction",
+   "effect_term": "PM2.5"
+  }
+ ]
+}

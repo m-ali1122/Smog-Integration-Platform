@@ -1,0 +1,288 @@
+{
+ "openalex_id": "W2613154504",
+ "doi": "10.5194/acp-17-12617-2017",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Nephelometer and aethalometer (SusKat-ABC, Bode)",
+   "provider": null,
+   "variables": [
+    "aerosol scattering coefficient",
+    "aerosol absorption coefficient",
+    "equivalent black carbon"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Bode, Kathmandu Valley",
+   "temporal": {
+    "from": "2012-12",
+    "to": "2013-02",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The nephelometer was calibrated using CO2 before, during, and after field deployment and all data were processed by applying the correction method described in Anderson and Ogren (1998)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "AERONET Cimel sun/sky radiometer (Kathmandu)",
+   "provider": null,
+   "variables": [
+    "AOD",
+    "single scattering albedo",
+    "asymmetry parameter"
+   ],
+   "kind": "other",
+   "source_group": "satellite",
+   "spatial": "Kathmandu Valley",
+   "temporal": {
+    "from": "2012-12",
+    "to": "2014-08",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Column-integrated spectral aerosol optical properties, such as the aerosol optical depth (hereafter, AOD or τ), single scattering albedo (ω), and asymmetric parameter (g), were obtained with the collocated 8-channel AERONET Cimel Sun/sky radiometer"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Ceilometer mixing layer height",
+   "provider": null,
+   "variables": [
+    "mixing layer height"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Bode, Kathmandu Valley",
+   "temporal": {
+    "from": "2013-01-27",
+    "to": "2013-02-14",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "Note that the mixing layer height was measured by a ceilometer from 27 January 2013–14 February 2013 (see Mues et al., 2017 for more information on ceilometer measurements at Bode)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2613154504#c1",
+   "cause": {
+    "label": "brick kiln operation (start of firing)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "aerosol scattering coefficient",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-02"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "During the SusKat-ABC campaign (December 2012– February 2013), a noticeable increase in both aerosol scattering (σs; 313 →577 Mm−1 at 550 nm) and absorption (σa; 98 →145 Mm−1 at 520 nm) coefficients occurred before and after 4 January 2013. This can be attributed to the increase in wood-burned fires due to a temperature drop and the start of firing at nearby brick kilns.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "brick kiln",
+   "effect_term": null,
+   "levels": {
+    "before": 313,
+    "after": 577,
+    "unit": "Mm-1 at 550 nm"
+   }
+  },
+  {
+   "claim_id": "W2613154504#c2",
+   "cause": {
+    "label": "brick kiln emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "sulfate and ammonium in fine aerosol",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-02"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 5,
+   "quote": "The higher concentrations of SO2− 4 and NH+ 4 in Period II were mainly due to increased emissions from brick kilns.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "brick kiln",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2613154504#c3",
+   "cause": {
+    "label": "surface temperature drop",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "wood-burning fires (indoor/outdoor)",
+    "kind": "emission_source"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-02"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "The winds did not change much during the entire sampling period; however, the surface temperature decreased slightly after 4 January 2013 (i.e., Period II), which led to the increased usage of wood-burned fires indoors or outdoors.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2613154504#c4",
+   "cause": {
+    "label": "boundary layer and valley wind development (daytime)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol scattering, absorption and EBC mass",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "daytime 09:00-18:00 LST",
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-02"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 13,
+   "quote": "Because of the development of valley winds and the boundary layer during the daytime (09:00–18:00 LST), these values reduced to one-quarter of the morning average.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2613154504#c5",
+   "cause": {
+    "label": "enhanced vertical mixing within the developed mixing layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "afternoon AOD",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "afternoon 14:00-18:00 LST",
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-02"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 9,
+   "quote": "An AOD increase in the afternoon (14:00–18:00 LST) can be attributable to enhanced vertical mixing within the developed MLH.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W2613154504#c6",
+   "cause": {
+    "label": "abrupt collapse of the boundary layer height and evening emissions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "night-time aerosol concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "night-time",
+   "region": {
+    "label": "Kathmandu Valley",
+    "country_iso3": "NPL",
+    "lat": 27.7,
+    "lon": 85.3
+   },
+   "period": {
+    "from": "2012-12",
+    "to": "2013-02"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 9,
+   "quote": "In addition to the abrupt collapse of the boundary layer height, the aerosol concentrations of the night were mostly contributed by emissions from vehicles, cooking activities, and house heating in the early evening.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

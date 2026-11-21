@@ -1,0 +1,143 @@
+{
+ "openalex_id": "W1946206538",
+ "doi": "10.1002/2014jd022372",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CALIPSO CALIOP UTLS backscatter",
+   "provider": "NASA",
+   "variables": [
+    "aerosol backscatter / scattering ratio"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Asian Summer Monsoon region, UTLS",
+   "temporal": {
+    "from": "2006",
+    "to": "2013",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The CALIOP lidar makes range-resolved measurements of elastic backscatter at 532 and 1064 nm and of linear depolarization ratios at 532 nm [Winker et al., 2010]."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "KALPANA geostationary cloud-top brightness temperature",
+   "provider": "ISRO",
+   "variables": [
+    "cloud-top brightness temperature"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Indian subcontinent",
+   "temporal": {
+    "from": "2008-08-01",
+    "to": "2008-08-16",
+    "resolution": "1 h"
+   },
+   "url_or_doi": null,
+   "page": 10,
+   "quote": "We investigate the source of ATAL by combining cloud top brightness temperature (BT) from the KALPANA geostationary (GEO) satellite, which we use as a proxy of deep convection [Devasthale and Fueglistaler, 2010], with back trajectory calculations for air initialized at CALIPSO observation points."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W1946206538#c1",
+   "cause": {
+    "label": "deep convection over the Indian subcontinent",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "transport of pollution into the UTLS (supply of the Asian Tropopause Aerosol Layer)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "Asian Summer Monsoon",
+   "region": {
+    "label": "Indian subcontinent and Asian Summer Monsoon region",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "Back trajectory analysis from Cloud-Aerosol Lidar with Orthogonal Polarization observations indicates that deep convection over the Indian subcontinent supplies the ATAL through the transport of pollution into the UTLS.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W1946206538#c2",
+   "cause": {
+    "label": "secondary aerosol formation and growth in a cold, moist convective environment",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "formation of the Asian Tropopause Aerosol Layer",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "Asian Summer Monsoon",
+   "region": {
+    "label": "Indian subcontinent and Asian Summer Monsoon region",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "Time series of deep convection occurrence, carbon monoxide, aerosol, temperature, and relative humidity suggest that secondary aerosol formation and growth in a cold, moist convective environment could play an important role in the formation of ATAL.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W1946206538#c3",
+   "cause": {
+    "label": "increased Asian SO2 and NMHC emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "aerosol precursor gases available for secondary aerosol formation",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indian subcontinent and Asian Summer Monsoon region",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 11,
+   "quote": "Asian emissions of gas precursors for aerosol formation such as SO2 and non-methane hydrocarbon carbons (NMHC) have increased by 25% and 60%, respectively [Ohara et al., 2007].",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "openalex_id": "W3108741692",
+ "doi": "10.1088/1748-9326/abcc28",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MODIS Terra/Aqua active fires (MOD14A1/MYD14A1 C6) and GFEDv4s",
+   "provider": "NASA MODIS",
+   "variables": [
+    "fire radiative power",
+    "fire counts",
+    "burned area"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab, India",
+   "temporal": {
+    "from": "2003",
+    "to": "2016",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "For analysis of fire activity, we sum daily 1-km maximum Fire Radiative Power (FRP), a proxy for fire intensity, derived from MODIS/Terra and Aqua (MOD14A1/MYD14A1, Collection 6)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MODIS/Terra surface reflectance MOD09GA (NDVI, NBR)",
+   "provider": "NASA MODIS",
+   "variables": [
+    "NDVI",
+    "NBR"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab, India",
+   "temporal": {
+    "from": "2003",
+    "to": "2016",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "For analysis of vegetation greenness, we use daily 500-m MODIS/Terra surface reflectance (MOD09GA, Collection 6) to derive two vegetation indices, the Normalized Difference Vegetation Index (NDVI) and Normalized Burn Ratio (NBR):"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MODIS/Terra Deep Blue AOD",
+   "provider": "NASA MODIS",
+   "variables": [
+    "aerosol optical depth"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab, Haryana, Delhi, western Uttar Pradesh",
+   "temporal": {
+    "from": "2003",
+    "to": "2016",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "To quantify enhancements in regional air quality degradation during the post-monsoon burning season, we use MODIS/Terra Deep Blue retrievals of aerosol optical depth (AOD) over Punjab, Haryana, Delhi, and western Uttar Pradesh (i.e., encompassing the aerosol source and downwind transport regions of the IGP) (Levy et al 2013; appendix S1.3)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3108741692#c1",
+   "cause": {
+    "label": "compression of harvest-to-sowing period / delayed post-monsoon burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "total burning and regional AOD",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 55,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Punjab",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2016"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "The resulting compression of the harvest-to-sowing period coincides with a 42% increase in total burning and 55% increase in regional AOD.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W3108741692#c2",
+   "cause": {
+    "label": "delay and increase in post-monsoon agricultural fire activity",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "heavy aerosol loading episodes (AOD exceedances)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Punjab",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2016"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 7,
+   "quote": "The delay and increase in post-monsoon agricultural fire activity appear to drive the coherent shifting pattern in heavy aerosol loading episodes (higher AOD exceedances), notably observed in early November after 2008, despite the variability in AOD impacted by meteorology and other pollution sources, such as fireworks during the Diwali festival.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W3108741692#c3",
+   "cause": {
+    "label": "post-monsoon crop residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "AOD exceedances over Punjab, Haryana, Delhi and western Uttar Pradesh",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 55,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Punjab",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2016"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 7,
+   "quote": "Within this window, post-monsoon AOD exceedances have increased by 55% from 2003-2016, likely associated with the reported upward trend in fire intensity (Figure 4).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W3108741692#c4",
+   "cause": {
+    "label": "smoke from rice residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in the Delhi National Capital Region",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "October-November",
+   "region": {
+    "label": "Delhi NCR",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "In particular, smoke from rice residue burning in October and November may account for more than half the fine particulate matter (PM2.5) concentrations in the Delhi National Capital Region (Cusworth et al 2018), which already experiences intense urban pollution from local and other regional sources (Amann et al 2017).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3108741692#c5",
+   "cause": {
+    "label": "weak winds, low mixing layer heights, temperature inversions, high relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "persistent haze amplification",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Such a shift would have implications for air quality degradation, since peak burning is more likely to coincide with meteorological conditions that are favorable in amplifying persistent haze, such as weak winds, low mixing layer heights, temperature inversions, and high relative humidity (Ojha et al 2020).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "haze"
+  },
+  {
+   "claim_id": "W3108741692#c6",
+   "cause": {
+    "label": "late autumn-to-winter meteorology (weak winds, temperature inversions, shallow boundary layer)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "smog formation in the IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "A temporal shift in fire activity to later in the year could exacerbate air quality degradation since late autumn-to-winter meteorology in the IGP favors smog formation due to weak winds, frequent temperature inversions, and a shallow boundary layer (Choudhury et al 2007, Saraf et al 2010, Liu et al 2018).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "smog"
+  }
+ ]
+}

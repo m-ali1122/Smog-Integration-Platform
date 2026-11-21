@@ -1,0 +1,228 @@
+{
+ "openalex_id": "W4376956735",
+ "doi": "10.5194/acp-23-5435-2023",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "IASI dust optical depth and dust layer height (LMD)",
+   "provider": null,
+   "variables": [
+    "DOD 10 um",
+    "dust layer height"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "dust belt",
+   "temporal": {
+    "from": "2008",
+    "to": "2020",
+    "resolution": "day/night overpass"
+   },
+   "url_or_doi": null,
+   "page": 24,
+   "quote": "Using the equal-quality performance for daytime (09:30 local solar ECT) and nighttime (21:30 local solar ECT) observations and global coverage at fine spectral and spatial resolutions of LMD IASI products, this study investigates the day–night differences in dust aerosols over the global dust belt of North Africa, the Middle East, and Asia."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "AERONET coarse-mode AOD (solar and lunar)",
+   "provider": null,
+   "variables": [
+    "CAOD"
+   ],
+   "kind": "other",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Both daytime dust optical depth (DOD) and nighttime DOD at 10 µm show high consistency with solar and lunar observations of coarse-mode aerosol optical depth (CAOD) from AErosol RObotic NETwork (AERONET) sites across the dust belt, with correlation coefficients of 0.8–0.9 for most sites."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MERRA-2 and EAC4 aerosol reanalyses",
+   "provider": null,
+   "variables": [
+    "DOD"
+   ],
+   "kind": "reanalysis",
+   "source_group": "aq_model",
+   "spatial": null,
+   "temporal": {
+    "from": "2008",
+    "to": "2020",
+    "resolution": "hourly/3-hourly"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Hourly DOD from MERRA-2 and 3-hourly DOD from EAC4 from 2008 to 2020 are used."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "ERA5 surface wind, CAPE, PBLH, 850 hPa vertical velocity",
+   "provider": "ECMWF",
+   "variables": [
+    "surface wind",
+    "CAPE",
+    "PBLH"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": {
+    "from": "2008",
+    "to": "2020",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Meteorological variables such as hourly surface winds, vertical velocity at 850 hPa, convective available potential energy (CAPE), and planetary boundary layer height (PBLH) from ECMWF Reanalysis v5 (ERA5; Hersbach et al., 2020) from 2008 to 2020 are used in this study."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4376956735#c1",
+   "cause": {
+    "label": "higher dust uplift potential and stronger surface wind (daytime)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "daytime dust optical depth over dust sources",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "daytime vs nighttime",
+   "region": {
+    "label": "North Africa, Middle East and Asia dust belt",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 25,
+   "quote": "The higher daytime DOD in dust source regions (e.g., the central Sahara, the Arabian Peninsula, northwestern Indian subcontinent, and Taklamakan Desert) are likely associated with a higher dust uplift potential (DUP) during daytime in these regions and a stronger daytime surface wind in the Sahara.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "dust"
+  },
+  {
+   "claim_id": "W4376956735#c2",
+   "cause": {
+    "label": "higher planetary boundary layer height and CAPE (daytime)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "dust layer height",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "daytime vs nighttime",
+   "region": {
+    "label": "North Africa, Middle East and Asia dust belt",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 25,
+   "quote": "The growing PBLH during the daytime likely entrains dust aerosols into upper levels, resulting in a higher dust layer height and favoring horizontal transport of dust, which likely dilutes column concentrations of dust and results in lower DOD during daytime.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "dust"
+  },
+  {
+   "claim_id": "W4376956735#c3",
+   "cause": {
+    "label": "daytime planetary boundary layer growth",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "column dust optical depth over Sahel and Indian subcontinent",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "daytime vs nighttime",
+   "region": {
+    "label": "North Africa, Middle East and Asia dust belt",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 25,
+   "quote": "The growing PBLH during the daytime likely entrains dust aerosols into upper levels, resulting in a higher dust layer height and favoring horizontal transport of dust, which likely dilutes column concentrations of dust and results in lower DOD during daytime.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "dust"
+  },
+  {
+   "claim_id": "W4376956735#c4",
+   "cause": {
+    "label": "nighttime precipitation rate",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "airborne dust and nighttime DOD",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "JJA, nighttime",
+   "region": {
+    "label": "North Africa, Middle East and Asia dust belt",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 25,
+   "quote": "Over some spots of the Sahara, the central Arabian Peninsula, and the northwestern Indian subcontinent, the slightly higher nighttime precipitation rate may reduce airborne dust and partially contribute to lower nighttime DOD in JJA as well.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "precipitation flux",
+   "effect_term": "dust"
+  }
+ ]
+}

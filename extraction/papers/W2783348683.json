@@ -1,0 +1,187 @@
+{
+ "openalex_id": "W2783348683",
+ "doi": "10.1038/s41467-017-02755-y",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "13 CMIP5 models (RCP4.5 and RCP8.5)",
+   "provider": "CMIP5",
+   "variables": [
+    "BC",
+    "OA",
+    "SO4",
+    "dust",
+    "sea salt",
+    "AOD"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "India",
+   "temporal": {
+    "from": "2001",
+    "to": "2100",
+    "resolution": "pentad"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "In the present study, we project the ambient PM2.5 concentration in India by analysing 13 Coupled Model Intercomparison Project 5 (CMIP5) model data for two climate change scenarios represented by representative concentration pathways, RCP4.5 and RCP8.5, and combine with demographic and socioeconomic projections used in the five shared socioeconomic pathway (SSP) scenarios as key scenario drivers21,22"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Satellite-derived bias-corrected PM2.5 (baseline 2001-2005)",
+   "provider": null,
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "India",
+   "temporal": {
+    "from": "2001",
+    "to": "2005",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Satellite-derived PM2.5 was bias corrected10 using coincident in situ observations. 2001–2005 is considered as the ‘baseline period’ in our study in line with the CMIP5 model simulation strategy where the CMIP5 models are simulated in historical mode up to 2005, and after 2005, the models are simulated under RCP scenarios."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2783348683#c1",
+   "cause": {
+    "label": "climate-change-induced meteorology",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 exposure",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 7,
+    "unit": "%",
+    "ci_low": 7,
+    "ci_high": 17,
+    "metric": "percent"
+   },
+   "condition": "RCP4.5",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2100"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "Changes in meteorology induced by climate change are expected to decrease PM2.5 exposure by 7–17% in the future under the RCP4.5 scenario.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2783348683#c2",
+   "cause": {
+    "label": "increased precipitation and wind speed under climate change",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM2.5 exposure (washout and dispersion)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 3,
+   "quote": "Precipitation and wind speed are projected to increase over India under changing climate28,29, which should result in a larger washout and dispersion of aerosols, thereby producing a decrease in surface PM2.5 exposure.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2783348683#c3",
+   "cause": {
+    "label": "emission increases in RCP scenarios",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 exposure in the initial decades",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 3,
+   "quote": "The increase in PM2.5 exposure in the initial decades under the RCP4.5 and RCP8.5 scenarios can be attributed to strong increase in emissions of PM2.5 constituents that are considered in CMIP5 simulations, which are not directly due to climate change itself and could be modified by policy25–27.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2783348683#c4",
+   "cause": {
+    "label": "climate change",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "ambient PM2.5 exposure via ventilation rate, precipitation scavenging and dry deposition",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Climate change is expected to modulate ambient PM2.5 exposure by perturbing ventilation rate (that depends on atmospheric boundary layer depth and wind speed), precipitation scavenging, dry deposition, anthropogenic and natural emissions and background concentration11.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

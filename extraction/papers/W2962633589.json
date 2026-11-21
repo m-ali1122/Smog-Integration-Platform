@@ -1,0 +1,216 @@
+{
+ "openalex_id": "W2962633589",
+ "doi": "10.5194/acp-19-15533-2019",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Guliya ice core (2015) trace element record, ICP-SFMS",
+   "provider": null,
+   "variables": [
+    "29 trace elements (Cd, Pb, Zn, Ni...)"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Guliya ice cap, western Kunlun, 35.29N 81.50E",
+   "temporal": {
+    "from": "1971",
+    "to": "2015",
+    "resolution": "3-4 samples per year"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Briefly, 159 ice samples, comprising the years 1971 (11 m) to 2015 (0.06 m) were cut from the 309.73 m long deep ice core."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "EDGAR v4.3.2 air pollutant emissions (PM2.5 by sector)",
+   "provider": "EC JRC / PBL",
+   "variables": [
+    "PM2.5 emissions by country and sector"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "1970",
+    "to": "2012",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "We also use PM2.5 emission estimates, which very likely contain toxic metals such as Cd, Pb, Ni, and Zn, using the EDGAR (Emissions Database for Global Atmospheric Research) v4.3.2 air pollutant dataset (1970–2012; EDGARv4.3.2, 2017; Crippa et al., 2018)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "NOAA HYSPLIT 7-day back trajectories to Guliya",
+   "provider": "NOAA ARL",
+   "variables": [
+    "back-trajectory frequency"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "Guliya ice cap",
+   "temporal": {
+    "from": "1992",
+    "to": "2015",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Back trajectories (7 d) were calculated daily for the 1992–2015 period for winter (December–January–February; Fig. 1b) and summer (June–July–August; Fig. 1c) using the HYSPLIT model from the National Oceanic and Atmospheric Administration."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2962633589#c1",
+   "cause": {
+    "label": "coal and oil consumption (Xinjiang, India, China, Pakistan)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Cd, Pb, Zn, Ni enrichment in Guliya ice",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Guliya ice cap (NW Tibet), regional sources incl. Pakistan",
+    "country_iso3": "CHN",
+    "lat": 35.29,
+    "lon": 81.5
+   },
+   "period": {
+    "from": "1971",
+    "to": "2015"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "Significant (p < 0.001) positive correlations were found between the Guliya EFs of Cd, Pb, Zn, and Ni and coal consumption in Xinjiang, India, China, and Pakistan; oil consumption in Xinjiang, India, China, Pakistan, and Turkmenistan; and total PM2.5 emissions from China, India, Pakistan, and Afghanistan.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2962633589#c2",
+   "cause": {
+    "label": "Pakistan road transportation and manufacturing/construction PM2.5 emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Cd, Pb, Zn, Ni enrichment in Guliya ice (maxima 2000 and 2008)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Guliya ice cap (NW Tibet), regional sources incl. Pakistan",
+    "country_iso3": "CHN",
+    "lat": 35.29,
+    "lon": 81.5
+   },
+   "period": {
+    "from": "2000",
+    "to": "2008"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "The enrichments of Cd, Pb, Zn, and Ni have two maxima, one in 2000, when PM2.5 emissions from road transportation peaked, and the other in 2008, when PM2.5 emissions from the M–C industries peaked.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2962633589#c3",
+   "cause": {
+    "label": "biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "share of total PM2.5 emissions in Afghanistan, Pakistan and Nepal",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 80,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": 90,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Afghanistan, Pakistan, Nepal",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2012",
+    "to": "2012"
+   },
+   "study_design": "other",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "Meanwhile, biomass burning was the primary PM2.5 source in Afghanistan, Pakistan, and Nepal (∼80 %–90 %) and in India, Tajikistan, Uzbekistan, and Turkmenistan (∼50 %–60 %), followed by fossil fuel combustion (∼2 %–15 % and 20 %–30 %, respectively) and industrial activities (< 2 % and ∼2 %–15 %, respectively; EDGARv4.3.2, 2017; Crippa et al., 2018).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2962633589#c4",
+   "cause": {
+    "label": "summer westerly and southerly (monsoonal) flows",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "transport of regional emissions (incl. northern Pakistan) to Guliya ice cap",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "summer (JJA)",
+   "region": {
+    "label": "Guliya ice cap (NW Tibet), regional sources incl. Pakistan",
+    "country_iso3": "CHN",
+    "lat": 35.29,
+    "lon": 81.5
+   },
+   "period": {
+    "from": "1992",
+    "to": "2015"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "In summer, westerly and southerly (monsoonal) flows, and even occasional northerly flows, influence Guliya such that the entire Xinjiang region, in addition to Central Asia and the northern regions of Afghanistan and Pakistan, lies within the back-trajectory area.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ],
+ "note": "Ice-core trace-metal source attribution; claims concern emission sources and transport to a Tibetan glacier, not smog formation. Low direct relevance."
+}

@@ -1,0 +1,206 @@
+{
+ "openalex_id": "W2154834147",
+ "doi": "10.5194/acp-9-5027-2009",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "HTAP multi-model ensemble (15 global + 1 hemispheric CTMs), 2001",
+   "provider": "HTAP",
+   "variables": [
+    "MDA8 O3"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "United States",
+   "temporal": {
+    "from": "2001",
+    "to": "2001",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "As part of the Hemispheric Transport of Air Pollution (HTAP; www.htap.org) project, we analyze results from 15 global and 1 hemispheric chemical transport models and compare these to Clean Air Status and Trends Network (CASTNet) observations in the United States (US) for 2001."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CASTNet surface ozone observations",
+   "provider": "US EPA",
+   "variables": [
+    "ozone"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "United States",
+   "temporal": {
+    "from": "2001",
+    "to": "2001",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "As part of the Hemispheric Transport of Air Pollution (HTAP; www.htap.org) project, we analyze results from 15 global and 1 hemispheric chemical transport models and compare these to Clean Air Status and Trends Network (CASTNet) observations in the United States (US) for 2001."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2154834147#c1",
+   "cause": {
+    "label": "20 % reduction of North American anthropogenic O3-precursor emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "MDA8 surface ozone in the US",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 10,
+    "unit": "times larger than foreign reductions",
+    "ci_low": 2,
+    "ci_high": 10,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "United States",
+    "country_iso3": "USA",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2001",
+    "to": "2001"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "In all regions and seasons O3-precursor emissions reductions of 20% in the NA source region decrease MDA8 O3 the most – by a factor of 2 to nearly 10 relative to foreign emissions reductions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2154834147#c2",
+   "cause": {
+    "label": "20 % reduction of North American anthropogenic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "MDA8 surface ozone in the eastern US",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 6,
+    "unit": "ppbv",
+    "ci_low": 5,
+    "ci_high": 6,
+    "metric": "other"
+   },
+   "condition": "summer, high end of O3 distribution",
+   "region": {
+    "label": "United States",
+    "country_iso3": "USA",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2001",
+    "to": "2001"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "The O3 response to anthropogenic NA emissions is greatest in the eastern US during summer at the high end of the O3 distribution (5–6 ppbv for 20% reductions).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2154834147#c3",
+   "cause": {
+    "label": "20 % reduction of East Asian emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "MDA8 surface ozone in US regions",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.45,
+    "unit": "ppbv",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "United States",
+    "country_iso3": "USA",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2001",
+    "to": "2001"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "East Asia is the largest contributor to MDA8 O3 at all ranges of the O3 distribution for most regions (typically ∼0.45 ppbv) followed closely by Europe.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W2154834147#c4",
+   "cause": {
+    "label": "20 % reduction of East Asian and European emissions vs South Asian",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "MDA8 surface ozone in US",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "United States",
+    "country_iso3": "USA",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2001",
+    "to": "2001"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "EA and EU influences are both far greater (about 4×) than that from SA in all regions and seasons.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

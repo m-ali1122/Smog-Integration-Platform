@@ -1,0 +1,318 @@
+{
+ "openalex_id": "W7162141537",
+ "doi": "10.1007/s10668-026-07726-2",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "VIIRS 375 m active fire product",
+   "provider": "NASA/NOAA",
+   "variables": [
+    "fire radiative power",
+    "active fires"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Indo-Gangetic Plain",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "The study utilized primary data taken from the Visible Infrared Imaging Radiometer Suite (VIIRS) sensor aboard the joint NASA/NOAA Suomi National Polar-orbiting Partnership (Suomi NPP) and NOAA-20 satellites."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Sentinel-2 A imagery",
+   "provider": "ESA",
+   "variables": [
+    "burned area",
+    "land cover"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Ajnala, Panipat, Siddharth Nagar",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "For land use and land cover (LU/LC) classification, Sentinel-2 A satellite imagery was employed."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Sentinel-5P TROPOMI",
+   "provider": "ESA",
+   "variables": [
+    "NO2",
+    "CO",
+    "HCHO",
+    "O3",
+    "SO2",
+    "AAI"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Indo-Gangetic Plain",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "Sentinel-5P satellite imagery were utilised to analyse various atmospheric pollutant concentrations i.e. NO2, CO, HCHO, O3, AAI (Boersma et al., 2011)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "HYSPLIT with GDAS",
+   "provider": "NOAA ARL",
+   "variables": [
+    "air mass trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "Delhi NCR",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 19,
+   "quote": "The HYSPLIT model, driven by meteorological data from the Global Data Assimilation System (GDAS), was used to generate backward trajectories of air masses arriving in the Delhi NCR (Stein et al., 2015)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "NAAPS smoke model",
+   "provider": "Naval Research Laboratory",
+   "variables": [
+    "smoke dispersion"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Indo-Gangetic Plain",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 11,
+   "quote": "Additionally, the Navy Aerosol Analysis and Prediction System (NAAPS) model was utilized to simulate smoke dispersion, providing further insights into the transport and diffusion of smoke plumes from fire events."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7162141537#c1",
+   "cause": {
+    "label": "agricultural residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "regional air pollution",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Overall, agricultural residue burning is a major driver of regional air pollution across study sites of the Indo-Gangetic Plain.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7162141537#c2",
+   "cause": {
+    "label": "north-westerly winds over Punjab and Haryana stubble-burning regions",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "pollutant transport towards Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "This was further supported by the HYSPLIT model, which showed that north-westerly winds passing over the stubble-burning regions of Punjab and Haryana likely transported atmospheric pollutants towards Delhi and its surrounding regions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7162141537#c3",
+   "cause": {
+    "label": "transported stubble-burning emissions from Punjab and Haryana",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Absorbing Aerosol Index over Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi and neighbouring regions",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Notably, AAI values over Delhi and its neighbouring regions were higher than other parts of the IGP, suggesting the influence of transported stubble-burning emissions from neighbouring states like Punjab and Haryana.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d4"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7162141537#c4",
+   "cause": {
+    "label": "crop residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "short-term PM concentration fluctuations",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Compared with long-term variations, crop residue burning has been found to have a substantially greater influence on short-term fluctuations in Particulate Matter (PM) concentrations (Abdurrahman et al., 2020; Lan et al., 2022).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W7162141537#c5",
+   "cause": {
+    "label": "stubble burning emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "smog and haze formation",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-monsoon season",
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "These emissions contribute substantially to the formation of smog and haze, especially during the post-monsoon season, when meteorological conditions favour the accumulation of pollutants (Liu et al., 2018).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7162141537#c6",
+   "cause": {
+    "label": "stubble burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "aerosol optical depth",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 3,
+   "quote": "Satellite data reveal that stubble burning significantly increases aerosol optical depth, indicating high particulate matter concentrations (Sarkar et al., 2018).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W7162141537#c7",
+   "cause": {
+    "label": "stubble burning (October-November)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "pollutant levels and AQI in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "October-November",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 4,
+   "quote": "Kundu et al. (2020 confirmed that stubble burning during October–November significantly increases pollutant levels and AQI in Delhi, supported by ground observations, satellite data (MODIS, VIIRS, Sentinel-5P), and HYSPLIT model.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "openalex_id": "W7125281908",
+ "doi": "10.1007/s11869-026-01885-x",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MODIS Terra-Aqua AOD 550 nm (10 km)",
+   "provider": "NASA MODIS",
+   "variables": [
+    "aerosol optical depth"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Delhi, Punjab, Haryana",
+   "temporal": {
+    "from": "2020",
+    "to": "2024",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Columnar aerosol optical depth (AOD) at 550 nm was extracted from MODIS Terra–Aqua (10 km);"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "VIIRS S-NPP active fires (375 m)",
+   "provider": "NASA VIIRS",
+   "variables": [
+    "active fire detections"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab, Haryana",
+   "temporal": {
+    "from": "2020",
+    "to": "2024",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "active-fire detections were taken from VIIRS S-NPP (375 m);"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MODIS NDVI (250 m)",
+   "provider": "NASA MODIS",
+   "variables": [
+    "NDVI"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab, Haryana",
+   "temporal": {
+    "from": "2020",
+    "to": "2024",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "harvest dynamics were approximated from MODIS NDVI (250 m);"
+  },
+  {
+   "dataset_id": "d4",
+   "name": "NOAA HYSPLIT trajectories driven by GDAS 1 deg",
+   "provider": "NOAA ARL",
+   "variables": [
+    "air-mass trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "Delhi",
+   "temporal": {
+    "from": "2020",
+    "to": "2024",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "and 120 h forward air-mass trajectories at 500–1000 m a.g.l. were generated with NOAA-HYSPLIT driven by GDAS 1° fields."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7125281908#c1",
+   "cause": {
+    "label": "daily fire counts within Punjab-Haryana",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi AOD",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 0.78,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "October-November",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Daily fire counts within Punjab–Haryana explained 78% of Delhi AOD variance during October–November (r = 0.78, p ≪ 0.01).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W7125281908#c2",
+   "cause": {
+    "label": "air-mass trajectories originating over active-burn zones",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "probability of AOD > 1.2 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "October-November",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Cluster analysis indicated that 60% of trajectories originating overactive-burn zones intersected Delhi within 36 h, increasing the probability of AOD > 1.2 by a factor of five.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W7125281908#c3",
+   "cause": {
+    "label": "stubble combustion",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi's recurring autumn haze",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "October-November",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "These convergent lines of evidence identify stubble combustion as the primary driver of Delhi’s recurring autumn haze.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "haze"
+  }
+ ]
+}

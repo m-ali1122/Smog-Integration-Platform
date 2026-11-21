@@ -1,0 +1,337 @@
+{
+ "openalex_id": "W4220692002",
+ "doi": "10.1016/j.envint.2022.107204",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "BRACE Italian air quality database (PM10, PM2.5)",
+   "provider": "ISPRA",
+   "variables": [
+    "daily PM10",
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "more than 600 monitoring stations in Italy",
+   "temporal": {
+    "from": "2006",
+    "to": "2012",
+    "resolution": "daily"
+   },
+   "url_or_doi": "https://www.brace.sinanet.apat.it",
+   "page": 2,
+   "quote": "For the analysis presented here we used the PM10 dataset obtained from the Italian air quality database ‘BRACE’ (https://www.brace. sinanet.apat.it)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "BSC-DREAM8b dust forecast",
+   "provider": "Barcelona Supercomputing Center",
+   "variables": [
+    "dust load / dust-affected dates"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Europe, N. Africa, Middle East",
+   "temporal": {
+    "from": "2006",
+    "to": "2012",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "numerical data from the BSC-DREAM8b daily dust forecast service maintained by the Barcelona Supercomputing Center (BSC)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4220692002#c1",
+   "cause": {
+    "label": "desert dust transport episodes (number per year)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "yearly average PM10",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Italy",
+    "country_iso3": "ITA",
+    "lat": 42.5,
+    "lon": 12.5
+   },
+   "period": {
+    "from": "2006",
+    "to": "2012"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Overall, we show that impact of dust on the yearly average PM10 has a clear latitudinal gradient (from less than 1 to greater than 10 µg/m3 going from north to south Italy), this feature being mainly driven by an increased number of dust episodes per year with decreasing latitude.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "dust",
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W4220692002#c2",
+   "cause": {
+    "label": "desert dust transport events",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "daily-average PM10",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 12,
+    "unit": "ug/m3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Italy",
+    "country_iso3": "ITA",
+    "lat": 42.5,
+    "lon": 12.5
+   },
+   "period": {
+    "from": "2006",
+    "to": "2012"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "Mean daily contribution is of about 12 µg/m3, with a site-to- site variability mostly related to the site type rather than to the site latitude.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "dust",
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W4220692002#c3",
+   "cause": {
+    "label": "desert dust advection",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM10 exceedances of daily limit value in northern Italy",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Italy",
+    "country_iso3": "ITA",
+    "lat": 42.5,
+    "lon": 12.5
+   },
+   "period": {
+    "from": "2006",
+    "to": "2012"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "Our results show that, despite the greater distance from source areas, in the northern Italian regions the mineral dust loads during dust episodes can still cause PM10 exceedances, due to the generally higher anthropogenic PM10 burden therein.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "dust",
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W4220692002#c4",
+   "cause": {
+    "label": "desert dust advection",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 (vs PM10)",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Lazio and Emilia Romagna",
+    "country_iso3": "ITA",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2010",
+    "to": "2012"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "show that in these two regions the effect of desert dust on PM10 (left column) is similar to the one observed at national level (Fig. 5) while for PM2.5 (right column) this effect is markedly reduced (Lazio) or absent (Emilia Romagna).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "dust",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4220692002#c5",
+   "cause": {
+    "label": "traffic-related resuspension of coarse particles during dust events",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM10 at urban traffic sites",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Italy",
+    "country_iso3": "ITA",
+    "lat": 42.5,
+    "lon": 12.5
+   },
+   "period": {
+    "from": "2006",
+    "to": "2012"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 11,
+   "quote": "This is compatible with possible resuspension of coarser particles during desert dust events in highly urbanized areas (related to both vehicle-generated turbulence and soil sealing), this contributing increasing PM10 values with respect to unsealed areas (as in regional background sites).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W4220692002#c6",
+   "cause": {
+    "label": "urban versus background site type",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "dust-related PM10 increase",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Italy",
+    "country_iso3": "ITA",
+    "lat": 42.5,
+    "lon": 12.5
+   },
+   "period": {
+    "from": "2006",
+    "to": "2012"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "being the observed urban-to-background dust-PM10 increase of the order of 20% (e.g., Fig. 5)",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4220692002#c7",
+   "cause": {
+    "label": "soil dust resuspension",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "coarse mass size spectrum (>2 um) in London",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "London",
+    "country_iso3": "GBR",
+    "lat": 51.5,
+    "lon": -0.1
+   },
+   "period": null,
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 9,
+   "quote": "they found the contribution of soil dust resuspension to mostly impact the mass size spectra for size ranges above 2 μm.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4220692002#c8",
+   "cause": {
+    "label": "African dust episodes",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM increase via primary local coarse-fraction species and co-transported anthropogenic pollutants",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Spain",
+    "country_iso3": "ESP",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 11,
+   "quote": "In that work the authors also emphasized that particulate matter increase during desert dust advections is caused not only by the mineral dust load, but also by an increased accumulation of locally emitted or co-transported anthropogenic pollutants.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "dust",
+   "effect_term": null
+  }
+ ]
+}

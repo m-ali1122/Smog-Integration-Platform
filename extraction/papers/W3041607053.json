@@ -1,0 +1,110 @@
+{
+ "openalex_id": "W3041607053",
+ "doi": "10.5194/acp-21-717-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Xact 625i Ambient Metals Monitor (Beijing, Delhi, Krakow)",
+   "provider": "Cooper Environmental",
+   "variables": [
+    "34 elements in PM10 and PM2.5"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Delhi (28.54N, 77.19E), Beijing, Krakow",
+   "temporal": {
+    "from": "2017-11",
+    "to": "2019-02",
+    "resolution": "0.5-1 h"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "In Beijing, Delhi, and Krakow, sampling and analysis were conducted with an Xact 625i®Ambient Metals Monitor (Cooper Environmental, Tigard, OR, USA) with an alternating PM10 and PM2.5 inlet switching system (Furger et al., 2020)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Rotating drum impactor with SR-XRF (London)",
+   "provider": null,
+   "variables": [
+    "25 elements, size-segregated"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "North Kensington, London",
+   "temporal": {
+    "from": "2012-01-06",
+    "to": "2012-02-11",
+    "resolution": "2 h"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "In London, we deployed a rotating drum impactor (RDI) which sampled the following with 2 h time resolution in size-segregated stages: PM10−2.5 (coarse), PM2.5−1.0 (intermediate) and PM1.0−0.3 (fine)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3041607053#c1",
+   "cause": {
+    "label": "heavy-duty vehicle night-time movement (daytime ban)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "high overnight element concentrations in Asian cities (Ba)",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "night-time",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.54,
+    "lon": 77.19
+   },
+   "period": {
+    "from": "2019-01-15",
+    "to": "2019-02-09"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 7,
+   "quote": "In the Asian cities, high concentrations are also observed overnight. This is likely related to heavy-duty vehicular activities, which in these cities occur predominantly at night due to their ban during peak traffic hours (07:30–11:00 and 17:00–22:00 LT and less dominant during daytime) in Delhi (Rai et al., 2020) and",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3041607053#c2",
+   "cause": {
+    "label": "solid fuel (coal and wood) burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "fine-mode potassium",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 8,
+   "quote": "Although coarse-mode K can result from sea/road salt (Gupta et al., 2012; Zhao et al., 2015) and mineral/road dust (Rahman et al., 2011; Rogula-Kozłowska, 2016; Viana et al., 2008), the high fraction of K observed in the fine mode suggests solid fuel (coal and wood) burning as a larger source (Cheng et al., 2015; Pant and Harrison, 2012; Rogula-Kozłowska, et al., 2012; Rogula-Kozłowska, 2016; Viana et al., 2013; Waked et al., 2014).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

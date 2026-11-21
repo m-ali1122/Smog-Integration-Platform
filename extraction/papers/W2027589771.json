@@ -1,0 +1,170 @@
+{
+ "openalex_id": "W2027589771",
+ "doi": "10.5194/acp-14-10619-2014",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem CWG air quality forecast system",
+   "provider": null,
+   "variables": [
+    "BC",
+    "PM2.5",
+    "PM10",
+    "CO",
+    "NOx",
+    "O3"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Delhi, nested domains over South Asia (45 km outer)",
+   "temporal": {
+    "from": "2010-10",
+    "to": "2010-10",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The CWG air quality forecast system is based on the WRF-Chem model."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Delhi CWG emission inventory (Sahu et al., 2011)",
+   "provider": null,
+   "variables": [
+    "NOx",
+    "CO",
+    "BC",
+    "PM2.5",
+    "PM10",
+    "SO2",
+    "OC",
+    "NMOC"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "Delhi / NCR",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "This data included vehicular along with the type of fuel used, point source locations for manufacturing industries located within Delhi, and biofuel usage from slums, hotels and street vendors (Sahu et al., 2011)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2027589771#c1",
+   "cause": {
+    "label": "sources outside Delhi",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi BC, PM and daytime ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 25,
+    "unit": "% (BC and PM)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.58,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2010-10",
+    "to": "2010-10"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The sector analysis provides useful inputs into the design of strategies to reduce air pollution levels in Delhi. The contribution for sources outside of Delhi on Delhi air quality range from ∼25 % for BC and PM to ∼60 % for day time ozone.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2027589771#c2",
+   "cause": {
+    "label": "nighttime mixing height and dispersion",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "nighttime BC, PM2.5 and PM10 concentrations (model overprediction)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "nighttime",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.58,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2010-10",
+    "to": "2010-10"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "The daytime values compared well with the observations, but the nighttime values were over predicted, suggesting that the nighttime mixing height and/or nighttime dispersion were under predicted.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2027589771#c3",
+   "cause": {
+    "label": "transport, domestic and industrial sectors",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM levels in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.58,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2010-10",
+    "to": "2010-10"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Transport, domestic and industrial sectors all make signiﬁcant contributions to PM levels in Delhi, and the sectoral contributions vary spatially within the city.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "particulate matter"
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "openalex_id": "W1985514450",
+ "doi": "10.1029/2005jd006407",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MOZART-2 chemical transport model",
+   "provider": "MPI-M / NCAR / IPSL",
+   "variables": [
+    "O3",
+    "NOx",
+    "CO",
+    "hydrocarbons",
+    "OH",
+    "PAN"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global, 2.8 x 2.8 deg",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "MOZART-2 [Horowitz et al., 2003] includes approximately 60 chemical species and 150 chemical and photochemical reactions, and specifically a detailed chemical scheme for tropospheric ozone, nitrogen oxides, and hydrocarbons."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W1985514450#c1",
+   "cause": {
+    "label": "road traffic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "zonally averaged ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 10,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "Northern Hemisphere summer, boundary layer; model with vs without traffic",
+   "region": {
+    "label": "Northern Hemisphere",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "During summertime in the Northern Hemisphere, road traffic has increased the zonally averaged ozone concentration by more than 10% in the boundary layer and in the extratropics by approximately 6% at 500 hPa and 2.5% at 300 hPa.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W1985514450#c2",
+   "cause": {
+    "label": "road traffic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "ppbv",
+    "ci_low": 5,
+    "ci_high": 20,
+    "metric": "other"
+   },
+   "condition": "industrialized regions, Northern Hemisphere summer",
+   "region": {
+    "label": "industrialized Northern Hemisphere",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "The summertime surface ozone concentrations have increased by typically 1–5 ppbv in the remote regions and by 5–20 ppbv in industrialized regions of the Northern Hemisphere.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W1985514450#c3",
+   "cause": {
+    "label": "road traffic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface CO",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 150,
+    "unit": "%",
+    "ci_low": 50,
+    "ci_high": 150,
+    "metric": "percent"
+   },
+   "condition": "July",
+   "region": null,
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "When examining the spatial distribution of the CO changes calculated at the surface (Figure 3a), it is noticeable that the concentrations increase by 75–200 ppbv (50–150%) in urbanized/industrialized regions, including northeastern United States, California, Europe and eastern Asia.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W1985514450#c4",
+   "cause": {
+    "label": "road traffic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "mixed",
+   "lag": null,
+   "magnitude": null,
+   "condition": "increase in summer, decrease in winter due to NOx titration",
+   "region": {
+    "label": "Europe",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 9,
+   "quote": "For example, in Europe, the ozone concentration, which is increased by about 5–10 ppbv (20–30%) in summer, is reduced by approximately 10–15 ppbv (40–50%) during winter in response to road traffic.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W1985514450#c5",
+   "cause": {
+    "label": "high NOx from road traffic (titration)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter, industrialized Northern Hemisphere",
+   "region": {
+    "label": "industrialized Northern Hemisphere",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 9,
+   "quote": "During winter, in the highly polluted industrialized and urbanized regions of the Northern Hemisphere, ozone is titrated, because of the high NOx concentration increases, and its surface concentration is reduced in response to road traffic.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "nitrogen dioxide",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W1985514450#c6",
+   "cause": {
+    "label": "road traffic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface ozone in south Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 100,
+    "unit": "%",
+    "ci_low": 50,
+    "ci_high": 100,
+    "metric": "percent"
+   },
+   "condition": "scenario: traffic emissions per capita equal to US (case 6)",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "In the second and most dramatic case, the surface ozone concentration increases by 30–50 ppbv (50–100%) in south Asia as compared to the present situation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

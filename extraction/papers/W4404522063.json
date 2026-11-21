@@ -1,0 +1,387 @@
+{
+ "openalex_id": "W4404522063",
+ "doi": "10.1007/s11069-024-07003-3",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MERRA-2 reanalysis (DCMD total/PM2.5, 2 m temperature, surface wind speed)",
+   "provider": "NASA GMAO",
+   "variables": [
+    "dust column mass density",
+    "2 m air temperature",
+    "surface wind speed"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "northern India, 0.5 x 0.625 deg",
+   "temporal": {
+    "from": "2018-05",
+    "to": "2018-05",
+    "resolution": "hourly/daily"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Variables such DCMD total and DCMD PM2.5 are sourced from MERRA-2."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MODIS Terra AOD (MOD08_D3 v6.1)",
+   "provider": "NASA",
+   "variables": [
+    "aerosol optical depth"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "northern India, 1 deg",
+   "temporal": {
+    "from": "2018-05",
+    "to": "2018-05",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "The MODIS sensor on board the Terra sun-synchronous Earth observation satellite utilizes the deep-blue algorithm in order to estimate AOD (at 550 µm wavelength), a variable considered in the study."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CPCB hourly PM10 and PM2.5 (Jodhpur, Rohtak, Delhi, Lucknow)",
+   "provider": "Central Pollution Control Board",
+   "variables": [
+    "PM10",
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "four cities",
+   "temporal": {
+    "from": "2018-05",
+    "to": "2018-05",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "http://cpcb.nic.in",
+   "page": 7,
+   "quote": "Hourly concentrations of PM10and PM2.5 (air quality parameters; point dataset) for the four considered cities (Jodhpur, Rohtak, Delhi, and Lucknow) were downloaded from the data portal of Central Pollution Control Board (CPCB; http://cpcb.nic.in)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "IMD hourly weather station data",
+   "provider": "India Meteorological Department",
+   "variables": [
+    "temperature",
+    "relative humidity",
+    "wind speed",
+    "pressure"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "four cities",
+   "temporal": {
+    "from": "2018-05",
+    "to": "2018-05",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "https://mausam.imd.gov.in",
+   "page": 7,
+   "quote": "Additionally, for these four cities, the hourly weather station (point) data for the meteorological parameters- ambient temperature (AT), relative humidity (RH), wind speed (WS) and atmospheric pressure (AP), was accessed from the Indian Meteorological Department(IMD)data portal (https://mausam.imd.gov.in)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "NOAA HYSPLIT 72-hour forward trajectories",
+   "provider": "NOAA ARL",
+   "variables": [
+    "air-mass trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "Thar Desert to IGP",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "The NOAA HYSPLIT forward trajectory model was run for both- the dust storm event (14 May 2018) and the background period as a non-dust storm reference (25 May 2018), for a duration of 72 hours, in order to understand the different trajectories of air-mass movement from the dust source i.e., the Thar Desert."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4404522063#c1",
+   "cause": {
+    "label": "Thar Desert dust storm",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM10 and PM2.5 at Jodhpur",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon dust storm of 14 May 2018 vs background 24-26 May 2018",
+   "region": {
+    "label": "Jodhpur",
+    "country_iso3": "IND",
+    "lat": 26.24,
+    "lon": 73.02
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "During the dust storm event (Table 3a),amongst all cities, Jodhpur (Rajasthan)was observed to have the highest average concentration of PM10 (298.8 ± 74.1 µg/m3) and PM2.5 (232.8 ± 34.2 µg/m3).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d1"
+   ],
+   "cause_term": "dust storm",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4404522063#c2",
+   "cause": {
+    "label": "Thar Desert dust storm",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM10 and PM2.5 relative to NAAQS limits (Jodhpur and Delhi)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon dust storm of 14 May 2018 vs background 24-26 May 2018",
+   "region": {
+    "label": "Northern India (Rajasthan, Haryana, Delhi, Uttar Pradesh)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 14,
+   "quote": "For Jodhpur and Delhi, the PM10 concentrations were found to be ~ 3 times, and ~ 2.5 times, higher than NAAQS limits, and in case of PM2.5 concentrations, they were found to be ~ 4 times, and ~ 1.5 times, higher than NAAQS limits, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": "dust storm",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4404522063#c3",
+   "cause": {
+    "label": "Thar Desert dust storm",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "air column dust loading (DCMD)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": null,
+    "unit": "times",
+    "ci_low": 3,
+    "ci_high": 5,
+    "metric": "other"
+   },
+   "condition": "pre-monsoon dust storm of 14 May 2018 vs background 24-26 May 2018",
+   "region": {
+    "label": "Northern India (Rajasthan, Haryana, Delhi, Uttar Pradesh)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "We include dust column mass density (DCMD total and DCMD PM2.5), and find 3-5 times higher air column dust loading (maximum 3.9 g/m2) during the event, against dust levels (~0.2-0.6 g/m2) during the background non-dust storm period.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "dust storm",
+   "effect_term": "dust"
+  },
+  {
+   "claim_id": "W4404522063#c4",
+   "cause": {
+    "label": "high temperature and low relative humidity (Jodhpur)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "dust lifting from the Thar Desert and dust storm occurrence",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon dust storm of 14 May 2018 vs background 24-26 May 2018",
+   "region": {
+    "label": "Northern India (Rajasthan, Haryana, Delhi, Uttar Pradesh)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 14,
+   "quote": "In Table 3a, significantly higher temperature (38.8 ± 2.9°C) and low relative humidity (35.7 ± 5.3%),noted over Jodhpur (Rajasthan) than the other three cities, create favorable conditions (low-pressure zone and a less probability of local convection) for the lifting of dust from the Thar Desert and the occurrence of the dust storm in the larger north Indian region.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "dust storm"
+  },
+  {
+   "claim_id": "W4404522063#c5",
+   "cause": {
+    "label": "precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "dust column mass density",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon dust storm of 14 May 2018 vs background 24-26 May 2018",
+   "region": {
+    "label": "Northern India (Rajasthan, Haryana, Delhi, Uttar Pradesh)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 16,
+   "quote": "In the case of accumulated precipitation and DCMD total (Fig. 13e, 13f), we find a significant negative local spatial correlation, especially for the dust storm event (14 May 2018).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "dust"
+  },
+  {
+   "claim_id": "W4404522063#c6",
+   "cause": {
+    "label": "strong winds",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol column burden (DCMD) over a large domain",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Northern India (Rajasthan, Haryana, Delhi, Uttar Pradesh)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 10,
+   "quote": "Although dust sources are largely local (Thar Desert), strong winds effectively increase the aerosol column burden (or DCMD) over a very large domain (Maharana et al., 2019).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "wind speed",
+   "effect_term": "dust"
+  },
+  {
+   "claim_id": "W4404522063#c7",
+   "cause": {
+    "label": "pre-monsoon dust storms",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "surface air temperature",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Northern India (Rajasthan, Haryana, Delhi, Uttar Pradesh)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 11,
+   "quote": "Sarkar et al. (2019) studied three different pre-monsoon dust storm cases of 2018, over northern India, and highlighted a significant drop in surface temperature after each event i.e., a net radiative cooling was observed.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "dust storm",
+   "effect_term": "air temperature"
+  },
+  {
+   "claim_id": "W4404522063#c8",
+   "cause": {
+    "label": "Thar Desert dust storm",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "aerosol optical depth",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon dust storm of 14 May 2018 vs background 24-26 May 2018",
+   "region": {
+    "label": "Northern India (Rajasthan, Haryana, Delhi, Uttar Pradesh)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "Aerosol Optical Depth (AOD)> 2 in the affected region indicates a high residence time of dust aerosols.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": "dust storm",
+   "effect_term": "aerosol optical depth"
+  }
+ ]
+}

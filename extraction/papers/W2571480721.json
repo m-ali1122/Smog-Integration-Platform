@@ -1,0 +1,353 @@
+{
+ "openalex_id": "W2571480721",
+ "doi": "10.5194/acp-17-8157-2017",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Vaisala CL31 ceilometer, SusKat-ABC, Bode",
+   "provider": null,
+   "variables": [
+    "attenuated backscatter",
+    "mixing layer height"
+   ],
+   "kind": "field_campaign",
+   "source_group": "weather",
+   "spatial": "Bode, Kathmandu Valley",
+   "temporal": {
+    "from": "2013-03",
+    "to": "2014-02",
+    "resolution": "2 min report interval"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "A ceilometer was deployed to measure vertical profiles of the aerosol attenuated backscattering during the SusKat-ABC campaign at Bode, the supersite of the SusKat-ABC campaign, located in a semi-urban setting in the Kathmandu Valley (more details are presented in Sect. 2.2)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Automatic weather station at Bode (Campbell Scientific)",
+   "provider": "Campbell Scientific",
+   "variables": [
+    "humidity",
+    "temperature",
+    "global radiation",
+    "wind speed",
+    "wind direction",
+    "precipitation"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Bode, Kathmandu Valley",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The meteorological parameters were measured with an automatic weather station (Campbell Scientific, UK) with the CS215 sensor for humidity and temperature, the CS300 pyranometer for global radiation, and the RM Young 05103-5 wind vane to measure wind speed and direction."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Aethalometer AE33 black carbon at Bode",
+   "provider": null,
+   "variables": [
+    "black carbon",
+    "aerosol absorption"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Bode, Kathmandu Valley",
+   "temporal": {
+    "from": "2013-03",
+    "to": "2014-02",
+    "resolution": "1 min"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "In Bode, the AE33 was set to measure aerosol absorption at a time resolution of 1 min time average and the sample flow was set at local volumetric flow of 5 L min−1."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2571480721#c1",
+   "cause": {
+    "label": "low mixing layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "black carbon concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley (Bode)",
+    "country_iso3": "NPL",
+    "lat": 27.69,
+    "lon": 85.4
+   },
+   "period": {
+    "from": "2013",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "In general, the black carbon concentrations show a clear anticorrelation with MLH measurements, although this relation is less pronounced in the monsoon season.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2571480721#c2",
+   "cause": {
+    "label": "mixing layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "black carbon concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley (Bode)",
+    "country_iso3": "NPL",
+    "lat": 27.69,
+    "lon": 85.4
+   },
+   "period": {
+    "from": "2013",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "In general, BC concentrations are high when the MLH is low and vice versa.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2571480721#c3",
+   "cause": {
+    "label": "mixing layer height below about 200 m",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "black carbon concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon (March-May)",
+   "region": {
+    "label": "Kathmandu Valley (Bode)",
+    "country_iso3": "NPL",
+    "lat": 27.69,
+    "lon": 85.4
+   },
+   "period": {
+    "from": "2013",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "In the pre-monsoon season the highest BC concentrations (around 30 µgm−3) are measured when the ML is below about 200 m (Fig. 8a) as it is the case during the night (Fig. 9a).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2571480721#c4",
+   "cause": {
+    "label": "low mixing layer height and low wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "pollutant accumulation (black carbon)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "Kathmandu Valley (Bode)",
+    "country_iso3": "NPL",
+    "lat": 27.69,
+    "lon": 85.4
+   },
+   "period": {
+    "from": "2013",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "In the winter season the low MLH and wind speed favour the accumulation of pollutants due to the limited transport and vertical mixing.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2571480721#c5",
+   "cause": {
+    "label": "precipitation (wet deposition)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "black carbon concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "monsoon",
+   "region": {
+    "label": "Kathmandu Valley (Bode)",
+    "country_iso3": "NPL",
+    "lat": 27.69,
+    "lon": 85.4
+   },
+   "period": {
+    "from": "2013",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 13,
+   "quote": "In the monsoon season wet deposition of BC by precipitation leads to a lower level of BC concentration in the atmosphere.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d3"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2571480721#c6",
+   "cause": {
+    "label": "clouds and rainfall (reduced solar radiation)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "mixing layer height",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "monsoon",
+   "region": {
+    "label": "Kathmandu Valley (Bode)",
+    "country_iso3": "NPL",
+    "lat": 27.69,
+    "lon": 85.4
+   },
+   "period": {
+    "from": "2013",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "Therefore the presence of clouds in the monsoon season explains a large part of the on average lower MLH and higher variability compared with other seasons.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "atmospheric boundary layer"
+  },
+  {
+   "claim_id": "W2571480721#c7",
+   "cause": {
+    "label": "solar radiation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "maximum daily mixing layer height",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley (Bode)",
+    "country_iso3": "NPL",
+    "lat": 27.69,
+    "lon": 85.4
+   },
+   "period": {
+    "from": "2013",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "The highest daily maximum ML is measured in the pre-monsoon season when also the solar radiation is the strongest (maximum median 1210 m, 828 Wm−2) (Fig. 4a), whereas both are lowest in the winter season (maximum median 830 m, 582 Wm−2) (Fig. 4d).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "atmospheric boundary layer"
+  },
+  {
+   "claim_id": "W2571480721#c8",
+   "cause": {
+    "label": "low nocturnal wind speed and temperature inversion (cold-air lake)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "suppressed vertical mixing of pollutants in the valley",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kathmandu Valley (Bode)",
+    "country_iso3": "NPL",
+    "lat": 27.69,
+    "lon": 85.4
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 15,
+   "quote": "The assumption that vertical mixing of pollutants between the ML and the free troposphere is small at night is consistent with the findings by Regmi et al. (2003), who concluded that during night hours, the typically prevailing meteorology leads to a strong surface inversion and formation of a deep cold-air lake in the valley under weak wind, which suppresses vertical mixing.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "temperature inversion",
+   "effect_term": null
+  }
+ ]
+}

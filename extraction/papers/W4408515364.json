@@ -1,0 +1,288 @@
+{
+ "openalex_id": "W4408515364",
+ "doi": "10.1088/1748-9326/adc147",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "SMoG-India emission inventory (5 km, monthly, 2019)",
+   "provider": "IIT Bombay (Tibrewal et al, in revision)",
+   "variables": [
+    "BC",
+    "CO",
+    "NOx",
+    "NH3",
+    "OC",
+    "SO2"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "India, 5 km x 5 km",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "SMoG-India is a detailed inventory of monthly emissions in India for 2019 that covers eight anthropogenic emission sectors: agricultural waste burning, domestic, energy, industry, shipping, solvent use, transportation, and urban fugitive dust, while agriculture [23], forest fire and grassland fire [24], and waste burning [25] emissions are introduced from global inventories."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "STILT-PM2.5 back-trajectory model with GDAS/GFS meteorology",
+   "provider": "NOAA GDAS/GFS",
+   "variables": [
+    "PM2.5 source contribution"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "143 Indian cities",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "STILT-PM2.5 was driven with meteorological inputs from Global Data Assimilation System (GDAS) 0.5◦× 0.5◦ resolution product (January 2019–June 2019) and Global Forecast System (GFS) 0.25◦× 0.25◦ resolution (June 2019–December 2019) product."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "WRF-Chem v3.9.1 zero-out simulations",
+   "provider": null,
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "12S-40N, 39E-121E, 27 km",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": "1 month per season"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "The WRF-Chem model version 3.9.1 was used for one base case and one all city zero-out scenario simulation to assess transboundary contributions to urban PM2.5."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CPCB monitored PM2.5 and satellite-derived surface PM2.5",
+   "provider": "CPCB India",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "52 Indian cities",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Monthly modeled PM2.5 concentrations from both STILT-PM2.5 and WRF-Chem modeling frameworks were evaluated with monthly-averaged Central Pollution Control Board (CPCB) monitored data (n = 52 cities) and the same satellite-derived, surface-level PM2.5 product used by the Global Burden of Disease in their global health assessments [55]."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4408515364#c1",
+   "cause": {
+    "label": "transboundary (out-of-city) emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "urban PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 85,
+    "unit": "% of urban PM2.5",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "143 Indian cities",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Across all 143 cities we find, on average, ∼85% (STILT-PM2.5: 82% [95% CI: 80%–85%; IQR: 77%–94%] and WRF-Chem: 89% [95% CI: 87%–91%; IQR: 88%–96%]) of urban PM2.5 is from transboundary emissions (figures 2 and 3).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4408515364#c2",
+   "cause": {
+    "label": "domestic biomass burning (transboundary)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "transboundary urban PM2.5 burden",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 32,
+    "unit": "% of transboundary PM2.5",
+    "ci_low": 27,
+    "ci_high": 37,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "143 Indian cities",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Domestic biomass burning (32% [95% CI: 27%–37%; IQR: 18%–43%]), energy generation (16% [95% CI: 13%–19%; IQR: 5%–17%]), and industry (15% [95% CI: 12%–18%; IQR: 13%–28%]) are the leading source contributors to the transboundary urban PM2.5 burden nationwide (figure 3 and SI table 3).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4408515364#c3",
+   "cause": {
+    "label": "monsoon",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "transboundary contribution to urban PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "monsoon vs non-monsoon",
+   "region": {
+    "label": "143 Indian cities",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Seasonally, the highest transboundary contributions occurred during non-monsoon periods (SI table 3 and SI figures 10 and 12) as the monsoons will limit long-range transport potential and accordingly reduce transboundary influences.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4408515364#c4",
+   "cause": {
+    "label": "low mixing layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "transboundary share of urban PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": "mountainous regions, wintertime",
+   "region": {
+    "label": "143 Indian cities",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Low mixing layer heights, particularly in the mountainous regions and during wintertime, were expected to result in a lower transboundary contribution; however, this was not observed in either modeling framework (SI figure 8 and SI table 3).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4408515364#c5",
+   "cause": {
+    "label": "in-boundary power generation point source",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "in-boundary PM2.5 share in Jamshedpur and Korba",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "143 Indian cities",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Jamshedpur, Jharkhand and Korba, Chhattisgarh had the lowest modeled annual-average PM2.5 transboundary contribution of all cities, at 31 and 34%, respectively. In both of the NCAP cities, a high-volume power generation point source is in-boundary, likely driving the high in-boundary PM2.5 contribution (SI figure 13).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

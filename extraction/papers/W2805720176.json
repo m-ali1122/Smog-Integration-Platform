@@ -1,0 +1,399 @@
+{
+ "openalex_id": "W2805720176",
+ "doi": "10.5194/acp-18-15219-2018",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CMAQ source-oriented model",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "source contributions"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "India, 36 km",
+   "temporal": {
+    "from": "2015",
+    "to": "2015",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Health effects of exposure to fine particulate matter (PM2.5) in India were estimated in this study based on a source-oriented version of the Community Multiscale Air Quality (CMAQ) model."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "WRF v3.7.1",
+   "provider": "WRF",
+   "variables": [
+    "meteorology"
+   ],
+   "kind": "model_output",
+   "source_group": "weather",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The Weather Research & Forecasting (WRF) model v3.7.1 was utilized to generate meteorology inputs for CMAQ"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "EDGAR v4.3",
+   "provider": "JRC",
+   "variables": [
+    "energy, industry, residential, on-road, off-road, agriculture emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "(EDGAR) version 4.3"
+  },
+  {
+   "dataset_id": "d4",
+   "name": "FINN",
+   "provider": "NCAR",
+   "variables": [
+    "wildfire emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "satellite",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "wildfire emissions, which is assigned as an open-burning sector, were from the Fire Inventory from NCAR (FINN), which was based on satellite observations"
+  },
+  {
+   "dataset_id": "d5",
+   "name": "CPCB ground-based national ambient air quality monitoring stations",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "O3"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "major Indian cities",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Model performance was validated against available observations from ground-based national ambient air quality monitoring stations in major cities."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2805720176#c1",
+   "cause": {
+    "label": "residential sector emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The residential sector was the largest contributor to PM2.5 concentrations (∼40 µg m−3), total premature mortality (0.58 million), and YLL (∼0.2 years).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2805720176#c2",
+   "cause": {
+    "label": "industrial sector emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Other important sources included industry (∼20 µg m−3), agriculture (∼10 µg m−3), and energy (∼5 µg m−3) with their national averaged contributions of 0.21, 0.12, and 0.07 million to premature mortality, and 0.12, 0.1, and 0.05 years to YLL.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2805720176#c3",
+   "cause": {
+    "label": "agricultural sector emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 10,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Other important sources included industry (∼20 µg m−3), agriculture (∼10 µg m−3), and energy (∼5 µg m−3) with their national averaged contributions of 0.21, 0.12, and 0.07 million to premature mortality, and 0.12, 0.1, and 0.05 years to YLL.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2805720176#c4",
+   "cause": {
+    "label": "energy sector emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 5,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Other important sources included industry (∼20 µg m−3), agriculture (∼10 µg m−3), and energy (∼5 µg m−3) with their national averaged contributions of 0.21, 0.12, and 0.07 million to premature mortality, and 0.12, 0.1, and 0.05 years to YLL.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2805720176#c5",
+   "cause": {
+    "label": "open burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 concentration (northeastern India)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "northeastern India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "Open burning has significant high contributions (∼1 µg m−3) in northeastern India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2805720176#c6",
+   "cause": {
+    "label": "coal-based power plants (energy sector)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "energy-sector PM2.5 concentration in northern and eastern India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "northern and eastern India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 6,
+   "quote": "Energy PM2.5 concentrations have a significantly high concentration point in northern (∼30 µg m−3) and eastern (∼15 µg m−3) India compared to other parts of the country as several coal-based power plants are located there (Guttikunda and Jawahar, 2014).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2805720176#c7",
+   "cause": {
+    "label": "residential heating",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "October to December",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 6,
+   "quote": "In most states, residential areas are the largest contributor because residential heating during October to December is the main source of PM2.5 (Vadrevu et al., 2011).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2805720176#c8",
+   "cause": {
+    "label": "residential sector",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "total PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "Guo et al. (2017), which was the first study to use the source-oriented Community Multiscale Air Quality (CMAQ) model in India, showed that the residential sector contributed the most (∼80 µg m−3) to total PM2.5, followed by the industrial sector (∼70 µg m−3) in 2015.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

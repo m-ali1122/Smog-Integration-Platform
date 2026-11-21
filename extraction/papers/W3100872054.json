@@ -1,0 +1,237 @@
+{
+ "openalex_id": "W3100872054",
+ "doi": "10.1007/s41324-020-00372-4",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB hourly air quality data, Kolkata",
+   "provider": "Central Pollution Control Board",
+   "variables": [
+    "PM2.5",
+    "PM10",
+    "NO2",
+    "NH3",
+    "SO2",
+    "CO",
+    "O3"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Kolkata",
+   "temporal": {
+    "from": "2020-03-13",
+    "to": "2020-04-30",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The atmospheric air quality data are obtained from Central Pollution Control Board (CPCB) official website from Kolkata city and surrounding air quality monitoring stations (https://app.cpcbccr.com/ccr/#/caaqm-"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Landsat 7 ETM LST",
+   "provider": "USGS",
+   "variables": [
+    "land surface temperature"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Kolkata",
+   "temporal": {
+    "from": "2020-03-13",
+    "to": "2020-04-30",
+    "resolution": "two scenes"
+   },
+   "url_or_doi": "https://earthexplorer.usgs.gov/",
+   "page": 3,
+   "quote": "Satellite data of Landsat 7 (ETM) of two periods such as before lockdown (13th March, 2020) and after lockdown (30th April, 2020) were collected from USGS Earth explorer official website (https://earthexplorer.usgs.gov/)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3100872054#c1",
+   "cause": {
+    "label": "COVID-19 lockdown (reduced commercial and traffic activity)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 and PM10 concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 14.787,
+    "unit": "ug/m3 (unit not stated)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Kolkata",
+    "country_iso3": "IND",
+    "lat": 22.57,
+    "lon": 88.36
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-04"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 12,
+   "quote": "Average concentration of PM2.5 and PM10 have reduced by about 14.787 and 29.853 from 57.876 and 117.524 respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3100872054#c2",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "NO2 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kolkata",
+    "country_iso3": "IND",
+    "lat": 22.57,
+    "lon": 88.36
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-04"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 12,
+   "quote": "Other pollutants that have shown considerable variation between pre and during lockdown are NO2 (10.549 from 43.167), NH3 (11.373 from 22.625) and SO2 (8.147 from 15.857).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "NO2 mass concentration",
+   "levels": {
+    "before": 43.167,
+    "after": 10.549,
+    "unit": "unit not stated"
+   }
+  },
+  {
+   "claim_id": "W3100872054#c3",
+   "cause": {
+    "label": "COVID-19 lockdown",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "air pollution (Kolkata)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 50,
+    "unit": "%",
+    "ci_low": 50,
+    "ci_high": 70,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Kolkata",
+    "country_iso3": "IND",
+    "lat": 22.57,
+    "lon": 88.36
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "During this lockdown period, air and noise pollution were reduced by 50–70% in Kolkata, according to data released by the Central Pollution Control Board (CPCB).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3100872054#c4",
+   "cause": {
+    "label": "air pollution level",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "land surface temperature",
+    "kind": "met_variable"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kolkata",
+    "country_iso3": "IND",
+    "lat": 22.57,
+    "lon": 88.36
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "The air pollution level of the city directly influences the air temperature and also land surface temperature (LST).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3100872054#c5",
+   "cause": {
+    "label": "lockdown-driven pollution decline",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "land surface temperature",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Kolkata",
+    "country_iso3": "IND",
+    "lat": 22.57,
+    "lon": 88.36
+   },
+   "period": {
+    "from": "2020-03",
+    "to": "2020-04"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "The mean LST before lockdown is 28.76 C (13 March, 2020) and it decreased down to 26.56 C after lockdown (30 April, 2020).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

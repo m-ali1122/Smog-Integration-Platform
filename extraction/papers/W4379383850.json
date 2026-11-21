@@ -1,0 +1,526 @@
+{
+ "openalex_id": "W4379383850",
+ "doi": "10.1038/s41612-023-00392-5",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MODIS active fire",
+   "provider": "NASA",
+   "variables": [
+    "active fire density"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "southern Himalayas",
+   "temporal": {
+    "from": "2003",
+    "to": "2018",
+    "resolution": "March-May seasonal mean"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Active fire from Moderate Resolution Imaging Spectroradiometer (MODIS), meteorological fields and aerosol optical depth (AOD) from The second Modern-Era Retrospective analysis for Research and Applications (MERRA2) reanalysis, and precipitation from Asian Precipitation – Highly Resolved Observational Data Integration Toward Evaluation (APHRODITE, available 1998–2015 for Version V1901) are analyzed to examine the interannual variation of aerosols over the TP and the correlated meteorological factors."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MERRA-2 reanalysis (meteorology and AOD)",
+   "provider": "NASA GMAO",
+   "variables": [
+    "10 m wind",
+    "AOD"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "QOMS and Nam Co stations, southern Himalayas",
+   "temporal": {
+    "from": "2003",
+    "to": "2018",
+    "resolution": "March-May seasonal mean"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Active fire from Moderate Resolution Imaging Spectroradiometer (MODIS), meteorological fields and aerosol optical depth (AOD) from The second Modern-Era Retrospective analysis for Research and Applications (MERRA2) reanalysis, and precipitation from Asian Precipitation – Highly Resolved Observational Data Integration Toward Evaluation (APHRODITE, available 1998–2015 for Version V1901) are analyzed to examine the interannual variation of aerosols over the TP and the correlated meteorological factors."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "APHRODITE precipitation V1901",
+   "provider": "APHRODITE",
+   "variables": [
+    "precipitation"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Asia",
+   "temporal": {
+    "from": "1998",
+    "to": "2015",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Active fire from Moderate Resolution Imaging Spectroradiometer (MODIS), meteorological fields and aerosol optical depth (AOD) from The second Modern-Era Retrospective analysis for Research and Applications (MERRA2) reanalysis, and precipitation from Asian Precipitation – Highly Resolved Observational Data Integration Toward Evaluation (APHRODITE, available 1998–2015 for Version V1901) are analyzed to examine the interannual variation of aerosols over the TP and the correlated meteorological factors."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "USTC WRF-Chem v4.0 simulations",
+   "provider": null,
+   "variables": [
+    "AOD",
+    "PM2.5"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "quasi-global 1 deg",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "April of selected years"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "In this study, the University of Science and Technology of China (USTC) version of the Weather Research and Forecasting model coupled with Chemistry (WRF-Chem v4.0) was employed"
+  },
+  {
+   "dataset_id": "d5",
+   "name": "FINN biomass burning emissions",
+   "provider": "NCAR",
+   "variables": [
+    "biomass burning emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Global biomass burning emissions are taken from the Fire INventory from NCAR (FINN)41 with an hourly temporal resolution."
+  },
+  {
+   "dataset_id": "d6",
+   "name": "EDGAR HTAP V2",
+   "provider": "EDGAR",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Anthropogenic emissions are taken from the Emissions Database for Global Atmospheric Research (EDGAR FOR HTAP V2)."
+  },
+  {
+   "dataset_id": "d7",
+   "name": "ERA-Interim boundary conditions",
+   "provider": "ECMWF",
+   "variables": [
+    "meteorological boundary conditions"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "80 km",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "6-hourly"
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "boundary conditions (only for the meridional direction) were derived from ECMWF Re-Analysis-Interim (ERA-interim) reanalysis data36 at 80 km resolution and 6-h temporal intervals."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4379383850#c1",
+   "cause": {
+    "label": "rainfall over the southern Himalayas",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "fire activity over the southern Himalayas",
+    "kind": "emission_source"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.75,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "pre-monsoon season (March-May)",
+   "region": {
+    "label": "Southern Himalayas / Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "The regional rainfall is highly correlated (–0.75) with the fire activity over the southern Himalayas (Fig. 1c).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "biomass burning"
+  },
+  {
+   "claim_id": "W4379383850#c2",
+   "cause": {
+    "label": "fire density over the southern Himalayas",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "AOD at QOMS and Nam Co stations (Tibetan Plateau)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.85,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "pre-monsoon season (March-May)",
+   "region": {
+    "label": "Southern Himalayas / Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "During the pre-monsoon season, the interannual correlations between the fire density over the southern Himalayas and the AOD at the QOMS and Nam Co stations are 0.85 and 0.47 and statistically significant at 99% and 95% confidence levels, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4379383850#c3",
+   "cause": {
+    "label": "near-surface total wind speed over the southern Himalayas",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "AOD over the Tibetan Plateau",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 0.48,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "pre-monsoon season (March-May)",
+   "region": {
+    "label": "Southern Himalayas / Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "In contrast, although most previous studies focused on the impacts of wind on aerosols transported over the TP, the interannual correlations between the near-surface total wind speed over the southern Himalayas and the AOD over the TP are much weaker (0.48 and 0.12, respectively, for the two stations).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4379383850#c4",
+   "cause": {
+    "label": "precipitation (controlling total wind speed)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "AOD at QOMS",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.76,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "pre-monsoon season (March-May)",
+   "region": {
+    "label": "Southern Himalayas / Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "Controlling the total wind speed, the partial correlation coefficient between precipitation and the AOD at QOMS is –0.76, with a p value of 0.003.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4379383850#c5",
+   "cause": {
+    "label": "precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "interannual variance of predicted fire events",
+    "kind": "emission_source"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 56,
+    "unit": "% of variance explained",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "pre-monsoon season (March-May)",
+   "region": {
+    "label": "Southern Himalayas / Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2018"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "A simple fire regression model using rainfall and near-surface temperature as predictors (see Methods) can reasonably predict the interannual variation in fire events over the region (Fig. 2), and precipitation can explain 56% of the interannual variance in predicted fire events.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "biomass burning"
+  },
+  {
+   "claim_id": "W4379383850#c6",
+   "cause": {
+    "label": "precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "near-surface total wind speed over the southern Himalayas",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.58,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "pre-monsoon season (March-May)",
+   "region": {
+    "label": "Southern Himalayas / Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2018"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 2,
+   "quote": "Further analysis indicates a negative interannual correlation (–0.58) between the precipitation and near-surface total wind speed over the southern Himalayas (Fig. 1c).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "wind speed"
+  },
+  {
+   "claim_id": "W4379383850#c7",
+   "cause": {
+    "label": "rainfall (fire modulation and wet scavenging)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosols over the Tibetan Plateau",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon season (March-May)",
+   "region": {
+    "label": "Southern Himalayas / Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Rainfall modulates fire events and biomass burning emissions and reduces aerosols over the TP by wet scavenging.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3",
+    "d2",
+    "d4",
+    "d5",
+    "d6",
+    "d7"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4379383850#c8",
+   "cause": {
+    "label": "strong near-surface wind over the southern Himalayas",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol concentration over the Tibetan Plateau (same emissions)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon season (March-May)",
+   "region": {
+    "label": "Southern Himalayas / Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2003",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "These analyses provide additional evidence that strong near-surface wind over the southern Himalayas does not facilitate the cross-border transport of pollutants into the TP but will reduce the concentration of aerosols in the plateau under the same emission source.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d5",
+    "d6",
+    "d7"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4379383850#c9",
+   "cause": {
+    "label": "wind",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "pollutant transport toward the Tibetan Plateau",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "For example, wind plays an important role in pollutant transport toward the TP10.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "wind speed",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4379383850#c10",
+   "cause": {
+    "label": "precipitation (wet scavenging)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "atmospheric pollutants",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "Precipitation can remove pollutants through wet scavenging11,12.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "precipitation amount",
+   "effect_term": null
+  }
+ ]
+}

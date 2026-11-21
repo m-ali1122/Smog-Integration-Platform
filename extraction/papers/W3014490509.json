@@ -1,0 +1,382 @@
+{
+ "openalex_id": "W3014490509",
+ "doi": "10.1038/s41598-020-62710-8",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "WRF-Chem 12 km simulations (reference, anthro_off, fire_off)",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "AOD",
+    "temperature",
+    "BLH",
+    "winds",
+    "ventilation coefficient"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "South Asia / IGP, 12 km",
+   "temporal": {
+    "from": "2016-10",
+    "to": "2016-12",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "In this direction, here we performed high-resolution (12 km × 12 km) simulations using the Weather Research and Forecasting model coupled with Chemistry (WRF-Chem)33, configured on the basis of the previous evaluations of meteorology, wind patterns, and chemical fields over the South Asian region30,32,34,35 (Table S1)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "SEAC4RS/HTAP anthropogenic and FINN fire emission inventories",
+   "provider": null,
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "South Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Anthropogenic emissions are included from the Southeast Asia Composition, Cloud, Climate Coupling Regional Study (SEAC4RS) for gas-phase species, except the NH3, which together with aerosols are included from the Hemispheric Transport of Air Pollution (HTAP) inventory52."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "FINN biomass-burning emissions",
+   "provider": "NCAR",
+   "variables": [
+    "biomass-burning emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "South Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Biomass-burning emissions are based on the NCAR Fire Inventory (FINN)53 and biogenic emissions are calculated online using the Model of Emissions of Gases and Aerosols from Nature (MEGAN)54."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CPCB ground-based PM2.5",
+   "provider": "Central Pollution Control Board",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi, Lucknow, Kanpur, Varanasi, Patna",
+   "temporal": {
+    "from": "2016-10",
+    "to": "2016-12",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Ground-based observations of PM2.5 (µg m−3) at different stations in the IGP region (coordinates of stations provided in the Table S2) are obtained from the Central Pollution Control Board (CPCB), India (https://app.cpcbccr.com/ccr/#/caaqm-dashboard-all/caaqm-landing/data)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "MODIS fire counts",
+   "provider": "NASA",
+   "variables": [
+    "fire counts"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "IGP",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Fire count observations are obtained from the MODIS instrument to assess the biomass burning events."
+  },
+  {
+   "dataset_id": "d6",
+   "name": "AERONET AOD (Kanpur, Jaipur)",
+   "provider": "NASA AERONET",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "other",
+   "source_group": "satellite",
+   "spatial": "Kanpur, Jaipur",
+   "temporal": null,
+   "url_or_doi": "https://aeronet.gsfc.nasa.gov/",
+   "page": 7,
+   "quote": "Ground-based observations of AOD from the AERONET (Aerosol Robotic Network; https://aeronet.gsfc.nasa.gov/)61, at two stations (Kanpur and Jaipur) have been used."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3014490509#c1",
+   "cause": {
+    "label": "switching off biomass-burning emissions (Punjab)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 over northwest IGP in October",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 50,
+    "unit": "%",
+    "ci_low": 50,
+    "ci_high": 60,
+    "metric": "percent"
+   },
+   "condition": "October (post-monsoon)",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 4,
+   "quote": "A significant reduction in the PM2.5 (by up to ~50–60%) is simulated over the northwest IGP region during October in absence of the biomass-burning emissions, e.g., over Haryana (40–50%), Punjab (50–60%), followed by Delhi National Capital Region (NCR) and the adjoining areas.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3014490509#c2",
+   "cause": {
+    "label": "biomass-burning emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 over IGP in December",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": "December (winter)",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "Interestingly during December, when enhanced PM2.5 is most widespread, only minimal reduction (less than 10%) is simulated over IGP, without biomass-burning emissions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3014490509#c3",
+   "cause": {
+    "label": "anthropogenic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 over IGP in December",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 90,
+    "unit": "%",
+    "ci_low": 90,
+    "ci_high": 100,
+    "metric": "percent"
+   },
+   "condition": "December (winter)",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "Anthropogenic emissions are found to influence the entire IGP region by 90–100% during December.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3014490509#c4",
+   "cause": {
+    "label": "biomass burning (upwind fires)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 at Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 30.2,
+    "unit": "% relative effect (Delhi)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "mid-October to mid-November",
+   "region": {
+    "label": "Delhi, Kanpur, Varanasi",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "During this period of peak fire influences, the mean relative effects from the biomass burning are estimated to be 30.2%, 19.6%, and 9.4% at Delhi, Kanpur, and Varanasi respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3014490509#c5",
+   "cause": {
+    "label": "reduction in boundary layer height and wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ventilation coefficient and PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "December (winter)",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 4,
+   "quote": "However, during December, reduction in BLH along with wind speeds brings down the ventilation coefficient over the IGP enhancing the PM2.5 dramatically.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3014490509#c6",
+   "cause": {
+    "label": "shallowing of the boundary layer and decrease in wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ventilation over the IGP",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2016",
+    "to": "2016"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 4,
+   "quote": "With decrease in the wind speed from November to December, a significant shallowing of the boundary layer drastically reduces the ventilation to the minimum (VC: < 400 m2s−1) over most of the IGP.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3014490509#c7",
+   "cause": {
+    "label": "aerosol-radiation interactions",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "boundary layer evolution and near-surface aerosol concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 4,
+   "quote": "Aerosol-radiation interactions are suggested to reduce the boundary layer evolution over this region by reducing the incoming solar radiation reaching surface, and such a feedback can further increase the aerosol concentrations near the surface42.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "aerosol",
+   "effect_term": "aerosol"
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "openalex_id": "W7169726565",
+ "doi": "10.1038/s41598-026-61197-z",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB CAAQM PM2.5 stations",
+   "provider": "Central Pollution Control Board, India",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "140 stations in Punjab, Haryana, Delhi, Uttar Pradesh",
+   "temporal": {
+    "from": "2015",
+    "to": "2024",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "www.cpcb.nic.in",
+   "page": 2,
+   "quote": "For this study, hourly PM2.5 data from 2015 to 2024, specifically for the months of April–May (post-rabi crop season) and October–November (post-kharif crop season) were analysed."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "VIIRS S-NPP VNP14IMG active fires (FIRMS)",
+   "provider": "NASA FIRMS",
+   "variables": [
+    "active fire counts"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "375 m",
+   "temporal": {
+    "from": "2015",
+    "to": "2024",
+    "resolution": "daily"
+   },
+   "url_or_doi": "https://firms.modaps.eosdis.nasa.gov/",
+   "page": 4,
+   "quote": "The VIIRS S-NPP (VNP14IMG) archive daily fire datasets were downloaded as.csv files from the NASA-FIRMS websites (https://firms.modaps.eosdis.nasa.gov/) covering the period of 2015–2024 for Haryana, Delhi, Punjab, Uttar Pradesh."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MODIS MCD12Q1 land cover",
+   "provider": "NASA",
+   "variables": [
+    "land cover"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "500 m",
+   "temporal": {
+    "from": "2015",
+    "to": "2015",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The land use land cover (LULC) data is derived from the reflectance data (MCD12Q1) obtained from the Moderate Resolution Imaging Spectroradiometer (MODIS) satellite48 for the year 2015."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "GDAS meteorology for HYSPLIT",
+   "provider": "NOAA",
+   "variables": [
+    "meteorology for back trajectories"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "1x1 deg",
+   "temporal": {
+    "from": "2015",
+    "to": "2024",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Meteorological input data were obtained from the Global Data Assimilation System (GDAS) with a spatial resolution of 1° × 1°."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7169726565#c1",
+   "cause": {
+    "label": "paddy residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in New Delhi during peak burning",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 58,
+    "unit": "% of PM2.5",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "In another study, Beig et al.36, reported that paddy residue burning contributes up to ~ 58% to the total PM2.5 pollution in New Delhi during the peak burning periods.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7169726565#c2",
+   "cause": {
+    "label": "meteorological factors (winds, temperature, atmospheric stability)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "haze/smog episodes from crop residue burning",
+    "kind": "event"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain (Punjab, Haryana, Delhi, Uttar Pradesh)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Meteorological factors such as winds, temperature, and atmospheric stability further influence the pollutant dispersion due to CRB activities, causing severe haze/smog episodes11,30–32.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "smog"
+  },
+  {
+   "claim_id": "W7169726565#c3",
+   "cause": {
+    "label": "wheat residue burning events",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 and PM10 at Sidhuwal village, Patiala",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 43,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Patiala, Punjab",
+    "country_iso3": "IND",
+    "lat": 30.3,
+    "lon": 76.4
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 9,
+   "quote": "This pattern mirrors observations by Awasthi et al.69, who reported PM₁₀ and PM2.5 concentrations increasing by 51% and 43%, respectively during the wheat residue burning events at Sidhuwal village in Patiala district of Punjab.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7169726565#c4",
+   "cause": {
+    "label": "stable atmospheric boundary layer and low wind speeds (post-monsoon)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "pollutant accumulation",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-monsoon transition period",
+   "region": {
+    "label": "Indo-Gangetic Plain (Punjab, Haryana, Delhi, Uttar Pradesh)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 7,
+   "quote": "The extreme concentration of fires during this narrow temporal window creates a perfect storm for regional air pollution, as meteorological conditions in post-monsoon transition period (stable atmospheric boundary layer, low wind speeds) enhance pollutant accumulation46,66.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7169726565#c5",
+   "cause": {
+    "label": "regional transport of pollutants (Delhi has negligible local fires)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "Delhi PM2.5 during post-kharif burning period",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-kharif (Oct-Nov)",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2015",
+    "to": "2024"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "This minimal agricultural burning activity confirms that Delhi’s severe PM2.5 pollution during these period results primarily from the transported pollutants rather than local sources.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7169726565#c6",
+   "cause": {
+    "label": "crop residue burning (post-kharif vs post-rabi season)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Delhi seasonal mean PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2015",
+    "to": "2024"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Despite negligible fires, Delhi recorded the highest PM2.5 concentrations during post-rabi (85.95 µg/m³) and post-kharif (167.37 µg/m³) season, highlighting the role of regional pollution transport.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5",
+   "levels": {
+    "before": 85.95,
+    "after": 167.37,
+    "unit": "ug/m3"
+   }
+  },
+  {
+   "claim_id": "W7169726565#c7",
+   "cause": {
+    "label": "paddy residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Punjab PM2.5 from October to November",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": 40,
+    "ci_high": 70,
+    "metric": "percent"
+   },
+   "condition": "October to November, post-kharif",
+   "region": {
+    "label": "Punjab",
+    "country_iso3": "IND",
+    "lat": 31.1,
+    "lon": 75.3
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "This 40–70% seasonal amplification clearly demonstrates the impact of intensive paddy residue burning, though the absolute levels remain below in downwind regions due to Punjab’s rural character.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7169726565#c8",
+   "cause": {
+    "label": "lower mixing heights and temperature inversions (November)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "local and transported pollutants trapped",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "November",
+   "region": {
+    "label": "Indo-Gangetic Plain (Punjab, Haryana, Delhi, Uttar Pradesh)",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "The distribution characteristics suggest that atmospheric conditions in November (lower mixing heights, temperature inversions) effectively trap both local and transported pollutants.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": null
+  }
+ ]
+}

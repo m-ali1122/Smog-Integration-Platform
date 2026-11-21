@@ -1,0 +1,130 @@
+{
+ "openalex_id": "W2164268820",
+ "doi": "10.5194/acp-13-11019-2013",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "REAS version 2.1 emission inventory",
+   "provider": "Asia Center for Air Pollution Research / NIES",
+   "variables": [
+    "SO2",
+    "NOx",
+    "CO",
+    "NMVOC",
+    "NH3",
+    "PM10",
+    "PM2.5",
+    "BC",
+    "OC",
+    "CH4",
+    "N2O",
+    "CO2"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "East, Southeast, South and Central Asia, Asian Russia, 0.25 x 0.25 deg monthly",
+   "temporal": {
+    "from": "2000",
+    "to": "2008",
+    "resolution": "monthly"
+   },
+   "url_or_doi": "http://www.nies.go.jp/REAS/",
+   "page": 1,
+   "quote": "We have updated the Regional Emission inventory in ASia (REAS) as version 2.1."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "IEA Energy Balances",
+   "provider": "International Energy Agency",
+   "variables": [
+    "energy consumption by fuel and sector"
+   ],
+   "kind": "other",
+   "source_group": "other",
+   "spatial": "Asian countries",
+   "temporal": {
+    "from": "2000",
+    "to": "2008",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "For most countries, energy consumption data for each fuel type including biofuels and sector categories were taken from the International Energy Agency (IEA) Energy Balances database (IEA, 2011)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2164268820#c1",
+   "cause": {
+    "label": "continuous increases in energy consumption, industrial activities and infrastructure development",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "growth rate of air pollutant emissions in China and India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "China and India",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2008"
+   },
+   "study_design": "other",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 1,
+   "quote": "Both countries also had higher growth rates in emissions than others because of their continuous increases in energy consumption, industrial activities, and infrastructure development.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2164268820#c2",
+   "cause": {
+    "label": "flue-gas desulphurization installed at large power plants",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "SO2 emissions in China",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2000",
+    "to": "2008"
+   },
+   "study_design": "other",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 1,
+   "quote": "Emissions of SO2 in China increased from 2000 to 2006 and then began to decrease as flue-gas desulphurization was installed to large power plants.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

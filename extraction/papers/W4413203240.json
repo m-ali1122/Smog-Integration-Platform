@@ -1,0 +1,332 @@
+{
+ "openalex_id": "W4413203240",
+ "doi": "10.5194/acp-25-8769-2025",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MODIS AOD550",
+   "provider": "NASA GES DISC",
+   "variables": [
+    "AOD at 550 nm"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "India / Bay of Bengal",
+   "temporal": {
+    "from": "2015-12",
+    "to": "2024-03",
+    "resolution": "daily composites"
+   },
+   "url_or_doi": null,
+   "page": 11,
+   "quote": "MODIS and MERRA-2 data can be obtained from the NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MERRA-2 reanalysis (aerosol extinction, winds)",
+   "provider": "NASA GMAO",
+   "variables": [
+    "total aerosol extinction",
+    "wind"
+   ],
+   "kind": "reanalysis",
+   "source_group": "satellite",
+   "spatial": "India",
+   "temporal": {
+    "from": "2015",
+    "to": "2024",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 11,
+   "quote": "MODIS and MERRA-2 data can be obtained from the NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Radiosonde data (Chennai and en-route sites)",
+   "provider": null,
+   "variables": [
+    "temperature profile",
+    "ABLH"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "five sites along the transport pathway",
+   "temporal": {
+    "from": "2015-12",
+    "to": "2024-01",
+    "resolution": "05:30 LT soundings"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The radiosonde data archived at 05:30 LT between December–January 2015 and 2024 were used to"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4413203240#c1",
+   "cause": {
+    "label": "regional transport episodes of aerosol from northern India",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 over Chennai",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 50,
+    "unit": "%",
+    "ci_low": 50,
+    "ci_high": 60,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Chennai",
+    "country_iso3": "IND",
+    "lat": 13.08,
+    "lon": 80.27
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Consequently, an increase in PM2.5 concentration over Chennai is observed (∼50 %–60 %) during RTE compared to background days.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4413203240#c2",
+   "cause": {
+    "label": "regional aerosol/haze transport",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "boundary layer height over eastern coast",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Chennai",
+    "country_iso3": "IND",
+    "lat": 13.08,
+    "lon": 80.27
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "the regional aerosol/haze transport significantly reduces the boundary layer height to less than 1 km compared to haze-free (clear) days (∼2–2.5 km)",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "planetary boundary layer height",
+   "levels": {
+    "before": 2,
+    "after": 1,
+    "unit": "km"
+   }
+  },
+  {
+   "claim_id": "W4413203240#c3",
+   "cause": {
+    "label": "transported aerosol layer",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "lower-tropospheric stability / atmospheric warming",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 1,
+    "unit": "K",
+    "ci_low": 1,
+    "ci_high": 1.5,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Chennai",
+    "country_iso3": "IND",
+    "lat": 13.08,
+    "lon": 80.27
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Radiosonde analysis over the five sites located en route to the transport pathway illustrates distinct aerosol-associated warming (1–1.5 K) at altitudes corresponding to these elevated layers and hence a strong enhancement in lower-tropospheric stability during the RTE.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4413203240#c4",
+   "cause": {
+    "label": "boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 130,
+    "unit": "%",
+    "ci_low": 130,
+    "ci_high": 150,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Chennai",
+    "country_iso3": "IND",
+    "lat": 13.08,
+    "lon": 80.27
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "The ABLH and PM2.5 are strongly negatively correlated. For instance, a 30 % reduction in the ABLH can contribute to a ∼130 %–150 % increase in surface-level PM2.5 concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4413203240#c5",
+   "cause": {
+    "label": "RTE and transported aerosol layer",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "atmospheric boundary layer height",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Chennai",
+    "country_iso3": "IND",
+    "lat": 13.08,
+    "lon": 80.27
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "Overall, the occurrence of RTE and TAL has suppressed the ABLH by ∼40 %, and such suppression is dominant during the afternoon hours.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "planetary boundary layer height"
+  },
+  {
+   "claim_id": "W4413203240#c6",
+   "cause": {
+    "label": "anticyclonic circulation (winter)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "advection of air masses and aerosol from northern India to southeastern coast",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Anticyclonic wind circulation is prevalent over India during the winter season, causing advection of air masses from northern India towards southeastern coastal Indian and the adjoining Bay of Bengal (BoB) regions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4413203240#c7",
+   "cause": {
+    "label": "suppressed boundary layer height",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "vertical dispersion of pollutants near the surface",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Chennai",
+    "country_iso3": "IND",
+    "lat": 13.08,
+    "lon": 80.27
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 11,
+   "quote": "On the other hand, a suppressed ABLH, as observed during the RTE days, significantly affects the vertical dispersion, leading to higher concentrations of pollutants near the surface (Wang et al., 2019a).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  }
+ ]
+}

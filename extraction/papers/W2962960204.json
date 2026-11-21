@@ -1,0 +1,126 @@
+{
+ "openalex_id": "W2962960204",
+ "doi": "10.5194/acp-20-7393-2020",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MICS-Asia III 12 regional CTM simulations (2010)",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "PM10",
+    "SO4",
+    "NO3",
+    "NH4"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "East Asia",
+   "temporal": {
+    "from": "2010",
+    "to": "2010",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "This study compares the performance of 12 regional chemical transport models (CTMs) from the third phase of the Model Inter-Comparison Study for Asia (MICS-Asia III) on simulating the particulate matter (PM) over East Asia (EA) in 2010."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "EANET monitoring network",
+   "provider": "Acid Deposition Monitoring Network in East Asia",
+   "variables": [
+    "PM10",
+    "SNA",
+    "S and N deposition"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "East Asia",
+   "temporal": {
+    "from": "2010",
+    "to": "2010",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "EANET (E1-E54) provides monthly average concentrations of PM10 and SNA, as well as S and N depositions, from"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2962960204#c1",
+   "cause": {
+    "label": "dust storms",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM10 concentrations at dust-affected sites",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "dust-affected sites; models without dust emission modules",
+   "region": {
+    "label": "East Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2010",
+    "to": "2010"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 13,
+   "quote": "They can capture well the PM10 concentrations at non-dust-affected sites but underestimate the PM10 concentrations at sites affected by dust storms by up to 50 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "dust storm",
+   "effect_term": "PM10"
+  },
+  {
+   "claim_id": "W2962960204#c2",
+   "cause": {
+    "label": "gas-particle conversion of sulfur and oxidized nitrogen",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "fine-mode PM model performance",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "East Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2010",
+    "to": "2010"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The gas–particle conversion is one of the main reasons for different model performances on fine mode PM.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "particulate matter"
+  }
+ ]
+}

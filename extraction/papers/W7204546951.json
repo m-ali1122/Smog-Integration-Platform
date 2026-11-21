@@ -1,0 +1,342 @@
+{
+ "openalex_id": "W7204546951",
+ "doi": "10.1007/s00376-026-6136-z",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB hourly PM2.5 network",
+   "provider": "Central Pollution Control Board",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "India",
+   "temporal": {
+    "from": "2017",
+    "to": "2024",
+    "resolution": "hourly"
+   },
+   "url_or_doi": "https://app.cpcbccr.com/ccr/",
+   "page": 2,
+   "quote": "Hourly PM2.5 observations from the Central Pollution Control Board (CPCB) monitoring network (2017–24; https://app.cpcbccr.com/ccr/) are used to characterize surface particulate pollution across India."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "SPARTAN Kanpur filter composition",
+   "provider": "SPARTAN",
+   "variables": [
+    "PM2.5 components (OC)"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "IIT Kanpur",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The SPARTAN site used in this study is located at the Indian Institute of Technology (IIT) Kanpur (26.519° N, 80.233° E; 123 m above sea level)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "ERA5",
+   "provider": "ECMWF",
+   "variables": [
+    "Tmax",
+    "PBLH",
+    "850/500 hPa winds",
+    "geopotential height"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "India",
+   "temporal": {
+    "from": "2017",
+    "to": "2024",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Meteorological fields are obtained from the fifth-generation ECMWF atmospheric reanalysis (ERA5), which provides global coverage at a horizontal resolution of 0.25° × 0.25° (Hersbach et al., 2020)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "OMI SO2 and HCHO, TROPOMI NO2",
+   "provider": "NASA GES DISC",
+   "variables": [
+    "SO2 column",
+    "HCHO column",
+    "NO2 column"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "India",
+   "temporal": {
+    "from": "2017",
+    "to": "2024",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Tropospheric column densities of sulfur dioxide (SO2) and formaldehyde (HCHO) are retrieved from the Ozone Monitoring Instrument (OMI), while nitrogen dioxide (NO2) is obtained from the TROPOspheric Monitoring Instrument (TROPOMI)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "MODIS Level-3 AOD",
+   "provider": "NASA",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "India",
+   "temporal": {
+    "from": "2017",
+    "to": "2024",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Only high-quality AOD retrievals were retained."
+  },
+  {
+   "dataset_id": "d6",
+   "name": "GEOS-Chem v11-01 (nested Asia, MERRA-2, MIXv2)",
+   "provider": null,
+   "variables": [
+    "PM2.5 and components"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Asia",
+   "temporal": {
+    "from": "2017",
+    "to": "2023",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "To isolate the role of meteorological variability in driving changes in heat–PM2.5 co-extremes, a set of GEOS-Chem simulations were conducted."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7204546951#c1",
+   "cause": {
+    "label": "changing meteorological conditions (MET experiment)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "pre-monsoon PM2.5 anomalies / heat-PM2.5 co-extremes",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2024"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "Furthermore, the strong agreement in day-to-day PM2.5 variability during April between the observations and the meteorology-driven GEOS-Chem simulation over the period 2017–23 confirms that the observed synoptic fluctuations are primarily driven by meteorological variability (Fig. 3d).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d6",
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7204546951#c2",
+   "cause": {
+    "label": "temperature (Tmax)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "organic carbon concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2024"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "OC concentrations increase markedly with rising temperature and are substantially higher during heat–PM2.5 co-extremes than during PM2.5 single extremes (Fig. 4b).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d6",
+    "d1",
+    "d3"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7204546951#c3",
+   "cause": {
+    "label": "temperature (Tmax)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "black carbon",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2024"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "In contrast, BC does not show a sustained increase with Tmax and even exhibits a slightly negative relationship at higher temperatures under co-extreme conditions (Fig. 4c).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d6",
+    "d1",
+    "d3"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W7204546951#c4",
+   "cause": {
+    "label": "high-temperature, oxidation-enhanced chemical production",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "secondary organic aerosol formation (OC)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2024"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "Warmer years drive stronger chemical production, generating a mass enhancement that far outweighs the variations in PBL mixing fluxes.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d6"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7204546951#c5",
+   "cause": {
+    "label": "temperature-enhanced chemical production of OC",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 pollution (heat-PM2.5 co-extremes)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2024"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "Overall, the process analysis establishes that the temperature-enhanced chemical production of OC acts as a critical pathway amplifying PM2.5 pollution, providing a mechanistic explanation for the persistence of heat–PM2.5 co-extremes over the India IGP region in the past years.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d6"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7204546951#c6",
+   "cause": {
+    "label": "anomalous anticyclonic circulation with southeasterly wind anomalies",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "heat-PM2.5 co-extremes (precursor transport, reduced ventilation)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2017",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "This shift toward a strengthened anticyclonic circulation after 2020 coincides with more persistent heat-favorable conditions and enhanced precursor transport into northern India, and favors an increased occurrence of heat–PM2.5 co-extremes.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

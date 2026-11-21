@@ -1,0 +1,255 @@
+{
+ "openalex_id": "W4403680135",
+ "doi": "10.1038/s41586-024-08046-z",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "NASA MODIS and VIIRS active fire data (FIRMS)",
+   "provider": "NASA FIRMS",
+   "variables": [
+    "active fire detections"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab (India and Pakistan) and surrounding districts",
+   "temporal": {
+    "from": "2012-09",
+    "to": null,
+    "resolution": "daily detections"
+   },
+   "url_or_doi": "https://firms.modaps.eosdis.nasa.gov",
+   "page": 8,
+   "quote": "Fires: we measure crop burning with data on fires from NASA satellites Moderate Resolution Imaging Spectroradiometer (MODIS) (1 km × 1 km resolution) and Visible Infrared Imaging Radiometer Suite (VIIRS) (375 m × 375 m resolution) from September 2012, the first year in which VIIRS starts operating."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "HYSPLIT trajectories with wind data",
+   "provider": "NOAA",
+   "variables": [
+    "pollution particle paths from fires"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": "South Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "(Hybrid Single-Particle Lagrangian Integrated Trajectory (HYSPLIT); https://www.ready.noaa.gov/HYSPLIT.php)"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CAMS air pollution data",
+   "provider": "Copernicus Atmosphere Monitoring Service",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "South Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "We first estimated the total amount of local air pollution that a child is exposed to in utero using CAMS data."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4403680135#c1",
+   "cause": {
+    "label": "wind direction (border downwind of district)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "crop burning (fire counts) near the district border",
+    "kind": "emission_source"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 15.11,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Punjab and surrounding districts, India-Pakistan",
+    "country_iso3": "IND",
+    "lat": 30.9,
+    "lon": 75.8
+   },
+   "period": null,
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "These effects are large: fires decrease by 14.47% when the border is upwind (treatment effect = −0.0113, P < 0.000) and increase by 15.11% when it is downwind (differential effect versus upwind effect = 0.0231, P < 0.000) with respect to the mean of the dependent variable in the quintile farthest from the border (Supplementary Table C.1).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": "crop residue burning"
+  },
+  {
+   "claim_id": "W4403680135#c2",
+   "cause": {
+    "label": "wind direction (border upwind of district)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "crop burning (fire counts) near the district border",
+    "kind": "emission_source"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 14.47,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Punjab and surrounding districts, India-Pakistan",
+    "country_iso3": "IND",
+    "lat": 30.9,
+    "lon": 75.8
+   },
+   "period": null,
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "These effects are large: fires decrease by 14.47% when the border is upwind (treatment effect = −0.0113, P < 0.000) and increase by 15.11% when it is downwind (differential effect versus upwind effect = 0.0231, P < 0.000) with respect to the mean of the dependent variable in the quintile farthest from the border (Supplementary Table C.1).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": "crop residue burning"
+  },
+  {
+   "claim_id": "W4403680135#c3",
+   "cause": {
+    "label": "downwind border at the India-Pakistan boundary",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "crop burning in areas closest to the downwind border",
+    "kind": "emission_source"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 146.37,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India-Pakistan border",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "Third, we show that action and inaction in regulating pollution are five times larger at the India– Pakistan border, with a reduction in fires of 56.22% in the areas closest to the upwind border (P < 0.000) and an increase of 146.37% in areas closest to downwind border (P < 0.000).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "crop residue burning"
+  },
+  {
+   "claim_id": "W4403680135#c4",
+   "cause": {
+    "label": "punishment of a farmer in the district (bureaucrat action)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "subsequent crop burning by other farmers",
+    "kind": "emission_source"
+   },
+   "direction": "decreases",
+   "lag": {
+    "value": 3,
+    "unit": "months",
+    "quote_supports": true
+   },
+   "magnitude": {
+    "value": 13,
+    "unit": "%",
+    "ci_low": 9,
+    "ci_high": 13,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Punjab and surrounding districts, India-Pakistan",
+    "country_iso3": "IND",
+    "lat": 30.9,
+    "lon": 75.8
+   },
+   "period": null,
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "This decrease, concentrated in the first 3 months since the punishment, corresponds to a 9 to 13% additional decrease in fires over and above the effect of belonging to",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "crop residue burning"
+  },
+  {
+   "claim_id": "W4403680135#c5",
+   "cause": {
+    "label": "crop residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "air pollution during winter harvest months in South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": 40,
+    "ci_high": 60,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 1,
+   "quote": "Crop residue burning accounts for 40–60% of peak pollution during the winter harvest months2,3.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  }
+ ]
+}

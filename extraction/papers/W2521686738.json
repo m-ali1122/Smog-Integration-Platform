@@ -1,0 +1,270 @@
+{
+ "openalex_id": "W2521686738",
+ "doi": "10.1088/1748-9326/11/9/094023",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "GFAS near-real-time fire emissions (0.5 deg, MODIS FRP-based)",
+   "provider": "ECMWF/CAMS (Kaiser et al 2012)",
+   "variables": [
+    "OC",
+    "BC fire emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "satellite",
+   "spatial": "Equatorial Asia, 0.5 deg",
+   "temporal": {
+    "from": "2006",
+    "to": "2015",
+    "resolution": "daily"
+   },
+   "url_or_doi": "http://join.iek.fz-juelich.de/macc/",
+   "page": 3,
+   "quote": "We use near-real time fire emission estimates for the 2015 haze event from the GFAS, a product that was readily available for next-day processing at the time of our analysis"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "GEOS-Chem adjoint source-receptor sensitivities",
+   "provider": "Harvard GEOS-Chem",
+   "variables": [
+    "smoke PM2.5 sensitivity to fire emissions"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Indonesia, Malaysia, Singapore receptors",
+   "temporal": {
+    "from": "2006-07",
+    "to": "2006-10",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "Using the adjoint of the GEOS-Chem global chemistry model together with health response functions, we estimate"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "NEA Singapore surface PM2.5 (five stations)",
+   "provider": "National Environment Agency, Singapore",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Singapore",
+   "temporal": {
+    "from": "2015-07-01",
+    "to": "2015-10-31",
+    "resolution": "24 h"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "We compare the GEOS-Chem adjoint estimates for smoke exposure in Singapore during 2015 against observed PM2.5 concentrations for five stations in Singapore operated by the National Environment Agency"
+  },
+  {
+   "dataset_id": "d4",
+   "name": "OMI aerosol index and MODIS Terra AOD (Level 3, 1 deg)",
+   "provider": null,
+   "variables": [
+    "aerosol index",
+    "AOD 550 nm"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Equatorial Asia, 1 deg",
+   "temporal": {
+    "from": "2006",
+    "to": "2015",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "We use the Level 3 quality-assured products from both instruments, processed at 1° horizontal resolution."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2521686738#c1",
+   "cause": {
+    "label": "El Nino and positive Indian Ocean Dipole conditions",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "fire activity and smoke pollution in Equatorial Asia",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Equatorial Asia (Sumatra, Kalimantan)",
+    "country_iso3": "IDN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015-09",
+    "to": "2015-10"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "In September–October 2015, El Niño and positive Indian Ocean Dipole conditions set the stage for massive fires in Sumatra and Kalimantan (Indonesian Borneo), leading to persistently hazardous levels of smoke pollution across much of Equatorial Asia.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2521686738#c2",
+   "cause": {
+    "label": "fire emissions from South Sumatra",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "regional smoke exposure",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 50,
+    "unit": "% of regional smoke exposure",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Equatorial Asia (Sumatra, Kalimantan)",
+    "country_iso3": "IDN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2006",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "Smoke exposures in downwind population centers in both 2006 and 2015 stemmed mainly from burning in South Sumatra, an area that contributed more than 30% of the regional emissions and more than 50% of the regional smoke exposure during both events.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2521686738#c3",
+   "cause": {
+    "label": "southeasterly winds governed by the ITCZ position (September-October)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "smoke transport to Indonesia, Malaysia and Singapore",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "September-October",
+   "region": {
+    "label": "Equatorial Asia (Sumatra, Kalimantan)",
+    "country_iso3": "IDN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2006",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "Smoke transport for all three receptors shows a strong sensitivity to the prevailing southeasterly winds governed by the location of the Intertropical Convergence Zone (ITCZ) during September–October (Chang et al 2005).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2521686738#c4",
+   "cause": {
+    "label": "seasonal shift of prevailing winds from westerly to southeasterly over Riau",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "smoke transport from Riau away from the Malay Peninsula",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "September-October",
+   "region": {
+    "label": "Equatorial Asia (Sumatra, Kalimantan)",
+    "country_iso3": "IDN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2006",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "Also, the prevailing winds over Riau shift from westerly in June to southeasterly during September–October as the ITCZ moves southward across Equatorial Asia, transporting what smoke there is later in the season toward the northwest rather than towards the populated Malay Peninsula.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2521686738#c5",
+   "cause": {
+    "label": "onset of monsoonal rains",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "smoke concentrations in Singapore",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Singapore",
+    "country_iso3": "SGP",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015-10",
+    "to": "2015-10"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 5,
+   "quote": "Smoke concentrations returned to normal levels in late October with the onset of monsoonal rains (Cochrane 2015).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": null
+  }
+ ]
+}

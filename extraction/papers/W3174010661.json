@@ -1,0 +1,193 @@
+{
+ "openalex_id": "W3174010661",
+ "doi": "10.1007/s40808-021-01210-8",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Punjab EPD PM2.5 (Met Station and Town Hall, Lahore)",
+   "provider": "Environment Protection Department, Government of Punjab",
+   "variables": [
+    "PM2.5 (ug/m3)"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Lahore (Met Station, Town Hall)",
+   "temporal": {
+    "from": "2020-02-26",
+    "to": "2020-08-31",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The data of COVID-19 cases and deaths are taken from Our World in Data (2021) whereas the data of PM2.5 emissions (μg/m3) for Lahore is collected from the website of the Environment Protection Department, Government of Punjab."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Our World in Data COVID-19 cases and deaths",
+   "provider": "Our World in Data",
+   "variables": [
+    "COVID-19 cases",
+    "COVID-19 deaths"
+   ],
+   "kind": "other",
+   "source_group": "other",
+   "spatial": "Lahore",
+   "temporal": {
+    "from": "2020-02-26",
+    "to": "2020-08-31",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The data of COVID-19 cases and deaths are taken from Our World in Data (2021) whereas the data of PM2.5 emissions (μg/m3) for Lahore is collected from the website of the Environment Protection Department, Government of Punjab."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3174010661#c1",
+   "cause": {
+    "label": "positive shocks in COVID-19 cases",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "negative shocks in PM2.5 emissions",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "COVID-19 lockdown period",
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.35
+   },
+   "period": {
+    "from": "2020-02-26",
+    "to": "2020-08-31"
+   },
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "The asymmetric causality analysis shows that positive shocks in COVID-19 cases significantly increase negative shocks in particulate matter emissions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3174010661#c2",
+   "cause": {
+    "label": "positive shocks in COVID-19 deaths",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "negative shocks in PM2.5 emissions",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "COVID-19 lockdown period",
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.35
+   },
+   "period": {
+    "from": "2020-02-26",
+    "to": "2020-08-31"
+   },
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "The results show that there is positive granger causality between positive shocks in the number of deaths and negative shocks in atmospheric particulate matter irrespective of the level of concentrations in different localities of Lahore.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3174010661#c3",
+   "cause": {
+    "label": "positive shocks in COVID-19 cases",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "positive shocks in PM2.5 emissions",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": "COVID-19 lockdown period",
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.35
+   },
+   "period": {
+    "from": "2020-02-26",
+    "to": "2020-08-31"
+   },
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "Concerning the causality between positive shocks in the cases and the emissions, the estimated statistics are insignificant indicating no significant causality association between the two.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3174010661#c4",
+   "cause": {
+    "label": "lockdown restrictions limiting human anthropogenic activities",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 emissions",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.35
+   },
+   "period": {
+    "from": "2020-02-26",
+    "to": "2020-08-31"
+   },
+   "study_design": "other",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 5,
+   "quote": "It is because as the number of cases increases COVID-19 lockdown restrictions get imposed. This imposition of the restriction limited human anthropogenic activities thereby enhance the trend of reduced Particulate emissions (negative shocks) in the Lahore atmosphere.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

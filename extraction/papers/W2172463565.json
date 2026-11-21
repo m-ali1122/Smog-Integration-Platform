@@ -1,0 +1,226 @@
+{
+ "openalex_id": "W2172463565",
+ "doi": "10.5194/acp-15-13059-2015",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "SP2 and PAX measurements at Qinghai Lake",
+   "provider": null,
+   "variables": [
+    "rBC mass",
+    "rBC mixing state",
+    "light absorption coefficient 532 nm"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Qinghai Lake (~3200 m a.s.l.)",
+   "temporal": {
+    "from": "2014-11",
+    "to": "2014-11",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "In this study, a single particle soot photometer (SP2) and a photoacoustic extinctiometer (PAX) were used to investigate the refractory black carbon (rBC) mass concentrations, size distribution, mixing state, and aerosol light absorption properties in the northeastern Qinghai–Tibetan Plateau."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "GDAS1 meteorological data for HYSPLIT",
+   "provider": "NOAA/NCEP",
+   "variables": [
+    "meteorological fields"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "global",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The HYSPLIT model was driven with full vertical dynamics using gridded meteorological data (Global Data Assimilation System; GDAS1)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MODIS fire counts",
+   "provider": "NASA",
+   "variables": [
+    "fire counts"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "South Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "The fire counts map (Fig. 5b) obtained from MODIS observations on NASA satellites also shows a large number of biomass burning activities in north India, indicating large biomass burning aerosol (including rBC aerosol) emissions."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "MODIS Terra AOD",
+   "provider": "NASA",
+   "variables": [
+    "aerosol optical depth"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Qinghai-Tibetan Plateau",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "An aerosol optical depth (AOD) map, retrieved from the measurements of Moderate Resolution Imaging Spectroradiometer (MODIS) on the Terra satellite, describes the mean atmospheric aerosol loading around the Qinghai–Tibetan Plateau (Fig. 5a)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2172463565#c1",
+   "cause": {
+    "label": "biomass burning in north India (long-range transport)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "rBC pollution episode at Qinghai Lake",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Qinghai Lake, northeastern Qinghai-Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": 36.9,
+    "lon": 100.2
+   },
+   "period": {
+    "from": "2014",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "Therefore, the rBC pollution episode observed in the Qinghai Lake measurement site is most likely derived from the biomass burning emissions in north India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W2172463565#c2",
+   "cause": {
+    "label": "air masses from north India (transport)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "rBC loadings at Qinghai Lake",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Qinghai Lake, northeastern Qinghai-Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": 36.9,
+    "lon": 100.2
+   },
+   "period": {
+    "from": "2014",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Back trajectory analysis and the potential source contribution function (PSCF) model study show that north India is an important region influencing the rBC level in the northeastern Qinghai–Tibetan Plateau during the pollution episode.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W2172463565#c3",
+   "cause": {
+    "label": "coated rBC number fraction",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "rBC mass absorption cross section",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.18,
+    "unit": "(m2 g-1) %-1",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "pollution episode",
+   "region": {
+    "label": "Qinghai Lake, northeastern Qinghai-Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": 36.9,
+    "lon": 100.2
+   },
+   "period": {
+    "from": "2014",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "The MACrBC was positively correlated with the number fraction of coated rBC during the pollution episode, with an increasing rate of 0.18 (m2 g−1) %−1.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2172463565#c4",
+   "cause": {
+    "label": "rBC mass concentration and coated rBC fraction during outflow from south Asia",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "aerosol light absorption",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pollution episode",
+   "region": {
+    "label": "Qinghai Lake, northeastern Qinghai-Tibetan Plateau",
+    "country_iso3": "CHN",
+    "lat": 36.9,
+    "lon": 100.2
+   },
+   "period": {
+    "from": "2014",
+    "to": "2014"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "Such correlation indicates that the outflow from polluted south Asia would increase the rBC mass concentration leading to light absorption enhancement on the one hand, and the increased number fraction of coated rBC particles would further enhance the light absorption on the other hand.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

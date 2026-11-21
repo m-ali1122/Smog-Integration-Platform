@@ -1,0 +1,267 @@
+{
+ "openalex_id": "W3082199719",
+ "doi": "10.5194/acp-21-6275-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "OMI tropospheric NO2 columns",
+   "provider": "NASA / KNMI OMI",
+   "variables": [
+    "tropospheric NO2 column"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "London, Birmingham, Delhi, Kanpur",
+   "temporal": {
+    "from": "2005",
+    "to": "2018",
+    "resolution": "monthly city means"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "use observations of nitrogen dioxide (NO2) from the Ozone Monitoring Instrument (OMI)"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "IASI NH3",
+   "provider": "ULB / LATMOS",
+   "variables": [
+    "NH3 column"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": "2008",
+    "to": "2018",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "ammonia (NH3) from the Infrared Atmospheric Sounding Interferometer (IASI)"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "OMI HCHO",
+   "provider": "OMI",
+   "variables": [
+    "HCHO column"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": "2005",
+    "to": "2018",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "formaldehyde (HCHO) from OMI as a proxy for non-methane volatile organic compounds (NMVOCs)"
+  },
+  {
+   "dataset_id": "d4",
+   "name": "MODIS AOD",
+   "provider": "NASA MODIS",
+   "variables": [
+    "AOD at 550 nm"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": "2005",
+    "to": "2018",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "aerosol optical depth (AOD) from the Moderate Resolution Imaging Spectroradiometer (MODIS) for PM2.5."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "AERONET AOD",
+   "provider": "AERONET",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "MODIS AOD is consistent with AERONET at sites in the UK and India (R ≥0.8)"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3082199719#c1",
+   "cause": {
+    "label": "emissions controls on vehicles",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "NO2, NH3 and PM2.5 in London and Birmingham",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "London and Birmingham",
+    "country_iso3": "GBR",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2005",
+    "to": "2018"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 1,
+   "quote": "The decline of NO2, NH3, and PM2.5 in London and Birmingham is likely due in large part to emissions controls on vehicles.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3082199719#c2",
+   "cause": {
+    "label": "meteorological conditions, aerosol composition, aerosols above the boundary layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "AOD-surface PM2.5 relationship",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "London and Birmingham",
+    "country_iso3": "GBR",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 8,
+   "quote": "The poor correlation may be due to environmental factors that complicate the relationship between AOD and surface PM2.5, such as variability in meteorological conditions, aerosol composition, enhancements in aerosols above the boundary layer, and the aerosol radiative properties (Schaap et al., 2009; van Donkelaar et al., 2016; Shaddick et al., 2018; Sathe et al., 2019).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3082199719#c3",
+   "cause": {
+    "label": "local anthropogenic emissions, agricultural emissions in the IGP and desert dust transport",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "AOD in Delhi and Kanpur",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi and Kanpur",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 13,
+   "quote": "6 times more than in London and Birmingham, due to large local anthropogenic emissions, nearby agricultural emissions of PM2.5 and its precursors in the IGP, and long-range transport of desert dust (David et al., 2018).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W3082199719#c4",
+   "cause": {
+    "label": "coal-fired power plant sulfate emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 13,
+   "quote": "Sulfate from coal-fired power plants in India makes a large contribution to PM2.5 (Weagle et al., 2018), and emissions from these nearly doubled from 2004 to 2015 (Fioletov et al., 2016).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3082199719#c5",
+   "cause": {
+    "label": "oxygenated VOCs from household products, food and beverage industry and domestic wood burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "reactive NMVOCs (OMI HCHO) in London",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "authors state cause uncertain; 2012-2018 trend",
+   "region": {
+    "label": "London",
+    "country_iso3": "GBR",
+    "lat": 51.5,
+    "lon": -0.12
+   },
+   "period": {
+    "from": "2012",
+    "to": "2018"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 1,
+   "quote": "The cause for this rapid increase is uncertain but may reflect the increased contribution of oxygenated volatile organic compounds (VOCs) from household products, the food and beverage industry, and domestic wood burning, with implications for the formation of ozone in a VOC-limited city.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

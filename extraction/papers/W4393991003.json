@@ -1,0 +1,150 @@
+{
+ "openalex_id": "W4393991003",
+ "doi": "10.1007/s11869-024-01563-w",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "ERA5 PBLH and wind speed (1980-2019)",
+   "provider": "ECMWF",
+   "variables": [
+    "PBLH",
+    "wind speed"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "global, 0.25 degree",
+   "temporal": {
+    "from": "1980",
+    "to": "2019",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Global air pollution potential Index (APPI) maps have been generated for the first time using 40 years (1980–2019) of PBLH and wind speed data available from ECMWF Reanalysis v5 (ERA5) data."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MERRA-2 PM2.5 and AOT",
+   "provider": "NASA GMAO",
+   "variables": [
+    "PM2.5",
+    "AOT"
+   ],
+   "kind": "reanalysis",
+   "source_group": "aq_model",
+   "spatial": "global and 30 cities",
+   "temporal": {
+    "from": "1980",
+    "to": "2019",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Long-term trends in Ventilation coefficient (VC), PBLH, Wind speed, PM2.5, and Aerosol Optical Thickness (AOT) were analyzed globally and in over 30 cities to understand their future impact on climate change scenarios."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4393991003#c1",
+   "cause": {
+    "label": "high air pollution potential (low ventilation coefficient, South Asia)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 and AOT hot spots",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "High APPI is observed in the South Asian regions, giving rise to PM2.5 and AOT hot spots, and are naturally disadvantageous.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4393991003#c2",
+   "cause": {
+    "label": "decreasing ventilation coefficient (PBLH x mean PBL wind speed)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM2.5 and columnar aerosol loading",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "1980",
+    "to": "2019"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "Figures 5,6show that the regions (except Europe and East Canada where the trend is non significant) showing the decreasing trend in the VC show an increasing trend in the PM2.5 concentration and columnar loading of the aerosols.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4393991003#c3",
+   "cause": {
+    "label": "population density doubling",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "annual mean PM2.5 in South Asian cities",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 34.8,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 8,
+   "quote": "Ellis and Roberts (2015) reported that annual mean PM2.5 concentrations and population density for South Asia cities are strongly correlated, and a doubling of population density is associated with a 34.8% increase in PM2.5.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

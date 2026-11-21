@@ -1,0 +1,302 @@
+{
+ "openalex_id": "W2434114072",
+ "doi": "10.5194/acp-17-11041-2017",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Lumbini SusKat-ABC in situ measurements (PM, BC, CO, O3)",
+   "provider": null,
+   "variables": [
+    "PM1",
+    "PM2.5",
+    "PM10",
+    "BC",
+    "CO",
+    "O3"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "Lumbini, Nepal",
+   "temporal": {
+    "from": "2013-04",
+    "to": "2013-06",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We present here results from measurements of ambient concentrations of key air pollutants (PM, BC, CO, O3) in Lumbini, first of its kind for Lumbini, conducted during an intensive measurement period of 3 months (April–June 2013) in the pre-monsoon season."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "WRF-STEM regional chemical transport model",
+   "provider": null,
+   "variables": [
+    "CO",
+    "PM",
+    "tagged CO tracers"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "South Asia",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "WRF-STEM, a regional chemical transport model, was used to simulate the meteorology and the concentrations of pollutants to understand the pollutant transport pathways."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MODIS FIRMS fire counts",
+   "provider": "NASA",
+   "variables": [
+    "fire counts"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 11,
+   "quote": "Forest fire counts were obtained from the MODIS satellite data product Fire Information for Resource Management System (FIRMS)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "HYSPLIT back trajectories",
+   "provider": null,
+   "variables": [
+    "back trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 13,
+   "quote": "To further strengthen our finding, HYSPLIT back-trajectory plots were used."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2434114072#c1",
+   "cause": {
+    "label": "agro-residue burning and regional forest fires with transport-conducive meteorology",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "worst air pollution episodes at Lumbini",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon",
+   "region": {
+    "label": "Lumbini, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.49,
+    "lon": 83.28
+   },
+   "period": {
+    "from": "2013",
+    "to": "2013"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "During the study period, the worst air pollution episodes were mainly due to agro-residue burning and regional forest fires combined with meteorological conditions conducive of pollution transport to Lumbini.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2434114072#c2",
+   "cause": {
+    "label": "regional forest fires (eastern India and western IGP)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "elevated BC and CO peaks at Lumbini (7-9 April, 3-4 May)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon peak events",
+   "region": {
+    "label": "Lumbini, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.49,
+    "lon": 83.28
+   },
+   "period": {
+    "from": "2013",
+    "to": "2013"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "Figure 8a and b show the active fire hotspots from MODIS over the region during the peak events, indicating the first peak could have occurred due to the forest fire over the eastern India region whereas the second peak was influenced by the forest fire over the western IGP.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2434114072#c3",
+   "cause": {
+    "label": "local forest fire within 200 x 200 km grid",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "air quality at Lumbini",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Lumbini, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.49,
+    "lon": 83.28
+   },
+   "period": {
+    "from": "2013",
+    "to": "2013"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "Contrary to our expectation, we could not observe any significant influence of forest fire within the specified grid of 200×200 km (the influence of local forest fire on the air quality over Lumbini was not observed).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "wildfire",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2434114072#c4",
+   "cause": {
+    "label": "fossil fuel combustion",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "ambient BC concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Lumbini, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.49,
+    "lon": 83.28
+   },
+   "period": {
+    "from": "2013",
+    "to": "2013"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Fossil fuel combustion also contributed significantly, accounting for more than half of the ambient BC concentration according to aerosol spectral light absorption coefficients obtained in Lumbini.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2434114072#c5",
+   "cause": {
+    "label": "biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "BC at Lumbini",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Lumbini, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.49,
+    "lon": 83.28
+   },
+   "period": {
+    "from": "2013",
+    "to": "2013"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 19,
+   "quote": "On average, ∼40 % BC was found to be from the biomass burning and ∼60 % from fossil fuel burning.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2434114072#c6",
+   "cause": {
+    "label": "Ganges Valley upwind emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "CO concentration at Lumbini",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Lumbini, Nepal",
+    "country_iso3": "NPL",
+    "lat": 27.49,
+    "lon": 83.28
+   },
+   "period": {
+    "from": "2013",
+    "to": "2013"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Model-simulated regionally tagged CO tracers showed that the majority of CO came from the upwind region of Ganges Valley.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "carbon monoxide"
+  }
+ ]
+}

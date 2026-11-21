@@ -1,0 +1,188 @@
+{
+ "openalex_id": "W4283386786",
+ "doi": "10.1029/2021jd036204",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CERES EBAF level-3b",
+   "provider": "NASA CERES",
+   "variables": [
+    "clear-sky TOA net radiation"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "global, 1 deg",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "To verify whether its simulation can be improved as the AOD increases after suppressing the too much light rain, the Clouds and the Earth's Radiant Energy System level-3b EBAF observations with a resolution of 1° × 1° (Kato et al., 2018) are used."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "World Air Quality Index Project in situ PM2.5",
+   "provider": "World Air Quality Index Project",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "India and China",
+   "temporal": null,
+   "url_or_doi": "https://aqicn.org/data-platform/covid19",
+   "page": 5,
+   "quote": "from the World Air Quality Index Project (https://aqicn.org/data-platform/"
+  },
+  {
+   "dataset_id": "d3",
+   "name": "NCAR CESM1.2.1-CAM5.3 with and without stochastic convection",
+   "provider": null,
+   "variables": [
+    "AOD",
+    "PM2.5",
+    "radiative effects"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Here we show that, with the correction of the rainfall intensity spectrum in the National Center for Atmospheric Research Community Atmosphere Model version 5.3 by introducing a stochastic deep convection scheme, the reduced frequency of light rain (1–20 mm d −1) results in changes of aerosol direct radiative effects (DRE) of up to −0.5 ± 0.03 W/m 2 and aerosol cloud radiative effects (CRE) of up to −0.9 ± 0.03 W/m 2."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4283386786#c1",
+   "cause": {
+    "label": "reduced frequency of light rain (stochastic convection)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol optical depth",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "global",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Consequently, the AOD is enhanced globally, particularly over the tropics and subtropics, with the pattern of change highly resembling that of the light rain frequency.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": "precipitation flux",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4283386786#c2",
+   "cause": {
+    "label": "reduced frequency of light rain",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "annual mean surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 20,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "northwestern India and Pakistan",
+    "country_iso3": "PAK",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "The increases are more than 5 μg m −3 over central India and up to 20 μg m −3 in northwestern India and Pakistan (Figure 9a).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": "precipitation flux",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4283386786#c3",
+   "cause": {
+    "label": "wet removal by precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "atmospheric aerosol (sink)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Among them, the wet removal by precipitation is a major sink of aerosols in the atmosphere, especially submicron particles (Rasch et al., 2000).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "precipitation amount",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4283386786#c4",
+   "cause": {
+    "label": "light rain suppression via improved convection parameterization",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol optical depth",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.3,
+    "unit": "AOD",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "global",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "The aerosol optical depth (AOD) increased at the global scale, especially in the rain belts over the tropics and subtropics, by as much as 0.3.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "precipitation flux",
+   "effect_term": "aerosol optical depth"
+  }
+ ]
+}

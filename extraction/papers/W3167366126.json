@@ -1,0 +1,298 @@
+{
+ "openalex_id": "W3167366126",
+ "doi": "10.5194/acp-21-8637-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "HTAP2 harmonized emission database",
+   "provider": "HTAP2 task force",
+   "variables": [
+    "anthropogenic BC emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "2008",
+    "to": "2010",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "HTAP2 developed a harmonized emissions database covering all countries and the major sectors for global and regional modeling from 2008 to 2010."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "HTAP2 ensemble of five global models (CAMchem, CHASER_re1, GEOS-Chem, GOCART-v5, Oslo CTM3-v2)",
+   "provider": null,
+   "variables": [
+    "BC mass mixing ratio"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Arctic receptor",
+   "temporal": {
+    "from": "2010",
+    "to": "2010",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Considering that the simulations should cover all months of 2010 and all emission source regions, five global models (i.e., CAMchem, CHASER_re1, GEOS-Chem, GOCART–v5, and Oslo CTM3–v2) were incorporated to simulate the responses of BC concentrations in the Arctic to 20 % BC emission reductions from EAS, EUR, MDE, NAM, RBU, and SAS, respectively."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Arctic surface BC observations (Alert, Barrow, Tiksi, Zeppelin)",
+   "provider": null,
+   "variables": [
+    "surface BC"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "four Arctic sites",
+   "temporal": {
+    "from": "2010",
+    "to": "2010",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "To evaluate the model performance from all five models, the monthly simulated surface BC concentrations of the BASE scenario were compared with the observations at four monitoring sites in the Arctic Circle in 2010."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3167366126#c1",
+   "cause": {
+    "label": "20 % reduction of East Asian anthropogenic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Arctic near-surface BC concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.7,
+    "unit": "ng m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2010",
+    "to": "2010"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "The annual contribution of 20 % emission reductions from EAS, EUR, MDE, NAM, RBU, and SAS to the Arctic near-surface BC concentrations reached 0.70, 0.54, 0.01, 0.20, 0.29, and 0.09 ng m−3 in 2010, respectively, totaling about 1.83 ng m−3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W3167366126#c2",
+   "cause": {
+    "label": "20 % reduction of European anthropogenic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Arctic near-surface BC concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.54,
+    "unit": "ng m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2010",
+    "to": "2010"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "The annual contribution of 20 % emission reductions from EAS, EUR, MDE, NAM, RBU, and SAS to the Arctic near-surface BC concentrations reached 0.70, 0.54, 0.01, 0.20, 0.29, and 0.09 ng m−3 in 2010, respectively, totaling about 1.83 ng m−3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W3167366126#c3",
+   "cause": {
+    "label": "stable and dry Arctic meteorological conditions in winter (faster transport, slower removal)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "Arctic sensitivity of BC to source-region emissions",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (December-May)",
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2010",
+    "to": "2010"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "The enhanced sensitivity from December to May resulted from faster transport and slower removal during winter as the meteorological conditions in the Arctic were stable and dry (Law and Stohl, 2007).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W3167366126#c4",
+   "cause": {
+    "label": "shallow boundary layer and less wet deposition",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "near-surface Arctic BC concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2010",
+    "to": "2010"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Less wet deposition and a shallow boundary layer resulted in higher BC concentrations near the surface during winter.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W3167366126#c5",
+   "cause": {
+    "label": "higher precipitation and wet deposition in Arctic summer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "contribution to near-surface Arctic BC",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "summer vs winter",
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2010",
+    "to": "2010"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "In the summertime, the Arctic region experienced 2 to 3 times higher precipitation rates as well as wet depositions of BC relative to wintertime, thus resulting in lower contributions to the near-surface BC concentrations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "precipitation flux",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W3167366126#c6",
+   "cause": {
+    "label": "20 % BC emission reductions from six HTAP2 regions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Arctic surface temperature",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 780,
+    "unit": "uK",
+    "ci_low": 27,
+    "ci_high": 780,
+    "metric": "other"
+   },
+   "condition": "summer; winter range 61-1675 uK",
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2010",
+    "to": "2010"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 12,
+   "quote": "Due to the BC emission reductions from the six source regions, the surface temperature in the Arctic decreased 27–780 µK in summer and 61–1675 µK in winter after 10, 20, 50, and 100 years, which were greater reductions than the global values of 10–290 µK in summer and 16–470 µK in winter.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

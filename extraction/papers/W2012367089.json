@@ -1,0 +1,241 @@
+{
+ "openalex_id": "W2012367089",
+ "doi": "10.5194/acp-10-11605-2010",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "SMPS aerosol size distribution (Nepal middle mountain sites A and B)",
+   "provider": null,
+   "variables": [
+    "aerosol size distribution 14-340 nm",
+    "volume concentration"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Central Nepal middle mountain range",
+   "temporal": {
+    "from": "2009-05-14",
+    "to": "2009-06-06",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The SMPS was run continuously from 14 May to 25 May at Site A, and from 28 May to 6 June at Site B."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Filter samples (IC, OC/EC, WSOC)",
+   "provider": null,
+   "variables": [
+    "inorganic ions",
+    "OC",
+    "EC",
+    "WSOC"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Central Nepal middle mountain range",
+   "temporal": {
+    "from": "2009-05",
+    "to": "2009-06",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Teflon membrane filters were used for ion chromatography (IC) and water-soluble organic carbon and nitrogen analysis."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "ERA-Interim geopotential height and winds",
+   "provider": "ECMWF",
+   "variables": [
+    "500 and 900 hPa geopotential height",
+    "winds"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "Nepal / IGP",
+   "temporal": {
+    "from": "2009-05",
+    "to": "2009-06",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 14,
+   "quote": "At the synoptic scale, 500 hPa geopotential height data from ERA Interim (ECMWF’s latest global atmospheric reanalysis product) show that the development of low pressure systems above Afghanistan cause westerly flow above Nepal which veers north-westerly (Fig. 13)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "MODIS Terra rapid response imagery",
+   "provider": "NASA",
+   "variables": [
+    "haze visual identification"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "IGP / Nepal",
+   "temporal": {
+    "from": "2009-05",
+    "to": "2009-06",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 14,
+   "quote": "Coinciding with the synoptic scale flows, the MODIS satellite images captured a well developed haze event along the IGP adjoining Nepal and in the inner river valleys pockets of Nepal on 3–5 June."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2012367089#c1",
+   "cause": {
+    "label": "precipitation events",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "aerosol concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon",
+   "region": {
+    "label": "Central Nepal middle mountain range",
+    "country_iso3": "NPL",
+    "lat": 28.0,
+    "lon": 84.5
+   },
+   "period": {
+    "from": "2009-05-14",
+    "to": "2009-06-06"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 15,
+   "quote": "A strong decrease in aerosol concentration after rainy days is consistent with the scavenging role of precipitation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W2012367089#c2",
+   "cause": {
+    "label": "regional-scale haze from the Indo-Gangetic Plain (dry periods)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "aerosol volume and mass concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "pre-monsoon",
+   "region": {
+    "label": "Central Nepal middle mountain range",
+    "country_iso3": "NPL",
+    "lat": 28.0,
+    "lon": 84.5
+   },
+   "period": {
+    "from": "2009-05-14",
+    "to": "2009-06-06"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 15,
+   "quote": "In the presence of regional scale haze and dry periods, the mean volume aerosol concentrations and aerosol mass were found to increase.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W2012367089#c3",
+   "cause": {
+    "label": "daytime volume concentration",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "elemental carbon (Site A)",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 0.76,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Central Nepal middle mountain range",
+    "country_iso3": "NPL",
+    "lat": 28.0,
+    "lon": 84.5
+   },
+   "period": {
+    "from": "2009-05-14",
+    "to": "2009-06-06"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 15,
+   "quote": "A relatively stronger correlation between day time volume concentration and elemental carbon for Site A (r = 0.76), daytime volume concentration and inorganics for Site B (r = 0.79), nighttime volume concentration and organic carbon for Site B (0.75) was observed.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W2012367089#c4",
+   "cause": {
+    "label": "boundary layer growth and collapse, and mountain valley winds",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "diurnal cycle of aerosol number concentration",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Central Nepal middle mountain range",
+    "country_iso3": "NPL",
+    "lat": 28.0,
+    "lon": 84.5
+   },
+   "period": {
+    "from": "2009-05-14",
+    "to": "2009-06-06"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "The mountain valley wind mechanisms induced by the topography along with the valley geometry appear to have a strong control in the diurnal cycle of the aerosol size distribution.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": "aerosol"
+  }
+ ]
+}

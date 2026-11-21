@@ -1,0 +1,259 @@
+{
+ "openalex_id": "W7140273555",
+ "doi": "10.1038/s41598-026-37934-9",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB CAAQMS PM2.5 (183 stations)",
+   "provider": "Central Pollution Control Board, India",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Delhi, Kanpur, Lucknow, Patna",
+   "temporal": {
+    "from": "2014",
+    "to": "2023",
+    "resolution": null
+   },
+   "url_or_doi": "https://app.cpcbccr.com/ccr/",
+   "page": 4,
+   "quote": "Ground observations from 183 CPCB automatic stations, along with MERRA2 reanalysis products and meteorological variables, were utilized in this study to analyse PM2.5 over ten years (2014-2023)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MERRA-2 reanalysis (aerosols + meteorology)",
+   "provider": "NASA GMAO",
+   "variables": [
+    "PM2.5 aerosol species",
+    "boundary layer height",
+    "wind",
+    "precipitation",
+    "temperature"
+   ],
+   "kind": "reanalysis",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": "2014",
+    "to": "2023",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Ground observations from 183 CPCB automatic stations, along with MERRA2 reanalysis products and meteorological variables, were utilized in this study to analyse PM2.5 over ten years (2014-2023)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GDAS1 meteorology for HYSPLIT",
+   "provider": "NOAA",
+   "variables": [
+    "gridded meteorology for back trajectories"
+   ],
+   "kind": "reanalysis",
+   "source_group": "transport",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 11,
+   "quote": "For HYSPLIT trajectory simulations, meteorological inputs were obtained from the GDAS1 archive in the form of weekly gridded binary files"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7140273555#c1",
+   "cause": {
+    "label": "boundary layer height, wind speed and precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 variability",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Basin (Delhi, Kanpur, Lucknow, Patna)",
+    "country_iso3": "IND",
+    "lat": 26.5,
+    "lon": 81.0
+   },
+   "period": {
+    "from": "2014",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "The model successfully reproduced extreme winter pollution episodes as well as monsoon conditions, highlighting the critical role of meteorological parameters such as boundary layer height, wind speed, and precipitation in regulating PM2.5 variability.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7140273555#c2",
+   "cause": {
+    "label": "north-westerly transport",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "wintertime PM2.5 in Delhi, Kanpur and Lucknow",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 55,
+    "unit": "%",
+    "ci_low": 55,
+    "ci_high": 65,
+    "metric": "percent"
+   },
+   "condition": "winter",
+   "region": {
+    "label": "Indo-Gangetic Basin (Delhi, Kanpur, Lucknow, Patna)",
+    "country_iso3": "IND",
+    "lat": 26.5,
+    "lon": 81.0
+   },
+   "period": {
+    "from": "2014",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "Trajectory clustering and concentration-weighted trajectory (CWT) analysis showed that north-westerly transport contributes 55–65% of wintertime PM2.5 in Delhi, Kanpur, and Lucknow, while Patna is affected by both regional inflows and local sources.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7140273555#c3",
+   "cause": {
+    "label": "crop residue burning and dust transport from Punjab, Haryana, Rajasthan and Nepal plains",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in the Indo-Gangetic Basin",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Basin (Delhi, Kanpur, Lucknow, Patna)",
+    "country_iso3": "IND",
+    "lat": 26.5,
+    "lon": 81.0
+   },
+   "period": {
+    "from": "2014",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 4,
+   "quote": "Major contributing regions include Punjab, Haryana, Rajasthan, and the Nepal plains, associated with crop residue burning and dust transport.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7140273555#c4",
+   "cause": {
+    "label": "black carbon, organic carbon and sulphate (MERRA-2 species)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "modelled surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Basin (Delhi, Kanpur, Lucknow, Patna)",
+    "country_iso3": "IND",
+    "lat": 26.5,
+    "lon": 81.0
+   },
+   "period": {
+    "from": "2014",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 18,
+   "quote": "Variable importance analysis using SHAP (Fig.S5-S8) reveals that black carbon, organic carbon, and sulphate are the most essential positive predictors across all cities",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "black carbon",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7140273555#c5",
+   "cause": {
+    "label": "raw MERRA-2 PM2.5 (no ML correction)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "systematic underestimation of surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.28,
+    "unit": "R2",
+    "ci_low": 0.28,
+    "ci_high": 0.42,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Basin (Delhi, Kanpur, Lucknow, Patna)",
+    "country_iso3": "IND",
+    "lat": 26.5,
+    "lon": 81.0
+   },
+   "period": {
+    "from": "2014",
+    "to": "2023"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "It is found that the raw MERRA2 estimates systematically underestimated PM2.5, with R² values of only 0.28-0.42 and RMSE as high as 82 µg m-3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

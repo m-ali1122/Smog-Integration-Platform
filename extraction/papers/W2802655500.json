@@ -1,0 +1,321 @@
+{
+ "openalex_id": "W2802655500",
+ "doi": "10.1021/acs.est.8b01873",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MOZART-4 with BC source tagging (13 regions), NCEP reanalysis meteorology",
+   "provider": "NCAR / Peking University",
+   "variables": [
+    "surface BC concentration",
+    "BC direct radiative forcing"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global, 1.9 deg",
+   "temporal": {
+    "from": "2011",
+    "to": "2011",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "In this study, atmospheric BC transport was simulated using the Model for Ozone and Related Chemical Tracers, version 4 (MOZART-4), which is an offline global chemical transport model developed by the National Center for Atmospheric Research"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "PKU-BC 2011 anthropogenic BC emission inventory",
+   "provider": "Peking University",
+   "variables": [
+    "anthropogenic BC emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "global, 0.1 deg",
+   "temporal": {
+    "from": "2011",
+    "to": "2011",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Anthropogenic BC emissions are developed by researchers at Peking University (PKU-BC 2011)30 based on a global 0.1° × 0.1° fuel combustion dataset (PKU-FUEL-2011 covering 64 fuel combustion processes)52 and an updated emission factor BC (EFBC) dataset5."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GFED version 3 biomass burning emissions",
+   "provider": "Global Fire Emissions Database",
+   "variables": [
+    "biomass burning BC emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Biomass burning emissions are acquired from the Global Fire Emissions Database (GFED) version 353."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "GTAP v9.0 multiregional input-output database (2011)",
+   "provider": "Global Trade Analysis Project",
+   "variables": [
+    "bilateral trade, final demand"
+   ],
+   "kind": "other",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "2011",
+    "to": "2011",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "Each sub-matrix Aqr is constructed by splitting bilateral trade data from GTAP V9.0 (in 2011) into components satisfying intermediate and final demand."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2802655500#c1",
+   "cause": {
+    "label": "mid-latitude westerlies (atmospheric transport from western to eastern countries)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "surface BC in downwind eastern regions",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Northern Hemisphere mid-latitudes",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2011"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "BC is physically transported (i.e., atmospheric transport) from western to eastern countries in the mid-latitude westerlies, but its magnitude is near an order of magnitude higher if the virtual flow embodied in international trade is considered.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2802655500#c2",
+   "cause": {
+    "label": "westerly wind",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "trans-Pacific, trans-Atlantic and trans-Eurasian BC transport",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Northern Hemisphere mid-latitudes",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 11,
+   "quote": "hemisphere, the general atmospheric circulation is dominated by westerly wind, which facilitates trans-Pacific, trans-Atlantic and trans-Eurasian transport68.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "wind direction",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2802655500#c3",
+   "cause": {
+    "label": "transboundary atmospheric transport",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "surface BC in Middle Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 61,
+    "unit": "% of surface BC",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Middle Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2011"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "For example, nearly 28% and 61% of the surface BC concentration in the former Soviet Union (0.064 μg·m-3) and Middle Asia (0.087 μg·m-3), respectively, were contributed by transboundary transport.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2802655500#c4",
+   "cause": {
+    "label": "transboundary atmospheric transport",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "surface BC in the former Soviet Union",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 28,
+    "unit": "% of surface BC",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "former Soviet Union",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2011"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "For example, nearly 28% and 61% of the surface BC concentration in the former Soviet Union (0.064 μg·m-3) and Middle Asia (0.087 μg·m-3), respectively, were contributed by transboundary transport.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2802655500#c5",
+   "cause": {
+    "label": "international trade (virtual transport) and atmospheric transport",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "transboundary share of BC in East and South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "East and South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2011"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 2,
+   "quote": "The transboundary effects on East and South Asia by other regions increased from about 3% (physical transport only) to 10% when considering both physical and virtual transport.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null,
+   "levels": {
+    "before": 3,
+    "after": 10,
+    "unit": "% of BC"
+   }
+  },
+  {
+   "claim_id": "W2802655500#c6",
+   "cause": {
+    "label": "consumption in Europe (via trade-embodied emissions)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface BC concentration in East Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.029,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "East Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2011",
+    "to": "2011"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 11,
+   "quote": "For example, the consumption of Europe and North America contributed to 0.029 and 0.026 μg·m-3 of the surface BC concentration in East Asia, which were 10 and 217 times the BC contributions physically originating from Europe and North America, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon mass concentration"
+  }
+ ]
+}

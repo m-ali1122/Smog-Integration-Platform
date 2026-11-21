@@ -1,0 +1,347 @@
+{
+ "openalex_id": "W4390722151",
+ "doi": "10.5194/acp-24-235-2024",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Himawari-8 AOT",
+   "provider": "JAXA",
+   "variables": [
+    "aerosol optical thickness 500 nm"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "South Asia / Tibetan Plateau",
+   "temporal": {
+    "from": "2018-03-10",
+    "to": "2018-03-24",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The assimilated observations are Himawari-8 AOT, and the main assimilated region is SA."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "AERONET version 3 AOT",
+   "provider": "NASA",
+   "variables": [
+    "AOT"
+   ],
+   "kind": "other",
+   "source_group": "satellite",
+   "spatial": "South Asia sites",
+   "temporal": {
+    "from": "2018-03-10",
+    "to": "2018-03-24",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "The AERONET dataset provides AOT with a temporal resolution of 15 min on average, and we average the instantaneous data to obtain hourly AOT data."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CERES SYN1deg Ed4",
+   "provider": "NASA",
+   "variables": [
+    "downward solar radiation"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "1 deg",
+   "temporal": {
+    "from": "2018-03-10",
+    "to": "2018-03-24",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "The data from CERES-SYN1deg used in this work are from 10–24 March 2018."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "MIX-Asia anthropogenic emission inventory",
+   "provider": null,
+   "variables": [
+    "BC",
+    "OC",
+    "SO2"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "Asia",
+   "temporal": {
+    "from": "2010-03",
+    "to": "2010-03",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "For anthropogenic emissions, we use the MIX-Asia inventory for March 2010 due to the need to include emission sources from South Asia."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "FINN biomass burning emissions",
+   "provider": "NCAR",
+   "variables": [
+    "biomass burning emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "2018-03",
+    "to": "2018-03",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "For biomass burning emissions, we use the Fire INventory from NCAR (FINN) in March 2018."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4390722151#c1",
+   "cause": {
+    "label": "aerosol radiation feedback (activation)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "AOT forecast skill",
+    "kind": "other"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia to southeastern Tibetan Plateau",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-03-10",
+    "to": "2018-03-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 13,
+   "quote": "This illustrates that aerosol radiation feedback plays a small role but still affects aerosol forecasts.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4390722151#c2",
+   "cause": {
+    "label": "decrease in aerosols (after assimilation)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "surface temperature over eastern South Asia",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.6,
+    "unit": "degC",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia to southeastern Tibetan Plateau",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-03-10",
+    "to": "2018-03-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "The decreases in aerosols warm the surface of eastern SA by approximately 0.6 ◦C.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "air temperature"
+  },
+  {
+   "claim_id": "W4390722151#c3",
+   "cause": {
+    "label": "decrease in aerosols (after assimilation)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "boundary layer temperature and PBLH",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia to southeastern Tibetan Plateau",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-03-10",
+    "to": "2018-03-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 16,
+   "quote": "This suggests that within the boundary layer, the aerosols are mainly scattered aerosols, and the decrease in the aerosols leads to an increase in the temperature within the boundary layer, raising the PBLH.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "planetary boundary layer height"
+  },
+  {
+   "claim_id": "W4390722151#c4",
+   "cause": {
+    "label": "aerosol radiative effect (reduced AOT)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "aerosol transport from South Asia to southeastern Tibetan Plateau",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia to southeastern Tibetan Plateau",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-03-10",
+    "to": "2018-03-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 19,
+   "quote": "The DA experiment with the aerosol radiation effect activated had a wider and stronger impact on the southeastern TP than the DA experiment with the aerosol radiation effect inactivated during the period of 15 to 17 March, when the pollution was most severe.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4390722151#c5",
+   "cause": {
+    "label": "warm and dry air intrusion (increased vertical velocity)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "pollution transport from eastern South Asia to southeastern TP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia to southeastern Tibetan Plateau",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-03-10",
+    "to": "2018-03-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 19,
+   "quote": "This led to an increase in the vertical velocity from eastern SA to the southeastern TP, which facilitated the transport of pollution from SA to the TP.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4390722151#c6",
+   "cause": {
+    "label": "emission inventory choice (HTAPv3 vs MIX-Asia)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "simulated aerosol positive bias",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia to southeastern Tibetan Plateau",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-03-10",
+    "to": "2018-03-24"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 18,
+   "quote": "Adopting HTAPv3 emissions results in a greater simulation positive bias than MIX-Asia due to high SO2 emissions, particularly in eastern SA.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

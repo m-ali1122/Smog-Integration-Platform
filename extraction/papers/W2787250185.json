@@ -1,0 +1,437 @@
+{
+ "openalex_id": "W2787250185",
+ "doi": "10.5194/acp-18-18123-2018",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "HTAP v2.2 emissions inventory (2008)",
+   "provider": "EDGAR / JRC",
+   "variables": [
+    "SO2",
+    "NOx",
+    "NMVOC",
+    "NH3",
+    "PM10",
+    "PM2.5",
+    "BC",
+    "OC"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "global, 0.1 deg",
+   "temporal": {
+    "from": "2008",
+    "to": "2008",
+    "resolution": "monthly"
+   },
+   "url_or_doi": "http://edgar.jrc.ec.europa.eu/htap_v2/index.php?SECURE=123",
+   "page": 3,
+   "quote": "The base emission setup used for this modeling study is similar to Kulkarni et al. (2015), except that anthropogenic emissions were updated to the Hemispheric Transport of Air Pollution phase 2 (HTAP v2.2) emissions inventory for the year 2008 (Janssens-Maenhout et al., 2015)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "FINN v1 biomass burning emissions",
+   "provider": "NCAR",
+   "variables": [
+    "carbonaceous aerosol and PM emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "For carbonaceous aerosols and PM emissions from the biomass burning sector, Fire Inventory from NCAR (FINN v1) emissions from Wiedinmyer et al. (2011) were used."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "NCEP FNL analysis",
+   "provider": "NCEP",
+   "variables": [
+    "initial and boundary conditions"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": "http://rda.ucar.edu/datasets/ds083.2/",
+   "page": 3,
+   "quote": "The ice sheet coverage as well as initial and boundary conditions for the model were provided by the National Centers for Environmental Prediction (NCEP) Final Analysis (FNL, http://rda.ucar.edu/datasets/ds083.2/)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "WRF-STEM",
+   "provider": null,
+   "variables": [
+    "BC",
+    "PM2.5",
+    "SO4"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Arctic",
+   "temporal": {
+    "from": "2008",
+    "to": "2009",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "The simulations are validated using observations at two Arctic sites (Alert and Barrow Atmospheric Baseline Observatory), the Interagency Monitoring of Protected Visual Environments (IMPROVE) surface sites over the US, and aircraft observations over the Arctic during spring and summer 2008."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "ARCTAS aircraft campaign",
+   "provider": null,
+   "variables": [
+    "BC",
+    "sulfate"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Arctic",
+   "temporal": {
+    "from": "2008",
+    "to": "2008",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 20,
+   "quote": "The simulated concentrations were further validated along ARCTAS DC-8 flights and IMPROVE surface sites over the US."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2787250185#c1",
+   "cause": {
+    "label": "power, industrial and biomass burning emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Arctic PM2.5 surface concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 30,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2009"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Emissions from power, industrial, and biomass burning sectors are found to be the main contributors to the Arctic PM2.5 surface concentration, with contributions of ∼30 %, ∼25 %, and ∼20 %, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2787250185#c2",
+   "cause": {
+    "label": "residential and transportation emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Arctic black carbon",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 38,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2009"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "In contrast, the residential and transportation sectors are identified as the major contributors to Arctic BC, with contributions of ∼38 % and ∼30 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W2787250185#c3",
+   "cause": {
+    "label": "biomass burning emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Arctic BC surface concentration in summer",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 50,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "summer",
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2009"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Anthropogenic emissions are the most dominant contributors (∼88 %) to the BC surface concentration over the Arctic annually; however, the contribution from biomass burning is significant over the summer (up to ∼50 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W2787250185#c4",
+   "cause": {
+    "label": "European and Chinese emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Arctic BC surface concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 46,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2009"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Among all geographical regions, Europe and China have the highest contributions to the BC surface concentrations, with contributions of ∼46 % and ∼25 %, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W2787250185#c5",
+   "cause": {
+    "label": "Chinese BC emissions (warm conveyor belts)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "BC in the Arctic mid-troposphere",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2009"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The simulations show that the BC from China is transported to the Arctic in the midtroposphere, while BC from European emission sources are transported near the surface under 5 km, especially during winter.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W2787250185#c6",
+   "cause": {
+    "label": "residential sector heating demand",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Arctic BC winter peak",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2009"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 20,
+   "quote": "During the winter peak concentration period, the contributions from the residential sector were highest due to high-energy consumption for heating purposes.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon"
+  },
+  {
+   "claim_id": "W2787250185#c7",
+   "cause": {
+    "label": "fine dust",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "Arctic PM2.5 seasonality",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "spring",
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2008",
+    "to": "2009"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 21,
+   "quote": "Fine dust was shown to be one of the most important drivers of Arctic PM2.5 seasonality, with maximum contributions in spring (∼40 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d4",
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "dust",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2787250185#c8",
+   "cause": {
+    "label": "slower wet deposition removal and increased lower-latitude anthropogenic PM",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "Arctic haze in winter-spring",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter-spring",
+   "region": {
+    "label": "Arctic",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "The so-called Arctic haze phenomenon in the winter–spring period has been attributed to increased levels of transported PM from anthropogenic emission sources at lower latitudes and slower wet deposition removal processes (Barrie et al., 1981; Law and Stohl, 2007; Quinn et al., 2002, 2007).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "haze"
+  }
+ ]
+}

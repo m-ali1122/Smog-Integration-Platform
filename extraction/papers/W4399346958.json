@@ -1,0 +1,239 @@
+{
+ "openalex_id": "W4399346958",
+ "doi": "10.5194/acp-24-6509-2024",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "E3SMv1 with Explicit Aerosol Source Tagging (EAST)",
+   "provider": "US DOE",
+   "variables": [
+    "PM2.5",
+    "aerosol burden",
+    "ERFari"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global, ~1 degree",
+   "temporal": {
+    "from": "1850",
+    "to": "2017",
+    "resolution": "fixed-emission years 1850, 1980, 2010, 2017"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "To study variations in historical anthropogenic aerosols in the major source regions, E3SMv1 developed by the US De- partment of Energy (DOE) (Golaz et al., 2019) is used in this study."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CMIP6 emissions with MEIC for China",
+   "provider": "CMIP6 / MEIC",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Global emissions of aerosols and precursor gases used in the simulations are obtained from the CMIP6 (the Coupled Model Intercomparison Project Phase 6) datasets (Hoesly et al., 2018; van Marle et al., 2017)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "MERRA-2 reanalysis nudging",
+   "provider": "NASA GMAO",
+   "variables": [
+    "temperature",
+    "humidity",
+    "wind"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The meteorological fields including 3-dimensional temperature, specific humidity, and winds are nudged toward the MERRA-2 (Modern-Era Retrospective analysis for Research and Applications, Version 2) reanalysis (Gelaro et al., 2017) in 2017 at a 6-hourly relaxation timescale."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4399346958#c1",
+   "cause": {
+    "label": "increase in energy-related emissions (South Asia)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 levels in South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1980",
+    "to": "2017"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "In South Asia, the increase in energy-related emissions dominated the rise in PM2.5 levels during 1980–2017.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4399346958#c2",
+   "cause": {
+    "label": "clean air actions in China (East Asian contribution decline)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "East Asian contribution to PM2.5 burden in North America, Europe, and South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.3,
+    "unit": "mg m-2",
+    "ci_low": 0.3,
+    "ci_high": 0.6,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "North America, Europe, South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2010",
+    "to": "2017"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "During 2010–2017, the contributions from East Asia to the PM2.5 burdens in the North America, Europe, and South Asia declined by 0.3–0.6 mgm−2 due to the clean air actions in China, while the contributions from South Asia still increased due to the continuous increase in emissions in South Asia.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4399346958#c3",
+   "cause": {
+    "label": "East Asian emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 burden in North America and Europe",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.4,
+    "unit": "mg m-2",
+    "ci_low": 0.4,
+    "ci_high": 0.6,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "1980",
+    "to": "2010"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "During 1980–2010, East Asia contributed to an increase of 0.4–0.6 mgm−2 in the PM2.5 burden in North America and Europe, while South Asia contributed about 0.3 mgm−2.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4399346958#c4",
+   "cause": {
+    "label": "local industrial sector emissions (East Asia)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in East Asia",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "East Asia",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1980",
+    "to": "2010"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The local industrial sector caused the largest increase in PM2.5 in East Asia during 1980–2010 and decrease during 2010–2017.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4399346958#c5",
+   "cause": {
+    "label": "aerosol-induced heating (temperature inversion strengthening)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "near-surface aerosol concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Due to the absorption of solar radiation, aerosol-induced heating can strengthen temperature inversion and increase the atmospheric stability, which inhibits the vertical mixing and transport of aerosols and leads to a further increase in near-surface aerosol concentrations (Chen et al., 2021; Lou et al., 2019).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "aerosol"
+  }
+ ]
+}

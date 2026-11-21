@@ -1,0 +1,351 @@
+{
+ "openalex_id": "W4410215199",
+ "doi": "10.5194/acp-25-4767-2025",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CAM-chem (CESM2/CAM6) simulations",
+   "provider": "NCAR",
+   "variables": [
+    "surface PM2.5",
+    "surface O3"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "India, 1.25x0.9 deg regridded to 0.5 deg",
+   "temporal": {
+    "from": "1995",
+    "to": "2014",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "We simulate surface PM2.5 and O3 concentrations over India between 1995 and 2014 using the CAM-chem global chemistry model, which is based on version 6 of the Community Atmosphere Model (CAM6), the atmospheric component of the Community Earth System Model (CESM2), as detailed by Danabasoglu et al. (2020) and Emmons et al. (2020)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CEDS anthropogenic emissions (v2017-05-18)",
+   "provider": "CEDS",
+   "variables": [
+    "anthropogenic aerosol and precursor emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "global 0.5 deg",
+   "temporal": {
+    "from": "1750",
+    "to": "2014",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Global historical ANTHRO emissions are adopted from CEDS (version 2017-05-18), which provides monthly emissions of ANTHRO aerosols and precursor compounds at a 0.5° × 0.5° resolution from 1750 to 2014, and were used in the Coupled Model Intercomparison Project Phase 6 (CMIP6) experiments (Emmons et al., 2020; Hoesly et al., 2018)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "van Marle et al. (2017) biomass burning emissions",
+   "provider": null,
+   "variables": [
+    "biomass burning emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "global 0.5 deg",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Global historical BB emissions are sourced from van Marle et al. (2017) at a monthly temporal resolution and a 0.5° native spatial resolution, with all emissions occurring at the surface."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "ACAG Wustl Extracts PM2.5",
+   "provider": "ACAG, Washington University in St. Louis",
+   "variables": [
+    "surface PM2.5"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "different versions of multiyear reanalysis data from the Atmospheric Composition Analysis Group (ACAG) at Washington University in St. Louis, hereinafter referred as “Wustl Extracts” (van Donkelaar et al., 2021)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4410215199#c1",
+   "cause": {
+    "label": "anthropogenic emission changes",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "area-weighted PM2.5 trend",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 5.46,
+    "unit": "ug m-3 per decade",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1995",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Changes in ANTHRO emissions alone increased the area-weighted PM2.5 by 5.46 µg m−3 per decade (p < 0.01) and increased the area-weighted O3 by 2.71 ppbv per decade (p < 0.01), accounting for 102.21 % and 104.11 % of the total change, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4410215199#c2",
+   "cause": {
+    "label": "anthropogenic emission changes",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "area-weighted surface O3 trend",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 2.71,
+    "unit": "ppbv per decade",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1995",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Changes in ANTHRO emissions alone increased the area-weighted PM2.5 by 5.46 µg m−3 per decade (p < 0.01) and increased the area-weighted O3 by 2.71 ppbv per decade (p < 0.01), accounting for 102.21 % and 104.11 % of the total change, respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4410215199#c3",
+   "cause": {
+    "label": "biomass burning emission changes",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "seasonal PM2.5 and O3 changes",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "some regions (Manipur, Nagaland)",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1995",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "Contributions to seasonal PM2.5 and O3 changes from BB emissions were comparable to or even exceeded those from ANTHRO in some regions, such as Manipur and Nagaland (Fig. S10).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4410215199#c4",
+   "cause": {
+    "label": "biomass burning emissions in a high-BB year (1999)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 contribution",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 46.03,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "high-BB year such as 1999",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "1995",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 7,
+   "quote": "With a higher BB emission fraction in other years, such as 1999, these contributions could even be even higher, reaching up to 46.03 µg m−3 and 6.46 ppbv for PM2.5 and O3, respectively (Fig. S11).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4410215199#c5",
+   "cause": {
+    "label": "dramatic increase in NOx emissions (NO titration)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "ozone in the northern IGP including New Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "northern IGP",
+   "region": {
+    "label": "northern Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 6,
+   "quote": "It is notable that, in the northern IGP, including New Delhi, significant O3 decreases were also observed, which could have been caused by inhibited O3 production due to nitric oxide (NO) titration as a result of the dramatic increase in NOx emissions, as discussed in Karambelas et al. (2018).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4410215199#c6",
+   "cause": {
+    "label": "decreased vertical dispersion (lower solar radiation and surface wind speeds in winter)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 enhancement from anthropogenic emissions",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (DJF) and post-monsoon (SON)",
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 7,
+   "quote": "These influences were estimated to be responsible for PM2.5 enhancements as high as 17.08 µg m−3 per decade, due to the decreased vertical dispersion and diffusion of aerosol caused by lower solar radiation during winter and surface wind speeds (Bran and Srivastava, 2017).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4410215199#c7",
+   "cause": {
+    "label": "summer monsoon precipitation, air convergence and uplift",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "accumulation of PM2.5 at ground level",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "summer monsoon (MAM and JJA)",
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 7,
+   "quote": "The contributions of ANTHRO emissions during MAM and JJA were modulated as a result of increased precipitation, strong air convergence, and uplift during the presence of the summer monsoon, which impeded the accumulation of PM2.5 emissions at ground level (Bran and Srivastava, 2017; Gao et al., 2020; Lu et al., 2018).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4410215199#c8",
+   "cause": {
+    "label": "climate-change-induced hot and arid conditions",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "interannual variation in biomass burning emissions",
+    "kind": "emission_source"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 5,
+   "quote": "Significant interannual variations in BB emissions, such as in 1999, 2006, and 2009, were mainly caused by climate-change-induced hot and arid conditions (Sahu et al., 2015).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "biomass burning"
+  }
+ ]
+}

@@ -1,0 +1,435 @@
+{
+ "openalex_id": "W7128295864",
+ "doi": "10.1007/s44274-026-00560-3",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "US Embassy Dhaka PM2.5 / AQI monitor",
+   "provider": "US Embassy Dhaka",
+   "variables": [
+    "PM2.5 (AQI)"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Dhaka (single site)",
+   "temporal": {
+    "from": "2020-01",
+    "to": "2024-12",
+    "resolution": "hourly, aggregated to monthly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "For this study, AQI data from the US Embassy’s official website were collected, covering the period from January 2020 to December 2024."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "NASA POWER meteorology",
+   "provider": "NASA POWER",
+   "variables": [
+    "temperature",
+    "precipitation",
+    "wind speed",
+    "solar radiation"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "Dhaka, ~0.25-0.5 deg",
+   "temporal": {
+    "from": "2020-01",
+    "to": "2024-12",
+    "resolution": "daily, aggregated to monthly"
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "Also Climate data for Dhaka City were obtained through the POWER Data Access Viewer, which includes information on temperature, precipitation, wind speed, and solar radiation."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7128295864#c1",
+   "cause": {
+    "label": "precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.79,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Results revealed a strong and statistically significant negative correlation between PM2.5 concentration and precipitation (r = −0.790, p < 0.001), indicating that increased rainfall is associated with lower particulate matter levels-likely due to the wet deposition effect.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7128295864#c2",
+   "cause": {
+    "label": "wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.672,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Similarly, wind speed was negatively correlated with PM2.5 (r = −0.672, p < 0.001), suggesting that stronger winds help disperse airborne pollutants.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7128295864#c3",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.509,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Relative humidity also showed a significant negative correlation with PM2.5 (r = −0.509, p < 0.001), implying that more humid conditions may promote particle aggregation and removal.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7128295864#c4",
+   "cause": {
+    "label": "air temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.3,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": null,
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "Although temperature showed a weak negative correlation with PM2.5 (r ≈ −0.30, p < 0.05), its influence appears largely indirect.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7128295864#c5",
+   "cause": {
+    "label": "precipitation",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -5.967,
+    "unit": "ug/m3 per mm month-1",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "beta"
+   },
+   "condition": "multiple linear regression with wind speed and RH",
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Precipitation had a strong and significant negative effect on PM2.5 concentrations (B = −5.967, p < 0.001), indicating that increased rainfall is associated with lower pollutant levels.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7128295864#c6",
+   "cause": {
+    "label": "wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -22.172,
+    "unit": "ug/m3 per m/s",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "beta"
+   },
+   "condition": "multiple linear regression with precipitation and RH",
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Wind speed also showed a significant negative effect (B = −22.172, p = 0.001), suggesting that higher wind speeds enhance pollutant dispersion.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7128295864#c7",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": "controlling for precipitation and wind speed",
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "However, relative humidity did not significantly predict PM2.5 levels when controlling for precipitation and wind speed (B = −0.293, p = 0.576), indicating that its independent effect may be minimal or overshadowed by stronger predictors.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7128295864#c8",
+   "cause": {
+    "label": "northerly winds",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "Dhaka",
+    "country_iso3": "BGD",
+    "lat": 23.81,
+    "lon": 90.41
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "northerly winds generally increase PM₂.₅ concentrations by transporting polluted and dry continental air",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7128295864#c9",
+   "cause": {
+    "label": "low winter temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM accumulation",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Bangladesh",
+    "country_iso3": "BGD",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Low winter temperatures favored PM accumulation, whereas higher monsoon temperatures likely enhanced secondary aerosol formation [10].",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "air temperature",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7128295864#c10",
+   "cause": {
+    "label": "humidity, temperature, rainfall and wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South and Southeast Asian cities",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Across regions, PM₂.₅ was most sensitive to humidity, followed by temperature, rainfall, and wind speed, showing predominantly negative correlations with these meteorological factors [16].",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

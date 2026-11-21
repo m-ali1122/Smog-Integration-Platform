@@ -1,0 +1,213 @@
+{
+ "openalex_id": "W4224257224",
+ "doi": "10.1029/2021gl097472",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_5)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Mohali IISER air quality station and PTR-QMS",
+   "provider": "IISER Mohali",
+   "variables": [
+    "O3",
+    "NOx",
+    "CO",
+    "SO2",
+    "PM2.5",
+    "PM10",
+    "VOCs",
+    "wind",
+    "temperature",
+    "RH"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Mohali, Punjab (30.667N, 76.729E)",
+   "temporal": {
+    "from": "2020-03-01",
+    "to": "2020-05-01",
+    "resolution": "10 min"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The facility consists of a high sensitivity proton transfer reaction quadrupole mass spectrometer (PTR-QMS), an air quality station equipped with gas analyzers for the detection of trace levels (pptv–ppbv range) of O3, NOx, CO, SO2, PM2.5 and PM10 aerosol mass concentrations and a meteorological station for wind direction, wind speed, ambient temperature, relative humidity and solar radiation measurements (Met One Instruments Inc.)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "F0AM box model with MCM 3.3.1",
+   "provider": "Wolfe et al. 2016",
+   "variables": [
+    "NO3",
+    "N2O5",
+    "ClNO2"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Mohali",
+   "temporal": {
+    "from": "2020-03-01",
+    "to": "2020-05-01",
+    "resolution": "10 min"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "The Framework for zero-Dimensional Atmospheric Modeling (F0AM), based on Master Chemical Mechanism (MCM) 3.3.1, was used to explore the effect of COVID-19 lockdown conditions on atmospheric oxidation processes associated with NO3 (Jenkin et al., 2015; Wolfe et al., 2016)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4224257224#c1",
+   "cause": {
+    "label": "COVID-19 lockdown emission decrease",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "nighttime NO3 production rate",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "before vs strict lockdown",
+   "region": {
+    "label": "Mohali, Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2020-03-01",
+    "to": "2020-05-01"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "We used a chemical box-model to show that production of nighttime oxidant, NO3, was affected mainly by emission decrease (average nighttime production rates 1.2, 0.8 and 1.5 ppbv hr −1 before, during and relaxation of lockdown restrictions, respectively), while NO3 sinks were sensitive to both emission reduction and seasonal variations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null,
+   "levels": {
+    "before": 1.2,
+    "after": 0.8,
+    "unit": "ppbv hr-1"
+   }
+  },
+  {
+   "claim_id": "W4224257224#c2",
+   "cause": {
+    "label": "COVID-19 lockdown emission decrease",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "maximum potential nighttime ClNO2 production",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "before vs strict lockdown",
+   "region": {
+    "label": "Mohali, Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2020-03-01",
+    "to": "2020-05-01"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "This also affected the maximum potential for ClNO2 production (Figure S8 in Supporting Information S1), which decreased from nighttime maximum production of 5.5 ppbv before the lockdown to less than 1 ppbv during the strict lockdown, followed by an increase to 1.5 ppbv upon lockdown relaxation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null,
+   "levels": {
+    "before": 5.5,
+    "after": 1,
+    "unit": "ppbv"
+   }
+  },
+  {
+   "claim_id": "W4224257224#c3",
+   "cause": {
+    "label": "COVID-19 lockdown emission reduction",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "surface ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "nighttime",
+   "region": {
+    "label": "Mohali, Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2020-03-01",
+    "to": "2020-05-01"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 3,
+   "quote": "During the lockdown, all pollutant mixing ratios decreased, except for ozone, which increased, especially during nighttime.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4224257224#c4",
+   "cause": {
+    "label": "decreased NOx during lockdown",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "isoprene oxidation by NO3",
+    "kind": "other"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Mohali, Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": 30.667,
+    "lon": 76.729
+   },
+   "period": {
+    "from": "2020-03-01",
+    "to": "2020-05-01"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "Consequently, decreasing NOx as occurred during the lockdown did not dramatically affect isoprene oxidation, which was always dominated by reactions with NO3 (Figure S9 in Supporting Information S1).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

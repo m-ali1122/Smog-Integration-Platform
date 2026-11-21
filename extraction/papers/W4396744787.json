@@ -1,0 +1,331 @@
+{
+ "openalex_id": "W4396744787",
+ "doi": "10.1007/s10874-024-09458-x",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB station data (14 heritage-city stations)",
+   "provider": "Central Pollution Control Board (CPCB)",
+   "variables": [
+    "SO2",
+    "NO2",
+    "O3",
+    "PM2.5",
+    "PM10",
+    "temperature",
+    "relative humidity"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "14 stations near UNESCO heritage sites, India",
+   "temporal": {
+    "from": "2019",
+    "to": "2020",
+    "resolution": "daily"
+   },
+   "url_or_doi": "https://app.cpcbccr.com/ccr/",
+   "page": 3,
+   "quote": "The daily and annual average air pollutant concentrations (SO2, NO2, O3, PM2.5, and PM10) and meteorological data (temperature and relative humidity) of selected stations during the years 2019 and 2020 were retrieved from Central Pollution Control Board (CPCB) website (https://app.cpcbccr.com/ccr/#/caaqm-dashboard-all/caaqm-landing)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "NASA POWER precipitation",
+   "provider": "NASA POWER",
+   "variables": [
+    "precipitation"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": null
+   },
+   "url_or_doi": "https://power.larc.nasa.gov/data-access-viewer/",
+   "page": 3,
+   "quote": "Precipitation data were retrieved from the National Aeronautics and Space Administration website (https://power.larc.nasa.gov/data-access-viewer/) for the year 2019."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4396744787#c1",
+   "cause": {
+    "label": "winter conditions (biomass and fossil fuel burning, low temperature, calm wind, temperature inversions)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "winter PM10 and NO2 concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 8,
+   "quote": "Higher concentrations of these pollutants in winter are likely due to the elevated levels of biomass and fossil fuel burning, along with lower temperature, calmer wind speed, and temperature inversions, which limit the dispersions of airborne gases and particulates (Singh et al., 2012).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "temperature inversion",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4396744787#c2",
+   "cause": {
+    "label": "precipitation (monsoon)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "particulate concentrations in rainy season",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "rainy season",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 8,
+   "quote": "Lower levels during the rainy season (monsoon) could result from the removal of particulates by precipitation (Bhaskar & Mehta, 2010).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "precipitation amount",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4396744787#c3",
+   "cause": {
+    "label": "air temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 and PM10",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "A negative correlation between PM2.5 and PM10 with temperature highlights the role of varying air temperatures in dispersing pollutants.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W4396744787#c4",
+   "cause": {
+    "label": "air temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "The O3 was positively correlated with AT because O3 is produced by photochemical reactions brought on by absorbing solar radiation (Minoura and Ito, 2010); O3 was negatively correlated with RH because increasing humidity is related to increasing cloud cover and resulting lower solar radiation as well as atmospheric instability (Saini et al., 2014).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4396744787#c5",
+   "cause": {
+    "label": "COVID-19 lockdown restrictions",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi and Mumbai",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 77,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "lockdown (25 Mar-31 Jul 2020) vs pre-lockdown; Mumbai T2 maximum",
+   "region": {
+    "label": "Mumbai",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-25",
+    "to": "2020-07-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "A higher reduction of PM2.5 was noted for Delhi (JN; 76%), Delhi (AM, 61%), Delhi (SF, 65%), and Mumbai T2 (77%).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4396744787#c6",
+   "cause": {
+    "label": "COVID-19 lockdown restrictions",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "NO2",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 82,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "lockdown vs pre-lockdown",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-25",
+    "to": "2020-07-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "Significant reductions of NO2 were observed; by as much as 82% across all selected states, 72% decline in Delhi and 82% in Mumbai (T2).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "nitrogen dioxide"
+  },
+  {
+   "claim_id": "W4396744787#c7",
+   "cause": {
+    "label": "COVID-19 lockdown restrictions",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "ozone",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-03-25",
+    "to": "2020-07-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "O3 is the only air pollutant that increased during the lockdown, although the levels were within the permissible limits.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4396744787#c8",
+   "cause": {
+    "label": "reduced NO2 and increased solar insolation",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "ozone formation during lockdown",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 9,
+   "quote": "The contrasting trends for O3 may be due to more favourable conditions for photochemical reactions due to increased solar insolation and availability of NOx and VOC (Jain and Sharma, 2020).",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "nitrogen dioxide",
+   "effect_term": "ozone"
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "openalex_id": "W4400063957",
+ "doi": "10.1007/s11270-024-07264-5",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Portable air quality instruments (Aeroqual 500 series, IGEREES WP6930S) at 18 Lahore sites",
+   "provider": null,
+   "variables": [
+    "PM10",
+    "PM2.5",
+    "HCHO",
+    "CO2",
+    "H2S",
+    "relative humidity",
+    "temperature",
+    "wind speed"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "18 sites across Lahore",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "spot readings on clear days, summer season (May to August); year not stated"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Instrumental measurements of pollutants (PM10, PM2.5, HCHO, CO2, and H2S) were part of the dual monitoring system, complementing the spider web silk materials for biomonitoring of airborne heavy metals."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4400063957#c1",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration in Lahore",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Lahore",
+    "country_iso3": "PAK",
+    "lat": 31.55,
+    "lon": 74.34
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 12,
+   "quote": "There was a strong positive correlation between PM1.0 and PM10, although PM2.5 also showed a strong negative correlation with relative humidity in the area (p = 0.009) which has been reported by Aslam et al. (2020) in urban areas of Lahore.",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  }
+ ],
+ "note": "Spider-silk heavy-metal biomonitoring; only one weather-PM2.5 statement (itself citing earlier work)."
+}

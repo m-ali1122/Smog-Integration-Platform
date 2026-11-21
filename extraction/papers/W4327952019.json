@@ -1,0 +1,258 @@
+{
+ "openalex_id": "W4327952019",
+ "doi": "10.5194/acp-23-3471-2023",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "ECHAM-HAMMOZ aerosol-climate model",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "aerosol burdens",
+    "radiative forcing"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global, New Delhi",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "We first simulated the global climate with the aerosol–climate model ECHAM-HAMMOZ and corrected the PM2.5 values for the Indian megacity New Delhi."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ECLIPSE V6b emission inventory",
+   "provider": "IIASA",
+   "variables": [
+    "BC",
+    "OC",
+    "SO2 emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "global",
+   "temporal": {
+    "from": "2015",
+    "to": "2030",
+    "resolution": "yearly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "For the anthropogenic aerosol emissions in ECHAM-HAMMOZ, we used the ECLIPSE V6b emission inventory (Stohl et al., 2015; Klimont et al., 2017; IIASA, 2023; Im et al., 2021; AMAP, 2015), which was compiled with the integrated assessment model GAINS (Amann et al., 2011; Klimont et al., 2017)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "ERA5 reanalysis (nudging)",
+   "provider": "ECMWF/Copernicus",
+   "variables": [
+    "wind",
+    "surface pressure"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "global",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "we nudged the wind patterns and surface pressure towards ERA5 reanalysis data (Hersbach et al., 2020; Copernicus Climate Change Service, 2017)"
+  },
+  {
+   "dataset_id": "d4",
+   "name": "New Delhi ground station PM2.5 (DPCC, SAFAR, CPCB, others)",
+   "provider": null,
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "New Delhi, 31 stations",
+   "temporal": {
+    "from": "2017",
+    "to": "2019",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "RF regression was applied to correct the modeled ECHAM-HAMMOZ PM2.5 data to correspond to those measured at 31 ground stations located in the New Delhi capital region."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4327952019#c1",
+   "cause": {
+    "label": "organic carbon emission reductions (maximum feasible reduction scenario)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "corrected PM2.5 concentration in New Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "MITIG_2030 scenario vs present",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2030",
+    "to": "2030"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The corrected PM2.5 concentrations for the year 2030 showed that mitigating anthropogenic aerosols improves local air quality in New Delhi, with organic carbon reductions contributing most to these improvements.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4327952019#c2",
+   "cause": {
+    "label": "anthropogenic organic carbon emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "local PM2.5 concentration in New Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "MITIG_2030 vs PRES",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2030",
+    "to": "2030"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "In the MITIG_2030 simulation, the OC emissions are much smaller than in the PRES simulation, which translates into a smaller local PM2.5 concentration.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4327952019#c3",
+   "cause": {
+    "label": "sulfur emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "non-dust PM2.5 in New Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "CLE_2030 vs PRES",
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2030",
+    "to": "2030"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 10,
+   "quote": "The ECHAM-HAMMOZ non-dust PM2.5 for CLE_2030 is slightly smaller than the PRES non-dust PM2.5. This is most likely due to reductions in sulfur emissions in the New Delhi surroundings (see Table 1), although they are partly compensated by a small increase in the anthropogenic OC emissions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "sulfur dioxide",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4327952019#c4",
+   "cause": {
+    "label": "long-term OC contribution vs sulfate",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "long-term PM2.5 in New Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 10,
+   "quote": "Furthermore, the contribution of sulfate to the long-term PM2.5 in New Delhi is known to be lower than the contribution of OC (Lalchandani et al., 2022), though sulfate might have a more significant role during winter haze periods.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4327952019#c5",
+   "cause": {
+    "label": "black carbon emission reductions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "aerosol radiative forcing over India",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2030",
+    "to": "2030"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "In addition, aerosol emission mitigation also resulted in negative radiative forcing values over most of India. This was mainly due to reductions in absorbing black carbon emissions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "black carbon",
+   "effect_term": null
+  }
+ ]
+}

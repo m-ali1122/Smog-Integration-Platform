@@ -1,0 +1,400 @@
+{
+ "openalex_id": "W2580063688",
+ "doi": "10.1038/srep40735",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "PM25.in hourly PM2.5 (CNEMC official data)",
+   "provider": "China National Environmental Monitoring Center via PM25.in",
+   "variables": [
+    "hourly PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Jing-Jin-Ji cities",
+   "temporal": {
+    "from": "2014-01-08",
+    "to": "2014-12-31",
+    "resolution": "hourly -> daily"
+   },
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "The data of PM2.5 concentration are acquired from the website PM25.in. This website collects official PM2.5 data published by China National Environmental Monitoring Center (CNEMC) and provides hourly air quality information for all monitoring cities."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "China Meteorological Data Sharing Service System",
+   "provider": "China Meteorological Administration",
+   "variables": [
+    "precipitation",
+    "temperature",
+    "wind speed",
+    "humidity",
+    "sunshine duration"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Jing-Jin-Ji cities",
+   "temporal": {
+    "from": "2014-01-01",
+    "to": "2014-12-31",
+    "resolution": "daily"
+   },
+   "url_or_doi": "http://data.cma.cn/",
+   "page": 9,
+   "quote": "The meteorological data for each city are obtained from the China Meteorological Data Sharing Service System (http://data.cma.cn/)s."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2580063688#c1",
+   "cause": {
+    "label": "relative humidity (mean)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration in Beijing (winter)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.738,
+    "unit": "rho (CCM)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter, Beijing",
+   "region": {
+    "label": "Jing-Jin-Ji (Beijing-Tianjin-Hebei)",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2014-01-08",
+    "to": "2014-12-31"
+   },
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "For instance, local meanRHU has a strong influence (ρ = 0.738) on Beijing PM2.5 concentration in winter whilst local PM2.5 concentration has a strong feedback effect (ρ = 0.786) on meanRHU.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2580063688#c2",
+   "cause": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "relative humidity (mean) in Beijing (winter)",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.786,
+    "unit": "rho (CCM)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter, Beijing",
+   "region": {
+    "label": "Jing-Jin-Ji (Beijing-Tianjin-Hebei)",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2014-01-08",
+    "to": "2014-12-31"
+   },
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "For instance, local meanRHU has a strong influence (ρ = 0.738) on Beijing PM2.5 concentration in winter whilst local PM2.5 concentration has a strong feedback effect (ρ = 0.786) on meanRHU.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "PM2.5",
+   "effect_term": "relative humidity"
+  },
+  {
+   "claim_id": "W2580063688#c3",
+   "cause": {
+    "label": "meteorological factors (collectively)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration in winter",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "Jing-Jin-Ji (Beijing-Tianjin-Hebei)",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2014-01-08",
+    "to": "2014-12-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "PM2.5 concentration was the highest in winter and there were more influential meteorological factors on PM2.5 concentration in winter.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2580063688#c4",
+   "cause": {
+    "label": "strong winds",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Jing-Jin-Ji (Beijing-Tianjin-Hebei)",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2014-01-08",
+    "to": "2014-12-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 7,
+   "quote": "On one hand, winds, especially strong winds blow airborne pollutants away and reduce PM2.5 concentration effectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2580063688#c5",
+   "cause": {
+    "label": "PM2.5 concentration (rising quickly)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "wind speed in smog-covered areas",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Jing-Jin-Ji (Beijing-Tianjin-Hebei)",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2014-01-08",
+    "to": "2014-12-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 7,
+   "quote": "On the other hand, high PM2.5 concentration, especially a quickly rising PM2.5 concentration brings the atmospheric environment to a comparatively stable status, which prevents the form of winds and reduces the wind speed in smog-covered areas.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "PM2.5",
+   "effect_term": "wind speed"
+  },
+  {
+   "claim_id": "W2580063688#c6",
+   "cause": {
+    "label": "higher humidity (hygroscopic growth)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "size and mass concentration of PM",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Jing-Jin-Ji (Beijing-Tianjin-Hebei)",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2014-01-08",
+    "to": "2014-12-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 7,
+   "quote": "higher humidity causes more vapors attached to the Particulate Matter (PM) and significantly increases the size and mass concentration of PM, namely the hygroscopic increase and accumulation of PM2.5",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2580063688#c7",
+   "cause": {
+    "label": "longer sunshine duration",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Jing-Jin-Ji (Beijing-Tianjin-Hebei)",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2014-01-08",
+    "to": "2014-12-31"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 7,
+   "quote": "Therefore, longer SSD has a negative influence on PM2.5 concentration.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2580063688#c8",
+   "cause": {
+    "label": "wind (max wind speed)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "relative humidity (mean)",
+    "kind": "met_variable"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.639,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "winter",
+   "region": {
+    "label": "Jing-Jin-Ji (Beijing-Tianjin-Hebei)",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2014-01-08",
+    "to": "2014-12-31"
+   },
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "The correlation coeffienct between maxWIN and meanRHU was −0.639** and the quantitative influence of maxWIN on meanRHU (ρ value) was 0.576. So the wind factor has a strong negative influence on RHU.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": "relative humidity"
+  },
+  {
+   "claim_id": "W2580063688#c9",
+   "cause": {
+    "label": "max wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "sunshine duration",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 0.508,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "winter",
+   "region": {
+    "label": "Jing-Jin-Ji (Beijing-Tianjin-Hebei)",
+    "country_iso3": "CHN",
+    "lat": 39.5,
+    "lon": 116.5
+   },
+   "period": {
+    "from": "2014-01-08",
+    "to": "2014-12-31"
+   },
+   "study_design": "causal_method",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 9,
+   "quote": "The correlation coeffienct between maxWIN and SSD was 0.508** and the quantitative influence of maxWIN on SSD (ρ value) was 0.362. So wind factor has a strong positive influence on SSD.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "wind speed",
+   "effect_term": null
+  }
+ ]
+}

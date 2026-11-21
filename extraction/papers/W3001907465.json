@@ -1,0 +1,269 @@
+{
+ "openalex_id": "W3001907465",
+ "doi": "10.5194/acp-20-14547-2020",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CMIP6 chemistry-aerosol models (historical and SSP scenarios)",
+   "provider": "CMIP6 / ESGF",
+   "variables": [
+    "surface O3",
+    "surface PM2.5"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": null,
+   "temporal": {
+    "from": "1850",
+    "to": "2100",
+    "resolution": "monthly/annual"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Firstly, we conduct an evaluation of the available CMIP6 models against surface observations of O3 and PM2.5."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "GASSP surface PM2.5 database (IMPROVE, EMEP, A-PAD)",
+   "provider": "GASSP",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": null,
+   "temporal": {
+    "from": "2000",
+    "to": "2010",
+    "resolution": "monthly climatology"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Background, non-urban PM2.5 data are compiled in the GASSP database from three major networks: the Interagency Monitoring of Protected Visual En-vironments (IMPROVE) network in North America, the European Monitoring and Evaluation Programme (EMEP), and Asia-Pacific Aerosol Database (A-PAD)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "TOAR surface O3 database",
+   "provider": "TOAR",
+   "variables": [
+    "surface O3"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": null,
+   "temporal": {
+    "from": "2005",
+    "to": "2014",
+    "resolution": "monthly climatology"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Surface O3 observations are obtained from the database of the Tropospheric Ozone Assessment Report (TOAR; Schultz et al., 2017)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3001907465#c1",
+   "cause": {
+    "label": "anthropogenic precursor emissions (historical increase)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface O3 and PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "1850",
+    "to": "2014"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Over the historical period (1850–2014) large increases in both surface O3 and PM2.5 are simulated by the CMIP6 models across all regions, particularly over the mid to late 20th century, when anthropogenic emissions increase markedly.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3001907465#c2",
+   "cause": {
+    "label": "strong air quality and climate mitigation (ssp126) emission reductions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual mean surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 12,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "ssp126, up to 2100",
+   "region": null,
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "In future scenarios containing strong air quality and climate mitigation measures (ssp126), annual mean concentrations of air pollutants are substantially reduced across all regions by up to 15 ppb for O3 and 12 µgm−3 for PM2.5.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3001907465#c3",
+   "cause": {
+    "label": "increases in aerosol and aerosol precursor emissions (ssp370)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "South Asia surface PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 7.3,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "ssp370, by 2050",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2050"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 19,
+   "quote": "For the weak climate and air pollutant mitigation scenario ssp370, increases in annual mean surface PM2.5 are predicted across South Asia (7.3 ± 4.1 µgm−3 by 2050 and 3.1±3.1 µgm−3 by 2100), South East Asia (2.7±4.7 µgm−3 by 2100), Southern Africa (1.6 ± 3.7 µgm−3 by 2100), Central America (2.8 ± 3.2 µgm−3 by 2100) and South America (2.9 ± 3.6 µgm−3 by 2100).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3001907465#c4",
+   "cause": {
+    "label": "SLCF emission cuts (ssp370-lowNTCF)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 in East and South Asia",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 5.3,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "ssp370-lowNTCF, by 2050",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 20,
+   "quote": "However, substantial reductions in PM2.5 concentrations of 5.6 ± 2.0 µgm−3 and 5.3 ± 2.1 µgm−3 below 2005–2014 values are achieved by 2050 across East and South Asia, respectively, by implementing these measures.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3001907465#c5",
+   "cause": {
+    "label": "surface air temperature",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface PM2.5 (CESM2-WACCM)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "CESM2-WACCM only (not in other models)",
+   "region": {
+    "label": "East Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 22,
+   "quote": "Positive correlations are shown for CESM2-WACCM between surface PM2.5 and emissions of BVOC as well as between surface PM2.5 and temperature (Fig. 16), which are not present in other models and could explain the differences between this model and others across East Asia.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W3001907465#c6",
+   "cause": {
+    "label": "temperature, CH4 and BVOCs",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface O3 increases",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "ssp370",
+   "region": null,
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 19,
+   "quote": "In addition, there are positive correlations between the other variables (temperature, CH4 and BVOCs) for most CMIP6 models, indicating that changes in climate and global CH4 abundances are also important drivers of surface O3 increases over these regions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "air temperature",
+   "effect_term": "ozone"
+  }
+ ]
+}

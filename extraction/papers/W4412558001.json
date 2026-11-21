@@ -1,0 +1,241 @@
+{
+ "openalex_id": "W4412558001",
+ "doi": "10.1038/s41612-025-01150-5",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "EMEP MSC-W rv4.36 global ACTM driven by WRF v4.2.2",
+   "provider": "EMEP MSC-W",
+   "variables": [
+    "PM2.5",
+    "NH4NO3",
+    "OH",
+    "HO2",
+    "NOx",
+    "NH3"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global, 1x1 degree",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": "annual mean (hourly output)"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "Simulations for 2018 and 2019 were conducted using the global version of the European Monitoring and Evaluation Programme Meteorological Synthesizing Centre — West (EMEP MSC-W) rv4.36 Eulerian ACTM28."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "HTAP v2 anthropogenic emissions (2010)",
+   "provider": "TF HTAP",
+   "variables": [
+    "anthropogenic emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Anthropogenic emissions were taken from the Task Force on Hemi- spheric Transport of Air Pollution (HTAP) v2 inventory for 2010 (regrid- ded to 1° × 1° resolution)31,32, which were the most recently available at the time of this work."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4412558001#c1",
+   "cause": {
+    "label": "global biomass burning emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual mean ammonium nitrate (NH4NO3) in densely populated regions",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Simulations with the EMEP MSC-W WRF atmospheric chemistry transport model reveal that global biomass burning emissions lead to elevated annual mean ammonium nitrate (NH4NO3) concentrations in densely populated regions where biomass burning mostly does not occur.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4412558001#c2",
+   "cause": {
+    "label": "biomass burning emissions (NH4NO3 conditional on BB)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual mean PM2.5 conditional on biomass burning (NH4NO3 share)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 29,
+    "unit": "% share of BB-conditional PM2.5",
+    "ci_low": 29,
+    "ci_high": 51,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "These regions include eastern USA, northwestern Europe, the Indo-Gangetic Plain and eastern China, where NH4NO3 conditional on biomass burning emissions constitutes between 29% and 51% of the annual mean PM2.5 conditional on biomass burning emissions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4412558001#c3",
+   "cause": {
+    "label": "biomass burning emissions of CO, NOx and VOCs (HOx perturbation)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "oxidation of anthropogenic NOx to HNO3 and local secondary NH4NO3",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "Biomass burning emissions of CO, NOx (NO and NO2) and volatile organic compounds perturb the HOx (OH and HO2) cycle globally, such that there is increased oxidation of anthropogenic NOx to HNO3. This results in additional contributions to local-scale secondary NH4NO3 in areas with high emissions of anthropogenic NOx and NH3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4412558001#c4",
+   "cause": {
+    "label": "biomass burning teleconnection via oxidants",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "contribution of biomass burning emissions to long-term PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "These teleconnections increase, by up to a factor of two, the contribution of biomass burning emissions to long-term PM2.5 concentrations, which measurements alone cannot identify as an impact of biomass burning activity.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4412558001#c5",
+   "cause": {
+    "label": "pyrogenic CO",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "surface OH concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 3,
+   "quote": "The decreases in OH surface concentrations due to BB are largely explained by the impact of pyrogenic CO on OH shown in Fig. 3c, in which pyrogenic CO converts OH to HO2 via Reaction (1).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "carbon monoxide",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4412558001#c6",
+   "cause": {
+    "label": "biomass burning emissions (HOx increase)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "oxidation of anthropogenic NOx to HNO3 and NH4NO3 in regions A-D",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 4,
+   "quote": "In these areas, the increased HOx brought about by BB emissions (Fig. 4a) enhances the oxidation of anthropogenic NOx to HNO3, which, through its equilibrium with NH3 (Reaction (5)), yields the increased concentrations of NH4NO3 shown in Fig. 2d.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": null
+  }
+ ]
+}

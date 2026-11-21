@@ -1,0 +1,483 @@
+{
+ "openalex_id": "W4210907904",
+ "doi": "10.1038/s41598-022-06043-8",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "MODIS MCD14DL active fire (Aqua+Terra, C6)",
+   "provider": "NASA LANCE FIRMS",
+   "variables": [
+    "active fire locations"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Punjab, Haryana",
+   "temporal": {
+    "from": "2002",
+    "to": "2020",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "MODIS Thermal Anomalies/Fire locations—Collection 6 daily data of Aqua and Terra combined (MCD14DL) (distributed by LANCE FIRMS) having spatial resolution of 1 km x 1 km and a swath of 1200 km is used."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MODIS Level-2 3 km AOD (MOD04_3k / MYD04_3k)",
+   "provider": "NASA LAADS",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "NCR / Punjab / Haryana",
+   "temporal": {
+    "from": "2002",
+    "to": "2020",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "Daily Level-2, Collection-6 data (https://ladsweb.modaps.eosdis.nasa.gov/) MODIS/Aqua (MOD04_3k) and MODIS/Terra (MYD04_3k) AOD with a spatial resolution of 3 km and swath resolution approximately 2330 km wide was used to study the aerosol distribution in the region."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CPCB ground PM2.5 (NCR stations)",
+   "provider": "Central Pollution Control Board, India",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "19 stations in NCR",
+   "temporal": {
+    "from": "2010",
+    "to": "2020",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "For analyzing the effect of SB on particulate concentration (PM2.5) over NCR, the quality assured ground PM2.5 continuous data available for more than 4 years was considered"
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CALIPSO Level 2 aerosol subtype v4.10",
+   "provider": "NASA",
+   "variables": [
+    "aerosol subtype",
+    "vertical extent"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "In this study, CALIPSO Level 2 product (version 4.10) on Aerosol subtype is used to identify the smoke aerosols position and its vertical extent along the overpass path."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "CAMS reanalysis surface winds",
+   "provider": "ECMWF CAMS",
+   "variables": [
+    "10 m u and v wind"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "0.25 deg",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "The CAMS reanalysis data is used for estimating the surface winds (10 m) during PrM and PoM."
+  },
+  {
+   "dataset_id": "d6",
+   "name": "GRACE RL06 Level 3 terrestrial water storage",
+   "provider": "NASA JPL",
+   "variables": [
+    "terrestrial water storage"
+   ],
+   "kind": "satellite",
+   "source_group": "other",
+   "spatial": "Punjab, Haryana",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "Gravity Recovery and Climate Experiment (GRACE), dataset of RL06, Level 3 GRACE SH"
+  },
+  {
+   "dataset_id": "d7",
+   "name": "CHIRPS precipitation (SPI)",
+   "provider": "CHG UCSB",
+   "variables": [
+    "precipitation",
+    "SPI"
+   ],
+   "kind": "satellite",
+   "source_group": "weather",
+   "spatial": "Punjab, Haryana",
+   "temporal": {
+    "from": "2002",
+    "to": "2017",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The average SPI values were calculated using CHIRPS data for Punjab and Haryana region during 2002–2017 period"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4210907904#c1",
+   "cause": {
+    "label": "stubble burning fires in November (post-2010 era)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "PM2.5 and AOD over NCR",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 23,
+    "unit": "%",
+    "ci_low": 23,
+    "ci_high": 26,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon burning season (PoSB50), post-2010 vs baseline",
+   "region": {
+    "label": "National Capital Region, India",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2002",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "In the Post-2010 era, NCR witnessed a sharp increase of ~ 23–26% in PM2.5 concentration and 4–6% in AOD during above PoSB50 while nominal increase of 8–10% in PM2.5 and 2–3% in AOD during PrSB20 over NCR region (from the baseline of background values i.e., NSB period).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4210907904#c2",
+   "cause": {
+    "label": "stubble burning emissions in Punjab and Haryana (transported plume)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "AOD peak over NCR",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": {
+    "value": "4–6",
+    "unit": "days",
+    "quote_supports": true
+   },
+   "magnitude": null,
+   "condition": "post-monsoon",
+   "region": {
+    "label": "National Capital Region, India",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2002",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "Similarly, during PoMSB pre-2010 era AOD peaks over Punjab & Haryana around 294 JD and takes to peak over NCR around 300 JD while post-2010 era witnesses around 305 and 311 JD respectively (Fig. 5b) indicating AOD plume reaches NCR with a time lag of 4–6 days as emitted from the hotspot region.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W4210907904#c3",
+   "cause": {
+    "label": "groundwater preservation acts (delayed paddy transplanting and harvest)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "stubble burning fire occurrences and particulate matter pollution",
+    "kind": "emission_source"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Punjab and Haryana",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2002",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Post policy implementation has led to shift and shrinking of harvest window with increased occurrences in SB fires which also increase associated particulate matter pollution over North India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "particulate matter"
+  },
+  {
+   "claim_id": "W4210907904#c4",
+   "cause": {
+    "label": "low boundary layer, low wind speed and local meteorology",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "trapping of transported pollutants over NCR",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-monsoon",
+   "region": {
+    "label": "National Capital Region, India",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2002",
+    "to": "2020"
+   },
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 5,
+   "quote": "These north westerly winds transport the pollutants to NCR and get trapped owing to low boundary layer (< 500 m), low wind speed and direction, relative humidity and local meteorology which also prevents vertical mixing of pollutants25,26.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4210907904#c5",
+   "cause": {
+    "label": "synoptic low and steady winds, low boundary layer, favorable wind direction and stable atmosphere",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "NCR air quality",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "National Capital Region, India",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2002",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "The analysis shows that NCR air quality is not only affected from stubble burning but also a combined effect of synoptic low and steady winds, low boundary layer, favorable wind direction and stable atmosphere.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d5"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4210907904#c6",
+   "cause": {
+    "label": "northwesterly transport from the stubble burning hotspot region",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "pollutants and aerosols reaching Delhi and NCR",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 70,
+    "unit": "% of air mass clusters",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon",
+   "region": {
+    "label": "National Capital Region, India",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2002",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "In PoMSB around 70% of air mass clusters from hotspot region are arriving at receptor site (New Delhi), 20% from IGP, 5% from oceanic (Fig. 6a right). This clearly establishes the analysis that most of the pollutants and aerosols reaching Delhi and NCR originate from the hotspot SB region.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4210907904#c7",
+   "cause": {
+    "label": "Diwali fireworks",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "PM2.5 in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 32,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "Diwali +/- 2 days",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2016",
+    "to": "2020"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "The analysis reveals that the average contribution of Diwali adds 32 µgm−3 to PM2.5 of days which is similar to findings that two days of Diwali (during 2013–2017) adds 40 µgm−3 to PM2.5",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4210907904#c8",
+   "cause": {
+    "label": "reduction in stubble burning fires (2016-2019 vs 2011-2015)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "average PM2.5 over NCR",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 5.1,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "National Capital Region, India",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2011",
+    "to": "2019"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "The impact of this reduction in SB fires during the last 4 years (2016–2019) is clearly evident in reduction in average PM2.5 concentration over Punjab, NCR and Delhi by 9.3%, 5.1% and 7.9% respectively (compared to 2011–2015).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4210907904#c9",
+   "cause": {
+    "label": "external advection and upwind region (stubble burning period)",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "PM2.5 concentration in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 50,
+    "unit": "%",
+    "ci_low": 50,
+    "ci_high": 75,
+    "metric": "percent"
+   },
+   "condition": "stubble burning period",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "external advection and about 50–75% PM2.5 concentration is contributed during the SB period from the upwind region15.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "openalex_id": "W2142288121",
+ "doi": "10.5194/acp-15-11653-2015",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CALIPSO Level 1/Level 2 (VFM, 5 km aerosol profile)",
+   "provider": "NASA / CNES",
+   "variables": [
+    "backscatter",
+    "depolarization ratio",
+    "dust extinction",
+    "aerosol subtype"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "global",
+   "temporal": {
+    "from": "2007-01",
+    "to": "2010-12",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "This study uses Level 1 backscatter, depolarization ratio, and color ratio profiles along with the Level 2 Vertical Feature Mask (VFM) products and 5 km Aerosol Profile Products."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MODIS MCD12C1 land cover (Collection 5.1, 2011)",
+   "provider": null,
+   "variables": [
+    "land cover type"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "global, 0.05 deg",
+   "temporal": {
+    "from": "2011",
+    "to": "2011",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The Collection 5.1 MODIS global land cover type product (MCD12C1) from 2011 is used in this study to provide anthropogenic dust source types."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GRUMP v1",
+   "provider": null,
+   "variables": [
+    "urban extent"
+   ],
+   "kind": "other",
+   "source_group": "other",
+   "spatial": "global",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Because urban environments can also be sources of anthropogenic dust, we get information about the extent of urban areas from the Global Rural–Urban Mapping Project (GRUMP) v1 (Schneider et al., 2010) data set."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "CRU Global Climate Dataset (precipitation)",
+   "provider": "University of East Anglia CRU",
+   "variables": [
+    "monthly precipitation climatology"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "global land, 0.5 deg",
+   "temporal": {
+    "from": "1961",
+    "to": "1990",
+    "resolution": "monthly climatology"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "The University of East Anglia Climate Research Unit (CRU) Global Climate Dataset provides the monthly mean precipitation climatologies for global land areas, excluding Antarctica (New et al., 1999), which is used in this study."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2142288121#c1",
+   "cause": {
+    "label": "human activity (agriculture, industry, transport, overgrazing)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "global continental dust load",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 25,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "global continents",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2007",
+    "to": "2010"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Results reveal that local anthropogenic dust aerosol due to human activity, such as agriculture, industrial activity, transportation, and overgrazing, accounts for about 25 % of the global continental dust load.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "dust"
+  },
+  {
+   "claim_id": "W2142288121#c2",
+   "cause": {
+    "label": "anthropogenic dust sources (human activity)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "regional dust column burden in India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 76.1,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2007",
+    "to": "2010"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 9,
+   "quote": "The anthropogenic dust contributions to regional emissions from eastern China and India are 91.8 and 76.1 %, respectively, followed by North America, with 73.9 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "dust"
+  },
+  {
+   "claim_id": "W2142288121#c3",
+   "cause": {
+    "label": "anthropogenic dust sources (human activity)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "regional dust column burden in eastern China",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 91.8,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "eastern China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2007",
+    "to": "2010"
+   },
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 9,
+   "quote": "The anthropogenic dust contributions to regional emissions from eastern China and India are 91.8 and 76.1 %, respectively, followed by North America, with 73.9 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": "dust"
+  }
+ ]
+}

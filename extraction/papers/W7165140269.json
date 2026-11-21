@@ -1,0 +1,273 @@
+{
+ "openalex_id": "W7165140269",
+ "doi": "10.1007/s43621-026-03817-2",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Pakistan Bureau of Statistics CPI, SPI, unemployment",
+   "provider": "Pakistan Bureau of Statistics",
+   "variables": [
+    "CPI",
+    "SPI",
+    "unemployment rate"
+   ],
+   "kind": "other",
+   "source_group": "other",
+   "spatial": "Pakistan",
+   "temporal": {
+    "from": "2015",
+    "to": "2024",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Socioeconomic data like the CPI, SPI, and unemployment rates have been acquired by the Pakistan Bureau of Statistics, and monthly mobility data has been gathered and sorted via Google-based COVID-19 Community Mobility Reports."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Google COVID-19 Community Mobility Reports",
+   "provider": "Google",
+   "variables": [
+    "mobility"
+   ],
+   "kind": "other",
+   "source_group": "other",
+   "spatial": "Pakistan",
+   "temporal": {
+    "from": "2020",
+    "to": "2024",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "Socioeconomic data like the CPI, SPI, and unemployment rates have been acquired by the Pakistan Bureau of Statistics, and monthly mobility data has been gathered and sorted via Google-based COVID-19 Community Mobility Reports."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "AQI, PM2.5, PM10 daily values (Pak-EPA / Punjab EPD / WHO sources)",
+   "provider": "Pak-EPA, Punjab EPD (as listed in sources)",
+   "variables": [
+    "AQI",
+    "PM2.5",
+    "PM10"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "Pakistan (Lahore, Karachi)",
+   "temporal": {
+    "from": "2015",
+    "to": "2024",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "The daily values of air quality have been refined to eliminate any outliers that reflect the malfunction of measuring equipment, and the gaps that contain three or fewer days were interpolated, whereas longer gaps are neglected while calculating the monthly averages."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W7165140269#c1",
+   "cause": {
+    "label": "mobility restrictions",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "air pollution during smog months",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": {
+    "value": -0.16,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "smog months (October-January)",
+   "region": {
+    "label": "Pakistan",
+    "country_iso3": "PAK",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 26,
+   "quote": "The correlation analysis demonstrated that the relationship between restrictions in mobility and level of air pollution during smog months could not be determined as significant (Pearson r = – 0.16, p > 0.05), whereas the negative relationship between mobility restrictions and level of air pollution outside the period of smog has been proven to be statistically significant (Pearson r = –0.47, p < 0.05).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7165140269#c2",
+   "cause": {
+    "label": "mobility restrictions",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "air pollution outside the smog period",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": -0.47,
+    "unit": "r",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "r"
+   },
+   "condition": "non-smog months",
+   "region": {
+    "label": "Pakistan",
+    "country_iso3": "PAK",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 26,
+   "quote": "The correlation analysis demonstrated that the relationship between restrictions in mobility and level of air pollution during smog months could not be determined as significant (Pearson r = – 0.16, p > 0.05), whereas the negative relationship between mobility restrictions and level of air pollution outside the period of smog has been proven to be statistically significant (Pearson r = –0.47, p < 0.05).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7165140269#c3",
+   "cause": {
+    "label": "COVID-19 lockdown (April-June 2020)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "April mean PM2.5 in major cities",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "April 2020 lockdown",
+   "region": {
+    "label": "Lahore and Karachi",
+    "country_iso3": "PAK",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020-04",
+    "to": "2020-06"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 25,
+   "quote": "In severe lockdown periods (April to June 2020), the average AQI levels in the key urban clusters, including Lahore and Karachi, dropped to between 80 and 110 (moderate), whereas levels as shown in a typical April in the past had been above 150 (unhealthy). April mean PM2.5 values were about 50–65 µg/m3, a decrease of more than 40 percent relative to April 2019–2021 means.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W7165140269#c4",
+   "cause": {
+    "label": "local emission sources (industrial activity, vehicular traffic exhaust, agricultural waste burning)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "smog-season pollution rebound above pre-pandemic levels",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "smog months",
+   "region": {
+    "label": "Pakistan",
+    "country_iso3": "PAK",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2021",
+    "to": "2023"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0006185",
+   "page": 27,
+   "quote": "The rebound in pollution levels in post-COVID years (2021–2023) in some of these instances has been above the pre-pandemic levels in terms of pollution during smog months, indicating the continued dominance of local emission sources, e.g., industrial activity, vehicular traffic exhaust, and agricultural waste burning residue.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W7165140269#c5",
+   "cause": {
+    "label": "consumer price index (inflation)",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "AQI",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 23.5,
+    "unit": "% of AQI variance (R2)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Pakistan",
+    "country_iso3": "PAK",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2020",
+    "to": "2024"
+   },
+   "study_design": "statistical_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 19,
+   "quote": "The descriptive R2 values indicate that CPI accounts for approximately 23.5% of the variation in AQI, while SPI explains about 29.1%, suggesting that SPI shows a slightly stronger association with air quality compared to CPI.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

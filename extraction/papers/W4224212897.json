@@ -1,0 +1,95 @@
+{
+ "openalex_id": "W4224212897",
+ "doi": "10.1016/j.hazadv.2022.100078",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "CPCB CAAQMS 15-minute data",
+   "provider": "Central Pollution Control Board (CPCB)",
+   "variables": [
+    "PM2.5",
+    "NO2",
+    "ozone"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "22 Indian cities",
+   "temporal": {
+    "from": "2019-01-01",
+    "to": "2020-05-31",
+    "resolution": "15-minute"
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "This has analysed over 23 million data points recorded by 116 air quality monitoring stations or about 50 per cent of the existing network under the Continuous Ambient Air Quality Monitoring System (CAAQMS) of CPCB."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4224212897#c1",
+   "cause": {
+    "label": "NO2 (NOx) level",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "ozone build-up",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "Indian cities during 2020 lockdown",
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 2,
+   "quote": "Ozone is low in high NO2 areas and high in low NO2 areas. This reflects the complex chemistry.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "nitrogen dioxide",
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4224212897#c2",
+   "cause": {
+    "label": "NOx",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "ozone removal (ozone build-up in high-NOx areas)",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 2,
+   "quote": "Therefore, even though ozone is formed in high NOx areas with other gases present, it does not build up.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  }
+ ]
+}

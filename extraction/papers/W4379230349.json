@@ -1,0 +1,387 @@
+{
+ "openalex_id": "W4379230349",
+ "doi": "10.5194/acp-23-6083-2023",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "EMEP MSC-W chemistry transport model rv4.34 with WRF meteorology",
+   "provider": "EMEP MSC-W",
+   "variables": [
+    "NH3",
+    "NOx",
+    "SO2",
+    "PM2.5",
+    "NH4+",
+    "NO3-",
+    "SO4 2-"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global, 1 deg x 1 deg",
+   "temporal": {
+    "from": "2015",
+    "to": "2015",
+    "resolution": "annual mean"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We used the EMEP MSC-W (European Monitoring and Evaluation Programme Meteorological Synthesizing Centre – West) ACTM to simulate the global domain based on global emissions and meteorology in 2015, which enables a regional comparison to be conducted with inherently consistent simulations."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ECLIPSE V6 emission inventory (2015 baseline)",
+   "provider": "IIASA ECLIPSE",
+   "variables": [
+    "NH3",
+    "NOx",
+    "SOx",
+    "primary PM2.5"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "2015",
+    "to": "2015",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "Baseline emissions for 2015 were from the ECLIPSE V6 (Evaluating the Climate and Air Quality Impacts of Short-Lived Pollutants) inventory,"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4379230349#c1",
+   "cause": {
+    "label": "40 % reduction in NH3 emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "SO2 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 16,
+    "unit": "%",
+    "ci_low": 10,
+    "ci_high": 16,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "East Asia, South Asia, North America, Euro_Medi",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 23,
+   "quote": "A 40 % reduction in NH3 emissions increases SO2 concentrations in East Asia by 16 %, in South Asia and North America by 14 %, and in Euro_Medi by 10 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "sulfur dioxide"
+  },
+  {
+   "claim_id": "W4379230349#c2",
+   "cause": {
+    "label": "40 % reduction in NOx emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "NOx concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 45,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "East Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 23,
+   "quote": "In East Asia, NOx concentrations are very effectively decreased (by 45 %) with 40 % NOx emissions reductions, but they are less effectively decreased in Euro_Medi (38 %) and North America (36 %), and to the least extent in South Asia (22 %).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4379230349#c3",
+   "cause": {
+    "label": "40 % reduction in NOx emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "ozone levels",
+    "kind": "pollutant"
+   },
+   "direction": "mixed",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "East Asia, Euro_Medi, South Asia, North America",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 23,
+   "quote": "NOx emissions reductions increase O3 levels in East Asia (and also, but by less, in Euro_Medi) but decrease O3 levels in South Asia (and also, but by less, in North America), which causes an enhanced NOx and SOx oxidation in former regions but a decreased one in latter regions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "ozone"
+  },
+  {
+   "claim_id": "W4379230349#c4",
+   "cause": {
+    "label": "40 % reduction in SOx emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "total NH3 deposition",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 12,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "East Asia, South Asia, North America, Euro_Medi",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "whilst the disbenefit is that it yields a ∼12 % increase in total NH3 deposition in the four regions, which further threatens ecosystem diversity.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4379230349#c5",
+   "cause": {
+    "label": "40 % reduction in SOx emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "regionally averaged PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 10,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 12,
+   "quote": "The decreases in regionally averaged PM2.5 concentrations in South Asia in response to 40 % reductions in emissions of individual precursors are in the order of 10 % for SOx, 3 % for NOx, and 1 % for NH3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4379230349#c6",
+   "cause": {
+    "label": "40 % reduction in NH3 emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "regionally averaged PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 1,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "South Asia is ammonia rich",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 12,
+   "quote": "The decreases in regionally averaged PM2.5 concentrations in South Asia in response to 40 % reductions in emissions of individual precursors are in the order of 10 % for SOx, 3 % for NOx, and 1 % for NH3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4379230349#c7",
+   "cause": {
+    "label": "40 % reduction in NOx emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "maximum PM2.5 decrease over southern China",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 12,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "southern China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 12,
+   "quote": "A 40 % reduction in NOx emissions yields a maximum decrease in PM2.5 of 11.5 µg m−3 (12 %) over southern China, while 40 % reductions in NH3 and SOx yield slightly smaller maximum PM2.5 decreases of 8.51 µg m−3 (10 %) and 8.78 µg m−3 (9 %), respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4379230349#c8",
+   "cause": {
+    "label": "40 % reduction in individual precursors (NH3, NOx, SOx) in East Asia",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "regionally averaged PM2.5 concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 8,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "East Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2015",
+    "to": "2015"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 12,
+   "quote": "The regional average sensitivities of PM2.5 concentrations in East Asia to 40 % reductions in individual precursors are ∼8 % (Fig. 10).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

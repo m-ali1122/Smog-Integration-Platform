@@ -1,0 +1,299 @@
+{
+ "openalex_id": "W4383498115",
+ "doi": "10.1021/acs.est.2c07641",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_1)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "GEOS-Chem High Performance (GCHP) stretched-grid simulations with MERRA-2 meteorology",
+   "provider": "NASA GMAO / GEOS-Chem community",
+   "variables": [
+    "sector- and fuel-specific PM2.5 contributions",
+    "PM2.5 composition"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "South Asia (stretched grid)",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We conducted these simulations using the GEOS MERRA-2 meteorology36 for the year 2019 at a cubed sphere resolution of C60 and stretch factor of 3.0 to obtain a horizontal resolution of about"
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CEDS_GBD-MAPS emission inventory scaled to 2019 with CEDS v2021-04_2150",
+   "provider": "CEDS / GBD-MAPS",
+   "variables": [
+    "emissions by 11 sectors and 5 fuel categories"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "India and surrounding region (0.5 deg)",
+   "temporal": {
+    "from": "2017",
+    "to": "2019",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We scale the CEDSGBD‑MAPS inventory to 2019 using the recent CEDS v2021-04_2150 inventory."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "Hybrid satellite-derived PM2.5 exposure estimates (2019)",
+   "provider": "van Donkelaar et al.",
+   "variables": [
+    "annual PM2.5"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "South Asia",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": "annual"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "We use a recently developed hybrid satellite-derived (hereafter satellite-derived) PM2.5 data set2 for 2019, which"
+  },
+  {
+   "dataset_id": "d4",
+   "name": "OpenAQ ground PM2.5 monitors (467 sites)",
+   "provider": "OpenAQ",
+   "variables": [
+    "annual mean PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "India and surrounding region",
+   "temporal": {
+    "from": "2019",
+    "to": "2019",
+    "resolution": "annual"
+   },
+   "url_or_doi": "https://openaq.org",
+   "page": 4,
+   "quote": "We leverage the growth in available ground-based PM2.5 measurements and data by obtaining annual mean PM2.5 concentrations at 467 sites in India and surrounding region for years 2019 from a monitor-specific version OpenAQ Database55 (https://openaq.org/#/projects?page=1)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4383498115#c1",
+   "cause": {
+    "label": "residential combustion",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "population-weighted annual PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 28,
+    "unit": "% of PWM PM2.5",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "Residential combustion stands out as the leading contributor (28%) to the total annual PWM PM2.5 for the region with large contributions from the IGP.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4383498115#c2",
+   "cause": {
+    "label": "biofuel burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "population-weighted annual PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 31,
+    "unit": "% of PWM PM2.5",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "Biofuel has the highest contribution responsible for 31% of the total PWM PM2.5 in South Asia.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4383498115#c3",
+   "cause": {
+    "label": "wind-blown dust",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual PM2.5 in Pakistan and western India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 8,
+    "unit": "% of PWM PM2.5 (other sources)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Pakistan and western India",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 5,
+   "quote": "Other sources (8%) are strongly influenced by wind-blown dust in most parts of Pakistan and western India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "dust",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W4383498115#c4",
+   "cause": {
+    "label": "100% reduction of residential combustion emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "organic aerosol and black carbon mass",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 9.5,
+    "unit": "ug/m3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "sensitivity simulation, 100% sector reduction",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "Reductions in residential combustion emissions result in the largest reductions in primary (9.5 μg/m3) and secondary (5.8 μg/m3) organic aerosol (SOA) and black carbon (2.5 μg/m3) mass.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4383498115#c5",
+   "cause": {
+    "label": "agricultural emissions reduction",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "aerosol nitrate and ammonium",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": {
+    "value": 2.7,
+    "unit": "ug/m3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "sensitivity simulation, 100% sector reduction",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2019",
+    "to": "2019"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 6,
+   "quote": "Mitigating agricultural emissions mostly reduces aerosol nitrate (2.7 μg/m3) and ammonium (1.6 μg/m3).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

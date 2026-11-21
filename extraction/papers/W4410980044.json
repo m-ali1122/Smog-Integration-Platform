@@ -1,0 +1,246 @@
+{
+ "openalex_id": "W4410980044",
+ "doi": "10.1016/j.envint.2025.109583",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave1_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "PM2.5 filter samples with EESI-TOF analysis (Delhi IITD, Kanpur IITK)",
+   "provider": null,
+   "variables": [
+    "PM2.5 filter OA composition"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Delhi, Kanpur",
+   "temporal": {
+    "from": null,
+    "to": null,
+    "resolution": "12-24 h filters every 4-5 days over one year"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "A total of 275 ambient PM2.5 samples were collected from both sites approximately every 4–5 days, covering an entire year as illustrated in Fig."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "CPCB online PM2.5",
+   "provider": "Central Pollution Control Board",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": "https://cpcb.nic.in/",
+   "page": 4,
+   "quote": "In addition, online PM2.5 concentrations paired with the sampling sites were retrieved from the Central Pollution Control Board in India (https://cpcb.nic.in/, last accessed on May 9, 2025)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "NCEP FNL meteorological data (FLEXPART driver)",
+   "provider": "NCEP",
+   "variables": [
+    "meteorological fields"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": "https://rda.ucar.edu/datasets/ds083-2/",
+   "page": 5,
+   "quote": "Meteorological data driving the FLEXPART model were derived from NCEP FNL operational model (https://rda.ucar.edu/datasets/ds083-2/, last accessed on May 9, 2025) with a 6-h interval and 1◦× 1◦resolution."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "VIIRS active fires (VNF)",
+   "provider": "Colorado School of Mines EOG",
+   "variables": [
+    "active fires"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": "https://eogdata.mines.edu/products/vnf/",
+   "page": 9,
+   "quote": "Geographical origin of air masses arriving in Kanpur displayed as the footprint layer of accumulated 72-hour FLEXPART backward retroplumes during three intensive fire periods, overlaid by the Visible Infrared Imaging Radiometer Suite active fires (https://eogdata.mines.edu/products/vnf/, last accessed on May 9, 2025) and topographic shading for terrain visualization (http://www.naturalearthdata.com, last accessed on May 9, 2025)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4410980044#c1",
+   "cause": {
+    "label": "transported agricultural (rice residue) fires from Punjab",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "agricultural fire organic aerosol (AgrOA) in Delhi and Kanpur",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 40,
+    "unit": "ug m-3",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "late October to mid-November",
+   "region": {
+    "label": "Delhi and Kanpur, Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Specifically, AgrOA concentration peaks occurred for both cities from late October to mid-November with maximum contributions to OA exceeding 40 μg m−3.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4410980044#c2",
+   "cause": {
+    "label": "agricultural fire OA (AgrOA)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "organic aerosol in Kanpur, post-monsoon",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 43,
+    "unit": "% of OA",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Kanpur",
+    "country_iso3": "IND",
+    "lat": 26.45,
+    "lon": 80.33
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 11,
+   "quote": "In Kanpur, AgrOA contributed almost half of OA, with an average contribution 26.5 μg m−3 (43 % of OA).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4410980044#c3",
+   "cause": {
+    "label": "northwesterly winds",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "transport of Punjab fire plumes to Kanpur",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "third intensive fire period (post-monsoon)",
+   "region": {
+    "label": "Delhi and Kanpur, Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "Interestingly, only the third burning period showed the clearest impacts, as prevailing northwesterly winds transported pollution plumes primarily from Punjab, where intense fires occurred.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d3",
+    "d4",
+    "d1"
+   ],
+   "cause_term": "wind direction",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4410980044#c4",
+   "cause": {
+    "label": "weak surface winds, minimal rainfall and low planetary boundary layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "wintertime biomass burning OA concentration",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter (Dec-Feb)",
+   "region": {
+    "label": "Delhi and Kanpur, Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 6,
+   "quote": "Such wintertime concentration enhancements were likely caused by a combination of increased residential heating demand and meteorological conditions that hindered ventilation (Table S3), such as weak surface winds, minimal rainfall, and low planetary boundary layer, which are common in North India during winter (Pawar and Sinha, 2022; Garsa et al., 2023).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "aerosol"
+  },
+  {
+   "claim_id": "W4410980044#c5",
+   "cause": {
+    "label": "favorable meteorology for rice stubble burning impact",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "rice stubble burning impact relative to wheat",
+    "kind": "other"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi and Kanpur, Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 9,
+   "quote": "This finding, consistent with previous studies (Kaskaoutis et al., 2014; Ravindra et al., 2021; Lan et al., 2022; Montes et al., 2022), highlights that the rice stubble burning exerted a greater impact than wheat in the region, related to favorable meteorology.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "openalex_id": "W4406469103",
+ "doi": "10.1175/bams-d-24-0194.1",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_3)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "DM-Chem1.0 (Delhi Model with Chemistry and aerosol)",
+   "provider": "NCMRWF",
+   "variables": [
+    "visibility",
+    "PM2.5",
+    "fog"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "Delhi",
+   "temporal": {
+    "from": "2023-01-01",
+    "to": "2023-01-31",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 1,
+   "quote": "Therefore, we have developed an advanced version of the high-resolution Delhi Model with Chemistry and aerosol framework (DM-Chem) at the National Centre for Medium Range Weather Forecasting (NCMRWF) under the Weather and Climate Science for Service Partnership India (WCSSP India) project."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "IMD SYNOP observations",
+   "provider": "IMD",
+   "variables": [
+    "temperature",
+    "RH",
+    "visibility",
+    "wind speed"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "IGI Airport, Delhi",
+   "temporal": null,
+   "url_or_doi": "http://aws.imd.gov.in/",
+   "page": 11,
+   "quote": "The SYNOP data are available from the Indian Meteorological Department (http://aws.imd.gov.in/) on request."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "PM2.5 monitoring stations in Delhi",
+   "provider": null,
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "39 stations, Delhi",
+   "temporal": {
+    "from": "2023-01",
+    "to": "2023-01",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Figure 4 shows the average AQI computed from observations and simulations utilizing PM2.5 data at various monitoring stations in Delhi during January 2023."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "MODIS liquid water path",
+   "provider": "NASA LAADS DAAC",
+   "variables": [
+    "liquid water path"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": "https://ladsweb.nascom.nasa.gov/",
+   "page": 11,
+   "quote": "The MODIS liquid water path datasets were acquired from the Level 1 and Atmosphere Archive and Distribution System (LAADS) Distributed Active Archive Center (DAAC), located in the Goddard Space Flight Center in Greenbelt, Maryland (https://ladsweb.nascom.nasa.gov/)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4406469103#c1",
+   "cause": {
+    "label": "relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "visibility",
+    "kind": "met_variable"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "Visibility in DM-Chem1.0 is controlled by both RH and aerosols.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": "visibility"
+  },
+  {
+   "claim_id": "W4406469103#c2",
+   "cause": {
+    "label": "aerosols",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "visibility",
+    "kind": "met_variable"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "Visibility in DM-Chem1.0 is controlled by both RH and aerosols.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": "visibility"
+  },
+  {
+   "claim_id": "W4406469103#c3",
+   "cause": {
+    "label": "aerosol absorption of radiation (aerosol-radiation interaction)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "fog hole formation",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter fog events in the Indo-Gangetic Plain (22 Jan 2016 urban, 23 Dec 2019 rural)",
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 9,
+   "quote": "Numerical simulations using DM-Chem1.0 demonstrate that aerosol–radiation interaction leads to fog holes over both urban and rural regions. In urban fog holes, anthropogenic aerosols and associated aerosol–radiation interaction predominantly dominate the urban heat island effect, while in rural fog holes, aerosol absorption due to aerosol–radiation interaction is the main controlling factor.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d4"
+   ],
+   "cause_term": "aerosol",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4406469103#c4",
+   "cause": {
+    "label": "irrigation",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "wind speed at IGI Airport",
+    "kind": "met_variable"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.6,
+    "lon": 77.2
+   },
+   "period": {
+    "from": "2023-01",
+    "to": "2023-01"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 8,
+   "quote": "As shown in supplemental Fig. 3, wind speed over IGI increased after irrigation.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "wind speed"
+  }
+ ]
+}

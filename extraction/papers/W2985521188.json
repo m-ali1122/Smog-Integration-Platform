@@ -1,0 +1,355 @@
+{
+ "openalex_id": "W2985521188",
+ "doi": "10.1038/s41598-019-52799-x",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Crop Production Statistics Information System",
+   "provider": "Government of India",
+   "variables": [
+    "rice production",
+    "cultivated area",
+    "yield"
+   ],
+   "kind": "survey",
+   "source_group": "other",
+   "spatial": "Punjab",
+   "temporal": {
+    "from": "2002",
+    "to": "2016",
+    "resolution": "annual"
+   },
+   "url_or_doi": "http://aps.dac.gov.in/APY/Index.htm",
+   "page": 8,
+   "quote": "The rice crop production data were accessed from the Crop Production Statistics Information System (http://aps.dac.gov.in/APY/Index.htm) designed and developed by the Agriculture Informatics Division, National Informatics Centre, Ministry of Communication & IT, Government of India."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "US Embassy New Delhi PM2.5 (BAM 1020)",
+   "provider": "US Department of State",
+   "variables": [
+    "PM2.5"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "New Delhi",
+   "temporal": {
+    "from": "2013",
+    "to": "2016",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "The hourly PM2.5 data for 2013 to 2016 taken at the U.S. Embassy site in New Delhi were accessed from a publicly accessible URL https://in.usembassy.gov/embassy-consulates/new-delhi/air-quality-data/."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "NOAA ISD visibility, Indira Gandhi International Airport",
+   "provider": "NOAA NCEI",
+   "variables": [
+    "visibility"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "New Delhi",
+   "temporal": {
+    "from": "2002",
+    "to": "2016",
+    "resolution": "synoptic"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "The extinction coefficient βext was calculated using visibility reports for Indira Gandhi International Airport (station ID: 421810) in New Delhi obtained from the Integrated Surface Database (ISD) at NOAA’s National Center for Environmental Information."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "AERONET Kanpur",
+   "provider": "NASA AERONET",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "other",
+   "source_group": "satellite",
+   "spatial": "Kanpur",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "The long-term direct measurements of spectral AODs from the ground-based AERONET—an international federated network of sunphotometers33, at Kanpur (longitude: 80.40°E, latitude: 26.45°N), India were considered as a ground-truth to validate the MODIS-MAIAC retrieval of AOD (Supplementary Fig. 3a), and also used to calculate the multiyear trend in AOD (b)."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "Aqua/MODIS MYD13C2 NDVI",
+   "provider": "NASA LP DAAC",
+   "variables": [
+    "NDVI"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": "2002",
+    "to": "2016",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "We use Aqua/MODIS Collection 006 monthly, Level 3 global NDVI dataset (MYD13C2) for the period 2002–201634."
+  },
+  {
+   "dataset_id": "d6",
+   "name": "Aqua/MODIS MYD14 active fire product",
+   "provider": "NASA FIRMS",
+   "variables": [
+    "active fire detections"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": {
+    "from": "2002",
+    "to": "2016",
+    "resolution": "5-min swath"
+   },
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "We accessed the MODIS Thermal Anomalies/Fire 5-Min L2 Swath 1-km data (Collection 006) retrieved from Aqua (MYD14) platform from the NASA Fire Information for Resource Management System (FIRMS) (https://earthdata.nasa.gov/earth-observation-data/near-real-time/firms)."
+  },
+  {
+   "dataset_id": "d7",
+   "name": "MODIS MAIAC AOD (MCD19A2)",
+   "provider": "NASA",
+   "variables": [
+    "AOD"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 9,
+   "quote": "MAIAC AOD at 1 km resolution is available as a standard operational MODIS product MCD19A2."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2985521188#c1",
+   "cause": {
+    "label": "rice crop production / pre-burning NDVI",
+    "kind": "other"
+   },
+   "effect": {
+    "label": "post-harvest crop residue fire counts",
+    "kind": "emission_source"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Northwestern India (Punjab-Haryana) / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2002",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 4,
+   "quote": "Despite these limitations, a robust NDVI-fire counts relationship is useful to predict an estimate of the seasonally accumulated crop fires.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d5",
+    "d6",
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": "crop residue burning"
+  },
+  {
+   "claim_id": "W2985521188#c2",
+   "cause": {
+    "label": "crop residue burning (Punjab-Haryana fires)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "reconstructed PM2.5 in New Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 28,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "New Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2002",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "The average value of PM2.5 for the second half of the time-series (2009–2016) is noted 28% higher than that from the first half (2002–2009)—an increase consistent with the 30% uptrend in fire counts over the crop burning region upwind in the northwest.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d3",
+    "d6"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2985521188#c3",
+   "cause": {
+    "label": "crop residue burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "post-monsoon aerosol loading (AOD) over the Indo-Gangetic Plain",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "post-monsoon",
+   "region": {
+    "label": "Northwestern India (Punjab-Haryana) / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2002",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 7,
+   "quote": "post-monsoon coincident with the increasing crop residue burning in the northwest suggests that the latter is one of the main emission sources responsible for deteriorating air quality over northern India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d7",
+    "d6"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "aerosol optical depth"
+  },
+  {
+   "claim_id": "W2985521188#c4",
+   "cause": {
+    "label": "crop waste burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "extreme air pollution levels in the IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Northwestern India (Punjab-Haryana) / Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2002",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 8,
+   "quote": "While the increasing agricultural productivity is favorable for the nation’s food security, the practice of crop waste burning significantly contributes to extreme levels of air pollution in the region causing hazardous conditions and affecting the health of millions.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d6",
+    "d2",
+    "d7"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2985521188#c5",
+   "cause": {
+    "label": "Punjab Preservation of Subsoil Water Act 2009 (delayed paddy transplanting)",
+    "kind": "event"
+   },
+   "effect": {
+    "label": "timing of peak fire activity",
+    "kind": "event"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Punjab",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2009",
+    "to": "2016"
+   },
+   "study_design": "observational_timeseries",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 3,
+   "quote": "The enforcement brought by this Act has led to the delay in crop harvesting followed by the residue burning.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d6"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2985521188#c6",
+   "cause": {
+    "label": "northwesterly wind flow",
+    "kind": "circulation"
+   },
+   "effect": {
+    "label": "smoke particle transport from Punjab-Haryana to downstream IGP",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 2,
+   "quote": "Furthermore, the northwesterly wind flow distributes carbonaceous smoke particles generated from the crop residue burning region of Punjab and Haryana states to over downstream areas of IGP leading to poor air quality over the entire region6,7.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": "wind direction",
+   "effect_term": null
+  }
+ ]
+}

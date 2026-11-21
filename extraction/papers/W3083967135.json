@@ -1,0 +1,156 @@
+{
+ "openalex_id": "W3083967135",
+ "doi": "10.5194/acp-20-14303-2020",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave3_2)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "Diurnal PM2.5 filter samples analysed for PAHs (APHH campaigns, Beijing and Delhi)",
+   "provider": "UK NERC/MRC APHH programme",
+   "variables": [
+    "PM2.5",
+    "17 PAHs"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Beijing; Delhi (IGDTUW)",
+   "temporal": {
+    "from": "2018-05-28",
+    "to": "2018-06-05",
+    "resolution": "3 h day / 15 h night"
+   },
+   "url_or_doi": null,
+   "page": 12,
+   "quote": "Diurnally resolved samples of ambient PM2.5 were collected in Beijing, China, from 22 May to 10 June 2017 (20 d) and in Delhi from 28 May to 5 June 2018 (9 d)."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ECMWF ERA5 planetary boundary layer height",
+   "provider": "ECMWF",
+   "variables": [
+    "planetary boundary layer height"
+   ],
+   "kind": "reanalysis",
+   "source_group": "weather",
+   "spatial": "Delhi",
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": "1 h"
+   },
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "Figure 4. Planetary boundary layer height in summer Delhi 2018 (latitude 28.625, longitude 77.25; source: ECMWF ERA5 in 0.25◦, 1 h time resolution)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3083967135#c1",
+   "cause": {
+    "label": "stable, low atmospheric boundary layer",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "nighttime PM2.5-bound PAH accumulation",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "night-time, summer",
+   "region": {
+    "label": "Delhi, India",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018-05-28",
+    "to": "2018-06-05"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Elevated mean concentrations of total PAHs in Delhi observed at night were attributed to emissions from vehicles and biomass burning and to meteorological conditions leading to their accumulation from a stable and low atmospheric boundary layer.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "atmospheric boundary layer",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3083967135#c2",
+   "cause": {
+    "label": "vehicle and biomass burning emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "nighttime total PAHs in Delhi",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "night-time, summer",
+   "region": {
+    "label": "Delhi, India",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018-05-28",
+    "to": "2018-06-05"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "Elevated mean concentrations of total PAHs in Delhi observed at night were attributed to emissions from vehicles and biomass burning and to meteorological conditions leading to their accumulation from a stable and low atmospheric boundary layer.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3083967135#c3",
+   "cause": {
+    "label": "lower night-time temperature and lower mixing heights",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "night-time PAH concentration",
+    "kind": "pollutant"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "night-time, summer",
+   "region": {
+    "label": "Delhi, India",
+    "country_iso3": "IND",
+    "lat": 28.66,
+    "lon": 77.23
+   },
+   "period": {
+    "from": "2018-05-28",
+    "to": "2018-06-05"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 7,
+   "quote": "The higher PAH concentration at night may also be attributed to the relatively lower temperature at night (∼10 ◦C) and lower atmospheric mixing heights (Fig. 4), weaker turbulence leading to lower pollutant dispersion rates, and absence of photodecomposition.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": null
+  }
+ ]
+}

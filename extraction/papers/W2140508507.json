@@ -1,0 +1,243 @@
+{
+ "openalex_id": "W2140508507",
+ "doi": "10.5194/acp-16-873-2016",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "GLOMAP-mode global aerosol microphysics model",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "BC",
+    "POM",
+    "sulfate",
+    "aerosol number"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "global",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "GLOMAPmode simulates multi-component aerosol and treats the following components: sulfate, dust, BC, POM, and sea salt."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "ACCMIP / MACCity anthropogenic emissions",
+   "provider": null,
+   "variables": [
+    "residential BC and POM emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "global",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "MACCity emissions are derived from ACCMIP and apply a monthly varying seasonal cycle for anthropogenic emissions (Granier et al., 2011)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "In situ BC, OC, PM2.5 and aerosol number measurements",
+   "provider": null,
+   "variables": [
+    "BC",
+    "OC",
+    "PM2.5",
+    "aerosol number size distribution"
+   ],
+   "kind": "field_campaign",
+   "source_group": "ground_truth",
+   "spatial": "global sites",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 6,
+   "quote": "To evaluate our model, we synthesised in situ measurements of BC, OC, and PM2.5 concentrations, aerosol number size distribution, and estimates of the contribution of biomass derived BC from 14C analysis"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W2140508507#c1",
+   "cause": {
+    "label": "residential combustion emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual mean PM2.5 over India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 22,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 17,
+   "quote": "Over India, residential emissions account for 22 % of simulated annual mean PM2.5, with contributions > 40 % over the Indo-Gangetic Plain.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2140508507#c2",
+   "cause": {
+    "label": "residential combustion emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual mean PM2.5 over China",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 13,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "China",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 17,
+   "quote": "Over China, residential emissions account for 13 % of simulated annual mean PM2.5, with larger contributions of 20–30 % in the eastern China.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  },
+  {
+   "claim_id": "W2140508507#c3",
+   "cause": {
+    "label": "residential combustion emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "annual mean surface BC over India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 60,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 17,
+   "quote": "The contribution of residential emissions to annual mean surface BC (POM) concentrations is ∼40 % (44 %) for China and ∼60 % (58 %) for India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": "black carbon mass concentration"
+  },
+  {
+   "claim_id": "W2140508507#c4",
+   "cause": {
+    "label": "residential combustion emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "simulated BC and OC at South Asian sites",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "South Asia (observation sites)",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 13,
+   "quote": "Model simulations where residential emissions have been switched off show that residential combustion contributes about two-thirds of simulated BC and OC at these locations.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W2140508507#c5",
+   "cause": {
+    "label": "enhanced wet deposition during the summer monsoon",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "seasonal variability of BC and OC",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "summer monsoon",
+   "region": {
+    "label": "South Asia",
+    "country_iso3": null,
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 13,
+   "quote": "This suggests that meteorological conditions such as enhanced wet deposition during the summer monsoon period are the dominant drivers for the observed and simulated seasonal variability, consistent with other modelling studies for the same region (Adhikary et al., 2007; Moorthy et al., 2013).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

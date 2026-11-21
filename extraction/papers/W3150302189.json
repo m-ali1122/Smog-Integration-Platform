@@ -1,0 +1,374 @@
+{
+ "openalex_id": "W3150302189",
+ "doi": "10.5194/acp-21-5393-2021",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave2_4)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "TROPOMI CO (S5P, WFMD and SICOR)",
+   "provider": null,
+   "variables": [
+    "XCO"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "India",
+   "temporal": {
+    "from": "2018-11",
+    "to": "2018-11",
+    "resolution": "daily"
+   },
+   "url_or_doi": null,
+   "page": 16,
+   "quote": "The TROPOMI on board the European Space Agency’s S5P mission provides shortwave infrared measurements of CO with a daily global coverage and a high spatial resolution of 7 × 7 km2."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "WRF-Chem CO simulations",
+   "provider": null,
+   "variables": [
+    "CO"
+   ],
+   "kind": "model_output",
+   "source_group": "aq_model",
+   "spatial": "India",
+   "temporal": {
+    "from": "2018-11",
+    "to": "2018-11",
+    "resolution": "hourly"
+   },
+   "url_or_doi": null,
+   "page": 16,
+   "quote": "In this study, we demonstrate the usefulness of TROPOMI CO column observations for detecting and analysing local CO enhancement over India during winter 2018, employing WRF at a resolution comparable to TROPOMI to aid in the interpretation of the data."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "GFAS fire CO emissions",
+   "provider": "ECMWF/CAMS",
+   "variables": [
+    "fire CO emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": {
+    "from": "2018",
+    "to": "2018",
+    "resolution": "daily, 0.1 deg"
+   },
+   "url_or_doi": null,
+   "page": 5,
+   "quote": "We use the CO emission data from the Global Fire Assimilation System (GFAS) for the year of 2018 to represent biomass burning emissions."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "EDGAR v4.3.2 anthropogenic emissions",
+   "provider": "EC JRC",
+   "variables": [
+    "anthropogenic CO emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "To represent anthropogenic contributions, we use the global EDGAR emission inventory (Emission Database for Global Atmospheric Research; version 4.3.2; the year 2012) data at a spatial resolution of 0.1◦× 0.1◦."
+  },
+  {
+   "dataset_id": "d5",
+   "name": "CPCB surface CO",
+   "provider": "CPCB",
+   "variables": [
+    "CO"
+   ],
+   "kind": "station",
+   "source_group": "ground_truth",
+   "spatial": "IGP stations",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "To assess the model performance against the surface-level measurements, we use measurements from ground-based air quality monitoring network maintained by the Central Pollution Control Board (CPCB) of India."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W3150302189#c1",
+   "cause": {
+    "label": "boundary layer dynamics and wind speed",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "surface-level CO concentrations",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "The surface-level CO concentrations show larger sensitivities to boundary layer dynamics, wind speed, and diverging source regions, leading to a complex concentration pattern and reducing the observation-model agreement with a correlation coefficient ranging from 0.41 to 0.60 for measurement locations across the IGP.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d5"
+   ],
+   "cause_term": "planetary boundary layer height",
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W3150302189#c2",
+   "cause": {
+    "label": "biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "column and surface CO enhancement",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "We find that biomass burning plays only a minimal role in both column and surface enhancements of CO, except for the state of Punjab during the high pollution episodes.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d3",
+    "d1",
+    "d5"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W3150302189#c3",
+   "cause": {
+    "label": "atmospheric dynamics and residential, industrial and commercial emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "air pollutant levels in northern India",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 1,
+   "quote": "By using the observations and employing the model at a comparable resolution, we confirm the significant role of atmospheric dynamics and residential, industrial, and commercial emissions in the production of the exorbitant level of air pollutants in northern India.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d1",
+    "d4"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W3150302189#c4",
+   "cause": {
+    "label": "biomass burning (6-9 November 2018)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "ground-level CO",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 10,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "6-9 November 2018",
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 13,
+   "quote": "During this period, the average contribution of biomass burning to the ground-level concentration is 10 %, while the anthropogenic contribution is 79 %–83 %.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W3150302189#c5",
+   "cause": {
+    "label": "biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "average ground-level CO over Delhi (3-20 November)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 4,
+    "unit": "%",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": null,
+   "region": {
+    "label": "Delhi",
+    "country_iso3": "IND",
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 13,
+   "quote": "During 3–20 November over Delhi, however, the average contribution from fire dropped to 4 % compared to 85 % in the case of the anthropogenic contribution.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d3",
+    "d4"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W3150302189#c6",
+   "cause": {
+    "label": "50% perturbation (increase) of GFAS fire emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "XCO over IGP during burning period",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 5,
+    "unit": "ppb",
+    "ci_low": 5,
+    "ci_high": 25,
+    "metric": "other"
+   },
+   "condition": null,
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 13,
+   "quote": "With the increased emissions, we see an increment of XCO contribution, ranging approximately from 5 to 25 ppb, during biomass burning period over IGP region, mostly over Punjab, Haryana, and Delhi (see Figs. S3 and S5).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d3",
+    "d1"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": "carbon monoxide"
+  },
+  {
+   "claim_id": "W3150302189#c7",
+   "cause": {
+    "label": "Punjab fire CO emissions (stubble burning)",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "XCO enhancement over Delhi and western IGP",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": "6-9 November 2018",
+   "region": {
+    "label": "Indo-Gangetic Plain, India",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018",
+    "to": "2018"
+   },
+   "study_design": "ctm_model",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0007672",
+   "page": 17,
+   "quote": "Both TROPOMI/WFMD and model simulations show the transport of CO polluted air masses towards the northeastern part of the IGP along with the capital city of Delhi.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d2",
+    "d1",
+    "d3"
+   ],
+   "cause_term": "crop residue burning",
+   "effect_term": "carbon monoxide"
+  }
+ ]
+}

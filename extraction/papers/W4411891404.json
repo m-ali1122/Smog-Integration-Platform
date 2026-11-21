@@ -1,0 +1,212 @@
+{
+ "openalex_id": "W4411891404",
+ "doi": "10.1038/s41612-025-01118-5",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_6)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "PM2.5 filter samples, Wuhan haze episode (HPLC-Orbitrap MS/MS)",
+   "provider": null,
+   "variables": [
+    "PM2.5",
+    "organic molecular composition"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Wuhan, central China",
+   "temporal": {
+    "from": "2018-01-13",
+    "to": "2018-01-24",
+    "resolution": "4 samples per day"
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "The sampling period was from Jan. 13th to 24th, 2018, covering 12 days."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "Meteorology station and national air quality station (Ziyang)",
+   "provider": null,
+   "variables": [
+    "T",
+    "RH",
+    "WS",
+    "WD",
+    "SO2",
+    "NO2",
+    "O3",
+    "CO"
+   ],
+   "kind": "station",
+   "source_group": "weather",
+   "spatial": "Wuhan",
+   "temporal": {
+    "from": "2018-01-13",
+    "to": "2018-01-24",
+    "resolution": null
+   },
+   "url_or_doi": null,
+   "page": 8,
+   "quote": "The meteorological parameters (temperature, relative humidity, wind speed, and wind direction) were measured with a meteorology station."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4411891404#c1",
+   "cause": {
+    "label": "biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "methanol-soluble nitrogenous organics (ESI- mode)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 78.2,
+    "unit": "% of ONs",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "ESI- mode, 12-day haze episode",
+   "region": {
+    "label": "Wuhan",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-01-13",
+    "to": "2018-01-24"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Through source apportionment and backward trajectory analysis, we found great contribution of biomass burning (~21.2% of ONs in ESI+ mode and 78.2% in ESI- mode) and signiﬁcant aqueous/heterogenous products (~71.2% of ONs in ESI+ mode and 18.7% in ESI- mode) during the prolonged, highly-humid evolution (relative humidity ~86.8% lasting for 7 days).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "biomass burning",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4411891404#c2",
+   "cause": {
+    "label": "high relative humidity",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "secondary nitrogenous organic aerosol (aqueous/heterogeneous products)",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 71.2,
+    "unit": "% of ONs",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "ESI+ mode, RH ~86.8% for 7 days",
+   "region": {
+    "label": "Wuhan",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-01-13",
+    "to": "2018-01-24"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 1,
+   "quote": "Through source apportionment and backward trajectory analysis, we found great contribution of biomass burning (~21.2% of ONs in ESI+ mode and 78.2% in ESI- mode) and signiﬁcant aqueous/heterogenous products (~71.2% of ONs in ESI+ mode and 18.7% in ESI- mode) during the prolonged, highly-humid evolution (relative humidity ~86.8% lasting for 7 days).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4411891404#c3",
+   "cause": {
+    "label": "high relative humidity and aerosol liquid water",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "gas-phase oxidation",
+    "kind": "other"
+   },
+   "direction": "decreases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "RH ~86.8%",
+   "region": {
+    "label": "Wuhan",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-01-13",
+    "to": "2018-01-24"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "Under such high RH and high ALW, the gas phase oxidation would be suppressed due to the uptake of gas-phase oxidants to the particle phase81 and reduced radiation under the high wet aerosol mass82,83.",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4411891404#c4",
+   "cause": {
+    "label": "high relative humidity (>=60%)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "particulate nitrate and sulfate formation",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": {
+    "label": "Wuhan",
+    "country_iso3": "CHN",
+    "lat": null,
+    "lon": null
+   },
+   "period": {
+    "from": "2018-01-13",
+    "to": "2018-01-24"
+   },
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 5,
+   "quote": "Previous studies have indicated that under high RH levels (≥60%), particulate nitrate and sulfate are predominantly formed via heterogeneous/aqueous-phase reactions84,85.",
+   "is_own_finding": false,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": "relative humidity",
+   "effect_term": null
+  }
+ ]
+}

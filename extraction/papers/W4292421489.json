@@ -1,0 +1,154 @@
+{
+ "openalex_id": "W4292421489",
+ "doi": "10.1088/1748-9326/ac881f",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg wave4_5)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "IASI and CrIS satellite NH3 columns",
+   "provider": null,
+   "variables": [
+    "NH3 total column"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "Indian subcontinent, 0.02 deg",
+   "temporal": {
+    "from": "2008",
+    "to": "2017",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 3,
+   "quote": "In this study, we present measurements of NH3 over the Indian subcontinent region from the Infrared Atmospheric Sounder Interferometer (IASI) and Cross-track Infrared Sounder (CrIS) satellite instruments."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MODIS fire counts",
+   "provider": null,
+   "variables": [
+    "fire counts"
+   ],
+   "kind": "satellite",
+   "source_group": "satellite",
+   "spatial": "India and Pakistan",
+   "temporal": {
+    "from": "2013",
+    "to": "2017",
+    "resolution": "monthly"
+   },
+   "url_or_doi": null,
+   "page": 10,
+   "quote": "Figure 7. Average fire counts from April (a) and July (b) 2013–2017 as measured by the Moderate Resolution Imaging Spectroradiometer (MODIS)."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CMIP6 CEDS NH3 emissions",
+   "provider": "CEDS",
+   "variables": [
+    "NH3 emissions"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": "India",
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 7,
+   "quote": "The emissions use seasonality data from the Community Emissions Data System (CEDS) developed for CMIP6 (Hoesly et al 2018)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4292421489#c1",
+   "cause": {
+    "label": "fertilizer application for rice production",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "spring NH3 column maximum in eastern India",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "spring, eastern IGP",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "Although these could contribute to the observed NH3 columns, it is likely that fertilizer application for rice production is the main cause of the spring seasonal maximum found in this region.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4292421489#c2",
+   "cause": {
+    "label": "biomass burning",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "July NH3 column peak in western IGP",
+    "kind": "pollutant"
+   },
+   "direction": "no_effect",
+   "lag": null,
+   "magnitude": null,
+   "condition": "July, western IGP",
+   "region": {
+    "label": "Indo-Gangetic Plain",
+    "country_iso3": "IND",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "satellite",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000361",
+   "page": 10,
+   "quote": "However, maps of fires in India and Pakistan, for example figure 7(b), show no significant biomass burning around the NH3 peak in the western IGP in July.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1",
+    "d2"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4292421489#c3",
+   "cause": {
+    "label": "ammonia (NH3)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "haze particles and PM2.5",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": null,
+   "condition": null,
+   "region": null,
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 3,
+   "quote": "Ammonia (NH3) is a key precursor of haze particles and fine particulate matter (PM2.5) and its spatiotemporal variabilities are poorly constrained.",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": "PM2.5"
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "openalex_id": "W4416848191",
+ "doi": "10.5194/acp-26-5333-2026",
+ "extractor": "claude-sonnet-5-5 (in-context, smog-kg pilot)",
+ "extracted_at": "2026-11-05",
+ "datasets": [
+  {
+   "dataset_id": "d1",
+   "name": "PM filter samples at MCOH, IITM-Delhi and BCOB (delta34S sulfate, D14C BC)",
+   "provider": "Maldives Climate Observatory Hanimaadhoo; IITM-Delhi; Bangladesh Climate Observatory Bhola",
+   "variables": [
+    "delta34S-SO4",
+    "nss-SO4",
+    "D14C of black carbon"
+   ],
+   "kind": "field_campaign",
+   "source_group": "other",
+   "spatial": "Maldives (Hanimaadhoo), Delhi, Bhola",
+   "temporal": {
+    "from": "2013",
+    "to": "2016",
+    "resolution": "24 h filters"
+   },
+   "url_or_doi": null,
+   "page": 2,
+   "quote": "Samples for stable sulfur isotope measurements of sulfate in this study were hence collected from three sites in South Asia."
+  },
+  {
+   "dataset_id": "d2",
+   "name": "MERRA-2",
+   "provider": "NASA GMAO",
+   "variables": [
+    "surface sulfate",
+    "surface black carbon"
+   ],
+   "kind": "satellite",
+   "source_group": "aq_model",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "MERRA-2 (Modern-Era Retrospective Analysis for Research and Applications, version 2) and TROPESS (TRopospheric Ozone and its Precursors from Earth System Sounding) were used to retrieve model-estimated surface concentrations of black carbon and sulfate."
+  },
+  {
+   "dataset_id": "d3",
+   "name": "CEDS v2021_04_21 emission inventory",
+   "provider": "PNNL",
+   "variables": [
+    "BC",
+    "SO2 fluxes"
+   ],
+   "kind": "emission_inventory",
+   "source_group": "other",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": "https://doi.org/10.25584/PNNLDataHub/1779095",
+   "page": 4,
+   "quote": "The Community Emissions Data System (CEDSv2021_04_21) is a bottom-up emission inventory that provides gridded and national fluxes of short-lived climate pollutants (Hoesly et al., 2018)."
+  },
+  {
+   "dataset_id": "d4",
+   "name": "HYSPLIT back trajectories",
+   "provider": "NOAA ARL",
+   "variables": [
+    "7 d back trajectories"
+   ],
+   "kind": "model_output",
+   "source_group": "transport",
+   "spatial": null,
+   "temporal": null,
+   "url_or_doi": null,
+   "page": 4,
+   "quote": "The Hybrid Single-Particle Lagrangian Integrated Trajectory (HYSPLIT) model was used to run 7 d backward trajectories from the NOAA Air Research Laboratory (available at http://ready.arl.noaa.gov/HYSPLIT.php, last access: June 2025)."
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "W4416848191#c1",
+   "cause": {
+    "label": "anthropogenic emissions",
+    "kind": "emission_source"
+   },
+   "effect": {
+    "label": "sulfate aerosol (nss-SO4) at MCOH",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": {
+    "value": 93,
+    "unit": "% contribution (winter)",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "percent"
+   },
+   "condition": "winter share; spring 87%, summer 66%",
+   "region": {
+    "label": "northern Indian Ocean (South Asian outflow, MCOH)",
+    "country_iso3": "MDV",
+    "lat": 6.78,
+    "lon": 73.18
+   },
+   "period": null,
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 1,
+   "quote": "The results show that anthropogenic sources of sulfate contributed 93 ± 14 %, 87 ± 10 %, and 66 ± 12 % in winter (post-monsoon), spring (pre-monsoon), and summer (monsoon), respectively.",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": null,
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4416848191#c2",
+   "cause": {
+    "label": "fossil-fuel black carbon (D14C)",
+    "kind": "pollutant"
+   },
+   "effect": {
+    "label": "continental anthropogenic sulfate (delta34S)",
+    "kind": "pollutant"
+   },
+   "direction": "associated",
+   "lag": null,
+   "magnitude": {
+    "value": 0.75,
+    "unit": "r2",
+    "ci_low": null,
+    "ci_high": null,
+    "metric": "other"
+   },
+   "condition": "winter and spring",
+   "region": {
+    "label": "northern Indian Ocean (South Asian outflow, MCOH)",
+    "country_iso3": "MDV",
+    "lat": 6.78,
+    "lon": 73.18
+   },
+   "period": null,
+   "study_design": "field_campaign",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000000",
+   "page": 6,
+   "quote": "By comparing isotope-based source indicators (δ34S–SO4 and 114C– BC), we observe a positive correlation (r2 = 0.75, p ≪0.05, n = 7) between anthropogenic sulfate and the fraction of BC attributed to fossil fuel combustion for the outflow receptor observatory at MCOH (winter and spring) (see Fig. 3 inset).",
+   "is_own_finding": true,
+   "dataset_ids": [
+    "d1"
+   ],
+   "cause_term": "black carbon",
+   "effect_term": null
+  },
+  {
+   "claim_id": "W4416848191#c3",
+   "cause": {
+    "label": "winter meteorology (wind speed, boundary layer height, humidity)",
+    "kind": "met_variable"
+   },
+   "effect": {
+    "label": "long-range aerosol transport from IGP over northern Indian Ocean",
+    "kind": "pollutant"
+   },
+   "direction": "increases",
+   "lag": null,
+   "magnitude": null,
+   "condition": "winter",
+   "region": {
+    "label": "northern Indian Ocean",
+    "country_iso3": "MDV",
+    "lat": null,
+    "lon": null
+   },
+   "period": null,
+   "study_design": "review",
+   "evidence_eco": "http://purl.obolibrary.org/obo/ECO_0000204",
+   "page": 5,
+   "quote": "These meteorological factors (wind speed, boundary layer height, humidity, etc.) cause winter conditions to be favorable for long-range aerosol transport from the polluted IGP out over the northern Indian Ocean (Aswini et al., 2020; Dasari et al., 2019; Kesti et al., 2020; Ram et al., 2012).",
+   "is_own_finding": false,
+   "dataset_ids": [],
+   "cause_term": null,
+   "effect_term": null
+  }
+ ]
+}

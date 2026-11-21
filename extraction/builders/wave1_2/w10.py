@@ -1,0 +1,7 @@
+import sys, pathlib, json; sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from mk import *
+P=Paper("W4400063957","10.1007/s11270-024-07264-5")
+d=P.ds("Portable air quality instruments (Aeroqual 500 series, IGEREES WP6930S) at 18 Lahore sites","station","ground_truth","Instrumental measurements of pollutants (PM10, PM2.5, HCHO, CO2, and H2S) were part of the dual monitoring system, complementing the spider web silk materials for biomonitoring of airborne heavy metals.",variables=["PM10","PM2.5","HCHO","CO2","H2S","relative humidity","temperature","wind speed"],spatial="18 sites across Lahore",temporal={"from":None,"to":None,"resolution":"spot readings on clear days, summer season (May to August); year not stated"})
+P.c("relative humidity","met_variable","PM2.5 concentration in Lahore","pollutant","decreases","There was a strong positive correlation between PM1.0 and PM10, although PM2.5 also showed a strong negative correlation with relative humidity in the area (p = 0.009) which has been reported by Aslam et al. (2020) in urban areas of Lahore.",own=False,ct="relative humidity",et="PM2.5",region=("Lahore","PAK",31.55,74.34),ds=[d],design="observational_timeseries",eco="stat")
+P.save()
+f=ROOT/"extraction/papers/W4400063957.json"; j=json.loads(f.read_text()); j["note"]="Spider-silk heavy-metal biomonitoring; only one weather-PM2.5 statement (itself citing earlier work)."; f.write_text(json.dumps(j,indent=1,ensure_ascii=False))

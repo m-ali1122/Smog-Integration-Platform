@@ -1,0 +1,11 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from mk import *
+P=Paper("W4292421489","10.1088/1748-9326/ac881f")
+a=P.ds("IASI and CrIS satellite NH3 columns","satellite","satellite","In this study, we present measurements of NH3 over the Indian subcontinent region from the Infrared Atmospheric Sounder Interferometer (IASI) and Cross-track Infrared Sounder (CrIS) satellite instruments.",variables=["NH3 total column"],spatial="Indian subcontinent, 0.02 deg",temporal={"from":"2008","to":"2017","resolution":"monthly"})
+f=P.ds("MODIS fire counts","satellite","satellite","Figure 7. Average fire counts from April (a) and July (b) 2013–2017 as measured by the Moderate Resolution Imaging Spectroradiometer (MODIS).",variables=["fire counts"],spatial="India and Pakistan",temporal={"from":"2013","to":"2017","resolution":"monthly"})
+c=P.ds("CMIP6 CEDS NH3 emissions","emission_inventory","other","The emissions use seasonality data from the Community Emissions Data System (CEDS) developed for CMIP6 (Hoesly et al 2018).",provider="CEDS",variables=["NH3 emissions"],spatial="India")
+D=dict(region=("Indo-Gangetic Plain","IND",None,None),design="satellite")
+P.c("fertilizer application for rice production","emission_source","spring NH3 column maximum in eastern India","pollutant","increases","Although these could contribute to the observed NH3 columns, it is likely that fertilizer application for rice production is the main cause of the spring seasonal maximum found in this region.",ds=[a,f],cond="spring, eastern IGP",**D)
+P.c("biomass burning","emission_source","July NH3 column peak in western IGP","pollutant","no_effect","However, maps of fires in India and Pakistan, for example figure 7(b), show no significant biomass burning around the NH3 peak in the western IGP in July.",ds=[a,f],cond="July, western IGP",**D)
+P.c("ammonia (NH3)","pollutant","haze particles and PM2.5","pollutant","associated","Ammonia (NH3) is a key precursor of haze particles and fine particulate matter (PM2.5) and its spatiotemporal variabilities are poorly constrained.",own=False,design="review",eco="auth",et="PM2.5")
+P.save()

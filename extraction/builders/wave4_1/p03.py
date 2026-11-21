@@ -1,0 +1,11 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from mk import *
+P=Paper("W4282826252","10.1021/acs.estlett.2c00312")
+s=P.ds("Delhi PM10 filter samples (n=44)","field_campaign","ground_truth","Aerosol PM10 samples (n=44) were collected using an Envirotech Air Pollution Monitoring 550 aerosol sampler, operated at 1 m3 hr−1 with a sampling duration of 24 hours",variables=["PM10","water-soluble ions","metals","Δ33S","δ34S"],spatial="Anand Vihar, Delhi",temporal={"from":"2021-04","to":"2021-05","resolution":"24 h"})
+h=P.ds("HYSPLIT back trajectories","model_output","transport","However, HYSPLIT model-based back trajectories do not show air masses arriving from the upper",variables=["air mass back trajectories"],spatial="Delhi")
+D=dict(design="field_campaign",eco="obs",region=("Delhi","IND",28.61,77.21),period=("2021-04","2021-05"))
+P.c("mineral dust (Fe-to-Al tracer)","pollutant","aerosol sulfate loadings","pollutant","associated","The Fe-to-Al tracer showed significant correlations with sulfate loadings (R2=0.84) and Δ33S signatures (R2=0.77).",ct="dust",mag=(0.84,"R2","other"),cond="summer 2021",ds=[s],**D)
+P.c("influx of mineral dust from Thar desert","pollutant","formation of aerosol sulfate","pollutant","associated","This implies that influx of mineral dust from nearby desert region in W India modulated the formation of aerosol sulfate and thereby the observed high Δ33S values (as desert dust carries no S-MIF)16 as the summer progressed.",ct="dust",cond="summer",ds=[s,h],**D)
+P.c("coal combustion","emission_source","aerosol sulfate","pollutant","increases","Coal combustion was found to be a large source of aerosol sulfate in Delhi based on source-apportionment using δ34S (see SI Note S2),",ds=[s],**D)
+P.c("weak winds combined with a shallow boundary layer","met_variable","fine mode resuspended road dust","pollutant","increases","Weak winds combined with a shallow boundary layer can lead to the contribution of high fine mode resuspended road dust (whose composition remains unknown). This has been observed in E Asia during the haze episodes30.",own=False,design="review",eco="auth",region=("East Asia",None,None,None),cond="haze episodes")
+P.save()

@@ -1,0 +1,11 @@
+import sys, pathlib, json; sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from mk import *
+P=Paper("W4411058109","10.1038/s41598-025-03871-2")
+a=P.ds("EP&CCD air quality reports and PBS Compendium of Environment (nine Pakistani cities)","station","ground_truth","The air quality data is collected from air quality reports of Environment Protection and Climate Change Department (EP&CCD), and Compendium of Environment, Pakistan Bureau of Statistics (PBS).",provider="EP&CCD Pakistan; Pakistan Bureau of Statistics",variables=["PM2.5","PM10","SO2","NO2","CO","O3"],spatial="Karachi, Lahore, Faisalabad, Rawalpindi, Gujranwala, Multan, Peshawar, Hyderabad, Quetta",temporal={"from":"2002","to":"2019","resolution":"daily converted to annual"})
+PK=("nine major cities of Pakistan","PAK")
+D=dict(region=PK,period=("2002","2019"),ds=[a],design="statistical_model",eco="stat")
+P.c("population growth","other","air quality index (PCA composite; negative = worse air quality)","pollutant","decreases","The results show that population growth has a significant negative impact on the air quality index (at 5%) in the long-run.",cond="long run, Mean Group estimator, panel of 9 cities",**D)
+P.c("number of factories","emission_source","air quality index (PCA composite; negative = worse air quality)","pollutant","decreases","The rise in the number of factories has a significant negative impact (at 1%) on the air quality of the cities of Pakistan.",cond="long run, Mean Group estimator",**D)
+P.c("rapid motorization and increased energy consumption","emission_source","air quality of Pakistani cities","pollutant","decreases","The rapid motorization and increased energy consumption have a negative impact on the quality of air of Pakistani cities56.",own=False,region=PK,design="review",eco="auth")
+P.c("burning of solid waste and sugarcane fields","emission_source","CO and particulate matter (PM10, PM2.5) in major Pakistani cities","pollutant","increases","For example, the burning of solid waste and sugarcane fields produce carbon monoxide (CO) and particulate matter (PM10 and PM2.5) in major cities of Pakistan, e.g. Islamabad, Lahore, Karachi, Peshawar and Quetta45,56.",own=False,et="PM2.5",region=PK,design="review",eco="auth")
+P.save()

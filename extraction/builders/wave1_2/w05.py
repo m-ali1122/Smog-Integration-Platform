@@ -1,0 +1,13 @@
+import sys, pathlib, json; sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from mk import *
+P=Paper("W2940249484","10.1186/s40068-019-0138-0")
+SA=("South Asia",None,None,None)
+D=dict(design="review",eco="auth")
+P.c("sunlight reacting with nitrogen oxides and volatile organic compounds","pollutant","photochemical (summer) smog and ground-level ozone","pollutant","increases","Photochemical smog (summer smog) is caused by the reac- tion of sunlight with Nitrogen oxides and volatile organic compounds in the atmosphere, leading to airborne parti- cles and ground-level ozone (Brankov et al. 2003).".replace("reac- tion","reaction").replace("parti- cles","particles"),own=False,et="ozone",**D)
+P.c("cold air trapped under upper-level air layer","met_variable","winter smog","pollutant","increases","Cold air cannot escape, therefore, forms cloudy smog above ground level.",cond="winter",et="smog",**D)
+P.c("excessive pesticide use in Indian and Pakistani Punjab","emission_source","NO2 concentrations","pollutant","increases","Use of excessive pesticides in Indian and Pakistani Punjab also contributes to higher NO2 concentrations in the air (Syed et al. 2013).",own=False,et="nitrogen dioxide",region=("Punjab (India and Pakistan)",None),**D)
+P.c("Monsoon winds from the Bay of Bengal","circulation","transport of air pollution from India into Pakistan","pollutant","increases","Monsoon winds emanating from the Bay of Bengal drive all air pollutions into Pakistan.",region=("Pakistan","PAK"),**D)
+P.c("trade and monsoon winds","circulation","transport of Sino-Indian smog into Pakistan and black carbon deposition on Himalayan glaciers","pollutant","increases","Trade and Monsoon winds push Sino-Indo (Sindo) smog into Pakistan all the way down to Arabian Penin- sula.".replace("Penin- sula","Peninsula"),et="smog",region=("Pakistan","PAK"),**D)
+P.c("Indian coal plants smog","emission_source","smog in Pakistan in summer via monsoons","pollutant","increases","Indian coal plants smog flows to Pakistan in summer through monsoons but spreads around during winter.",et="smog",region=("Pakistan","PAK"),cond="summer (monsoon)",**D)
+P.save()
+f=ROOT/"extraction/papers/W2940249484.json"; j=json.loads(f.read_text()); j["note"]="Policy/review paper on transboundary pollution; no data analysis or datasets of its own. Claims are author statements, not tested findings."; f.write_text(json.dumps(j,indent=1,ensure_ascii=False))

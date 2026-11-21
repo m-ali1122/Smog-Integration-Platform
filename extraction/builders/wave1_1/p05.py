@@ -1,0 +1,10 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from mk import *
+P=Paper("W4404540415","10.1007/s43621-024-00464-3")
+s=P.ds("Multan household survey with indoor PM2.5 air quality meter readings","survey","other","Indoor air pollution has been measured with the help of an air quality meter using PM2.5 readings to describe indoor pollutant levels.",variables=["indoor PM2.5","household socioeconomic variables"],spatial="Multan District, Pakistan (400 households)")
+D=dict(region=("Multan District","PAK",30.2,71.47),design="statistical_model",ds=[s],cond="indoor (household) air",et="PM2.5")
+P.c("number of cooking hours","emission_source","indoor air pollution (PM2.5 above 35)","pollutant","increases","The variable number of cooking hours in a day shows a positive and significant (β = 1.290; P-value = 0.022) relationship with indoor air pollution. The odds ratio shows that if CH increases by one hour, the odds of IAP will increase by 3.634 units.",mag=(1.29,"logit coefficient","beta"),**D)
+P.c("presence of ventilation","other","indoor air pollution (PM2.5 above 35)","pollutant","decreases","It has been found that the presence of ventilation shows a negative and significant (β = − 1.231; P-value = 0.070) relationship with indoor air pollution.",mag=(-1.231,"logit coefficient","beta"),**D)
+P.c("smokers in the household","emission_source","indoor air pollution (PM2.5 above 35)","pollutant","increases","It has been found that SM shows a positive and significant (β = 1.331; P-value = 0.088) relationship with indoor air pollution.",mag=(1.331,"logit coefficient","beta"),**D)
+P.c("use of unclean (biomass) cooking fuel","emission_source","indoor PM2.5 mean","pollutant","increases","The use of unclean Fuel for cooking has a mean PM2.5 (Mean = 96.48; S.D. = 69.606) greater than the use of clean Fuel for cooking (Mean = 55.59; S.D. = 52.834), so it implies that clean use of Fuel for cooking lead to decline the PM2.5 scores in a house.",levels=(55.59,96.48,"ug/m3"),**D)
+P.save()

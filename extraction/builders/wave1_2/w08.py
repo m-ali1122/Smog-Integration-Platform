@@ -1,0 +1,18 @@
+import sys, pathlib, json, re, unicodedata; sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from mk import *
+P=Paper("W3115614402","10.1021/acs.est.0c05149")
+def R(clean):
+    """margin line numbers are ignored by the checker, so the clean sentence is used as-is (verified on some page)"""
+    if not any(chk.find_quote(clean, t) for t in P.pages.values()):
+        raise SystemExit("no match: "+clean[:60])
+    return clean
+o=P.ds("NH3 volatilization field observations (171 stations, 1165 observations)","field_campaign","other",R("Cropland-NH3 VRs observations were collected from 171 stations globally from peer-reviewed literatures (Figure S1)."),variables=["NH3 volatilization rate","soil pH","air temperature","fertilization scheme"],spatial="171 stations globally",temporal={"from":"1970","to":None,"resolution":None})
+e=P.ds("EARTHSTAT crop harvested area","other","other",R("Crop-specific harvested areas at 5-arc-minute resolution in 2000 were obtained directly from the EARTHSTAT dataset45."),variables=["harvested area by crop"],spatial="global, 5 arc-minute",temporal={"from":"2000","to":"2000","resolution":"annual"})
+s=P.ds("Sub-national fertilizer application statistics (survey-based fertilization scheme)","survey","other",R("First, we acquired the total N application for 15,790 global administrative units50, mainly based on the sub-national statistics of synthetic fertilizer application rates obtained from local statistical agencies in 38 countries."),variables=["N fertilizer application rate, type, placement"],spatial="15,790 administrative units",temporal={"from":"2000","to":"2000","resolution":"annual"})
+D=dict(design="statistical_model",eco="model",period=("2000","2000"))
+P.c("improving fertilization schemes (NUE targets plus fertilizer type and placement)","event","global cropland NH3 emissions","emission_source","decreases",R("When combining the measures from both scenarios (S1+S2), the abatement potentials would increase to 10.8 Tg N, contributing to 75.1% of the global cropland-NH3 emissions (Table S8)."),mag=(75.1,"%","percent"),ds=[o,e,s],**D)
+P.c("fertilizer type adjustment and deep placement","event","global cropland NH3 emissions","emission_source","decreases",R("When conducting fertilizer type adjustment and universal use of deep placement together (S2), global cropland-NH3 emissions would be reduced by 7.1 Tg N (or 49.4% of the total) (Table S8)."),mag=(49.4,"%","percent"),ds=[o,e,s],**D)
+P.c("alkaline soils and higher air temperature","met_variable","NH3 volatilization rate in Pakistan, Iraq, India, North China Plain","emission_source","increases",R("VRs from Pakistan, Iraq, India, and the North China Plain were twice as large as the global average, largely due to the favorable environmental conditions for NH3 volatilization with more alkaline soils and higher air temperature during growing seasons."),ct="air temperature",ds=[o,e,s],region=("Pakistan, Iraq, India, North China Plain",None),**D)
+P.c("low soil pH (~5.5)","other","NH3 volatilization rate in South America, Southeast Asia, Oceania","emission_source","decreases",R("In contrast, VRs from South America, Southeast Asia, and Oceania were about 50% below the global average since the soil pH is quite low (~5.5) in these regions."),mag=(50,"%","percent"),ds=[o,e,s],**D)
+P.c("atmospheric NH3 from agriculture","emission_source","fine particulate matter (PM2.5) formation","pollutant","increases",R("Atmospheric NH3 facilitates the formation of fine particulate matter (PM2.5, particles with an aerodynamic diameters"),own=False,et="PM2.5",design="review",eco="rev") if False else None
+P.save()

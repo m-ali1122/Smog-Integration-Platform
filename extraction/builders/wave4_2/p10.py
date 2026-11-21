@@ -1,0 +1,10 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from mk import *
+P=Paper("W4402121364","10.1038/s41598-024-71269-7")
+m=P.ds("MERRA-2 reanalysis aerosol surface mass concentrations","reanalysis","aq_model","The case study utilized MERRA-2 reanalysis data from the NASA GESDISC DATA ARCHIVE application137,138.",provider="NASA GMAO / GES DISC",variables=["BCSMASS","DUSMASS25","OCSMASS","SSSMASS25","SO4SMASS"],spatial="India, 0.5 x 0.625 deg",temporal={"from":"2015-01-01","to":"2022-12-31","resolution":"1 h"})
+D=dict(region=("India","IND",None,None))
+P.c("anthropogenic activities","emission_source","black carbon, organic carbon and sulphate concentrations in the Indo-Gangetic Plains","pollutant","increases","The Indo-Gangetic Plains are notably impacted by high concentrations of BC, OC, and SU resulting from anthropogenic activities.",ds=[m],design="statistical_model",**{"region":("Indo-Gangetic Plain","IND",None,None)})
+P.c("proximity to the Sahara Desert","event","dust concentration in western India","pollutant","increases","Western India experiences higher DU concentrations due to its proximity to the Sahara Desert.",et="dust",ds=[m],design="statistical_model",region=("Western India","IND",None,None))
+P.c("crop burning","emission_source","air pollution","pollutant","increases","Agricultural practices, particularly the prevalent practice of crop burning, contribute significantly to air pollution. The burning of crop residues releases substantial amounts of particulate matter and pollutants into the air.",ct="crop residue burning",design="review",eco="rev",**D)
+P.c("transboundary movement of pollutants","circulation","elevated pollution levels","pollutant","increases","Transboundary movement of pollutants, especially during crop burning seasons, contributes to elevated pollution levels in various regions.",design="review",eco="rev",cond="crop burning seasons",**D)
+P.save()

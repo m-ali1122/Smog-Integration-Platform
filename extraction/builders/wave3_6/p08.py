@@ -1,0 +1,11 @@
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from mk import *
+P=Paper("W3131327782","10.1038/s41598-021-83393-9")
+a=P.ds("CPCB National Air Quality Index daily data (six pollutants)","station","ground_truth","The concentration values of six air pollutants (PM10, PM2.5, NO2, O3, CO, and SO2) during the nationwide lockdown period in 2020 and for the similar period of 2019 were downloaded from the daily NAQI data portal",provider="Central Pollution Control Board, India",variables=["PM10","PM2.5","NO2","O3","CO","SO2"],spatial="Ankleshwar and Vapi, Gujarat",temporal={"from":"2019-03-25","to":"2020-06-15","resolution":"daily"},url="cpcb.nic.in")
+D=dict(design="observational_timeseries",eco="obs",period=("2020-03-25","2020-06-15"),ds=[a])
+A=("Ankleshwar, Gujarat","IND",21.62,73.01); V=("Vapi, Gujarat","IND",20.3893,72.9106)
+P.c("COVID-19 lockdown (reduced traffic and industry), phase 2","event","NO2 concentration in Ankleshwar","pollutant","decreases","In Ankleshwar, the maximum decline was observed in NO2 (80%) during phase-2, while in Vapi the maximum drop was also in NO2 (91%) during phase-4 of lockdown.",et="nitrogen dioxide",mag=(80,"%","percent"),region=A,cond="lockdown phase-2 vs same period of 2019",**D)
+P.c("COVID-19 lockdown (reduced traffic and industry), phase 4","event","NO2 concentration in Vapi","pollutant","decreases","In Ankleshwar, the maximum decline was observed in NO2 (80%) during phase-2, while in Vapi the maximum drop was also in NO2 (91%) during phase-4 of lockdown.",et="nitrogen dioxide",mag=(91,"%","percent"),region=V,cond="lockdown phase-4 vs same period of 2019",**D)
+P.c("COVID-19 lockdown, phase 1","event","ozone concentration in Ankleshwar","pollutant","increases","O3 increased by 192% and 310% in Ankleshwar and Vapi, respectively during phase-1.",et="ozone",mag=(192,"%","percent"),region=A,cond="lockdown phase-1 vs same period of 2019",**D)
+P.c("NO2 concentration","pollutant","ozone concentration","pollutant","decreases","The results revealed different patterns of gradual to a rapid reduction in most of the pollutant concentrations (PM10, PM2.5, CO, SO2), and an increment in ozone concentration was observed due to a drastic reduction in NO2 by 80.18%.",ct="nitrogen dioxide",et="ozone",region=("Ankleshwar and Vapi, Gujarat","IND",None,None),**D)
+P.save()

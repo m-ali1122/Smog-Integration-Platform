@@ -1,0 +1,25 @@
+@prefix smog: <https://smog-kg.local/ns/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+
+# KG-build vocabulary (kg/CONTRACT.md). Each term names its closest external term (CENTRAL 1.3).
+smog:positivelyInfluences a owl:ObjectProperty ; rdfs:subPropertyOf obo:RO_0002566 ; skos:closeMatch obo:RO_0002304 ;
+    rdfs:label "positively influences"@en ; dcterms:source <https://smog-kg.local/decisions/0004> .
+smog:negativelyInfluences a owl:ObjectProperty ; rdfs:subPropertyOf obo:RO_0002566 ; skos:closeMatch obo:RO_0002305 ;
+    rdfs:label "negatively influences"@en ; dcterms:source <https://smog-kg.local/decisions/0004> .
+smog:Claim a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "literature claim"@en ;
+    rdfs:comment "Reified cause-to-effect assertion from one paper (nanopublication-style: assertion + provenance)."@en .
+smog:LiteratureEdge a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "aggregated literature edge"@en ;
+    rdfs:comment "Aggregate of the claims for one (cause, effect) concept pair; prov:wasDerivedFrom each claim."@en .
+smog:Dataset a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "dataset used by a paper"@en .
+smog:cause a owl:ObjectProperty ; rdfs:subPropertyOf obo:RO_0002566 ; rdfs:label "cause concept"@en .
+smog:effect a owl:ObjectProperty ; rdfs:label "effect concept"@en .
+smog:direction a owl:DatatypeProperty ; rdfs:label "stated direction"@en .
+smog:page a owl:DatatypeProperty ; rdfs:label "PDF page of the quote"@en .
+smog:quote a owl:DatatypeProperty ; rdfs:subPropertyOf prov:value ; rdfs:label "verbatim quote"@en .
+smog:usesDataset a owl:ObjectProperty ; rdfs:subPropertyOf prov:used ; rdfs:label "uses dataset"@en .
+smog:category a owl:DatatypeProperty ; rdfs:label "concept category"@en .

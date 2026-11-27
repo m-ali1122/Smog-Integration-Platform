@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html, body, #root { height: 100%; }
+body { @apply bg-surface text-ink font-sans antialiased; margin: 0; }
+* { scrollbar-width: thin; scrollbar-color: #c9d1dc transparent; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors; }
+.btn-primary { @apply btn bg-accent text-white hover:bg-accent-hover; }
+.btn-ghost { @apply btn border border-line-strong bg-white text-ink-soft hover:bg-surface-alt; }
+.chip { @apply inline-flex items-center rounded-full border border-line bg-surface-alt px-2 py-0.5 text-xs text-ink-soft; }
+.card { @apply rounded-2xl border border-line bg-white shadow-card; }
+.label { @apply text-xs font-medium uppercase tracking-wide text-ink-muted; }
+.input { @apply w-full rounded-lg border border-line-strong bg-white px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent-ring/50; }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  * { animation-duration: .001ms !important; }
+}
+.dark-hero { background: radial-gradient(1200px 600px at 70% 20%, #1f2c3b 0%, #0b1118 70%); }
+@keyframes drift { from { transform: translateX(-4%) } to { transform: translateX(4%) } }

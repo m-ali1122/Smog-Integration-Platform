@@ -1,12 +1,12 @@
 # REUSE inventory (2026-11-04)
 
-Read-only survey of sibling projects plus a web-verified list of open-source libraries. Nothing has been copied yet.
+Read-only survey of sibling projects (the author's own earlier projects in `~/Desktop/`: CHIP_pitch, CHIP_full, the dengue KG, NAaaS and morning-paper; these are not public) plus a web-verified list of open-source libraries. Nothing has been copied yet.
 Rules (CENTRAL 1.4): copy into `vendor/<origin>/` with `ORIGIN.md`; never import from or edit siblings in place.
 Effort key: **AS-IS** = copy and set paths; **PATCH** = copy and edit (dengue names, paths, vocab); **PATTERN** = reimplement the idea.
 
 Cross-cutting findings
 - **No sibling has a LICENSE file** (Dengue KG, CHIP_pitch, CHIP_full, NAaaS, morning-paper). They are the user's own work, so internal copying is fine. Record "no licence file, own work" in each ORIGIN.md. NAaaS and morning-paper copy third-party model weights and packages only through pip, never in-repo.
-- **Hard-coded absolute paths** exist in dengue scripts (`/home/usaid/Desktop/Dengue Research Papers`, `CHIP_pitch/data/dengue_store`). Every PATCH below must route through `lib/paths.py`.
+- **Hard-coded absolute paths** exist in dengue scripts (`~/Desktop/Dengue Research Papers`, `CHIP_pitch/data/dengue_store`). Every PATCH below must route through `lib/paths.py`.
 - The dengue KG already ships a copy of the CHIP KG helpers in `reuse_from_chip/`. CHIP_pitch already vendors a patched `dkgtrace`/`dkgview` in `backend/vendor/`. Take the **dengue originals**, not the CHIP_pitch copies (the pitch copies hard-code the dengue store path and were patched for its API).
 - Disk: 52 GB free (95% full). Do not copy any store, GRIB, or `Data_sources_*`.
 - System tools present on the machine: `pdftotext` (poppler), `java`, `docker`. `.venv` already has pymupdf 2.1, pymupdf4llm 2.1, pymupdf_layout 2.1, pandas 3.1, pyarrow 26, httpx, RapidFuzz, networkx, onnxruntime.

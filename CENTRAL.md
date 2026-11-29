@@ -58,7 +58,7 @@ may never contradict this file.** When they conflict, this file wins, and you lo
 
 ## 3. Environment
 
-- Python: `/home/usaid/Desktop/Smog-KG/.venv/bin/python` (3.12). Install with `.venv/bin/pip install X` and
+- Python: `.venv/bin/python` (3.12, at the project root). Install with `.venv/bin/pip install X` and
   **add it to `requirements.txt` with the version pinned** in the same change.
 - Disk is tight (~50 GB free on the whole machine). Never copy big stores. Symlink read-only and log the
   symlink in the folder contract. Raw downloads > 1 GB need a line in `docs/decisions/` first.

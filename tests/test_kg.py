@@ -126,3 +126,23 @@ def test_real_kg_is_clean():
     assert V.check_claims_have_concepts(claims, concepts) == []
     assert V.check_iris(st) == [] and V.check_dangling(st) == []
     assert V.check_quotes(claims) == []
+
+
+# The N-Quads dump is the app's fallback when kg/out/store/ is absent (fresh clone), so it must parse back.
+def _nq_parses(data: bytes) -> bool:
+    import pyoxigraph as ox
+    try:
+        ox.Store().load(data, format=ox.RdfFormat.N_QUADS)
+        return True
+    except SyntaxError:
+        return False
+
+
+def test_nq_parser_rejects_relative_iri():
+    bad = b"<#> <http://www.w3.org/2000/01/rdf-schema#label> \"x\" <https://smog-kg.local/graph/t> .\n"
+    assert not _nq_parses(bad)
+
+
+@pytest.mark.skipif(not (OUT / "smog-kg.nq").exists(), reason="KG dump not built")
+def test_nq_dump_reloads():
+    assert _nq_parses((OUT / "smog-kg.nq").read_bytes())

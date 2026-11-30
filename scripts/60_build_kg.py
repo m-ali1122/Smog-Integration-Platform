@@ -21,6 +21,12 @@ TBOX_FILES = [("local", ONTOLOGY / "smog_local.ttl"), ("kg", KG / "smog_kg_tbox.
               ("prov", ONTOLOGY / "cache/ns_prov.ttl"), ("sosa", ONTOLOGY / "cache/ns_sosa.ttl"),
               ("ssn", ONTOLOGY / "cache/ns_ssn.ttl"), ("cito", ONTOLOGY / "cache/spar_cito.ttl"),
               ("fabio", ONTOLOGY / "cache/spar_fabio.ttl")]
+# Base IRI each file was published at. Without it, relative IRIs such as <#> in the PROV-O
+# file stay relative, and the N-Quads dump cannot be parsed back (seen 2026-11-30).
+TBOX_BASE = {"local": "https://smog-kg.local/ns/", "kg": "https://smog-kg.local/ns/",
+             "prov": "http://www.w3.org/ns/prov", "sosa": "http://www.w3.org/ns/sosa/",
+             "ssn": "http://www.w3.org/ns/ssn/", "cito": "http://purl.org/spar/cito",
+             "fabio": "http://purl.org/spar/fabio"}
 
 
 def nn(v):
@@ -167,7 +173,8 @@ def build_store(papers, claims, concepts, datasets):
     fails = []
     for name, p in TBOX_FILES:
         try:
-            st.bulk_load(path=str(p), format=ox.RdfFormat.TURTLE, to_graph=N(f"{K.GRAPH}tbox/{name}"), lenient=True)
+            st.bulk_load(path=str(p), format=ox.RdfFormat.TURTLE, base_iri=TBOX_BASE[name],
+                          to_graph=N(f"{K.GRAPH}tbox/{name}"), lenient=True)
         except Exception as e:  # logged and counted, not silent
             fails.append((name, str(e)[:120])); print("TBOX LOAD FAILED", name, e)
     Q = ox.Quad

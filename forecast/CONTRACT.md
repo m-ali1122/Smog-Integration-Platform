@@ -1,5 +1,7 @@
 # forecast/ contract — probabilistic smog forecasts
 
+> **Status (2026-11-30): planned, not built.** No forecast model or forecast number exists yet. This file is the spec for that work.
+
 Inherits `CENTRAL.md` §1.5.
 
 - Horizons (decision 0003): **H1 = 3–5 days, H2 = 7–10 days, H3 = 10–15 days**.

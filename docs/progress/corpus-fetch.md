@@ -1,5 +1,14 @@
 # corpus-fetch progress
-STATUS: BLOCKED (waiting for corpus/selected.csv)
+STATUS: DONE (closed 2026-11-30; this log stopped being updated after the full run)
+
+FINAL (from corpus/manifest.csv, 2026-11-30): 7,048 papers attempted: ok 2,303, paywalled 4,152, failed 593.
+Text extracted for every ok PDF. 4 Supplementary-Information PDFs were caught and replaced or failed later (docs/CHANGELOG.md 2026-11-05).
+Paywalled papers are listed in corpus/paywalled_request_list.csv; the 189 Pakistan papers among them are in
+corpus/pakistan_priority_request_list.csv.
+The log below is the original working record, kept unchanged.
+
+---
+
 
 DONE:
 - lib/fetchlib.py (http, rate limit per host, validation, HTML pdf-link parsing), lib/fetcher.py (sources, manifest)

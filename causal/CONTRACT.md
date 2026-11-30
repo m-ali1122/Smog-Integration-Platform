@@ -4,6 +4,8 @@ Inherits `CENTRAL.md` §7.
 
 ## A. Literature (rule-based) edges: `causal/literature_edges.parquet`
 
+> **Status (2026-11-30): built.** `scripts/61_literature_edges.py` writes this file and `kg/out/edges.parquet`; weighting is decision 0005.
+
 Aggregate `extraction/` claims by (cause concept, effect concept, direction, optional condition) after ontology
 mapping.
 
@@ -22,6 +24,8 @@ mapping.
 
 ## B. Data-discovered edges: `causal/data_edges.parquet`
 
+> **Status (2026-11-30): planned, not built.** No PCMCI+ run exists yet.
+
 - Primary method: **PCMCI+** (Tigramite, Runge et al.), which handles lags and autocorrelated time series and
   conditions on confounders. Robustness checks: a second method (e.g. PCMCI with a nonlinear CI test, or
   convergent cross mapping for nonlinear coupling), bootstrap, and year-by-year stability. Methods are chosen
@@ -33,6 +37,8 @@ mapping.
 - Wording: *data-supported*, never *proven*.
 
 ## C. Combined graph
+
+> **Status (2026-11-30): planned, not built.**
 
 Both edge types live in the KG with `edge_kind = literature|data|both`. Agreement and disagreement between
 them is a reported result (`causal/AGREEMENT.md`), not something to smooth over.

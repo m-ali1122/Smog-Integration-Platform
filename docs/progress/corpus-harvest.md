@@ -1,4 +1,12 @@
-STATUS: IN_PROGRESS (page 1 of every 1a query + 1b B01-B11 harvested; OpenAlex daily budget exhausted)
+STATUS: DONE (closed 2026-11-30; this log stopped being updated mid-task)
+
+FINAL (from corpus/candidates.parquet and corpus/selected.csv, 2026-11-30): 8,706 candidates, 7,048 selected.
+Stage B judge ran (corpus/scoring/), 1,653 papers KG-ready (rel >= 2) per docs/CHANGELOG.md 2026-11-04.
+Still open from the issues below: no OpenAlex key (1), SCImago quartiles not used (3); both are in docs/decisions/OPEN.md.
+The log below is the original working record, kept unchanged.
+
+---
+
 
 DONE
 - corpus/queries/buckets.yaml (14 buckets, drivers/outcomes/OpenAlex strings, region lists)

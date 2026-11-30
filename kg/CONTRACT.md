@@ -10,7 +10,7 @@ TBox together. Use `skos:prefLabel` for display.
   with an RO causal predicate. Provenance points to `paper + page + quote`, `dataset + row`, or `news article URL`.
 - Aggregated causal edges (from `causal/`) are separate nodes that `prov:wasDerivedFrom` their supporting claims
   and carry weight components.
-- Integrity checks live in `scripts/3x_verify_kg.py`, each with a known-bad test (CENTRAL §4). The required
+- Integrity checks live in `scripts/62_verify_kg.py`, each with a known-bad test (CENTRAL §4). The required
   minimum: every edge has provenance; every quote verifies; every IRI is in an allowed namespace; no dangling
   nodes; no observation with two `phenomenonTime`s (the pair formulation catches this, `GROUP BY` doesn't).
 - Reuse `dkgtrace`/`dkgview` from the dengue KG through `vendor/`.

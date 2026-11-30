@@ -1,5 +1,7 @@
 # benchmarks/ contract — which source contributes how much
 
+> **Status (2026-11-30): planned, not built.** It depends on `forecast/`. This file is the spec for that work.
+
 Inherits `CENTRAL.md`. This answers the user's experiment question: *if we used only news, or only climate, or
 climate + satellite… how well would each do?*
 

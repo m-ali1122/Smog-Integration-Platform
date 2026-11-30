@@ -49,7 +49,7 @@ licence:
 | Not in git | Size | How to get it back |
 |---|---|---|
 | `corpus/pdfs/`, `corpus/text/` | ~13 GB | `scripts/20_fetch_pdfs.py --input corpus/selected.csv`, then `scripts/21_extract_text.py`. The list of papers and their sources is in `corpus/manifest.csv`. Publisher PDFs cannot be redistributed. |
-| `corpus/raw/`, `data/raw/`, `data/cache/`, `ontology/cache/` | ~450 MB | The fetch scripts recreate them (they cache every network call) |
+| `corpus/raw/`, `data/raw/`, `data/cache/`, `ontology/cache/` | ~450 MB | The fetch scripts recreate them (they cache every network call). Without `ontology/cache/` the two IRI tests in `tests/test_term_map.py` are skipped |
 | `news/articles.parquet` | 150 MB | `scripts/50_news_ingest.py` from the NAaaS news scrape (not public) |
 | `data/derived/weather_hourly.parquet` | 24 MB | `scripts/40_fetch_openmeteo.py`, then `scripts/44_build_derived.py` |
 | `kg/out/store/` (pyoxigraph database) | — | `scripts/60_build_kg.py`. Without it the app loads `kg/out/smog-kg.nq` instead |
